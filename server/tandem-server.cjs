@@ -1,4 +1,4 @@
-// Tandem Server 2.4.5. All rights reserved.
+// Tandem Server 2.4.6. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -36858,9 +36858,14 @@ Connection: close\r
   }
   /** Someone drives the traffic while the server has any (the driver left: its cars go, the next player takes over). */
   checkDriver() {
-    let n = this.options?.trafficDrive ?? 0;
-    if (this.driver && this.peers.get(this.driver)?.canDrive || (this.driver && (this.driver = void 0, this.roadTraffic.cars.size && this.setTraffic(this.roadTraffic.map, [])), n <= 0 || this.closing)) return;
-    let next = [...this.peers.values()].find((peer) => peer.canDrive && !peer.own);
+    let n = this.options?.trafficDrive ?? 0, fit = (peer) => !!peer && peer.canDrive === !0 && peer.trafficOn !== !1 && !peer.own;
+    if (this.driver && fit(this.peers.get(this.driver))) return;
+    if (this.driver) {
+      let before = this.peers.get(this.driver);
+      before && this.send(before, { type: "trafficdrive", n: 0 }), this.driver = void 0, this.roadTraffic.cars.size && this.setTraffic(this.roadTraffic.map, []);
+    }
+    if (n <= 0 || this.closing) return;
+    let next = [...this.peers.values()].find((peer) => fit(peer));
     next && (this.driver = next.playerId, next.driveSetups = /* @__PURE__ */ new Map(), this.send(next, { type: "trafficdrive", n }), this.options?.onLog?.(`${next.name}\u2019s game drives the traffic (${n} cars).`));
   }
   driveCar(peer, msg) {
@@ -36892,7 +36897,7 @@ Connection: close\r
    * for the whole connection, so switching on and off never makes the host send a setup twice).
    */
   trafficView(peer, on) {
-    peer.trafficOn = on, peer.trafficKey = void 0, peer.trafficDue = void 0, on && (peer.trafficSent ??= /* @__PURE__ */ new Set(), this.sendTraffic(peer));
+    peer.trafficOn = on, peer.trafficKey = void 0, peer.trafficDue = void 0, on && (peer.trafficSent ??= /* @__PURE__ */ new Set(), this.sendTraffic(peer)), this.checkDriver();
   }
   /** The traffic list (and new setups) for one player, when it changed for them. */
   sendTraffic(peer) {
@@ -38915,7 +38920,7 @@ var PackInstaller = class {
 };
 
 // src/server/main.ts
-var VERSION = "2.4.5", SESSION_MS = 22 * 36e5, MC_LOCAL_PORT = 25565, args = process.argv.slice(2), flag2 = (name, fallback) => {
+var VERSION = "2.4.6", SESSION_MS = 22 * 36e5, MC_LOCAL_PORT = 25565, args = process.argv.slice(2), flag2 = (name, fallback) => {
   let i = args.indexOf(name);
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 }, DATA = import_node_path4.default.resolve(flag2("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag2("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag2("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, command = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
