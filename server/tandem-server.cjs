@@ -1,4 +1,4 @@
-// Tandem Server 2.4.2. All rights reserved.
+// Tandem Server 2.4.3. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -19216,6 +19216,7 @@ function cleanSay(value) {
 }
 
 // src/shared/earth.ts
+var isEarthMap = (map2) => typeof map2 == "string" && /^\/?levels\/beamng_earth\//i.test(map2);
 function cleanEarthAnchor(value) {
   if (!Array.isArray(value) || value.length !== 2) return;
   let [lat, lon] = value;
@@ -19240,7 +19241,7 @@ function voteChoices(list, current, usable, random = Math.random) {
   let seen = /* @__PURE__ */ new Set(), pool = [];
   for (let map2 of list) {
     let key = map2.path.toLowerCase();
-    seen.has(key) || current && key === current.toLowerCase() || !usable(map2) || (seen.add(key), pool.push(map2));
+    seen.has(key) || current && key === current.toLowerCase() || /^\/?levels\/beamng_earth\//.test(key) || !usable(map2) || (seen.add(key), pool.push(map2));
   }
   for (let i = pool.length - 1; i > 0; i--) {
     let j = Math.floor(random() * (i + 1));
@@ -36300,7 +36301,7 @@ Connection: close\r
       let own2 = [...this.peers.values()].find((other) => other.own);
       this.send(peer, { type: "chat", playerId: own2?.playerId ?? "0".repeat(16), name: own2?.name ?? "Host", text: this.welcome, at: Date.now(), host: !0 });
     }
-    this.round && this.send(peer, { type: "round", round: toWire(this.round, Date.now()) }), this.earthAnchor && this.send(peer, { type: "earth", anchor: this.earthAnchor }), this.sharedRoute && this.send(peer, { type: "signal", k: "route", p: this.sharedRoute });
+    this.round && this.send(peer, { type: "round", round: toWire(this.round, Date.now()) }), this.earthAnchor ? this.send(peer, { type: "earth", anchor: this.earthAnchor }) : this.options.earthPick && this.send(peer, { type: "earthpick" }), this.sharedRoute && this.send(peer, { type: "signal", k: "route", p: this.sharedRoute });
     for (let other of this.peers.values()) other !== peer && other.damage && this.send(peer, { type: "damage", playerId: other.playerId, damage: other.damage });
     for (let other of this.peers.values()) other !== peer && other.latches && this.send(peer, { type: "latches", playerId: other.playerId, open: other.latches });
     for (let other of this.peers.values()) other !== peer && other.props?.set?.list.length && this.send(peer, { type: "props", playerId: other.playerId, ...other.props });
@@ -36358,6 +36359,11 @@ Connection: close\r
           peer.car = car, peer.carAt = now;
           let data2 = JSON.stringify({ type: "carinfo", playerId, ...car });
           for (let other of this.peers.values()) other !== peer && this.send(other, data2);
+          return;
+        }
+        if (msg.type === "earth") {
+          if (raw.length > 96) throw new Error("Too long");
+          this.options?.earthPick && this.setEarthAnchor(msg.anchor) && this.options.onLog?.(`${peer.name}\u2019s game set the session\u2019s place on the BeamNG.Earth map.`);
           return;
         }
         if (msg.type === "mapvote") {
@@ -36554,6 +36560,10 @@ Connection: close\r
   }
   get sessionEarthAnchor() {
     return this.earthAnchor;
+  }
+  /** (2.4.2) A 24/7 server on the BeamNG.Earth map that everyone left: the next player's game chooses the place again. */
+  clearEarthAnchor() {
+    this.options?.earthPick && (this.earthAnchor = void 0);
   }
   setRound(round2) {
     this.round = round2;
@@ -37810,6 +37820,11 @@ var SERVER_PROTOCOL = 1, SERVER_GAME_PORT = 30814, SERVER_CONTROL_PORT = 30815, 
     /** (2.4.2) Players may bring their own car mods (on unless turned off): whoever lacks one sees a standard car of its kind. */
     ownCars: external_exports.boolean().optional(),
     /**
+     * (2.4.2) The BeamNG.Earth version players need, when the map is BeamNG.Earth: written by the owner's Tandem when it
+     * saves (the newest released version it knows). A released version only (development builds vanish within hours).
+     */
+    earth: external_exports.string().max(40).regex(/^\d{1,4}\.\d{1,4}\.\d{1,4}(-beta)?$/, "That BeamNG.Earth version cannot be used on a server.").optional(),
+    /**
      * (2.4.2) The map vote (src/shared/map-vote.ts): every `every` minutes the players vote for the next map among
      * `maps` (and "Stay here"). Off unless the owner turns it on.
      */
@@ -38822,7 +38837,7 @@ var PackInstaller = class {
 };
 
 // src/server/main.ts
-var VERSION = "2.4.2", SESSION_MS = 22 * 36e5, MC_LOCAL_PORT = 25565, args = process.argv.slice(2), flag2 = (name, fallback) => {
+var VERSION = "2.4.3", SESSION_MS = 22 * 36e5, MC_LOCAL_PORT = 25565, args = process.argv.slice(2), flag2 = (name, fallback) => {
   let i = args.indexOf(name);
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 }, DATA = import_node_path4.default.resolve(flag2("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag2("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag2("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, command = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -38923,10 +38938,12 @@ var BeamNGRunner = class {
   async start(config2, address) {
     await this.stop(), this.state = "starting", delete this.problem;
     let map2 = config2.beamng?.map ?? BEAMNG_MAPS[0], live = this.live();
-    live && this.usable(live) && (map2 = live), map2.mod && !this.store.mods().some((mod) => mod.sha256 === map2.mod) && (log(`The mod with the map ${map2.label} is not on the server: ${DEFAULT_BEAMNG_MAP.label} is used instead.`), map2 = DEFAULT_BEAMNG_MAP), this.map = map2.label, this.mapPath = map2.path, this.config = config2;
-    let pack = await this.store.pack(map2.path), manifest = pack.manifest, kinds = await this.store.kinds();
+    live && this.usable(live) && (map2 = live), map2.mod && !this.store.mods().some((mod) => mod.sha256 === map2.mod) && (log(`The mod with the map ${map2.label} is not on the server: ${DEFAULT_BEAMNG_MAP.label} is used instead.`), map2 = DEFAULT_BEAMNG_MAP);
+    let earth = isEarthMap(map2.path) ? config2.beamng?.earth : void 0;
+    isEarthMap(map2.path) && !earth && (log(`No BeamNG.Earth version was saved with the map: ${DEFAULT_BEAMNG_MAP.label} is used instead. Save the server again in Tandem.`), map2 = DEFAULT_BEAMNG_MAP), this.map = map2.label, this.mapPath = map2.path, this.config = config2;
+    let pack = await this.store.pack(map2.path), manifest = earth ? { ...pack.manifest, earth } : pack.manifest, kinds = await this.store.kinds();
     try {
-      this.descriptor = await this.server.start({
+      if (this.descriptor = await this.server.start({
         session: { version: 2, id: (0, import_node_crypto14.randomUUID)(), name: config2.name, host: address, port: GAME_PORT, map: map2.path, maxPlayers: config2.maxPlayers, expiresAt: Date.now() + SESSION_MS, manifest, secret: (0, import_node_crypto14.randomBytes)(32).toString("hex") },
         files: pack.files,
         uploadLimitMbps: 200,
@@ -38940,16 +38957,17 @@ var BeamNGRunner = class {
         onRoster: (players) => {
           let now = Date.now();
           for (let p of players) this.joined.has(p.playerId) || this.joined.set(p.playerId, now);
-          this.roster = players;
+          this.roster = players, !players.length && earth && this.server.clearEarthAnchor();
         },
+        ...earth ? { earthPick: !0 } : {},
         onMapVote: (playerId, id2, k) => this.voted(playerId, id2, k),
         modKinds: { all: config2.beamng?.allMods === !0, ...config2.beamng?.ownCars !== !1 ? { own: !0 } : {}, mods: Object.fromEntries(manifest.files.map((file2) => [file2.sha256, kinds[file2.sha256] ?? { kind: "map" }])) }
-      }), this.server.setRules({ jump: config2.beamng?.jump !== !1, votes: config2.beamng?.votes === !0, album: !1 });
-      try {
-        this.server.setEnvironment(beamngEnvironment(config2.beamng ?? { map: map2 }));
-      } catch {
-      }
-      this.server.setWelcome(config2.welcome), this.modsKey = pack.key, this.state = "running", log(`BeamNG server running on ${map2.label} for up to ${config2.maxPlayers} players${manifest.files.length ? ` with ${manifest.files.length} mod${manifest.files.length === 1 ? "" : "s"} (${(manifest.totalBytes / 1048576).toFixed(0)} MB)` : ""}.`), this.since = voteClock(), this.warnedAt = void 0, config2.beamng?.mapVote?.on && (this.voteTimer = setInterval(() => {
+      }), this.server.setRules({ jump: config2.beamng?.jump !== !1, votes: config2.beamng?.votes === !0, album: !1 }), !earth)
+        try {
+          this.server.setEnvironment(beamngEnvironment(config2.beamng ?? { map: map2 }));
+        } catch {
+        }
+      this.server.setWelcome(config2.welcome), this.modsKey = pack.key, this.state = "running", log(`BeamNG server running on ${map2.label} for up to ${config2.maxPlayers} players${manifest.files.length ? ` with ${manifest.files.length} mod${manifest.files.length === 1 ? "" : "s"} (${(manifest.totalBytes / 1048576).toFixed(0)} MB)` : ""}.`), this.since = voteClock(), this.warnedAt = void 0, earth && log(`BeamNG.Earth ${earth}: players need this version (Tandem offers it when they join).`), config2.beamng?.mapVote?.on && earth ? log("The map vote is off on the BeamNG.Earth map.") : config2.beamng?.mapVote?.on && (this.voteTimer = setInterval(() => {
         try {
           this.voteTick();
         } catch (error62) {
