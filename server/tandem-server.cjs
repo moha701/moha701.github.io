@@ -39450,7 +39450,7 @@ async function main() {
     now && last && await desk.count(now.tx - last.tx, now.rx - last.rx), now && (last = now), await readDisk(), await desk.flush().catch(() => {
     }), runner?.dueForRenewal() && (runner.status().players === 0 || runner.status().state !== "running") ? (log("Making a fresh session (sessions last up to a day)."), await applyConfig(desk.state.config)) : publish();
   })().catch((error62) => log(`Tick: ${error62.message}`)), 6e4);
-  LOOPBACK || (askLatest(), setInterval(() => void askLatest(), 3 * 36e5).unref());
+  LOOPBACK || (askLatest(), setInterval(() => void askLatest(), 20 * 6e4).unref());
   let quit = async () => {
     clearInterval(tick), cloud?.close(), await runner?.stop().catch(() => {
     }), await desk.flush().catch(() => {
