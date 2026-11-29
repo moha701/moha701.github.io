@@ -1,4 +1,4 @@
-// Tandem Server 2.4.3. All rights reserved.
+// Tandem Server 2.4.4. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -37819,6 +37819,8 @@ var SERVER_PROTOCOL = 1, SERVER_GAME_PORT = 30814, SERVER_CONTROL_PORT = 30815, 
     allMods: external_exports.boolean().optional(),
     /** (2.4.2) Players may bring their own car mods (on unless turned off): whoever lacks one sees a standard car of its kind. */
     ownCars: external_exports.boolean().optional(),
+    /** (2.4.2) Each player keeps their own time of day and weather: the server sends none (the owner's switch). */
+    ownWeather: external_exports.boolean().optional(),
     /**
      * (2.4.2) The BeamNG.Earth version players need, when the map is BeamNG.Earth: written by the owner's Tandem when it
      * saves (the newest released version it knows). A released version only (development builds vanish within hours).
@@ -37881,7 +37883,7 @@ function defaultConfig(game, name = "Tandem server") {
   });
 }
 function beamngEnvironment(beamng) {
-  let t = { morning: 0.84, noon: 0, sunset: 0.29, night: 0.5 }[beamng.time ?? "noon"], sky = { clear: { c: 0.1, r: 0, f: 4e-3 }, cloudy: { c: 0.85, r: 0, f: 8e-3 }, rain: { c: 1, r: 2500, f: 0.012 }, fog: { c: 0.6, r: 0, f: 0.045 } }[beamng.weather ?? "clear"];
+  let t = { morning: 0.84, noon: 0, sunset: 0.29, night: 0.5 }[beamng.time ?? "noon"], sky = { clear: { c: 0.1, r: 0, f: 1e-4 }, cloudy: { c: 0.85, r: 0, f: 6e-4 }, rain: { c: 1, r: 2500, f: 15e-4 }, fog: { c: 0.6, r: 0, f: 0.01 } }[beamng.weather ?? "clear"];
   return { t, p: beamng.timeRuns === !0, d: 1800, ...sky };
 }
 function minecraftProperties(config2, localPort) {
@@ -38837,7 +38839,7 @@ var PackInstaller = class {
 };
 
 // src/server/main.ts
-var VERSION = "2.4.3", SESSION_MS = 22 * 36e5, MC_LOCAL_PORT = 25565, args = process.argv.slice(2), flag2 = (name, fallback) => {
+var VERSION = "2.4.4", SESSION_MS = 22 * 36e5, MC_LOCAL_PORT = 25565, args = process.argv.slice(2), flag2 = (name, fallback) => {
   let i = args.indexOf(name);
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 }, DATA = import_node_path4.default.resolve(flag2("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag2("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag2("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, command = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -38962,7 +38964,7 @@ var BeamNGRunner = class {
         ...earth ? { earthPick: !0 } : {},
         onMapVote: (playerId, id2, k) => this.voted(playerId, id2, k),
         modKinds: { all: config2.beamng?.allMods === !0, ...config2.beamng?.ownCars !== !1 ? { own: !0 } : {}, mods: Object.fromEntries(manifest.files.map((file2) => [file2.sha256, kinds[file2.sha256] ?? { kind: "map" }])) }
-      }), this.server.setRules({ jump: config2.beamng?.jump !== !1, votes: config2.beamng?.votes === !0, album: !1 }), !earth)
+      }), this.server.setRules({ jump: config2.beamng?.jump !== !1, votes: config2.beamng?.votes === !0, album: !1 }), !earth && config2.beamng?.ownWeather !== !0)
         try {
           this.server.setEnvironment(beamngEnvironment(config2.beamng ?? { map: map2 }));
         } catch {
