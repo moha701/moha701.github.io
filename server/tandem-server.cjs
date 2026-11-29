@@ -1,4 +1,4 @@
-// Tandem Server 2.4.4. All rights reserved.
+// Tandem Server 2.4.5. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -19208,10 +19208,10 @@ function cleanSay(value) {
   if (!value || typeof value != "object") return;
   let raw = value;
   if (!finite(raw.id, 1e9) || !Number.isInteger(raw.id) || raw.id < 1) return;
-  let whole = (n, max) => finite(n, max) && Number.isInteger(n) && n >= 0;
-  if (raw.k === "fin" && whole(raw.ms, ROUND.MAX_MS)) return { id: raw.id, k: "fin", ms: raw.ms, ...whole(raw.best, ROUND.MAX_MS) ? { best: raw.best } : {} };
-  if (raw.k === "score" && whole(raw.v, 1e7)) return { id: raw.id, k: "score", v: raw.v };
-  if (raw.k === "out" && whole(raw.ms, ROUND.MAX_MS)) return { id: raw.id, k: "out", ms: raw.ms };
+  let whole2 = (n, max) => finite(n, max) && Number.isInteger(n) && n >= 0;
+  if (raw.k === "fin" && whole2(raw.ms, ROUND.MAX_MS)) return { id: raw.id, k: "fin", ms: raw.ms, ...whole2(raw.best, ROUND.MAX_MS) ? { best: raw.best } : {} };
+  if (raw.k === "score" && whole2(raw.v, 1e7)) return { id: raw.id, k: "score", v: raw.v };
+  if (raw.k === "out" && whole2(raw.ms, ROUND.MAX_MS)) return { id: raw.id, k: "out", ms: raw.ms };
   if (raw.k === "tag" && typeof raw.who == "string" && PLAYER.test(raw.who)) return { id: raw.id, k: "tag", who: raw.who };
 }
 
@@ -19372,8 +19372,8 @@ var ShotInbox = class {
     let pieces = shotPieces(shot, from);
     if (!pieces.length) return !1;
     for (this.lines.push(pieces); this.lines.length > this.most; ) {
-      let whole = this.lines.findIndex((line, index) => index > 0 || line[0].n === 0);
-      this.lines.splice(whole < 0 ? 1 : whole, 1);
+      let whole2 = this.lines.findIndex((line, index) => index > 0 || line[0].n === 0);
+      this.lines.splice(whole2 < 0 ? 1 : whole2, 1);
     }
     return !0;
   }
@@ -19401,7 +19401,29 @@ var import_node_crypto = require("node:crypto");
 // src/shared/traffic.ts
 var TRAFFIC_AMOUNTS = [0, 4, 8, 12, 16], isTrafficAmount = (value) => TRAFFIC_AMOUNTS.includes(value);
 var TRAFFIC_SLOTS = 255;
-var TRAFFIC_BITS_MAX = 1023;
+var TRAFFIC_BITS_MAX = 1023, finite2 = (value, bound) => Number.isFinite(value) && Math.abs(value) <= bound, whole = (value, low, high) => Number.isInteger(value) && value >= low && value <= high;
+function unit(x, y, z2) {
+  if (!finite2(x, 1.5) || !finite2(y, 1.5) || !finite2(z2, 1.5)) return !1;
+  let length = Math.hypot(x, y, z2);
+  return length >= 0.5 && length <= 1.5;
+}
+function parseTrafficPoses(text3) {
+  let out = [], seen = /* @__PURE__ */ new Set();
+  if (typeof text3 != "string" || text3.length > 8e3) return out;
+  for (let entry of text3.split(";")) {
+    if (!entry || out.length >= 16) continue;
+    let parts = entry.split(",");
+    if (parts.length === 1) {
+      let slot2 = -Number(parts[0]);
+      /^-\d{1,3}$/.test(parts[0]) && whole(slot2, 1, TRAFFIC_SLOTS) && !seen.has(slot2) && (seen.add(slot2), out.push({ slot: slot2, off: !0 }));
+      continue;
+    }
+    if (parts.length !== 21 || parts.some((part) => !/^-?\d{1,12}(\.\d{1,8})?$/.test(part))) continue;
+    let n = parts.map(Number), [slot, px, py, pz, vx, vy, vz, fx, fy, fz, ux, uy, uz, yr, steer, throttle, brake, bits, gear, rs, tp] = n;
+    !whole(slot, 1, TRAFFIC_SLOTS) || seen.has(slot) || !finite2(px, 1e7) || !finite2(py, 1e7) || !finite2(pz, 1e7) || !finite2(vx, 1e4) || !finite2(vy, 1e4) || !finite2(vz, 1e4) || !unit(fx, fy, fz) || !unit(ux, uy, uz) || !finite2(yr, 50) || !finite2(steer, 1) || !(throttle >= 0 && throttle <= 1) || !(brake >= 0 && brake <= 1) || !whole(bits, 0, TRAFFIC_BITS_MAX) || !whole(gear, -9, 30) || !whole(rs, 0, 1e9) || !whole(tp, 0, 1e9) || (bits >> 1 & 3) > 2 || (bits >> 7 & 3) > 2 || (seen.add(slot), out.push({ slot, pos: [px, py, pz], vel: [vx, vy, vz], dir: [fx, fy, fz], up: [ux, uy, uz], yr, steer, throttle, brake, bits, gear, rs, tp }));
+  }
+  return out;
+}
 function trafficInterval(distance2) {
   return distance2 > 1500 ? 1e3 : distance2 > 700 ? 250 : distance2 > 350 ? 100 : 0;
 }
@@ -23572,16 +23594,16 @@ var error3 = () => {
       case "too_big": {
         let adj = issue2.inclusive ? "<=" : "<", sizing = getSizing(issue2.origin);
         if (sizing) {
-          let maxValue = Number(issue2.maximum), unit = getBelarusianPlural(maxValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
-          return `\u0417\u0430\u043D\u0430\u0434\u0442\u0430 \u0432\u044F\u043B\u0456\u043A\u0456: \u0447\u0430\u043A\u0430\u043B\u0430\u0441\u044F, \u0448\u0442\u043E ${issue2.origin ?? "\u0437\u043D\u0430\u0447\u044D\u043D\u043D\u0435"} \u043F\u0430\u0432\u0456\u043D\u043D\u0430 ${sizing.verb} ${adj}${issue2.maximum.toString()} ${unit}`;
+          let maxValue = Number(issue2.maximum), unit2 = getBelarusianPlural(maxValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
+          return `\u0417\u0430\u043D\u0430\u0434\u0442\u0430 \u0432\u044F\u043B\u0456\u043A\u0456: \u0447\u0430\u043A\u0430\u043B\u0430\u0441\u044F, \u0448\u0442\u043E ${issue2.origin ?? "\u0437\u043D\u0430\u0447\u044D\u043D\u043D\u0435"} \u043F\u0430\u0432\u0456\u043D\u043D\u0430 ${sizing.verb} ${adj}${issue2.maximum.toString()} ${unit2}`;
         }
         return `\u0417\u0430\u043D\u0430\u0434\u0442\u0430 \u0432\u044F\u043B\u0456\u043A\u0456: \u0447\u0430\u043A\u0430\u043B\u0430\u0441\u044F, \u0448\u0442\u043E ${issue2.origin ?? "\u0437\u043D\u0430\u0447\u044D\u043D\u043D\u0435"} \u043F\u0430\u0432\u0456\u043D\u043D\u0430 \u0431\u044B\u0446\u044C ${adj}${issue2.maximum.toString()}`;
       }
       case "too_small": {
         let adj = issue2.inclusive ? ">=" : ">", sizing = getSizing(issue2.origin);
         if (sizing) {
-          let minValue = Number(issue2.minimum), unit = getBelarusianPlural(minValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
-          return `\u0417\u0430\u043D\u0430\u0434\u0442\u0430 \u043C\u0430\u043B\u044B: \u0447\u0430\u043A\u0430\u043B\u0430\u0441\u044F, \u0448\u0442\u043E ${issue2.origin} \u043F\u0430\u0432\u0456\u043D\u043D\u0430 ${sizing.verb} ${adj}${issue2.minimum.toString()} ${unit}`;
+          let minValue = Number(issue2.minimum), unit2 = getBelarusianPlural(minValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
+          return `\u0417\u0430\u043D\u0430\u0434\u0442\u0430 \u043C\u0430\u043B\u044B: \u0447\u0430\u043A\u0430\u043B\u0430\u0441\u044F, \u0448\u0442\u043E ${issue2.origin} \u043F\u0430\u0432\u0456\u043D\u043D\u0430 ${sizing.verb} ${adj}${issue2.minimum.toString()} ${unit2}`;
         }
         return `\u0417\u0430\u043D\u0430\u0434\u0442\u0430 \u043C\u0430\u043B\u044B: \u0447\u0430\u043A\u0430\u043B\u0430\u0441\u044F, \u0448\u0442\u043E ${issue2.origin} \u043F\u0430\u0432\u0456\u043D\u043D\u0430 \u0431\u044B\u0446\u044C ${adj}${issue2.minimum.toString()}`;
       }
@@ -25671,16 +25693,16 @@ var error24 = () => {
       case "too_big": {
         let adj = issue2.inclusive ? "<=" : "<", sizing = getSizing(issue2.origin);
         if (sizing) {
-          let maxValue = Number(issue2.maximum), unit = getArmenianPlural(maxValue, sizing.unit.one, sizing.unit.many);
-          return `\u0549\u0561\u0583\u0561\u0566\u0561\u0576\u0581 \u0574\u0565\u056E \u0561\u0580\u056A\u0565\u0584\u2024 \u057D\u057A\u0561\u057D\u057E\u0578\u0582\u0574 \u0567, \u0578\u0580 ${withDefiniteArticle(issue2.origin ?? "\u0561\u0580\u056A\u0565\u0584")} \u056F\u0578\u0582\u0576\u0565\u0576\u0561 ${adj}${issue2.maximum.toString()} ${unit}`;
+          let maxValue = Number(issue2.maximum), unit2 = getArmenianPlural(maxValue, sizing.unit.one, sizing.unit.many);
+          return `\u0549\u0561\u0583\u0561\u0566\u0561\u0576\u0581 \u0574\u0565\u056E \u0561\u0580\u056A\u0565\u0584\u2024 \u057D\u057A\u0561\u057D\u057E\u0578\u0582\u0574 \u0567, \u0578\u0580 ${withDefiniteArticle(issue2.origin ?? "\u0561\u0580\u056A\u0565\u0584")} \u056F\u0578\u0582\u0576\u0565\u0576\u0561 ${adj}${issue2.maximum.toString()} ${unit2}`;
         }
         return `\u0549\u0561\u0583\u0561\u0566\u0561\u0576\u0581 \u0574\u0565\u056E \u0561\u0580\u056A\u0565\u0584\u2024 \u057D\u057A\u0561\u057D\u057E\u0578\u0582\u0574 \u0567, \u0578\u0580 ${withDefiniteArticle(issue2.origin ?? "\u0561\u0580\u056A\u0565\u0584")} \u056C\u056B\u0576\u056B ${adj}${issue2.maximum.toString()}`;
       }
       case "too_small": {
         let adj = issue2.inclusive ? ">=" : ">", sizing = getSizing(issue2.origin);
         if (sizing) {
-          let minValue = Number(issue2.minimum), unit = getArmenianPlural(minValue, sizing.unit.one, sizing.unit.many);
-          return `\u0549\u0561\u0583\u0561\u0566\u0561\u0576\u0581 \u0583\u0578\u0584\u0580 \u0561\u0580\u056A\u0565\u0584\u2024 \u057D\u057A\u0561\u057D\u057E\u0578\u0582\u0574 \u0567, \u0578\u0580 ${withDefiniteArticle(issue2.origin)} \u056F\u0578\u0582\u0576\u0565\u0576\u0561 ${adj}${issue2.minimum.toString()} ${unit}`;
+          let minValue = Number(issue2.minimum), unit2 = getArmenianPlural(minValue, sizing.unit.one, sizing.unit.many);
+          return `\u0549\u0561\u0583\u0561\u0566\u0561\u0576\u0581 \u0583\u0578\u0584\u0580 \u0561\u0580\u056A\u0565\u0584\u2024 \u057D\u057A\u0561\u057D\u057E\u0578\u0582\u0574 \u0567, \u0578\u0580 ${withDefiniteArticle(issue2.origin)} \u056F\u0578\u0582\u0576\u0565\u0576\u0561 ${adj}${issue2.minimum.toString()} ${unit2}`;
         }
         return `\u0549\u0561\u0583\u0561\u0566\u0561\u0576\u0581 \u0583\u0578\u0584\u0580 \u0561\u0580\u056A\u0565\u0584\u2024 \u057D\u057A\u0561\u057D\u057E\u0578\u0582\u0574 \u0567, \u0578\u0580 ${withDefiniteArticle(issue2.origin)} \u056C\u056B\u0576\u056B ${adj}${issue2.minimum.toString()}`;
       }
@@ -26410,12 +26432,12 @@ var error32 = () => {
       case "invalid_value":
         return issue2.values.length === 1 ? `\uC798\uBABB\uB41C \uC785\uB825: \uAC12\uC740 ${stringifyPrimitive(issue2.values[0])} \uC774\uC5B4\uC57C \uD569\uB2C8\uB2E4` : `\uC798\uBABB\uB41C \uC635\uC158: ${joinValues(issue2.values, "\uB610\uB294 ")} \uC911 \uD558\uB098\uC5EC\uC57C \uD569\uB2C8\uB2E4`;
       case "too_big": {
-        let adj = issue2.inclusive ? "\uC774\uD558" : "\uBBF8\uB9CC", suffix = adj === "\uBBF8\uB9CC" ? "\uC774\uC5B4\uC57C \uD569\uB2C8\uB2E4" : "\uC5EC\uC57C \uD569\uB2C8\uB2E4", sizing = getSizing(issue2.origin), unit = sizing?.unit ?? "\uC694\uC18C";
-        return sizing ? `${issue2.origin ?? "\uAC12"}\uC774 \uB108\uBB34 \uD07D\uB2C8\uB2E4: ${issue2.maximum.toString()}${unit} ${adj}${suffix}` : `${issue2.origin ?? "\uAC12"}\uC774 \uB108\uBB34 \uD07D\uB2C8\uB2E4: ${issue2.maximum.toString()} ${adj}${suffix}`;
+        let adj = issue2.inclusive ? "\uC774\uD558" : "\uBBF8\uB9CC", suffix = adj === "\uBBF8\uB9CC" ? "\uC774\uC5B4\uC57C \uD569\uB2C8\uB2E4" : "\uC5EC\uC57C \uD569\uB2C8\uB2E4", sizing = getSizing(issue2.origin), unit2 = sizing?.unit ?? "\uC694\uC18C";
+        return sizing ? `${issue2.origin ?? "\uAC12"}\uC774 \uB108\uBB34 \uD07D\uB2C8\uB2E4: ${issue2.maximum.toString()}${unit2} ${adj}${suffix}` : `${issue2.origin ?? "\uAC12"}\uC774 \uB108\uBB34 \uD07D\uB2C8\uB2E4: ${issue2.maximum.toString()} ${adj}${suffix}`;
       }
       case "too_small": {
-        let adj = issue2.inclusive ? "\uC774\uC0C1" : "\uCD08\uACFC", suffix = adj === "\uC774\uC0C1" ? "\uC774\uC5B4\uC57C \uD569\uB2C8\uB2E4" : "\uC5EC\uC57C \uD569\uB2C8\uB2E4", sizing = getSizing(issue2.origin), unit = sizing?.unit ?? "\uC694\uC18C";
-        return sizing ? `${issue2.origin ?? "\uAC12"}\uC774 \uB108\uBB34 \uC791\uC2B5\uB2C8\uB2E4: ${issue2.minimum.toString()}${unit} ${adj}${suffix}` : `${issue2.origin ?? "\uAC12"}\uC774 \uB108\uBB34 \uC791\uC2B5\uB2C8\uB2E4: ${issue2.minimum.toString()} ${adj}${suffix}`;
+        let adj = issue2.inclusive ? "\uC774\uC0C1" : "\uCD08\uACFC", suffix = adj === "\uC774\uC0C1" ? "\uC774\uC5B4\uC57C \uD569\uB2C8\uB2E4" : "\uC5EC\uC57C \uD569\uB2C8\uB2E4", sizing = getSizing(issue2.origin), unit2 = sizing?.unit ?? "\uC694\uC18C";
+        return sizing ? `${issue2.origin ?? "\uAC12"}\uC774 \uB108\uBB34 \uC791\uC2B5\uB2C8\uB2E4: ${issue2.minimum.toString()}${unit2} ${adj}${suffix}` : `${issue2.origin ?? "\uAC12"}\uC774 \uB108\uBB34 \uC791\uC2B5\uB2C8\uB2E4: ${issue2.minimum.toString()} ${adj}${suffix}`;
       }
       case "invalid_format": {
         let _issue = issue2;
@@ -27877,16 +27899,16 @@ var error46 = () => {
       case "too_big": {
         let adj = issue2.inclusive ? "<=" : "<", sizing = getSizing(issue2.origin);
         if (sizing) {
-          let maxValue = Number(issue2.maximum), unit = getRussianPlural(maxValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
-          return `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u0431\u043E\u043B\u044C\u0448\u043E\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435: \u043E\u0436\u0438\u0434\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E ${issue2.origin ?? "\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435"} \u0431\u0443\u0434\u0435\u0442 \u0438\u043C\u0435\u0442\u044C ${adj}${issue2.maximum.toString()} ${unit}`;
+          let maxValue = Number(issue2.maximum), unit2 = getRussianPlural(maxValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
+          return `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u0431\u043E\u043B\u044C\u0448\u043E\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435: \u043E\u0436\u0438\u0434\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E ${issue2.origin ?? "\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435"} \u0431\u0443\u0434\u0435\u0442 \u0438\u043C\u0435\u0442\u044C ${adj}${issue2.maximum.toString()} ${unit2}`;
         }
         return `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u0431\u043E\u043B\u044C\u0448\u043E\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435: \u043E\u0436\u0438\u0434\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E ${issue2.origin ?? "\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435"} \u0431\u0443\u0434\u0435\u0442 ${adj}${issue2.maximum.toString()}`;
       }
       case "too_small": {
         let adj = issue2.inclusive ? ">=" : ">", sizing = getSizing(issue2.origin);
         if (sizing) {
-          let minValue = Number(issue2.minimum), unit = getRussianPlural(minValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
-          return `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u043C\u0430\u043B\u0435\u043D\u044C\u043A\u043E\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435: \u043E\u0436\u0438\u0434\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E ${issue2.origin} \u0431\u0443\u0434\u0435\u0442 \u0438\u043C\u0435\u0442\u044C ${adj}${issue2.minimum.toString()} ${unit}`;
+          let minValue = Number(issue2.minimum), unit2 = getRussianPlural(minValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
+          return `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u043C\u0430\u043B\u0435\u043D\u044C\u043A\u043E\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435: \u043E\u0436\u0438\u0434\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E ${issue2.origin} \u0431\u0443\u0434\u0435\u0442 \u0438\u043C\u0435\u0442\u044C ${adj}${issue2.minimum.toString()} ${unit2}`;
         }
         return `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u043C\u0430\u043B\u0435\u043D\u044C\u043A\u043E\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435: \u043E\u0436\u0438\u0434\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E ${issue2.origin} \u0431\u0443\u0434\u0435\u0442 ${adj}${issue2.minimum.toString()}`;
       }
@@ -35335,6 +35357,9 @@ var portSchema = external_exports.number().int().min(1024).max(65535), mapSchema
   syncDoors: external_exports.boolean().optional(),
   syncProps: external_exports.boolean().optional(),
   holdCarChanges: external_exports.boolean().optional(),
+  hostAllMods: external_exports.boolean().optional(),
+  hostOwnCars: external_exports.boolean().optional(),
+  trafficSee: external_exports.union([external_exports.literal(4), external_exports.literal(8), external_exports.literal(12), external_exports.literal(16)]).optional(),
   welcomeMessage: external_exports.string().max(200).refine((v) => !/[\u0000-\u001f\u007f]/.test(v)).optional(),
   allowVotes: external_exports.boolean().optional(),
   chatFilter: external_exports.boolean().optional(),
@@ -36329,7 +36354,7 @@ Connection: close\r
         let raw = Array.isArray(data) ? Buffer.concat(data) : Buffer.from(data), msg = JSON.parse(raw.toString());
         if (msg.type === "hello") {
           if (raw.length > 512) throw new Error("Too long");
-          if (this.renamePeer(peer, msg.name), msg.traffic === !0 && this.trafficView(peer, !0), msg.album !== void 0 && (peer.album = msg.album === !0, peer.album || peer.shotOut?.clear()), msg.tag !== void 0) {
+          if (this.renamePeer(peer, msg.name), msg.traffic === !0 && this.trafficView(peer, !0), msg.album !== void 0 && (peer.album = msg.album === !0, peer.album || peer.shotOut?.clear()), msg.drive === !0 && !peer.canDrive && (peer.canDrive = !0, this.checkDriver()), msg.tag !== void 0) {
             let tag = tagFromWire(msg.tag);
             tagForGame(tag) !== tagForGame(peer.tag) && (tag ? peer.tag = tag : delete peer.tag, this.broadcastRoster());
           }
@@ -36364,6 +36389,16 @@ Connection: close\r
         if (msg.type === "earth") {
           if (raw.length > 96) throw new Error("Too long");
           this.options?.earthPick && this.setEarthAnchor(msg.anchor) && this.options.onLog?.(`${peer.name}\u2019s game set the session\u2019s place on the BeamNG.Earth map.`);
+          return;
+        }
+        if (msg.type === "trafficcar") {
+          if (raw.length > 5e4) throw new Error("Too long");
+          peer.playerId === this.driver && this.driveCar(peer, msg);
+          return;
+        }
+        if (msg.type === "trafficslots") {
+          if (raw.length > 8e3) throw new Error("Too long");
+          peer.playerId === this.driver && this.driveSlots(peer, msg);
           return;
         }
         if (msg.type === "mapvote") {
@@ -36461,7 +36496,9 @@ Connection: close\r
   }
   allow(peer, udp) {
     let now = Date.now();
-    return now - peer.window >= 1e3 && (peer.window = now, peer.count = 0, peer.udpCount = 0), udp ? ++peer.udpCount <= 45 : ++peer.count <= 8;
+    now - peer.window >= 1e3 && (peer.window = now, peer.count = 0, peer.udpCount = 0);
+    let driver = peer.playerId === this.driver;
+    return udp ? ++peer.udpCount <= (driver ? 100 : 45) : ++peer.count <= (driver ? 48 : 8);
   }
   /** A chat line from a player goes to everyone, under the name the host knows them by. */
   chat(peer, input2) {
@@ -36684,7 +36721,7 @@ Connection: close\r
   rosterSentAt = 0;
   /** The player list changed: everyone gets it (a burst of changes goes out once, at most every 250 ms). */
   broadcastRoster() {
-    if (this.emitRoster(), this.rosterDue) return;
+    if (this.checkDriver(), this.emitRoster(), this.rosterDue) return;
     let wait = this.rosterSentAt + (this.peers.size > 10 ? BIG_ROSTER_EVERY_MS : ROSTER_EVERY_MS) - Date.now();
     if (wait <= 0) {
       this.sendRoster();
@@ -36742,6 +36779,13 @@ Connection: close\r
         if (!this.allow(peer, !0)) return;
         if (peer.endpoint = { address: remote.address, port: remote.port }, msg.type === "ping" && typeof msg.at == "number") {
           this.sendUdp(peer, { type: "pong", at: msg.at });
+          return;
+        }
+        if (msg.type === "tfp") {
+          if (peer.playerId === this.driver && typeof msg.p == "string" && msg.p.length <= 1050) {
+            let known = peer.driveSetups, poses = parseTrafficPoses(msg.p).filter((pose2) => this.roadTraffic.cars.has(pose2.slot));
+            known && poses.length && this.relayTraffic(poses);
+          }
           return;
         }
         if (msg.type !== "pose" || !peer.vehicle) return;
@@ -36807,6 +36851,36 @@ Connection: close\r
     this.roadTraffic = { map: map2, level, cars: next, jumps: this.roadTraffic.jumps };
     for (let peer of this.peers.values()) this.sendTraffic(peer);
   }
+  /** (2.4.4) The player whose game drives a 24/7 server's traffic (see the option trafficDrive). */
+  driver;
+  get trafficDriver() {
+    return this.driver;
+  }
+  /** Someone drives the traffic while the server has any (the driver left: its cars go, the next player takes over). */
+  checkDriver() {
+    let n = this.options?.trafficDrive ?? 0;
+    if (this.driver && this.peers.get(this.driver)?.canDrive || (this.driver && (this.driver = void 0, this.roadTraffic.cars.size && this.setTraffic(this.roadTraffic.map, [])), n <= 0 || this.closing)) return;
+    let next = [...this.peers.values()].find((peer) => peer.canDrive && !peer.own);
+    next && (this.driver = next.playerId, next.driveSetups = /* @__PURE__ */ new Map(), this.send(next, { type: "trafficdrive", n }), this.options?.onLog?.(`${next.name}\u2019s game drives the traffic (${n} cars).`));
+  }
+  driveCar(peer, msg) {
+    let { s: slot, k, model } = msg, setups = peer.driveSetups ??= /* @__PURE__ */ new Map();
+    if (!Number.isInteger(slot) || slot < 1 || slot > TRAFFIC_SLOTS || !Number.isSafeInteger(k) || k < 1 || typeof model != "string" || !isSafeMapId(model)) return;
+    let config2 = frameSchema.shape.config.safeParse(msg.config);
+    config2.success && (setups.size >= 64 && setups.delete(setups.keys().next().value), setups.set(k, { slot, k, model, config: config2.data }));
+  }
+  driveSlots(peer, msg) {
+    if (typeof msg.map != "string" || !isSafeMapPath(msg.map) || !Array.isArray(msg.slots)) return;
+    let setups = peer.driveSetups ??= /* @__PURE__ */ new Map(), cars = [];
+    for (let pair of msg.slots.slice(0, 16)) {
+      if (!Array.isArray(pair)) continue;
+      let car = setups.get(pair[1]);
+      car && car.slot === pair[0] && cars.push(car);
+    }
+    let listed = new Set(cars.map((car) => car.k));
+    for (let k of setups.keys()) listed.has(k) || setups.delete(k);
+    this.setTraffic(msg.map, cars);
+  }
   /** Traffic cars on the road now (spare cars BeamNG keeps asleep are not counted). */
   get trafficCars() {
     let n = 0;
@@ -36822,7 +36896,7 @@ Connection: close\r
   }
   /** The traffic list (and new setups) for one player, when it changed for them. */
   sendTraffic(peer) {
-    if (peer.own || !peer.trafficOn || this.closing) return;
+    if (peer.own || peer.playerId === this.driver || !peer.trafficOn || this.closing) return;
     let cars = [...this.roadTraffic.cars.values()], key = cars.length ? `${this.roadTraffic.map}|${cars.map((car) => `${car.slot}:${car.k}`).join(",")}` : "", sent = peer.trafficSent ??= /* @__PURE__ */ new Set(), add = cars.filter((car) => !sent.has(car.k));
     if (key === (peer.trafficKey ?? "") && !add.length) return;
     let data = JSON.stringify({ type: "traffic", map: this.roadTraffic.map, slots: cars.map((car) => [car.slot, car.k]), add: add.map((car) => ({ s: car.slot, k: car.k, model: car.model, config: car.config })) });
@@ -36856,7 +36930,7 @@ Connection: close\r
     }
     if (items.length)
       for (let recipient of this.peers.values()) {
-        if (recipient.own || !recipient.trafficOn || !recipient.endpoint) continue;
+        if (recipient.own || recipient.playerId === this.driver || !recipient.trafficOn || !recipient.endpoint) continue;
         let car = recipient.vehicle;
         if (car?.lv && road.level && car.lv !== road.level) continue;
         let due = recipient.trafficDue ??= /* @__PURE__ */ new Map(), parts = [];
@@ -36888,7 +36962,7 @@ Connection: close\r
     }
     this.peers.clear(), hadPlayers && await new Promise((resolve) => setTimeout(resolve, 100)), this.webSockets?.close(), this.webSockets = void 0;
     let server = this.server, udp = this.udp;
-    this.server = void 0, this.udp = void 0, this.descriptor = void 0, this.rules = { jump: !0, votes: !0, album: !0 }, this.welcome = "", this.round = void 0, this.sharedRoute = void 0, this.earthAnchor = void 0, this.environment = void 0, this.sky = void 0, this.blocked = new import_node_net5.BlockList(), this.retired = [], this.seen.clear(), this.connections.clear(), this.downloads.clear(), this.streams = 0, this.nextUploadAt = 0, this.seedToken = "", this.environment = void 0, this.roadTraffic = { map: "", cars: /* @__PURE__ */ new Map(), jumps: /* @__PURE__ */ new Map() }, this.sentWindow = [], this.sentBytes = 0, this.rankedAt = 0, Object.assign(this.traffic, { datagrams: 0, datagramBytes: 0, messages: 0, messageBytes: 0 }), this.passes.clear(), this.knocks.clear(), this.arriving.clear(), this.refusals.clear(), this.doorRates.clear(), this.locked = !1, this.lanJoin = !1, this.ownSecret = "";
+    this.server = void 0, this.udp = void 0, this.descriptor = void 0, this.driver = void 0, this.rules = { jump: !0, votes: !0, album: !0 }, this.welcome = "", this.round = void 0, this.sharedRoute = void 0, this.earthAnchor = void 0, this.environment = void 0, this.sky = void 0, this.blocked = new import_node_net5.BlockList(), this.retired = [], this.seen.clear(), this.connections.clear(), this.downloads.clear(), this.streams = 0, this.nextUploadAt = 0, this.seedToken = "", this.environment = void 0, this.roadTraffic = { map: "", cars: /* @__PURE__ */ new Map(), jumps: /* @__PURE__ */ new Map() }, this.sentWindow = [], this.sentBytes = 0, this.rankedAt = 0, Object.assign(this.traffic, { datagrams: 0, datagramBytes: 0, messages: 0, messageBytes: 0 }), this.passes.clear(), this.knocks.clear(), this.arriving.clear(), this.refusals.clear(), this.doorRates.clear(), this.locked = !1, this.lanJoin = !1, this.ownSecret = "";
     try {
       udp?.close();
     } catch {
@@ -37821,6 +37895,8 @@ var SERVER_PROTOCOL = 1, SERVER_GAME_PORT = 30814, SERVER_CONTROL_PORT = 30815, 
     ownCars: external_exports.boolean().optional(),
     /** (2.4.2) Each player keeps their own time of day and weather: the server sends none (the owner's switch). */
     ownWeather: external_exports.boolean().optional(),
+    /** (2.4.4) Traffic cars on the server (0 or none: no traffic): one player's game drives them for everyone. */
+    traffic: external_exports.union([external_exports.literal(0), external_exports.literal(4), external_exports.literal(8), external_exports.literal(12), external_exports.literal(16)]).optional(),
     /**
      * (2.4.2) The BeamNG.Earth version players need, when the map is BeamNG.Earth: written by the owner's Tandem when it
      * saves (the newest released version it knows). A released version only (development builds vanish within hours).
@@ -38839,7 +38915,7 @@ var PackInstaller = class {
 };
 
 // src/server/main.ts
-var VERSION = "2.4.4", SESSION_MS = 22 * 36e5, MC_LOCAL_PORT = 25565, args = process.argv.slice(2), flag2 = (name, fallback) => {
+var VERSION = "2.4.5", SESSION_MS = 22 * 36e5, MC_LOCAL_PORT = 25565, args = process.argv.slice(2), flag2 = (name, fallback) => {
   let i = args.indexOf(name);
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 }, DATA = import_node_path4.default.resolve(flag2("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag2("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag2("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, command = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -38962,6 +39038,8 @@ var BeamNGRunner = class {
           this.roster = players, !players.length && earth && this.server.clearEarthAnchor();
         },
         ...earth ? { earthPick: !0 } : {},
+        // ((2.4.4) Traffic: one player's game drives it for everyone; the next one takes over when that player leaves.)
+        ...config2.beamng?.traffic ? { trafficDrive: config2.beamng.traffic } : {},
         onMapVote: (playerId, id2, k) => this.voted(playerId, id2, k),
         modKinds: { all: config2.beamng?.allMods === !0, ...config2.beamng?.ownCars !== !1 ? { own: !0 } : {}, mods: Object.fromEntries(manifest.files.map((file2) => [file2.sha256, kinds[file2.sha256] ?? { kind: "map" }])) }
       }), this.server.setRules({ jump: config2.beamng?.jump !== !1, votes: config2.beamng?.votes === !0, album: !1 }), !earth && config2.beamng?.ownWeather !== !0)
