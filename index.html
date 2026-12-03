@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8UF0sz3xTxQYDO8/NsuLiIDDbL0E8ZGYDLyjcD5ZvvM=' 'sha256-09SkvguxpNErl7BoHXx+YBnVBR7jVJii6t/IO2tfjUk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; connect-src https://api.github.com https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s6dfu5C/zwphkUQmTPYZtiqX62cVGOXEMlf0NW5Ugq0=' 'sha256-E+T4OjPZAFlW4S5I7hleyvPN/0yw5N/JV+s2hL+okJA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; connect-src https://api.github.com https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Tandem · Play with friends and create your own 24/7 game servers: BeamNG.drive, Minecraft, Valheim and more, free</title>
 <meta name="description" content="Free app to play with friends: host BeamNG.drive, Assetto Corsa, Minecraft, Valheim, Terraria, 7 Days to Die, Palworld and Project Zomboid from your own PC or on a 24/7 server, and share mods for Euro Truck Simulator 2, American Truck Simulator and SnowRunner. Create your own 24/7 dedicated server on a rented server in a few clicks, too. Friends join with one invite and get the maps, mods and packs they need.">
@@ -226,19 +226,20 @@ html[dir="rtl"] .srv-badge { inset: 10px 10px auto auto; }
   background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 46%, transparent), color-mix(in srgb, var(--c) 14%, transparent) 26%, transparent 52%),
     repeating-conic-gradient(from 4deg, transparent 0deg, color-mix(in srgb, var(--c) 46%, transparent) 3deg, transparent 7.4deg, transparent 12deg, color-mix(in srgb, var(--c) 24%, transparent) 13.6deg, transparent 16deg, transparent 21deg, color-mix(in srgb, var(--c) 36%, transparent) 25.5deg, transparent 31deg, transparent 36deg);
   animation: show-turn 140s linear infinite; }
-.show-light i:nth-child(1) { --c: #ff7a1a; } .show-light i:nth-child(2) { --c: #ff3d42; } .show-light i:nth-child(3) { --c: #ffb21a; } .show-light i:nth-child(4) { --c: #3aa9ff; } .show-light i:nth-child(5) { --c: #2fd6c4; } .show-light i:nth-child(6) { --c: #62d84e; }
-#showroom[data-at="0"] .show-light i:nth-child(1), #showroom[data-at="1"] .show-light i:nth-child(2), #showroom[data-at="2"] .show-light i:nth-child(3), #showroom[data-at="3"] .show-light i:nth-child(4), #showroom[data-at="4"] .show-light i:nth-child(5), #showroom[data-at="5"] .show-light i:nth-child(6) { opacity: 1; }
+/* (3.0) Eleven games: each light carries its colour inline, the one on is marked by the script. */
+.show-light i.on { opacity: 1; }
 @keyframes show-turn { to { transform: rotate(360deg); } }
 /* The numbers under the window pick a game (they also change by themselves). */
-.show-nums { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: clamp(26px, 4vw, 44px) auto 0; max-width: 860px; }
+.show-nums { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 2px; margin: clamp(26px, 4vw, 44px) auto 0; max-width: 1180px; }
 .show-nums button { display: grid; justify-items: center; gap: 2px; padding: 4px 2px 12px; border: 0; border-bottom: 2px solid rgba(214, 230, 255, .14); background: none; color: var(--faded); cursor: pointer; font: inherit; transition: border-color .3s, color .3s; }
-.show-nums b { font: italic 800 clamp(2.6rem, 1.6rem + 4vw, 5rem)/.86 var(--display); color: transparent; -webkit-text-stroke: 1.5px rgba(214, 230, 255, .34); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), color .3s, -webkit-text-stroke-color .3s, text-shadow .4s; }
-.show-nums span { font-size: .8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.show-nums b { font: italic 800 clamp(1.5rem, .8rem + 2.6vw, 3.6rem)/.86 var(--display); color: transparent; -webkit-text-stroke: 1.5px rgba(214, 230, 255, .34); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), color .3s, -webkit-text-stroke-color .3s, text-shadow .4s; }
+.show-nums span { font-size: .72rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .show-nums button:hover b { transform: translateY(-4px); -webkit-text-stroke-color: var(--c); }
 .show-nums button:focus-visible { outline: 2px solid var(--c); outline-offset: 4px; border-radius: 8px; }
 .show-nums button.on { border-bottom-color: var(--c); color: #fff; }
 .show-nums button.on b { color: #fff; -webkit-text-stroke-color: transparent; transform: translateY(-4px) scale(1.08); text-shadow: 0 0 18px var(--c), 0 0 54px var(--c); }
-@media (max-width: 560px) { .show-nums span { display: none; } }
+@media (max-width: 860px) { .show-nums span { display: none; } }
+@media (max-width: 560px) { .show-nums { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { .show-light i { animation: none; transition: none; } .show-nums b { transition: none; } }
 .win-wrap { position: relative; }
 .window { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--edge-2); background: var(--tarmac); box-shadow: 0 70px 120px -50px rgba(0, 0, 0, .95), 0 0 0 1px rgba(0, 0, 0, .5); transform-origin: 50% 0; }
@@ -791,17 +792,22 @@ a.game:hover .game-more::after { transform: translateX(4px); }
     </div>
 
     <div class="wrap showcase" id="showroom" data-at="0">
-      <div class="show-light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="show-light" aria-hidden="true"><i style="--c:#ff7a1a"></i><i style="--c:#ff3d42"></i><i style="--c:#ffb21a"></i><i style="--c:#3aa9ff"></i><i style="--c:#2fd6c4"></i><i style="--c:#62d84e"></i><i style="--c:#49c6a0"></i><i style="--c:#f5c542"></i><i style="--c:#ff5533"></i><i style="--c:#46d9b0"></i><i style="--c:#b8c94a"></i></div>
       <div class="win-wrap">
       <div class="window">
         <div class="win-bar" aria-hidden="true"><img src="img/icon-32.png" alt="">Tandem<div class="win-ctl"><span><svg viewBox="0 0 10 10"><path d="M1 5h8"/></svg></span><span><svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7"/></svg></span><span><svg viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></span></div></div>
         <div class="win-shots">
-          <img class="on" src="img/win-lib.jpg" alt="The Tandem library with its six games" data-t-alt="shot_alt" width="1600" height="990">
-          <img src="img/win-lib-ac.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
-          <img src="img/win-lib-ets2.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
-          <img src="img/win-lib-ats.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
-          <img src="img/win-lib-snow.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
-          <img src="img/win-lib-mc.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
+          <img class="on" src="img/lib30-beamng.jpg" alt="The Tandem library with its eleven games" data-t-alt="shot_alt" width="1600" height="990">
+          <img src="img/lib30-assetto.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
+          <img src="img/lib30-ets2.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
+          <img src="img/lib30-ats.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
+          <img src="img/lib30-snowrunner.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
+          <img src="img/lib30-minecraft.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
+          <img src="img/lib30-valheim.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
+          <img src="img/lib30-terraria.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
+          <img src="img/lib30-sevendays.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
+          <img src="img/lib30-palworld.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
+          <img src="img/lib30-zomboid.jpg" alt="" width="1600" height="990" aria-hidden="true" loading="lazy">
         </div>
       </div>
       <div class="win-chip" aria-hidden="true">
@@ -817,6 +823,11 @@ a.game:hover .game-more::after { transform: translateX(4px); }
         <button type="button" role="tab" aria-selected="false" style="--c:#3aa9ff"><b>4</b><span>American Truck</span></button>
         <button type="button" role="tab" aria-selected="false" style="--c:#2fd6c4"><b>5</b><span>SnowRunner</span></button>
         <button type="button" role="tab" aria-selected="false" style="--c:#62d84e"><b>6</b><span>Minecraft</span></button>
+        <button type="button" role="tab" aria-selected="false" style="--c:#49c6a0"><b>7</b><span>Valheim</span></button>
+        <button type="button" role="tab" aria-selected="false" style="--c:#f5c542"><b>8</b><span>Terraria</span></button>
+        <button type="button" role="tab" aria-selected="false" style="--c:#ff5533"><b>9</b><span>7 Days to Die</span></button>
+        <button type="button" role="tab" aria-selected="false" style="--c:#46d9b0"><b>10</b><span>Palworld</span></button>
+        <button type="button" role="tab" aria-selected="false" style="--c:#b8c94a"><b>11</b><span>Project Zomboid</span></button>
       </div>
     </div>
   </section>
@@ -1316,7 +1327,7 @@ en: {
   dl_win: "Download for Windows", dl_linux: "Download for Linux", dl_sub: "Free · Windows 10 and 11", dl_sub_v: "Version {v} · {mb} MB · Free", dl_all: "All downloads on GitHub",
   dl_phone: "Tandem runs on a PC. Open this page on your computer to download it.", copy_link: "Copy this page’s link", copied: "Link copied",
   fact_free: "Free", fact_account: "No account needed", fact_players: "Up to 20 players", fact_langs: "14 languages",
-  shot_alt: "The Tandem library with its six games",
+  shot_alt: "The Tandem library with its eleven games",
   games_h: "Six games. One launcher.", games_p: "Pick a game in the library, then host or join. Everyone needs their own copy of the game.",
   bng_tag: "Soft-body driving with friends", bng_p: "Smooth friends’ cars, crashes that look the same on every screen, shared traffic, weather and trailers.",
   ac_tag: "Track days and races with friends", ac_p: "Practice, qualifying and races with live lap times, chat and host controls. Mod cars and tracks are sent for you.",
@@ -1416,7 +1427,7 @@ ar: {
   dl_win: "تحميل لويندوز", dl_linux: "تحميل للينكس", dl_sub: "مجاني · ويندوز 10 و11", dl_sub_v: "الإصدار {v} · {mb} ميغابايت · مجاني", dl_all: "كل التحميلات على GitHub",
   dl_phone: "تاندم يعمل على الكمبيوتر. افتح هذه الصفحة على جهازك لتحميله.", copy_link: "انسخ رابط الصفحة", copied: "تم نسخ الرابط",
   fact_free: "مجاني", fact_account: "بدون حساب", fact_players: "حتى 20 لاعبًا", fact_langs: "14 لغة",
-  shot_alt: "مكتبة تاندم بألعابها الست",
+  shot_alt: "مكتبة تاندم بألعابها الإحدى عشرة",
   games_h: "ست ألعاب. لانشر واحد.", games_p: "اختر لعبة من المكتبة، ثم استضف أو انضم. كل لاعب يحتاج نسخته الخاصة من اللعبة.",
   bng_tag: "قيادة وتصادمات واقعية مع الأصدقاء", bng_p: "سيارات أصدقائك تتحرك بسلاسة، والصدمات تظهر بنفس الشكل على كل الشاشات، مع زحمة مشتركة وطقس ومقطورات.",
   ac_tag: "أيام حلبة وسباقات مع الأصدقاء", ac_p: "تدريب وتأهيل وسباقات مع أزمنة لفات مباشرة ودردشة وأدوات للمضيف. وتصل سيارات وحلبات المودات إلى أصدقائك تلقائيًا.",
@@ -1516,7 +1527,7 @@ zh: {
   dl_win: "下载 Windows 版", dl_linux: "下载 Linux 版", dl_sub: "免费 · Windows 10 和 11", dl_sub_v: "版本 {v} · {mb} MB · 免费", dl_all: "在 GitHub 上查看全部下载",
   dl_phone: "Tandem 在电脑上运行。请在电脑上打开此页面下载。", copy_link: "复制本页链接", copied: "链接已复制",
   fact_free: "免费", fact_account: "无需账号", fact_players: "最多 20 名玩家", fact_langs: "14 种语言",
-  shot_alt: "有六款游戏的 Tandem 游戏库",
+  shot_alt: "有十一款游戏的 Tandem 游戏库",
   games_h: "六款游戏，一个启动器。", games_p: "在游戏库里选一款游戏，然后开房或加入。每个人都需要自己的一份游戏。",
   bng_tag: "与朋友一起进行软体物理驾驶", bng_p: "朋友的车流畅跟随，撞车效果在每个屏幕上都一样，还有共享交通、天气和拖车。",
   ac_tag: "与朋友一起跑赛道日和比赛", ac_p: "练习、排位和正赛，带实时圈速、聊天和房主控制。模组车辆和赛道会自动发给朋友。",
@@ -1616,7 +1627,7 @@ fr: {
   dl_win: "Télécharger pour Windows", dl_linux: "Télécharger pour Linux", dl_sub: "Gratuit · Windows 10 et 11", dl_sub_v: "Version {v} · {mb} Mo · Gratuit", dl_all: "Tous les téléchargements sur GitHub",
   dl_phone: "Tandem fonctionne sur PC. Ouvrez cette page sur votre ordinateur pour le télécharger.", copy_link: "Copier le lien de la page", copied: "Lien copié",
   fact_free: "Gratuit", fact_account: "Aucun compte requis", fact_players: "Jusqu’à 20 joueurs", fact_langs: "14 langues",
-  shot_alt: "La bibliothèque de Tandem et ses six jeux",
+  shot_alt: "La bibliothèque de Tandem et ses onze jeux",
   games_h: "Six jeux. Un seul launcher.", games_p: "Choisissez un jeu dans la bibliothèque, puis hébergez ou rejoignez. Chacun a besoin de sa propre copie du jeu.",
   bng_tag: "Conduite à carrosserie souple entre amis", bng_p: "Des voitures d’amis fluides, des accidents identiques sur chaque écran, du trafic partagé, la météo et les remorques.",
   ac_tag: "Journées circuit et courses entre amis", ac_p: "Essais, qualifications et courses avec temps au tour en direct, chat et contrôles de l’hôte. Les voitures et circuits moddés sont envoyés pour vous.",
@@ -1716,7 +1727,7 @@ de: {
   dl_win: "Für Windows herunterladen", dl_linux: "Für Linux herunterladen", dl_sub: "Kostenlos · Windows 10 und 11", dl_sub_v: "Version {v} · {mb} MB · Kostenlos", dl_all: "Alle Downloads auf GitHub",
   dl_phone: "Tandem läuft auf dem PC. Öffne diese Seite auf deinem Computer, um es herunterzuladen.", copy_link: "Link zu dieser Seite kopieren", copied: "Link kopiert",
   fact_free: "Kostenlos", fact_account: "Kein Konto nötig", fact_players: "Bis zu 20 Spieler", fact_langs: "14 Sprachen",
-  shot_alt: "Die Tandem-Bibliothek mit ihren sechs Spielen",
+  shot_alt: "Die Tandem-Bibliothek mit ihren elf Spielen",
   games_h: "Sechs Spiele. Ein Launcher.", games_p: "Wähle ein Spiel in der Bibliothek, dann hoste oder tritt bei. Jeder braucht eine eigene Kopie des Spiels.",
   bng_tag: "Soft-Body-Fahren mit Freunden", bng_p: "Flüssige Autos deiner Freunde, Unfälle, die auf jedem Bildschirm gleich aussehen, geteilter Verkehr, Wetter und Anhänger.",
   ac_tag: "Trackdays und Rennen mit Freunden", ac_p: "Training, Qualifying und Rennen mit Live-Rundenzeiten, Chat und Host-Steuerung. Mod-Autos und -Strecken werden für dich verschickt.",
@@ -1816,7 +1827,7 @@ ja: {
   dl_win: "Windows 版をダウンロード", dl_linux: "Linux 版をダウンロード", dl_sub: "無料 · Windows 10 と 11", dl_sub_v: "バージョン {v} · {mb} MB · 無料", dl_all: "すべてのダウンロードは GitHub で",
   dl_phone: "Tandem は PC で動きます。ダウンロードするにはパソコンでこのページを開いてください。", copy_link: "このページのリンクをコピー", copied: "リンクをコピーしました",
   fact_free: "無料", fact_account: "アカウント不要", fact_players: "最大 20 人", fact_langs: "14 言語",
-  shot_alt: "6 つのゲームが並ぶ Tandem のライブラリー",
+  shot_alt: "11 のゲームが並ぶ Tandem のライブラリー",
   games_h: "6 つのゲーム。1 つのランチャー。", games_p: "ライブラリでゲームを選び、ホストするか参加するだけ。ゲームは各自で持っている必要があります。",
   bng_tag: "フレンドと楽しむソフトボディ ドライビング", bng_p: "なめらかに動くフレンドの車、どの画面でも同じクラッシュ、共有トラフィック、天候、トレーラー。",
   ac_tag: "フレンドと走行会やレース", ac_p: "練習、予選、決勝。リアルタイムのラップタイム、チャット、ホスト用の操作つき。MOD の車やコースは自動で送られます。",
@@ -1916,7 +1927,7 @@ ko: {
   dl_win: "Windows용 다운로드", dl_linux: "Linux용 다운로드", dl_sub: "무료 · Windows 10 및 11", dl_sub_v: "버전 {v} · {mb}MB · 무료", dl_all: "GitHub에서 모든 다운로드 보기",
   dl_phone: "Tandem은 PC에서 실행됩니다. 다운로드하려면 컴퓨터에서 이 페이지를 여세요.", copy_link: "이 페이지 링크 복사", copied: "링크를 복사했습니다",
   fact_free: "무료", fact_account: "계정 필요 없음", fact_players: "최대 20명", fact_langs: "14개 언어",
-  shot_alt: "여섯 게임이 있는 Tandem 라이브러리",
+  shot_alt: "게임 11개가 있는 Tandem 라이브러리",
   games_h: "여섯 게임. 하나의 런처.", games_p: "라이브러리에서 게임을 고르고, 호스트하거나 참가하세요. 게임은 각자 가지고 있어야 합니다.",
   bng_tag: "친구와 함께하는 소프트 보디 드라이빙", bng_p: "부드럽게 움직이는 친구 차, 모든 화면에서 똑같은 충돌, 공유 교통, 날씨와 트레일러.",
   ac_tag: "친구와 함께하는 트랙 데이와 레이스", ac_p: "연습, 예선, 레이스를 실시간 랩 타임, 채팅, 호스트 조작과 함께. 모드 차량과 트랙은 알아서 보내집니다.",
@@ -2016,7 +2027,7 @@ pl: {
   dl_win: "Pobierz dla Windows", dl_linux: "Pobierz dla Linuksa", dl_sub: "Za darmo · Windows 10 i 11", dl_sub_v: "Wersja {v} · {mb} MB · Za darmo", dl_all: "Wszystkie pliki na GitHubie",
   dl_phone: "Tandem działa na komputerze. Otwórz tę stronę na komputerze, aby go pobrać.", copy_link: "Skopiuj link do tej strony", copied: "Skopiowano link",
   fact_free: "Za darmo", fact_account: "Bez konta", fact_players: "Do 20 graczy", fact_langs: "14 języków",
-  shot_alt: "Biblioteka Tandema z sześcioma grami",
+  shot_alt: "Biblioteka Tandema z jedenastoma grami",
   games_h: "Sześć gier. Jeden launcher.", games_p: "Wybierz grę w bibliotece, a potem hostuj albo dołącz. Każdy potrzebuje własnej kopii gry.",
   bng_tag: "Jazda z fizyką miękkich brył ze znajomymi", bng_p: "Płynne auta znajomych, zderzenia wyglądające tak samo na każdym ekranie, wspólny ruch uliczny, pogoda i przyczepy.",
   ac_tag: "Track daye i wyścigi ze znajomymi", ac_p: "Treningi, kwalifikacje i wyścigi z czasami okrążeń na żywo, czatem i narzędziami hosta. Modowane auta i tory są wysyłane za ciebie.",
@@ -2116,7 +2127,7 @@ pt: {
   dl_win: "Baixar para Windows", dl_linux: "Baixar para Linux", dl_sub: "Grátis · Windows 10 e 11", dl_sub_v: "Versão {v} · {mb} MB · Grátis", dl_all: "Todos os downloads no GitHub",
   dl_phone: "O Tandem roda no PC. Abra esta página no seu computador para baixar.", copy_link: "Copiar o link desta página", copied: "Link copiado",
   fact_free: "Grátis", fact_account: "Sem conta", fact_players: "Até 20 jogadores", fact_langs: "14 idiomas",
-  shot_alt: "A biblioteca do Tandem com seus seis jogos",
+  shot_alt: "A biblioteca do Tandem com seus onze jogos",
   games_h: "Seis jogos. Um launcher.", games_p: "Escolha um jogo na biblioteca e depois hospede ou entre. Cada um precisa da sua própria cópia do jogo.",
   bng_tag: "Direção com física de corpo macio entre amigos", bng_p: "Carros dos amigos suaves, batidas iguais em todas as telas, tráfego compartilhado, clima e reboques.",
   ac_tag: "Track days e corridas com amigos", ac_p: "Treino, classificação e corridas com tempos de volta ao vivo, chat e controles do anfitrião. Carros e pistas de mods são enviados para você.",
@@ -2216,7 +2227,7 @@ ru: {
   dl_win: "Скачать для Windows", dl_linux: "Скачать для Linux", dl_sub: "Бесплатно · Windows 10 и 11", dl_sub_v: "Версия {v} · {mb} МБ · Бесплатно", dl_all: "Все загрузки на GitHub",
   dl_phone: "Tandem работает на ПК. Открой эту страницу на компьютере, чтобы скачать его.", copy_link: "Скопировать ссылку на страницу", copied: "Ссылка скопирована",
   fact_free: "Бесплатно", fact_account: "Без аккаунта", fact_players: "До 20 игроков", fact_langs: "14 языков",
-  shot_alt: "Библиотека Tandem с шестью играми",
+  shot_alt: "Библиотека Tandem с одиннадцатью играми",
   games_h: "Шесть игр. Один лаунчер.", games_p: "Выбери игру в библиотеке, затем создай сессию или войди. Каждому нужна своя копия игры.",
   bng_tag: "Езда с физикой мягких тел вместе с друзьями", bng_p: "Плавные машины друзей, аварии, одинаковые на каждом экране, общий трафик, погода и прицепы.",
   ac_tag: "Трек-дни и гонки с друзьями", ac_p: "Практика, квалификация и гонки со временем кругов в реальном времени, чатом и управлением для хоста. Модовые машины и трассы отправляются за тебя.",
@@ -2316,7 +2327,7 @@ es: {
   dl_win: "Descargar para Windows", dl_linux: "Descargar para Linux", dl_sub: "Gratis · Windows 10 y 11", dl_sub_v: "Versión {v} · {mb} MB · Gratis", dl_all: "Todas las descargas en GitHub",
   dl_phone: "Tandem funciona en PC. Abre esta página en tu ordenador para descargarlo.", copy_link: "Copiar el enlace de esta página", copied: "Enlace copiado",
   fact_free: "Gratis", fact_account: "Sin cuenta", fact_players: "Hasta 20 jugadores", fact_langs: "14 idiomas",
-  shot_alt: "La biblioteca de Tandem con sus seis juegos",
+  shot_alt: "La biblioteca de Tandem con sus once juegos",
   games_h: "Seis juegos. Un launcher.", games_p: "Elige un juego en la biblioteca y luego aloja o únete. Cada uno necesita su propia copia del juego.",
   bng_tag: "Conducción con física de cuerpos blandos entre amigos", bng_p: "Coches de amigos fluidos, choques que se ven igual en cada pantalla, tráfico compartido, clima y remolques.",
   ac_tag: "Track days y carreras entre amigos", ac_p: "Prácticas, clasificación y carreras con tiempos por vuelta en directo, chat y controles del anfitrión. Los coches y circuitos mod se envían por ti.",
@@ -2433,7 +2444,7 @@ tr: {
   fact_account: "Hesap gerekmez",
   fact_players: "20 oyuncuya kadar",
   fact_langs: "14 dil",
-  shot_alt: "Altı oyunuyla Tandem kütüphanesi",
+  shot_alt: "On bir oyunuyla Tandem kütüphanesi",
   games_h: "Altı oyun. Tek başlatıcı.",
   games_p: "Kitaplıktan bir oyun seç, sonra oturum kur ya da katıl. Herkesin kendi oyun kopyası olmalı.",
   bng_tag: "Arkadaşlarla yumuşak gövde sürüşü",
@@ -2655,7 +2666,7 @@ bg: {
   fact_account: "Без нужда от профил",
   fact_players: "До 20 играчи",
   fact_langs: "14 езика",
-  shot_alt: "Библиотеката на Tandem с шестте игри",
+  shot_alt: "Библиотеката на Tandem с единайсетте игри",
   games_h: "Шест игри. Един лаунчер.",
   games_p: "Избери игра в библиотеката, после създай сесия или влез. Всеки трябва да има свое копие на играта.",
   bng_tag: "Каране с мека физика с приятели",
@@ -3259,16 +3270,19 @@ bg: {
 (function () {
   const room = document.getElementById('showroom'); if (!room) return;
   const shots = [...room.querySelectorAll('.win-shots img')], tabs = [...room.querySelectorAll('.show-nums button')], win = room.querySelector('.window');
-  const colours = ['#ff7a1a', '#ff3d42', '#ffb21a', '#3aa9ff', '#2fd6c4', '#62d84e'];
+  // (3.0) Eleven games; each light and number carries its own colour.
+  const lights = [...room.querySelectorAll('.show-light i')];
+  const colours = tabs.map(tab => tab.style.getPropertyValue('--c').trim() || '#ff7a1a');
   let at = 0, timer = 0, picked = false;
   const show = next => {
     at = (next + shots.length) % shots.length; room.dataset.at = String(at);
     shots.forEach((img, i) => { if (i === at && img.loading === 'lazy') img.loading = 'eager'; img.classList.toggle('on', i === at); });
     tabs.forEach((tab, i) => { tab.classList.toggle('on', i === at); tab.setAttribute('aria-selected', String(i === at)); });
+    lights.forEach((light, i) => light.classList.toggle('on', i === at));
     if (win) win.style.setProperty('--show', colours[at]);
   };
   tabs.forEach((tab, i) => tab.addEventListener('click', () => { picked = true; clearInterval(timer); show(i); }));
-  window.addEventListener('keydown', event => { if (/^[1-6]$/.test(event.key) && !/^(INPUT|TEXTAREA|SELECT)$/.test((event.target || {}).tagName || '')) { picked = true; clearInterval(timer); show(Number(event.key) - 1); } });
+  window.addEventListener('keydown', event => { if (/^[1-9]$/.test(event.key) && Number(event.key) <= shots.length && !/^(INPUT|TEXTAREA|SELECT)$/.test((event.target || {}).tagName || '')) { picked = true; clearInterval(timer); show(Number(event.key) - 1); } });
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!still) timer = setInterval(() => { if (!picked && !document.hidden) show(at + 1); }, 3600);
   show(0);
