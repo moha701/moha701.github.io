@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QuUN9ll/HACixYEB8hB4eTdzdc3c5mt/T56GIG3fJHw=' 'sha256-sNZ5/yZT2qjh2LdmsuvD4NwSS62JN5E16EtqraBw1NM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Play Palworld with friends on your own dedicated server, or create your own 24/7 Palworld server · Tandem</title>
+<meta name="description" content="Catch, build and explore with friends. Tandem gets Palworld’s dedicated server and runs it on your PC; friends join with Join Multiplayer Game. Or make your own 24/7 Palworld server with Tandem: it sets up the dedicated server on a rented Linux VPS for you, with backups and phone control.">
+<meta name="theme-color" content="#080d17">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://tandembeamng.com/games/palworld/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tandem">
+<meta property="og:title" content="Play Palworld with friends on your own dedicated server, or create your own 24/7 Palworld server · Tandem">
+<meta property="og:description" content="Catch, build and explore with friends. Tandem gets Palworld’s dedicated server and runs it on your PC; friends join with Join Multiplayer Game. Or make your own 24/7 Palworld server with Tandem: it sets up the dedicated server on a rented Linux VPS for you, with backups and phone control.">
+<meta property="og:url" content="https://tandembeamng.com/games/palworld/">
+<meta property="og:image" content="https://tandembeamng.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Russo+One&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+:root {
+  /* Layout: one night drive. A left-aligned reading column over asphalt. The hero's skid pad holds the one big motion
+     moment (two cars drifting in tandem, blue and orange like the emblem); the app window rises out of it, and every
+     section after it is the next stretch of road, lit by the same tail-light orange the app uses. */
+  --asphalt: #080d17; --tarmac: #111a2b; --tarmac-2: #17233a; --kerb: #25334f; --titlebar: #0b1221;
+  --lane: #f2f6fd; --worn: #a9b7d3; --faded: #8394b6;
+  --signal: #ff7a1a; --signal-hot: #ffa53a; --signal-ink: #1a0b00;
+  --red: #ff3d42; --blue: #22a8ff; --beam: #cfe6ff; --go: #46de9d; --go-ink: #04150d; --brake: #ff5f5f;
+  --edge: rgba(190, 215, 255, .09); --edge-2: rgba(190, 215, 255, .17);
+  --veil: rgba(8, 13, 23, .76); --shade: rgba(0, 0, 0, .55);
+  --dc-bg: #111214; --dc-card: #232428; --dc-line: #2e3035; --dc-text: #f2f3f5; --dc-muted: #b5bac1; --dc-btn: #4e5058; --dc-green: #23a55a;
+  --display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Barlow', 'Roboto', 'Segoe UI', system-ui, sans-serif;
+  --brand: 'Russo One', 'Barlow Condensed', sans-serif;
+  --fs-hero: clamp(3.1rem, 1.9rem + 5.4vw, 6.9rem);
+  --fs-h2: clamp(2.3rem, 1.6rem + 2.9vw, 4.2rem);
+  --fs-h3: clamp(1.6rem, 1.3rem + 1.1vw, 2.15rem);
+  --fs-lead: clamp(1.125rem, 1rem + .45vw, 1.34rem);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --r-panel: 18px; --r-control: 12px;
+  color-scheme: dark;
+}
+:root:lang(ar) { --display: 'Tajawal', 'Barlow Condensed', sans-serif; --body: 'Tajawal', 'Barlow', 'Segoe UI', sans-serif; }
+:root:is(:lang(ru), :lang(bg)) { --display: 'Roboto Condensed', 'Barlow Condensed', 'Arial Narrow', sans-serif; --body: 'Roboto', 'Barlow', 'Segoe UI', system-ui, sans-serif; }
+:root:lang(zh) { --display: 'Barlow Condensed', 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; --body: 'Barlow', 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+:root:lang(ja) { --display: 'Barlow Condensed', 'Noto Sans JP', 'Yu Gothic', 'Hiragino Sans', sans-serif; --body: 'Barlow', 'Noto Sans JP', 'Yu Gothic', 'Hiragino Sans', sans-serif; }
+:root:lang(ko) { --display: 'Barlow Condensed', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; --body: 'Barlow', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
+:lang(ko) { word-break: keep-all; }
+:is(:lang(zh), :lang(ja)) { line-break: strict; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body { background: var(--asphalt); color: var(--lane); font: 400 1.0625rem/1.62 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--asphalt); }
+:lang(ar) body { line-height: 1.75; }
+* { box-sizing: border-box; }
+img { display: block; height: auto; }
+a { color: inherit; }
+::selection { background: rgba(255, 122, 26, .38); }
+:focus-visible { outline: 2px solid var(--beam); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 700px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
+.ic { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.skip { position: absolute; inset-inline-start: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--lane); color: var(--asphalt); font-weight: 700; text-decoration: none; }
+.skip:focus { top: calc(env(safe-area-inset-top, 0px) + 12px); }
+
+/* ---------- Type ---------- */
+.display { font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: .004em; line-height: .93; text-wrap: balance; margin: 0; }
+:is(:lang(ar), :lang(zh), :lang(ja), :lang(ko)) .display { font-style: normal; text-transform: none; letter-spacing: 0; }
+:lang(ar) .display { line-height: 1.25; font-weight: 800; }
+:is(:lang(zh), :lang(ja), :lang(ko)) .display { line-height: 1.18; font-weight: 900; }
+h2.display { font-size: var(--fs-h2); }
+h3 { font-family: var(--display); font-weight: 700; font-style: italic; font-size: var(--fs-h3); line-height: 1.02; margin: 0; text-wrap: balance; letter-spacing: .005em; }
+:is(:lang(ar), :lang(zh), :lang(ja), :lang(ko)) h3 { font-style: normal; line-height: 1.3; }
+p { margin: 0; text-wrap: pretty; }
+.lead { font-size: var(--fs-lead); color: var(--worn); max-width: 34em; }
+.muted { color: var(--worn); }
+.sec { padding-block: clamp(60px, 8vw, 112px); position: relative; }
+.sec-head { display: grid; gap: 18px; max-width: 760px; margin-bottom: clamp(36px, 5vw, 64px); }
+.sec-head p { color: var(--worn); font-size: var(--fs-lead); max-width: 36em; }
+/* "Playing now": public sessions open at this moment (only there when one is). */
+.sec.now { padding-block: clamp(34px, 5vw, 60px); }
+.sec.now .sec-head { margin-bottom: 22px; }
+.now-dot { display: inline-block; width: .42em; height: .42em; margin-inline-end: .32em; border-radius: 50%; background: #46de9d; box-shadow: 0 0 0 .14em rgba(70, 222, 157, .25); vertical-align: .16em; }
+.now-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.now-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto; align-items: center; gap: 6px 24px; padding: 14px 16px; padding-inline-start: 22px; border-radius: 18px; border: 1px solid var(--edge); background: rgba(255, 255, 255, .03); }
+.now-list b { font-size: 1.08rem; font-weight: 700; overflow-wrap: anywhere; }
+html[dir="rtl"] .now-list b { text-align: right; }
+.now-list span { color: var(--worn); font-size: .95rem; overflow-wrap: anywhere; }
+.now-list a { padding: 10px 18px; border-radius: 999px; background: var(--signal); color: var(--signal-ink); font-weight: 700; font-size: .92rem; text-decoration: none; white-space: nowrap; }
+.now-list a:hover, .now-list a:focus-visible { filter: brightness(1.08); }
+@media (max-width: 760px) { .now-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding-inline-start: 18px; } .now-list b, .now-list span { grid-column: 1; } .now-list a { grid-column: 2; grid-row: 1 / span 2; } }
+/* (2.4.2) 24/7 servers: a card each, with the owner's photo (or the map's picture). Players' sessions get their map small. */
+.now-list li.has-pic { grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1.5fr) auto; padding-inline-start: 14px; }
+.now-pic { width: 72px; aspect-ratio: 16 / 9; border-radius: 9px; object-fit: cover; background: var(--tarmac-2); display: block; }
+.srv-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+.srv-card { display: flex; flex-direction: column; border-radius: var(--r-panel); overflow: hidden; border: 1px solid var(--edge-2); background: var(--tarmac); }
+.srv-pic { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--tarmac-2), var(--kerb)); }
+.srv-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.srv-pic .srv-mini { inset: auto 10px 10px auto; width: 30%; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; border: 2px solid rgba(255, 255, 255, .85); box-shadow: 0 4px 14px rgba(0, 0, 0, .45); }
+html[dir="rtl"] .srv-pic .srv-mini { inset: auto auto 10px 10px; }
+.srv-badge { position: absolute; inset: 10px auto auto 10px; padding: 4px 10px; border-radius: 999px; background: rgba(8, 13, 23, .78); color: var(--go); font-weight: 700; font-size: .8rem; letter-spacing: .02em; }
+html[dir="rtl"] .srv-badge { inset: 10px 10px auto auto; }
+.srv-body { display: grid; gap: 6px; padding: 14px 16px 16px; flex: 1; }
+.srv-body b { font-size: 1.12rem; font-weight: 700; overflow-wrap: anywhere; }
+.srv-body span { color: var(--worn); font-size: .93rem; overflow-wrap: anywhere; }
+.srv-meter { height: 6px; border-radius: 999px; background: var(--kerb); overflow: hidden; }
+.srv-meter i { display: block; height: 100%; border-radius: inherit; background: var(--go); }
+.srv-meter i.full { background: var(--brake); }
+.srv-card a { margin: 0 16px 16px; padding: 10px 18px; border-radius: 999px; background: var(--signal); color: var(--signal-ink); font-weight: 700; font-size: .92rem; text-decoration: none; text-align: center; }
+.srv-card a:hover, .srv-card a:focus-visible { filter: brightness(1.08); }
+@media (max-width: 760px) { .now-list li.has-pic { grid-template-columns: 64px minmax(0, 1fr) auto; } .now-list li.has-pic .now-pic { grid-row: 1 / span 2; width: 64px; } .now-list li.has-pic b, .now-list li.has-pic span { grid-column: 2; } .now-list li.has-pic a { grid-column: 3; } }
+@media (max-width: 460px) { .now-list li.has-pic { grid-template-columns: 64px minmax(0, 1fr); } .now-list li.has-pic a { grid-column: 1 / -1; } }
+@media (max-width: 460px) { .now-list li { grid-template-columns: minmax(0, 1fr); } .now-list a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; } }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border-radius: var(--r-control); font: 600 1rem/1.1 var(--body); text-decoration: none; border: 1px solid var(--edge-2); background: rgba(255, 255, 255, .03); color: var(--lane); cursor: pointer; transition: background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease); }
+.btn:hover { background: rgba(255, 255, 255, .07); border-color: rgba(207, 230, 255, .32); }
+.btn:active { transform: translateY(1px); }
+.btn-dl { position: relative; overflow: hidden; isolation: isolate; min-height: 64px; padding: 10px 26px 10px 20px; gap: 14px; border: 0; background: linear-gradient(180deg, var(--signal-hot), var(--signal)); color: var(--signal-ink); box-shadow: 0 18px 40px -14px rgba(255, 122, 26, .75), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.btn-dl:hover { background: linear-gradient(180deg, #ffb655, #ff8a2e); transform: translateY(-2px); box-shadow: 0 24px 50px -14px rgba(255, 122, 26, .85), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.btn-dl::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .55) 48%, transparent 66%); transform: translateX(-120%); }
+.btn-dl:hover::after { animation: shine 1s var(--ease); }
+@keyframes shine { to { transform: translateX(120%); } }
+.btn-dl .ic { width: 28px; height: 28px; stroke-width: 2.2; }
+.dl-text { display: grid; gap: 3px; text-align: start; }
+.dl-main { font-weight: 700; font-size: 1.125rem; }
+.dl-sub { font-weight: 500; font-size: .875rem; opacity: .78; font-variant-numeric: tabular-nums; }
+.link-quiet { display: inline-flex; align-items: center; gap: 8px; color: var(--worn); font-weight: 600; text-decoration: none; padding: 10px 2px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+.link-quiet:hover { color: var(--lane); border-color: var(--edge-2); }
+.link-quiet .ic { width: 1.1em; height: 1.1em; }
+.plats { display: flex; flex-wrap: wrap; gap: 8px; }
+.plat { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--edge); background: rgba(255, 255, 255, .025); color: var(--worn); font-weight: 600; font-size: .9rem; text-decoration: none; transition: color .2s, border-color .2s, background .2s; }
+.plat:hover { color: var(--lane); border-color: var(--edge-2); background: rgba(255, 255, 255, .06); }
+.plat .ic { width: 1.05em; height: 1.05em; }
+.plat small { font: 600 .72rem/1 var(--body); color: var(--faded); padding: 3px 6px; border-radius: 6px; background: rgba(255, 255, 255, .06); direction: ltr; }
+.plat.here { color: var(--lane); border-color: rgba(255, 122, 26, .45); }
+.cta .plats { justify-content: center; }
+.plat-gh { border-color: transparent; background: none; }
+.plat-gh:hover { background: none; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.phone-note { display: grid; gap: 10px; max-width: 30em; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--edge-2); background: rgba(34, 168, 255, .07); color: var(--beam); font-size: .95rem; }
+.phone-note .btn { justify-self: start; min-height: 40px; font-size: .9375rem; }
+
+/* ---------- Header ---------- */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--veil); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-bottom: 1px solid var(--edge); }
+.top-in { display: flex; align-items: center; gap: 18px; min-height: 66px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-inline-end: auto; }
+.brand img { width: 52px; height: auto; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .5)); }
+.wordmark { font-family: var(--brand); font-style: italic; font-size: 1.32rem; letter-spacing: .06em; color: #fff; line-height: 1; }
+.nav { display: flex; gap: 4px; }
+.nav a { padding: 8px 12px; border-radius: 9px; color: var(--worn); font-weight: 600; font-size: .9375rem; text-decoration: none; transition: color .2s, background .2s; }
+.nav a:hover { color: var(--lane); background: rgba(255, 255, 255, .05); }
+.top .btn { min-height: 40px; padding: 0 14px; font-size: .9375rem; }
+.top .btn-small-dl { background: var(--signal); color: var(--signal-ink); border: 0; font-weight: 700; }
+.top .btn-small-dl:hover { background: var(--signal-hot); }
+.progress { position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--signal)); transform: scaleX(0); transform-origin: left; opacity: .9; }
+[dir="rtl"] .progress { transform-origin: right; background: linear-gradient(270deg, var(--blue), var(--signal)); }
+@media (max-width: 980px) { .nav { display: none; } }
+@media (max-width: 520px) { .top .btn-small-dl span { display: none; } .top .btn-small-dl { padding: 0 11px; } .wordmark { font-size: 1.12rem; } .brand img { width: 44px; } .top-in { gap: 10px; } }
+
+/* Language menu */
+.lang { position: relative; }
+.lang-btn .chev { width: 14px; height: 14px; transition: transform .25s var(--ease); }
+.lang-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 10px); min-width: 210px; margin: 0; padding: 6px; list-style: none; border-radius: 14px; border: 1px solid var(--edge-2); background: var(--tarmac); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .9); max-height: min(70vh, 520px); overflow: auto; transform-origin: top; animation: menu-in .22s var(--ease); }
+[dir="rtl"] .lang-list { inset-inline-end: auto; inset-inline-start: 0; }
+@media (max-width: 520px) { [dir="ltr"] .lang-list, .lang-list { inset-inline-end: -60px; } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+.lang-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 9px; cursor: pointer; font-weight: 600; color: var(--worn); outline: none; }
+.lang-list li:hover, .lang-list li:focus-visible { background: rgba(255, 255, 255, .06); color: var(--lane); }
+.lang-list li[aria-selected="true"] { color: var(--lane); background: rgba(255, 122, 26, .12); }
+.lang-list li[aria-selected="true"] .code { color: var(--signal-hot); }
+.lang-list .code { font: 600 .75rem/1 var(--body); color: var(--faded); letter-spacing: .06em; text-transform: uppercase; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; isolation: isolate; overflow: clip; }
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 120%; z-index: -2;
+  background: radial-gradient(800px 520px at 82% 18%, rgba(255, 122, 26, .16), transparent 62%), radial-gradient(700px 520px at 6% 70%, rgba(34, 168, 255, .12), transparent 60%); }
+.streaks { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.streaks i { position: absolute; width: 38vw; max-width: 520px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(207, 230, 255, .5), transparent); top: var(--y); left: -40vw; transform: rotate(-24deg); opacity: 0; animation: streak var(--d) linear infinite; animation-delay: var(--w); }
+@keyframes streak { 0% { transform: translate(0, 0) rotate(-24deg); opacity: 0; } 10% { opacity: .55; } 60% { opacity: .3; } 100% { transform: translate(150vw, -66vw) rotate(-24deg); opacity: 0; } }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: clamp(20px, 4vw, 56px); align-items: center; padding-block: clamp(40px, 7vw, 92px) clamp(20px, 3vw, 36px); }
+.hero-copy { display: grid; gap: 26px; justify-items: start; min-width: 0; }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border-radius: 999px; border: 1px solid var(--edge-2); background: rgba(255, 255, 255, .04); color: var(--beam); font-weight: 600; font-size: .9rem; text-decoration: none; transition: border-color .2s, background .2s; }
+.pill:hover { border-color: rgba(255, 122, 26, .55); background: rgba(255, 122, 26, .08); }
+.pill b { padding: 3px 9px; border-radius: 999px; background: var(--signal); color: var(--signal-ink); font: 700 .78rem/1.2 var(--body); letter-spacing: .02em; }
+.hero h1 { font-size: var(--fs-hero); }
+:is(:lang(zh), :lang(ja), :lang(ko)) .hero h1 { font-size: clamp(2.5rem, 1.7rem + 3.6vw, 4.8rem); }
+:is(:lang(zh), :lang(ja), :lang(ko)) h2.display { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.4rem); }
+.hero h1 .paint { display: block; height: 6px; width: min(260px, 60%); margin-top: 22px; border-radius: 3px; background: linear-gradient(90deg, var(--blue) 0 46%, transparent 46% 54%, var(--signal) 54%); transform-origin: left; }
+[dir="rtl"] .hero h1 .paint { transform-origin: right; background: linear-gradient(270deg, var(--blue) 0 46%, transparent 46% 54%, var(--signal) 54%); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 4px 0 0; padding: 0; list-style: none; color: var(--worn); font-weight: 600; font-size: .95rem; }
+.facts li { display: inline-flex; align-items: center; gap: 8px; }
+.facts .ic { color: var(--go); width: 1.1em; height: 1.1em; stroke-width: 2.4; }
+.pad { position: relative; aspect-ratio: 6 / 5; width: 100%; max-width: 100%; }
+.pad canvas { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 50%, #000 58%, transparent 100%); mask-image: radial-gradient(ellipse 68% 66% at 50% 50%, #000 58%, transparent 100%); }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .pad { aspect-ratio: 16 / 11; margin-top: -8px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * { animation: up .8s var(--ease) both; }
+  .hero-copy > :nth-child(2) { animation-delay: .06s; } .hero-copy > :nth-child(3) { animation-delay: .14s; } .hero-copy > :nth-child(4) { animation-delay: .22s; } .hero-copy > :nth-child(5) { animation-delay: .3s; } .hero-copy > :nth-child(6) { animation-delay: .38s; }
+  .hero h1 .paint { animation: paint 1s .45s var(--ease) both; }
+  .pad { animation: fade 1.2s .2s ease both; }
+}
+@keyframes up { from { opacity: 0; transform: translateY(18px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes paint { from { transform: scaleX(0); } }
+
+/* App window rising out of the hero */
+.showcase { position: relative; padding-bottom: clamp(40px, 6vw, 80px); }
+/* (2.2) The window stands in the light of the game it shows, like the app's own library: one sheet of light per game, faded into the next (a fade costs nothing to draw). */
+.show-light { position: absolute; inset: -30% -20% -10%; z-index: -1; pointer-events: none; overflow: hidden; -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 96%); mask-image: radial-gradient(closest-side, #000 30%, transparent 96%); }
+.show-light i { position: absolute; left: 50%; top: 46%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; border-radius: 50%; opacity: 0; transition: opacity .9s ease; will-change: transform, opacity;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 46%, transparent), color-mix(in srgb, var(--c) 14%, transparent) 26%, transparent 52%),
+    repeating-conic-gradient(from 4deg, transparent 0deg, color-mix(in srgb, var(--c) 46%, transparent) 3deg, transparent 7.4deg, transparent 12deg, color-mix(in srgb, var(--c) 24%, transparent) 13.6deg, transparent 16deg, transparent 21deg, color-mix(in srgb, var(--c) 36%, transparent) 25.5deg, transparent 31deg, transparent 36deg);
+  animation: show-turn 140s linear infinite; }
+.show-light i:nth-child(1) { --c: #ff7a1a; } .show-light i:nth-child(2) { --c: #ff3d42; } .show-light i:nth-child(3) { --c: #ffb21a; } .show-light i:nth-child(4) { --c: #3aa9ff; } .show-light i:nth-child(5) { --c: #2fd6c4; } .show-light i:nth-child(6) { --c: #62d84e; }
+#showroom[data-at="0"] .show-light i:nth-child(1), #showroom[data-at="1"] .show-light i:nth-child(2), #showroom[data-at="2"] .show-light i:nth-child(3), #showroom[data-at="3"] .show-light i:nth-child(4), #showroom[data-at="4"] .show-light i:nth-child(5), #showroom[data-at="5"] .show-light i:nth-child(6) { opacity: 1; }
+@keyframes show-turn { to { transform: rotate(360deg); } }
+/* The numbers under the window pick a game (they also change by themselves). */
+.show-nums { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: clamp(26px, 4vw, 44px) auto 0; max-width: 860px; }
+.show-nums button { display: grid; justify-items: center; gap: 2px; padding: 4px 2px 12px; border: 0; border-bottom: 2px solid rgba(214, 230, 255, .14); background: none; color: var(--faded); cursor: pointer; font: inherit; transition: border-color .3s, color .3s; }
+.show-nums b { font: italic 800 clamp(2.6rem, 1.6rem + 4vw, 5rem)/.86 var(--display); color: transparent; -webkit-text-stroke: 1.5px rgba(214, 230, 255, .34); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), color .3s, -webkit-text-stroke-color .3s, text-shadow .4s; }
+.show-nums span { font-size: .8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.show-nums button:hover b { transform: translateY(-4px); -webkit-text-stroke-color: var(--c); }
+.show-nums button:focus-visible { outline: 2px solid var(--c); outline-offset: 4px; border-radius: 8px; }
+.show-nums button.on { border-bottom-color: var(--c); color: #fff; }
+.show-nums button.on b { color: #fff; -webkit-text-stroke-color: transparent; transform: translateY(-4px) scale(1.08); text-shadow: 0 0 18px var(--c), 0 0 54px var(--c); }
+@media (max-width: 560px) { .show-nums span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .show-light i { animation: none; transition: none; } .show-nums b { transition: none; } }
+.win-wrap { position: relative; }
+.window { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--edge-2); background: var(--tarmac); box-shadow: 0 70px 120px -50px rgba(0, 0, 0, .95), 0 0 0 1px rgba(0, 0, 0, .5); transform-origin: 50% 0; }
+.win-bar { display: flex; align-items: center; gap: 9px; height: 34px; padding-inline: 12px 0; background: var(--titlebar); color: var(--worn); font: 600 .8125rem/1 var(--body); border-bottom: 1px solid var(--edge); }
+.win-bar img { width: 16px; height: 16px; border-radius: 4px; }
+.win-ctl { display: flex; margin-inline-start: auto; height: 100%; }
+.win-ctl span { width: 46px; display: grid; place-items: center; color: var(--faded); }
+.win-ctl svg { width: 11px; height: 11px; stroke: currentColor; stroke-width: 1.2; fill: none; }
+.win-shots { position: relative; aspect-ratio: 1600 / 990; background: var(--asphalt); }
+.win-shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.win-shots img { opacity: 0; transition: opacity .7s ease; }
+.win-shots img.on { opacity: 1; }
+.window { box-shadow: 0 70px 120px -50px rgba(0, 0, 0, .95), 0 0 0 1px rgba(0, 0, 0, .5), 0 0 90px -20px var(--show, #ff7a1a); transition: box-shadow .9s ease; }
+.win-chip { position: absolute; inset-inline-start: clamp(10px, 4%, 48px); bottom: clamp(-26px, -2vw, -12px); z-index: 2; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--edge-2); background: rgba(17, 26, 43, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .9); animation: bob 6s ease-in-out infinite; max-width: calc(100% - 20px); }
+.win-chip .vf-text { min-width: 0; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+@media (max-width: 560px) { .win-chip { position: relative; inset: auto; margin: -22px 10px 0; } .win-bar { height: 28px; } .win-ctl span { width: 34px; } }
+
+/* Scroll-linked motion (only where the browser supports it; elsewhere everything simply stays in place) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .window { animation: tilt linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 65%; }
+    .progress { animation: grow linear both; animation-timeline: scroll(root); }
+    .emblem-build .half-b { animation: from-left linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .emblem-build .half-o { animation: from-right linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}
+@keyframes tilt { from { transform: perspective(1600px) rotateX(26deg) scale(.9) translateY(30px); opacity: .6; } to { transform: none; opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(42px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes grow { to { transform: scaleX(1); } }
+@keyframes from-left { from { transform: translate(-38%, 10%) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes from-right { from { transform: translate(38%, -10%) rotate(8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- Games ---------- */
+.games { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
+.games > .game { grid-column: span 3; }
+.games > .game-small { grid-column: span 2; }
+.game-small .game-name { font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.2rem); }
+.game-small .game-body { padding: 0 clamp(18px, 2vw, 26px) clamp(20px, 2.4vw, 28px); }
+.game { position: relative; overflow: hidden; isolation: isolate; border-radius: 24px; border: 1px solid var(--edge-2); background: var(--tarmac); display: grid; grid-template-rows: auto 1fr; min-width: 0; transition: transform .45s var(--ease), border-color .3s; }
+.game:hover { transform: translateY(-6px); border-color: rgba(207, 230, 255, .3); }
+.game-img { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.game-img img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center); transform: scale(1.06); transition: transform 1.2s var(--ease); }
+.game:hover .game-img img { transform: scale(1.12); }
+.game-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, var(--tarmac)); }
+.game-body { display: grid; gap: 10px; align-content: start; padding: 0 clamp(20px, 3vw, 34px) clamp(24px, 3vw, 34px); margin-top: -44px; position: relative; }
+.game-name { font-family: var(--display); font-weight: 800; font-style: italic; font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.4rem); line-height: .95; letter-spacing: .005em; }
+.game-tag { font-weight: 700; color: var(--g); }
+.game::before { content: ""; position: absolute; inset: auto -20% -40% -20%; height: 70%; z-index: -1; background: radial-gradient(closest-side, var(--glow), transparent); opacity: .5; transition: opacity .4s; }
+.game:hover::before { opacity: .9; }
+.g-bng { --g: var(--signal-hot); --glow: rgba(255, 122, 26, .35); }
+.g-ac { --g: #ff6a6e; --glow: rgba(255, 61, 66, .32); }
+.g-ets { --g: #ffc04d; --glow: rgba(255, 178, 26, .3); }
+.g-ats { --g: #6cc0ff; --glow: rgba(58, 169, 255, .3); }
+.g-snow { --g: #5fe3d3; --glow: rgba(47, 214, 196, .3); }
+.g-mc { --g: #7ee26b; --glow: rgba(98, 216, 78, .3); }
+/* (3.0) The five new games, in their library colours; every card is a link to the game's own page. */
+.g-vh { --g: #5fd9b3; --glow: rgba(73, 198, 160, .3); }
+.g-pw { --g: #5ee6c0; --glow: rgba(70, 217, 176, .3); }
+.g-tr { --g: #f7d062; --glow: rgba(245, 197, 66, .3); }
+.g-sd { --g: #ff7a5c; --glow: rgba(255, 85, 51, .32); }
+.g-pz { --g: #c9d866; --glow: rgba(184, 201, 74, .3); }
+a.game { color: inherit; text-decoration: none; }
+a.game:focus-visible { outline: 2px solid var(--beam); outline-offset: 4px; border-radius: 24px; }
+.game-more { justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-weight: 600; font-size: .9375rem; color: var(--beam); }
+.game-more::after { content: "→"; transition: transform .25s var(--ease); }
+:root[dir="rtl"] .game-more::after { content: "←"; }
+a.game:hover .game-more::after { transform: translateX(4px); }
+:root[dir="rtl"] a.game:hover .game-more::after { transform: translateX(-4px); }
+.badge-247 { justify-self: start; font: 600 .8125rem/1 var(--body); padding: 5px 9px; border-radius: 999px; color: var(--beam); background: rgba(34, 168, 255, .12); border: 1px solid rgba(34, 168, 255, .3); }
+#new30 .core .ic-wrap { background: rgba(34, 168, 255, .12); color: #6cc0ff; }
+.new30-more { margin-top: clamp(22px, 3vw, 32px); }
+/* (3.0.0) The Microsoft Store button beside the download, once Tandem is listed there (STORE_URL in app.js). */
+.store-btn { min-height: 64px; padding: 0 20px; gap: 12px; color: var(--lane); background: rgba(255, 255, 255, .05); border: 1px solid var(--edge-2); font-weight: 600; }
+.store-btn:hover { border-color: rgba(207, 230, 255, .35); background: rgba(255, 255, 255, .08); }
+/* (2.4) Minecraft: a wide card of its own between the two driving games and the three others. */
+.games > .game-wide { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: none; align-items: center; }
+.game-wide .game-img { aspect-ratio: 16 / 9; order: 2; }
+.game-wide .game-img::after { background: linear-gradient(90deg, var(--tarmac), transparent 38%); }
+.game-wide .game-body { margin-top: 0; padding: clamp(24px, 3vw, 40px); }
+:dir(rtl) .game-wide .game-img::after, [dir="rtl"] .game-wide .game-img::after { background: linear-gradient(270deg, var(--tarmac), transparent 38%); }
+.badge-new { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; background: color-mix(in srgb, var(--g) 18%, transparent); color: var(--g); font-weight: 700; font-size: .82rem; letter-spacing: .02em; }
+.badge-new::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: currentColor; }
+@media (max-width: 860px) { .games > .game-wide { grid-template-columns: minmax(0, 1fr); } .game-wide .game-img { order: 0; } .game-wide .game-img::after { background: linear-gradient(180deg, transparent 40%, var(--tarmac)); } .game-wide .game-body { margin-top: -44px; padding-top: 0; } }
+/* (2.4) One night road through the six games: the world slides by, slowly, under its own sky. Drawn once (a symbol), shown twice side by side for a seamless loop. */
+.pano { position: relative; direction: ltr; margin: 0 calc(50% - 50vw) clamp(30px, 4vw, 52px); height: clamp(150px, 18vw, 250px); overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.pano-track { display: flex; width: max-content; height: 100%; animation: pano-go 90s linear infinite; }
+.pano-track svg { height: 100%; width: auto; aspect-ratio: 10 / 1; flex: none; display: block; }
+.pano:hover .pano-track { animation-play-state: paused; }
+@keyframes pano-go { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .pano-track { animation: none; } }
+/* (2.4) What's new: Minecraft's window beside its words. */
+.mc24 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; margin-bottom: clamp(28px, 4vw, 48px); padding: clamp(22px, 3.6vw, 44px); border-radius: 26px; border: 1px solid var(--edge);
+  background: radial-gradient(120% 90% at 0% 100%, rgba(98, 216, 78, .14), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, .025), transparent); }
+.mc24-shot { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid rgba(126, 226, 107, .28); box-shadow: 0 30px 80px -30px rgba(98, 216, 78, .45), 0 18px 50px -20px rgba(0, 0, 0, .8); }
+.mc24-shot img { width: 100%; }
+.mc24-text { display: grid; gap: 14px; align-content: center; }
+.mc24-text .remote-ic { background: rgba(98, 216, 78, .14); color: #7ee26b; }
+.mc24-text h3 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); }
+.mc24-text p { color: var(--worn); margin: 0; max-width: 46ch; }
+#new24 .core .ic-wrap { background: rgba(98, 216, 78, .12); color: #7ee26b; }
+@media (max-width: 900px) { .mc24 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1000px) { .games > .game-small { grid-column: span 3; } .games > .game-small:last-child { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .games { grid-template-columns: minmax(0, 1fr); } .games > .game, .games > .game-small, .games > .game-small:last-child { grid-column: auto; } }
+
+/* ---------- How it works (a real sequence) ---------- */
+.steps-wrap { position: relative; }
+.steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.step-num { position: relative; z-index: 1; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 16px; background: var(--tarmac-2); border: 1px solid var(--edge-2); font: 800 italic 1.7rem/1 var(--display); color: var(--lane); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .8); }
+.steps li:last-child .step-num { background: var(--signal); color: var(--signal-ink); border-color: transparent; }
+.road { position: absolute; top: 28px; inset-inline: 29px; height: 2px; background: repeating-linear-gradient(90deg, rgba(242, 246, 253, .38) 0 14px, transparent 14px 26px); }
+.road .car { position: absolute; top: -9px; inset-inline-start: 0; width: 38px; height: 20px; color: var(--signal); animation: drive 6s var(--ease) infinite; filter: drop-shadow(0 0 8px rgba(255, 122, 26, .7)); }
+[dir="rtl"] .road .car { transform: scaleX(-1); }
+@keyframes drive { 0% { inset-inline-start: 0; opacity: 0; } 8% { opacity: 1; } 45% { inset-inline-start: calc(50% - 19px); } 55% { inset-inline-start: calc(50% - 19px); } 88% { opacity: 1; } 100% { inset-inline-start: calc(100% - 38px); opacity: 0; } }
+.car-svg .glass { fill: var(--asphalt); opacity: .7; }
+.car-svg .lamp { fill: var(--lane); }
+@media (max-width: 760px) {
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .steps li { grid-template-columns: 58px minmax(0, 1fr); column-gap: 18px; }
+  .steps li > :not(.step-num) { grid-column: 2; }
+  .steps li .step-num { grid-row: span 2; }
+  .road { top: 29px; bottom: 29px; inset-inline: 28px auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, rgba(242, 246, 253, .38) 0 14px, transparent 14px 26px); }
+  .road .car { display: none; }
+}
+
+/* ---------- Features ---------- */
+.chip { display: inline-flex; align-items: center; gap: 7px; justify-self: start; padding: 4px 11px; border-radius: 999px; font: 700 .8rem/1.4 var(--body); letter-spacing: .02em; background: rgba(207, 230, 255, .08); color: var(--beam); border: 1px solid var(--edge-2); }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, var(--signal) 50%, var(--red) 50%); }
+.chip.c-ac::before { background: var(--red); }
+.chip.c-bng::before { background: var(--signal); }
+.lead-feats { display: grid; gap: clamp(64px, 9vw, 120px); }
+.feat { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.feat:nth-child(even) .feat-text { order: 2; }
+.feat-text { display: grid; gap: 16px; align-content: center; min-width: 0; }
+.feat-text p { color: var(--worn); font-size: var(--fs-lead); }
+.feat-text h3 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.3rem); font-weight: 800; line-height: .96; }
+:is(:lang(ar), :lang(zh), :lang(ja), :lang(ko)) .feat-text h3 { line-height: 1.25; }
+@media (max-width: 860px) { .feat { grid-template-columns: minmax(0, 1fr); } .feat:nth-child(even) .feat-text { order: 0; } }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); margin-top: clamp(64px, 9vw, 120px); }
+.tile { display: grid; grid-template-rows: auto 1fr; border-radius: 22px; border: 1px solid var(--edge); background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .012)); overflow: hidden; min-width: 0; transition: border-color .3s, transform .45s var(--ease); }
+.tile:hover { border-color: var(--edge-2); transform: translateY(-4px); }
+.tile .vig { min-height: 230px; border-bottom: 1px solid var(--edge); }
+.tile-text { display: grid; gap: 10px; align-content: start; padding: 22px 24px 26px; }
+.tile-text p { color: var(--worn); }
+@media (max-width: 1000px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
+
+/* Vignettes: little live pieces of the app. At rest (and with reduced motion) each shows its finished state. */
+.vig { position: relative; display: grid; place-items: center; padding: clamp(18px, 3vw, 30px); overflow: hidden; isolation: isolate; min-width: 0; }
+.vig::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(500px 300px at 70% 0%, rgba(207, 230, 255, .06), transparent 70%); }
+.v-friends { padding-bottom: 76px !important; }
+.feat .vig { border-radius: 26px; border: 1px solid var(--edge); background: linear-gradient(160deg, var(--tarmac-2), var(--tarmac) 60%); min-height: 380px; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .9); }
+.panel { width: 100%; max-width: 520px; border-radius: var(--r-panel); border: 1px solid var(--edge-2); background: rgba(8, 13, 23, .72); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .9); }
+.mini-btn { display: inline-grid; place-items: center; min-height: 34px; padding: 0 14px; border-radius: 10px; font: 700 .875rem/1 var(--body); white-space: nowrap; background: rgba(255, 255, 255, .07); color: var(--lane); border: 1px solid var(--edge-2); }
+.mini-btn.primary { background: var(--signal); color: var(--signal-ink); border-color: transparent; }
+.mini-btn.go { background: rgba(70, 222, 157, .14); color: var(--go); border-color: rgba(70, 222, 157, .35); }
+.mini-btn.bad { background: rgba(255, 95, 95, .14); color: var(--brake); border-color: rgba(255, 95, 95, .4); }
+.tag-full { padding: 5px 10px; border-radius: 8px; font: 700 .8rem/1 var(--body); color: var(--faded); background: rgba(255, 255, 255, .05); }
+
+/* friends strip */
+.vf-head { display: flex; align-items: center; gap: 9px; padding: 16px 18px 6px; font: 700 1rem/1.2 var(--body); }
+.vf-head .ic { color: var(--beam); }
+.vf-list { margin: 0; padding: 8px; list-style: none; display: grid; gap: 6px; }
+.vf-row { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 13px; background: rgba(255, 255, 255, .035); border: 1px solid var(--edge); }
+.vf-dot { position: relative; width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--go); box-shadow: 0 0 10px var(--go); }
+.vf-dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--go); opacity: 0; animation: ping 2s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(.5); opacity: .8; } 100% { transform: scale(1.8); opacity: 0; } }
+.vf-text { display: grid; min-width: 0; flex: 1; }
+.vf-text b { font-weight: 700; font-size: .98rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vf-meta > * { unicode-bidi: isolate; }
+.vf-meta { color: var(--faded); font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 560px) { .vf-meta { white-space: normal; } }
+.v-friends .vf-row { animation: vf-in 9s var(--ease) infinite; animation-delay: calc(var(--i) * .35s); }
+.v-friends .vf-row:first-child .mini-btn { animation: press 9s ease infinite; }
+@keyframes vf-in { 0% { opacity: 0; transform: translateY(16px); } 8%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes press { 0%, 46% { transform: none; box-shadow: 0 0 0 0 rgba(255, 122, 26, .5); } 49% { transform: scale(.9); } 53% { transform: none; box-shadow: 0 0 0 4px rgba(255, 122, 26, .45); } 64%, 100% { box-shadow: 0 0 0 16px rgba(255, 122, 26, 0); } }
+.v-toast { position: absolute; bottom: clamp(14px, 3vw, 26px); inset-inline: 0; margin-inline: auto; width: max-content; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 12px; background: rgba(70, 222, 157, .12); border: 1px solid rgba(70, 222, 157, .4); color: var(--go); font-weight: 700; font-size: .92rem; opacity: 0; animation: toast 9s var(--ease) infinite; }
+@keyframes toast { 0%, 52% { opacity: 0; transform: translateY(10px); } 58%, 90% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+
+/* Assetto Corsa: screenshot + a car arriving from the host */
+.v-ac { padding: 0; place-items: stretch; }
+.v-ac .shot { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; min-height: 380px; }
+.v-ac .panel { position: absolute; inset-inline: clamp(14px, 4%, 28px); bottom: clamp(14px, 4%, 28px); width: auto; max-width: none; padding: 16px 18px; display: grid; gap: 12px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(8, 13, 23, .84); }
+.vt-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; }
+.vt-label { display: grid; min-width: 0; }
+.vt-label > * { grid-area: 1 / 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vt-get { opacity: 0; }
+.vt-done { display: inline-flex; align-items: center; gap: 8px; color: var(--go); }
+.vt-done .ic { stroke-width: 2.6; }
+.vt-num { color: var(--faded); font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red), #ff7b6b); }
+.v-ac .bar i { animation: fill 7s var(--ease) infinite; }
+.v-ac .vt-get { animation: show-a 7s infinite; }
+.v-ac .vt-done { animation: show-b 7s infinite; }
+@keyframes fill { 0%, 6% { width: 4%; } 62%, 100% { width: 100%; } }
+@keyframes show-a { 0%, 63% { opacity: 1; } 67%, 100% { opacity: 0; } }
+@keyframes show-b { 0%, 64% { opacity: 0; transform: translateY(6px); } 70%, 100% { opacity: 1; transform: none; } }
+
+/* Discord profile card */
+.dc { width: 100%; max-width: 380px; border-radius: 16px; overflow: hidden; background: var(--dc-card); color: var(--dc-text); box-shadow: 0 30px 70px -26px rgba(0, 0, 0, .95); font-family: 'Barlow', 'Segoe UI', sans-serif; direction: ltr; text-align: left; }
+.dc-banner { height: 76px; background: linear-gradient(120deg, #1f6fd1, #ff7a1a); }
+.dc-body { padding: 0 18px 18px; }
+.dc-av { position: relative; width: 84px; height: 84px; margin-top: -42px; border-radius: 50%; border: 6px solid var(--dc-card); background: var(--asphalt); display: grid; place-items: center; }
+.dc-av img { width: 60px; }
+.dc-av::after { content: ""; position: absolute; right: -4px; bottom: -2px; width: 18px; height: 18px; border-radius: 50%; background: var(--dc-green); border: 4px solid var(--dc-card); }
+.dc-name { margin-top: 8px; font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
+.dc-user { color: var(--dc-muted); font-size: .9rem; }
+.dc-act { margin-top: 14px; padding: 14px; border-radius: 12px; background: var(--dc-bg); }
+.dc-label { font-weight: 700; font-size: .75rem; letter-spacing: .04em; color: var(--dc-muted); margin-bottom: 10px; }
+.dc-row { display: flex; gap: 12px; align-items: center; }
+.dc-row img { width: 64px; height: 64px; border-radius: 12px; flex: none; }
+.dc-game { font-weight: 700; font-size: 1rem; }
+.dc-line { font-size: .9rem; color: #dbdee1; line-height: 1.35; }
+.dc-time { font-size: .85rem; font-weight: 600; color: var(--dc-green); font-variant-numeric: tabular-nums; }
+.dc-btns { display: grid; gap: 8px; margin-top: 12px; }
+.dc-btn { display: grid; place-items: center; height: 36px; border-radius: 8px; background: var(--dc-btn); font-weight: 600; font-size: .9rem; }
+.dc-btn.primary { background: #248046; }
+.pop { display: inline-block; animation: pop .5s var(--ease); }
+@keyframes pop { 40% { transform: scale(1.35); color: var(--go); } }
+
+/* Public sessions */
+.v-public .panel { max-width: 340px; }
+.pub-card { display: grid; gap: 3px; margin: 4px 8px 8px; padding: 14px; border-radius: 13px; background: rgba(255, 255, 255, .035); border: 1px solid var(--edge); }
+.pub-card b { font-weight: 700; }
+.pub-card .vf-meta { white-space: normal; }
+.pub-card .state-btn { margin-top: 10px; min-height: 40px; width: 100%; }
+.v-public .state-btn { animation: st-bg 8s infinite; }
+@keyframes st-bg { 0%, 63% { background: var(--signal); color: var(--signal-ink); } 67%, 94% { background: var(--go); color: var(--go-ink); } 98%, 100% { background: var(--signal); color: var(--signal-ink); } }
+.state-btn { display: inline-grid; }
+.state-btn > * { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.state-btn .s-wait, .state-btn .s-in { opacity: 0; }
+.v-public .s-ask { animation: st-1 8s infinite; }
+.v-public .s-wait { animation: st-2 8s infinite; }
+.v-public .s-in { animation: st-3 8s infinite; }
+@keyframes st-1 { 0%, 33% { opacity: 1; } 36%, 96% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes st-2 { 0%, 34% { opacity: 0; } 37%, 62% { opacity: 1; } 65%, 100% { opacity: 0; } }
+@keyframes st-3 { 0%, 63% { opacity: 0; transform: scale(.9); } 67%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+.spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; border-top-color: transparent; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Get mods */
+.v-mods { gap: 14px; }
+.zip { display: inline-flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 14px; background: var(--tarmac-2); border: 1px solid var(--edge-2); font-weight: 600; box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .8); direction: ltr; }
+.zip b { display: grid; place-items: center; width: 38px; height: 44px; border-radius: 8px; background: linear-gradient(160deg, var(--signal-hot), var(--signal)); color: var(--signal-ink); font: 800 italic .78rem/1 var(--display); }
+.v-mods .bar { width: min(260px, 80%); }
+.v-mods .bar i { background: linear-gradient(90deg, var(--signal), var(--signal-hot)); }
+.done-line { display: inline-flex; align-items: center; gap: 8px; color: var(--go); font-weight: 700; font-size: .95rem; text-align: center; }
+.done-line .ic { stroke-width: 2.6; }
+.v-mods .zip { animation: drop 7s var(--ease) infinite; }
+.v-mods .bar i { animation: fill2 7s var(--ease) infinite; }
+.v-mods .done-line { animation: show-b2 7s infinite; }
+@keyframes drop { 0% { transform: translateY(-40px) rotate(-6deg); opacity: 0; } 10%, 92% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes fill2 { 0%, 14% { width: 0; } 58%, 100% { width: 100%; } }
+@keyframes show-b2 { 0%, 60% { opacity: 0; transform: translateY(6px); } 66%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* Reach check */
+.radar { position: relative; width: 120px; height: 120px; display: grid; place-items: center; }
+.radar .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(34, 168, 255, .55); animation: ring 3s ease-out infinite; opacity: .5; transform: scale(.6); }
+.radar .ring:nth-child(2) { opacity: .3; transform: scale(.9); } .radar .ring:nth-child(3) { opacity: .15; transform: scale(1.2); }
+.radar .ring:nth-child(2) { animation-delay: 1s; } .radar .ring:nth-child(3) { animation-delay: 2s; }
+@keyframes ring { 0% { transform: scale(.35); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+.radar-core { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; background: var(--tarmac-2); border: 1px solid var(--edge-2); color: var(--beam); position: relative; z-index: 1; }
+.radar-core .ic { width: 28px; height: 28px; }
+.radar .ok { position: absolute; z-index: 2; right: 18px; top: 18px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--go); color: var(--go-ink); box-shadow: 0 0 16px rgba(70, 222, 157, .7); }
+.radar .ok .ic { width: 16px; height: 16px; stroke-width: 3; }
+.ok-pill { margin-top: 12px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: rgba(70, 222, 157, .1); border: 1px solid rgba(70, 222, 157, .38); color: #9ff0c9; font-weight: 600; font-size: .9rem; line-height: 1.3; max-width: 320px; }
+.ok-pill .ic { color: var(--go); stroke-width: 2.6; }
+.v-reach { gap: 0; }
+.v-reach .ok, .v-reach .ok-pill { animation: show-c 6s var(--ease) infinite; }
+@keyframes show-c { 0%, 34% { opacity: 0; transform: scale(.8); } 42%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* Block */
+.knock { position: relative; width: min(300px, 100%); padding: 16px; border-radius: 16px; background: var(--tarmac-2); border: 1px solid var(--edge-2); display: grid; gap: 12px; }
+.knock-who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.knock-av { width: 40px; height: 40px; border-radius: 12px; flex: none; display: grid; place-items: center; background: rgba(255, 95, 95, .16); color: var(--brake); font: 800 1rem/1 var(--body); }
+.knock-who > span:last-child { display: grid; min-width: 0; }
+.knock-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.knock-who small { color: var(--faded); font-size: .85rem; }
+.knock-btns { display: flex; gap: 8px; }
+.knock-btns .mini-btn { flex: 1; }
+.stamp { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.stamp span { padding: 6px 18px; border: 4px solid var(--brake); border-radius: 12px; color: var(--brake); font: 800 italic 2rem/1 var(--display); text-transform: uppercase; letter-spacing: .04em; transform: rotate(-12deg); background: rgba(30, 6, 8, .7); box-shadow: 0 0 30px rgba(255, 95, 95, .35); }
+:is(:lang(ar), :lang(zh), :lang(ja), :lang(ko)) .stamp span { font-style: normal; text-transform: none; }
+.v-block .knock { animation: dim 7s infinite; }
+.v-block .knock-btns .bad { animation: press-b 7s infinite; }
+.v-block .stamp span { animation: stamp 7s var(--ease) infinite; }
+.v-block .knock { opacity: .55; }
+@keyframes dim { 0%, 46% { opacity: 1; } 52%, 94% { opacity: .55; } 100% { opacity: 1; } }
+@keyframes press-b { 0%, 40% { transform: none; } 43% { transform: scale(.9); } 47%, 100% { transform: none; } }
+@keyframes stamp { 0%, 46% { opacity: 0; transform: rotate(-12deg) scale(2); } 52% { opacity: 1; transform: rotate(-12deg) scale(.94); } 56%, 92% { opacity: 1; transform: rotate(-12deg) scale(1); } 98%, 100% { opacity: 0; transform: rotate(-12deg) scale(1); } }
+
+/* Languages */
+.v-lang { gap: 16px; }
+.lang-say { font-family: var(--display); font-weight: 800; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); line-height: 1.2; text-align: center; min-height: 2.6em; display: grid; place-items: center; text-wrap: balance; max-width: 100%; }
+.lang-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 280px; }
+.lang-dots i { font: 700 .7rem/1 var(--body); font-style: normal; padding: 5px 7px; border-radius: 7px; color: var(--faded); background: rgba(255, 255, 255, .04); text-transform: uppercase; letter-spacing: .05em; transition: color .3s, background .3s; }
+.lang-dots i.on { color: var(--signal-ink); background: var(--signal); }
+
+/* New name */
+.v-look { gap: 10px; text-align: center; }
+.old-name { position: relative; color: var(--faded); font-weight: 600; font-size: 1.05rem; direction: ltr; }
+.old-name::after { content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 2px; background: var(--brake); transform-origin: left; }
+.new-name { display: inline-flex; align-items: center; gap: 12px; }
+.new-name img { width: 92px; }
+.new-name span { font-family: var(--brand); font-style: italic; font-size: 2.2rem; letter-spacing: .06em; color: #fff; line-height: 1; }
+.v-look .old-name::after { animation: strike 7s var(--ease) infinite; }
+.v-look .old-name { animation: fade-old 7s infinite; }
+.v-look .new-name { animation: new-in 7s var(--ease) infinite; }
+@keyframes strike { 0%, 12% { transform: scaleX(0); } 28%, 100% { transform: scaleX(1); } }
+@keyframes fade-old { 0%, 28% { opacity: 1; } 36%, 100% { opacity: .5; } }
+@keyframes new-in { 0%, 34% { opacity: 0; transform: translateY(14px) scale(.96); } 46%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.v-look .old-name { opacity: .5; }
+
+/* Pause vignettes while they are off screen */
+.io .vig:not(.live), .io .vig:not(.live) *, .io .vig:not(.live) *::before, .io .vig:not(.live) *::after { animation-play-state: paused !important; }
+
+/* Also in 2.0 */
+.also { margin-top: clamp(56px, 8vw, 96px); padding: clamp(24px, 4vw, 44px); border-radius: 26px; border: 1px solid var(--edge); background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01)); }
+.also h3 { font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.6rem); font-weight: 800; margin-bottom: 22px; }
+.also ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; margin: 0; padding: 0; list-style: none; }
+.also li { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; font-size: 1.04rem; }
+.tick { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--go); color: var(--go-ink); margin-top: 1px; }
+.tick .ic { width: 15px; height: 15px; stroke-width: 3.2; }
+@media (max-width: 680px) { .also ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* Everything a session needs */
+.core { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; border-radius: 24px; overflow: hidden; border: 1px solid var(--edge); background: var(--edge); }
+@media (min-width: 1001px) { .core.core-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.core > div { display: grid; gap: 10px; align-content: start; padding: 26px 24px 30px; background: var(--asphalt); transition: background .3s; min-width: 0; }
+.core > div:hover { background: var(--tarmac); }
+.core .ic-wrap { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(255, 122, 26, .1); color: var(--signal-hot); margin-bottom: 6px; transition: transform .4s var(--ease); }
+.core > div:hover .ic-wrap { transform: rotate(-8deg) scale(1.08); }
+.core .ic-wrap .ic { width: 24px; height: 24px; }
+.core b { font-size: 1.1rem; font-weight: 700; }
+.core p { color: var(--worn); font-size: .98rem; }
+@media (max-width: 1000px) { .core { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .core { grid-template-columns: minmax(0, 1fr); } }
+
+/* The phone remote (2.2): two of its screens, tilted like cards on a table, next to what it is. */
+.remote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin-bottom: clamp(28px, 4vw, 48px); padding: clamp(24px, 4vw, 48px); border-radius: 26px; border: 1px solid var(--edge); overflow: hidden;
+  background: radial-gradient(90% 120% at 22% 50%, rgba(255, 122, 26, .2), rgba(255, 122, 26, 0) 62%), linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01)); }
+.remote-phones { position: relative; height: clamp(330px, 40vw, 470px); min-width: 0; }
+.rp { position: absolute; top: 0; height: 100%; width: auto; aspect-ratio: 585 / 996; border-radius: 26px; border: 6px solid #0a0f1a; background: #05070d; box-shadow: 0 34px 60px -26px #000, 0 0 0 1px var(--edge-2); transition: transform .6s var(--ease); }
+.rp.one { left: 8%; transform: rotate(-6deg); }
+.rp.two { left: 44%; top: 7%; height: 92%; transform: rotate(6deg); opacity: .9; }
+.remote:hover .rp.one { transform: rotate(-3deg) translateY(-6px); }
+.remote:hover .rp.two { transform: rotate(9deg) translateX(10px); }
+.remote-ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: rgba(255, 122, 26, .12); color: var(--signal-hot); margin-bottom: 18px; }
+.remote-ic .ic { width: 28px; height: 28px; }
+.remote-text h3 { font-size: clamp(2rem, 1.5rem + 2vw, 3.1rem); font-weight: 800; line-height: 1.02; }
+.remote-text p { color: var(--worn); font-size: var(--fs-lead); margin-top: 14px; max-width: 30em; }
+@media (max-width: 860px) { .remote { grid-template-columns: minmax(0, 1fr); } .remote-phones { height: 360px; width: min(100%, 400px); margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { .rp { transition: none; } }
+
+/* Safety */
+.safe-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(20px, 3vw, 36px); align-items: start; }
+.safe-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; margin: 0; padding: 0; list-style: none; }
+.safe-list li { display: grid; gap: 8px; align-content: start; }
+.safe-list .ic-wrap { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: rgba(70, 222, 157, .1); color: var(--go); margin-bottom: 4px; }
+.safe-list .ic-wrap .ic { width: 24px; height: 24px; }
+.safe-list b { font-size: 1.12rem; }
+.safe-list p { color: var(--worn); }
+.win-note { position: relative; overflow: hidden; display: grid; gap: 14px; padding: 26px; border-radius: 22px; border: 1px solid rgba(34, 168, 255, .3); background: linear-gradient(180deg, rgba(34, 168, 255, .1), rgba(34, 168, 255, .03)); }
+.win-note h3 { font-size: 1.6rem; font-weight: 800; }
+.win-note p { color: var(--beam); }
+.win-note q { font-weight: 700; color: var(--lane); }
+.kbd { display: inline-block; padding: 1px 9px; margin-inline: 2px; border-radius: 7px; border: 1px solid rgba(207, 230, 255, .35); background: rgba(207, 230, 255, .1); font-weight: 700; color: var(--lane); white-space: nowrap; }
+.win-steps { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.win-steps .kbd { padding: 8px 14px; }
+.win-steps .arrow { width: 22px; height: 22px; color: var(--beam); }
+[dir="rtl"] .win-steps .arrow { transform: scaleX(-1); }
+.av-note { display: flex; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(34, 168, 255, .22); color: var(--worn); font-size: .98rem; }
+.av-note .ic { color: var(--go); margin-top: 3px; }
+@media (max-width: 920px) { .safe-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .safe-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* FAQ */
+.faq { display: grid; gap: 10px; max-width: 860px; }
+.faq details { border-radius: 16px; border: 1px solid var(--edge); background: rgba(255, 255, 255, .02); transition: border-color .25s, background .25s; }
+.faq details[open] { border-color: var(--edge-2); background: rgba(255, 255, 255, .04); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 20px; cursor: pointer; list-style: none; font-weight: 700; font-size: 1.08rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .plus { position: relative; width: 26px; height: 26px; flex: none; border-radius: 8px; background: rgba(255, 255, 255, .06); }
+.faq summary .plus::before, .faq summary .plus::after { content: ""; position: absolute; left: 7px; right: 7px; top: 12px; height: 2px; border-radius: 1px; background: var(--lane); transition: transform .3s var(--ease); }
+.faq summary .plus::after { transform: rotate(90deg); }
+.faq details[open] .plus::after { transform: rotate(0deg); }
+.faq details[open] .plus { background: var(--signal); }
+.faq details[open] .plus::before, .faq details[open] .plus::after { background: var(--signal-ink); }
+.faq .ans { padding: 0 20px 20px; color: var(--worn); max-width: 64ch; }
+@supports (interpolate-size: allow-keywords) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq details::details-content { height: 0; overflow: hidden; transition: height .35s var(--ease), content-visibility .35s allow-discrete; }
+  .faq details[open]::details-content { height: auto; }
+}
+
+/* Community */
+.links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.lk { position: relative; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 20px; border-radius: 18px; border: 1px solid var(--edge); background: rgba(255, 255, 255, .025); text-decoration: none; transition: border-color .25s, transform .35s var(--ease), background .25s; }
+.lk:hover { border-color: var(--edge-2); transform: translateY(-3px); background: rgba(255, 255, 255, .05); }
+.lk-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font: 800 1.2rem/1 var(--display); color: var(--lane); background: var(--c, var(--kerb)); }
+.lk-ic .ic { width: 24px; height: 24px; }
+.lk-text { display: grid; gap: 2px; min-width: 0; }
+.lk-text b { font-size: 1.05rem; }
+.lk-text small { color: var(--worn); font-size: .9rem; line-height: 1.4; }
+.lk-text .handle { color: var(--faded); font-size: .82rem; font-weight: 600; direction: ltr; unicode-bidi: isolate; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:dir(rtl) .lk-text .handle { text-align: right; }
+.lk .out { width: 18px; height: 18px; color: var(--faded); transition: transform .3s var(--ease), color .3s; }
+.lk:hover .out { color: var(--lane); transform: translate(2px, -2px); }
+[dir="rtl"] .lk .out { transform: scaleX(-1); }
+[dir="rtl"] .lk:hover .out { transform: scaleX(-1) translate(2px, -2px); }
+.lk.big { grid-column: span 2; background: linear-gradient(120deg, rgba(88, 101, 242, .22), rgba(88, 101, 242, .06)); border-color: rgba(88, 101, 242, .4); }
+.lk.big .lk-ic { width: 60px; height: 60px; }
+.lk.support { grid-column: 1 / -1; background: linear-gradient(120deg, rgba(255, 122, 26, .16), rgba(255, 122, 26, .04)); border-color: rgba(255, 122, 26, .35); }
+.lk.big b { font-size: 1.3rem; }
+@media (max-width: 900px) { .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .links { grid-template-columns: minmax(0, 1fr); } .lk.big, .lk.support { grid-column: auto; } }
+
+/* Final call */
+.cta { text-align: center; display: grid; justify-items: center; gap: 22px; padding-block: clamp(80px, 11vw, 150px); position: relative; overflow: clip; }
+.cta::before { content: ""; position: absolute; inset: 20% 10% 0; z-index: -1; filter: blur(70px); background: radial-gradient(closest-side at 35% 50%, rgba(34, 168, 255, .25), transparent), radial-gradient(closest-side at 65% 50%, rgba(255, 122, 26, .28), transparent); }
+.emblem-build { position: relative; width: min(420px, 82%); aspect-ratio: 800 / 401; }
+.emblem-build img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cta h2 { max-width: 14em; }
+.cta p { color: var(--worn); font-size: var(--fs-lead); max-width: 30em; }
+.cta .actions { justify-content: center; }
+
+/* Footer */
+.foot { border-top: 1px solid var(--edge); padding-block: 44px 40px; color: var(--faded); font-size: .92rem; }
+.foot-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px 40px; align-items: start; }
+.foot-brand { display: grid; gap: 14px; justify-items: start; }
+.foot-brand img { width: 150px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: flex-end; }
+.foot-links a { color: var(--worn); text-decoration: none; font-weight: 600; }
+.foot-links a:hover { color: var(--lane); text-decoration: underline; text-underline-offset: 3px; }
+.foot-small { grid-column: 1 / -1; justify-content: flex-start; font-size: .9rem; }
+.legal { grid-column: 1 / -1; max-width: 80ch; font-size: .85rem; line-height: 1.55; }
+@media (max-width: 700px) { .foot-in { grid-template-columns: minmax(0, 1fr); } .foot-links { justify-content: flex-start; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .streaks { display: none; }
+  .road .car { display: none; }
+}
+
+/* ---------- (3.0.0) The other pages: games, 24/7 servers, safety, status, help. Each page has its own colour (--g):
+   the game's colour from the app's library, blue for servers, green for safety and status, orange for help. ---------- */
+.sp-hero { --g: var(--signal); position: relative; padding-block: clamp(36px, 6vw, 88px) clamp(28px, 4vw, 56px); overflow: hidden; isolation: isolate; }
+.sp-hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 120%; z-index: -1; pointer-events: none;
+  background: radial-gradient(60% 55% at 72% 38%, color-mix(in srgb, var(--g) 26%, transparent), transparent 70%), radial-gradient(40% 40% at 12% 10%, color-mix(in srgb, var(--g) 10%, transparent), transparent 70%); }
+:root[dir="rtl"] .sp-hero::before { transform: scaleX(-1); }
+.sp-hero-grid { display: grid; gap: clamp(28px, 4vw, 56px); align-items: center; }
+@media (min-width: 980px) { .sp-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+.sp-hero-copy { display: grid; gap: 18px; justify-items: start; min-width: 0; }
+.sp-hero h1 { font-size: clamp(2.6rem, 1.6rem + 4vw, 5.2rem); }
+.sp-hero-plain .wrap { display: grid; gap: 18px; justify-items: start; max-width: 1240px; }
+.sp-hero-plain .lead { max-width: 40em; }
+.sp-kicker { display: inline-flex; align-items: center; gap: 10px; font: 700 .9375rem/1.2 var(--body); color: var(--lane); letter-spacing: .01em; }
+.sp-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--g); box-shadow: 0 0 0 4px color-mix(in srgb, var(--g) 22%, transparent), 0 0 18px var(--g); flex: none; }
+.sp-badge { font: 600 .8125rem/1 var(--body); padding: 5px 9px; border-radius: 999px; color: var(--beam); background: rgba(34, 168, 255, .12); border: 1px solid rgba(34, 168, 255, .3); }
+.sp-sub { font-weight: 600; color: color-mix(in srgb, var(--g) 70%, var(--lane)); }
+.sp-own { color: var(--faded); font-size: .9375rem; }
+.sp-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.sp-dl { min-height: 50px; padding: 0 20px; border: 0; font-weight: 700; color: var(--signal-ink); background: linear-gradient(180deg, var(--signal-hot), var(--signal)); box-shadow: 0 10px 30px -10px rgba(255, 122, 26, .7); }
+.sp-dl:hover { filter: brightness(1.06); }
+.sp-ghost { min-height: 50px; padding: 0 18px; color: var(--lane); background: rgba(255, 255, 255, .04); border: 1px solid var(--edge-2); }
+.sp-ghost:hover { border-color: color-mix(in srgb, var(--g) 60%, var(--edge-2)); background: color-mix(in srgb, var(--g) 8%, transparent); }
+button.sp-ghost { cursor: pointer; font: 600 .9375rem/1.1 var(--body); }
+
+.sp-shot { margin: 0; position: relative; border-radius: var(--r-panel); overflow: hidden; border: 1px solid var(--edge-2); background: var(--tarmac);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .02), 0 0 60px -20px color-mix(in srgb, var(--g) 50%, transparent); }
+.sp-shot img { width: 100%; }
+.sp-shot-hero { transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); transform-origin: left center; }
+:root[dir="rtl"] .sp-shot-hero { transform: perspective(1400px) rotateY(6deg) rotateX(2deg); transform-origin: right center; }
+@media (max-width: 979px) { .sp-shot-hero, :root[dir="rtl"] .sp-shot-hero { transform: none; } }
+.sp-shot-wide { margin-block: clamp(36px, 5vw, 64px); }
+.sp-shot figcaption { position: absolute; inset: auto 0 0; padding: 28px 18px 14px; font-weight: 600; font-size: .9375rem; background: linear-gradient(transparent, rgba(8, 13, 23, .92)); }
+
+.sp-sec { padding-top: clamp(20px, 3vw, 40px); }
+.sp-h2 { font-size: clamp(2rem, 1.5rem + 2vw, 3.2rem); margin: clamp(40px, 6vw, 80px) 0 22px; }
+.sp-h { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1.1; margin: 0; }
+:is(:lang(ar), :lang(zh), :lang(ja), :lang(ko)) .sp-h { line-height: 1.35; }
+.sp-p { color: var(--worn); max-width: 46em; margin-top: 18px; }
+.sp-chips { list-style: none; margin: 0 0 clamp(28px, 4vw, 44px); padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.sp-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; font-weight: 600; font-size: .9375rem;
+  background: color-mix(in srgb, var(--g) 9%, var(--tarmac)); border: 1px solid color-mix(in srgb, var(--g) 30%, transparent); }
+.sp-chips .ic { color: var(--g); }
+
+.sp-cards { display: grid; gap: 16px; }
+@media (min-width: 760px) { .sp-cards.two { grid-template-columns: 1fr 1fr; } .sp-cards.three { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1060px) { .sp-cards.three { grid-template-columns: repeat(3, 1fr); } }
+.sp-card { display: grid; gap: 12px; align-content: start; padding: clamp(22px, 3vw, 30px); border-radius: var(--r-panel); background: linear-gradient(180deg, var(--tarmac-2), var(--tarmac)); border: 1px solid var(--edge); position: relative; overflow: hidden; }
+.sp-card::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, var(--g), transparent 70%); opacity: .8; }
+:root[dir="rtl"] .sp-card::after { background: linear-gradient(270deg, var(--g), transparent 70%); }
+.sp-card > .ic { width: 30px; height: 30px; color: var(--g); }
+.sp-card h3 { font-size: 1.45rem; }
+.sp-card p { color: var(--worn); }
+.sp-more { display: inline-flex; align-items: center; gap: 6px; color: var(--beam); font-weight: 600; text-decoration: none; }
+.sp-more:hover { text-decoration: underline; }
+:root[dir="rtl"] .sp-more .ic { transform: scaleX(-1); }
+
+.sp-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: sp-step; }
+@media (min-width: 900px) { .sp-steps { grid-template-columns: repeat(3, 1fr); } }
+.sp-steps li { counter-increment: sp-step; display: flex; gap: 16px; align-items: flex-start; padding: 22px; border-radius: var(--r-panel); background: rgba(255, 255, 255, .025); border: 1px solid var(--edge); }
+.sp-step-no { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font: 800 1.25rem/1 var(--display); color: var(--asphalt); background: var(--g); }
+.sp-step-no::before { content: counter(sp-step); }
+.sp-steps h3 { font-size: 1.35rem; margin-bottom: 6px; }
+.sp-steps p { color: var(--worn); }
+
+.sp-others-h { margin: clamp(40px, 6vw, 72px) 0 16px; }
+.sp-others { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.sp-others a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-radius: 999px; text-decoration: none; font-weight: 600;
+  background: rgba(255, 255, 255, .035); border: 1px solid var(--edge-2); transition: border-color .2s var(--ease), background-color .2s var(--ease); }
+.sp-others a:hover { border-color: color-mix(in srgb, var(--g, var(--signal)) 70%, transparent); background: color-mix(in srgb, var(--g, var(--signal)) 10%, transparent); }
+.sp-others-big a { min-height: 54px; padding: 0 20px; font-size: 1.0625rem; }
+.sp-toc { margin-top: 10px; }
+.sp-toc .ic { color: var(--g); }
+
+.sp-rent { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 760px) { .sp-rent { grid-template-columns: repeat(3, 1fr); } }
+.sp-rent a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 22px; border-radius: var(--r-panel); text-decoration: none; background: var(--tarmac); border: 1px solid var(--edge-2); }
+.sp-rent a:hover { border-color: rgba(34, 168, 255, .55); }
+.sp-rent b { font: 700 1.35rem/1.1 var(--display); }
+.sp-rent .ic { color: var(--faded); }
+:root[dir="rtl"] .sp-rent .ic { transform: scaleX(-1); }
+.sp-band { margin-top: clamp(48px, 7vw, 96px); padding: clamp(24px, 4vw, 44px); border-radius: calc(var(--r-panel) + 6px); background: radial-gradient(80% 120% at 100% 0%, rgba(34, 168, 255, .16), transparent 60%), var(--tarmac); border: 1px solid rgba(34, 168, 255, .28); }
+.sp-band > div { display: grid; gap: 16px; justify-items: start; max-width: 46em; }
+.sp-band .sp-h2 { margin: 0; }
+
+.sp-status-list { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 12px; }
+.sp-status { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 20px 22px; border-radius: var(--r-panel); background: var(--tarmac); border: 1px solid var(--edge); }
+.sp-status h3 { font-size: 1.35rem; }
+.sp-status p { color: var(--worn); font-size: .9375rem; }
+.sp-light { width: 14px; height: 14px; border-radius: 50%; background: var(--faded); }
+.sp-status[data-state="ok"] .sp-light { background: var(--go); box-shadow: 0 0 0 5px rgba(70, 222, 157, .16), 0 0 18px var(--go); }
+.sp-status[data-state="down"] .sp-light { background: var(--brake); box-shadow: 0 0 0 5px rgba(255, 95, 95, .16); }
+.sp-status[data-state="wait"] .sp-light { animation: sp-blink 1s ease-in-out infinite alternate; }
+@keyframes sp-blink { to { opacity: .3; } }
+.sp-state { display: grid; justify-items: end; gap: 2px; text-align: end; }
+.sp-state b { font-weight: 700; }
+.sp-status[data-state="ok"] .sp-state b { color: var(--go); }
+.sp-status[data-state="down"] .sp-state b { color: var(--brake); }
+.sp-detail { color: var(--faded); font-size: .875rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .sp-status { grid-template-columns: auto minmax(0, 1fr); } .sp-state { grid-column: 2; justify-items: start; text-align: start; } }
+
+.sp-guides { display: grid; gap: 18px; }
+.sp-guide { display: grid; gap: 22px; align-items: center; padding: clamp(22px, 3vw, 32px); border-radius: var(--r-panel); background: linear-gradient(180deg, var(--tarmac-2), var(--tarmac)); border: 1px solid var(--edge); scroll-margin-top: 96px; }
+@media (min-width: 900px) { .sp-guide.has-pic { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+.sp-guide > div { display: grid; gap: 14px; justify-items: start; }
+.sp-guide > div > .ic { width: 30px; height: 30px; color: var(--g); }
+.sp-mini { margin: 0; padding-inline-start: 1.4em; display: grid; gap: 10px; color: var(--worn); }
+.sp-mini li::marker { color: var(--g); font-weight: 800; }
+.sp-links a { color: var(--beam); }
+
+.nav a[aria-current="page"] { color: var(--lane); }
+@media (prefers-reduced-motion: reduce) { .sp-status[data-state="wait"] .sp-light { animation: none; } .sp-others a { transition: none; } }
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 010 6.6M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.3 8.1-8 9-4.7-.9-8-4.4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h8M14 3l5 2v14l-5 2V3z"/><path d="M11 12h.01"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 014 4v1a4 4 0 01-7 2.6l-.6-.6H9.6l-.6.6A4 4 0 012 13v-1a4 4 0 014-4z"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 13.5h.01"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-join" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M9 8l4 4-4 4M13 12H3"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M5 13l2.5-8h9L19 13M7 16.5h.01M11 16.5h6"/></symbol>
+  <symbol id="i-blocks" viewBox="0 0 24 24"><path d="M8 3h8v6H8zM3 11h8v8H3zM13 11h8v8h-8z"/><path d="M3 14h8M13 14h8M8 5.5h8"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2.5 0 2.5-5 5-5s2.5 10 5 10 2.5-10 5-10 2.5 5 5 5"/></symbol>
+  <symbol id="i-crash" viewBox="0 0 24 24"><path d="M12 2l2.2 5.2 5.6-1.6-3 5 4.2 3.8-5.6.6.2 5.6L12 17l-3.6 3.6.2-5.6-5.6-.6 4.2-3.8-3-5 5.6 1.6z"/></symbol>
+  <symbol id="i-traffic" viewBox="0 0 24 24"><path d="M5 17h14M6 17l1.4-5.2A2 2 0 019.3 10h5.4a2 2 0 011.9 1.8L18 17M7.5 17v2M16.5 17v2"/><circle cx="8.5" cy="14.3" r=".6"/><circle cx="15.5" cy="14.3" r=".6"/><path d="M10 6h4M12 3v3"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 01-.6-8 5.5 5.5 0 0110.7 1.5A3.3 3.3 0 0117 18H7z"/><path d="M9 21l1-2M13 21l1-2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.75" width="10" height="18.5" rx="2.4"/><path d="M10.5 17.9h3"/></symbol>
+  <symbol id="i-rejoin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.4-5.7M20 4v5h-5"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-5"/><path d="M4 17h2M18 17h2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.4C2 7.3 4.3 4.5 7.3 4.5c2 0 3.6 1.2 4.7 2.9 1.1-1.7 2.7-2.9 4.7-2.9 3 0 5.3 2.8 4.3 6.1-1.5 4.8-9 9.4-9 9.4z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.7 14.8l2.2 2.2 4.4-4.6"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4.5l-5.5 2v13l5.5-2 6 2 5.5-2v-13l-5.5 2-6-2zM9 4.5v13M15 6.5v13"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5M9.5 13h.01M14.5 13h.01M9.5 16h5M2.5 12.5v3M21.5 12.5v3"/><circle cx="12" cy="3.8" r="1.2"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M3.5 17.5l5-5 3.5 3.5 3-3 5.5 5.5"/></symbol>
+  <!-- (2.4) The six worlds strip of the games section (drawn by a script in the developer notes: one night road). -->
+</svg>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Tandem">
+      <img src="/img/emblem.webp" alt="" width="640" height="321">
+      <span class="wordmark">TANDEM</span>
+    </a>
+    <nav class="nav" aria-label="Main" data-t-aria="nav_label">
+      <a href="/#games" data-t="c_games">Games</a>
+      <a href="/servers/" data-t="c_servers">24/7 servers</a>
+      <a href="/help/" data-t="c_help">Help</a>
+      <a href="/safety/" data-t="nav_safe">Safety</a>
+      <a href="/#community" data-t="nav_community">Community</a>
+    </nav>
+    <div class="lang">
+      <button class="btn lang-btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-list">
+        <svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span id="lang-now">English</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+      <ul class="lang-list" id="lang-list" role="listbox" tabindex="-1" aria-labelledby="lang-btn" hidden></ul>
+    </div>
+    <a class="btn btn-small-dl dl-small" href="/#download"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-t="nav_download">Download</span></a>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main id="main">
+<section class="sp-hero" style="--g: #46d9b0">
+  <div class="wrap sp-hero-grid">
+    <div class="sp-hero-copy">
+      <p class="sp-kicker"><span class="sp-dot" aria-hidden="true"></span><bdi>Palworld</bdi><span class="sp-badge"><span data-t="h30_247">24/7 server</span></span></p>
+      <h1 class="display"><span data-t="g_h" data-game="⁦Palworld⁩">Play ⁦Palworld⁩ with friends</span></h1>
+      <p data-t="g_sub_pc" class="sp-sub">Free. No port forwarding, no VPN, no server to rent.</p>
+      <p data-t="gl_palworld" class="lead">Catch, build and explore with friends. Tandem gets Palworld’s dedicated server and runs it on your PC; friends join with Join Multiplayer Game.</p>
+      <div class="sp-actions"><a class="btn sp-dl " href="/#download"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-t="c_dl">Download Tandem</span></a><a class="btn sp-ghost" href="/servers/"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg><span data-t="g_247_more">How 24/7 servers work</span></a></div>
+      <p class="sp-own"><span data-t="g_own">Everyone needs their own copy of the game.</span></p>
+    </div>
+    <figure class="sp-shot sp-shot-hero"><img src="/img/lib30-palworld.jpg" alt="" width="1600" height="990" fetchpriority="high"></figure>
+  </div>
+</section>
+<section class="sec sp-sec" style="--g: #46d9b0">
+  <div class="wrap">
+    <ul class="sp-chips"><li><svg class="ic" aria-hidden="true"><use href="#i-door"/></svg><span data-t="f_noport">No port forwarding</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span data-t="f_allow">Only friends you let in</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg><span data-t="f_rules">Every rule of the game</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><span data-t="f_voice">Voice chat</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg><span data-t="f_backup">Backups</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg><span data-t="h30_247">24/7 server</span></li></ul>
+    <div class="sp-cards two">
+      <article class="sp-card"><svg class="ic" aria-hidden="true"><use href="#i-pc"/></svg><h2 data-t="g_pc_h" class="sp-h">With friends, from your PC</h2><p data-t="gp_palworld">Rates, death penalty, raids, PvP and crossplay: every rule of the game is yours to set.</p></article>
+      <article class="sp-card"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg><h2 data-t="g_247_own" data-game="⁦Palworld⁩" class="sp-h">Your own 24/7 ⁦Palworld⁩ server</h2><p data-t="gs_palworld">Your Palworld world online all the time, with saves and backups.</p><a class="sp-more" href="/servers/"><span data-t="g_247_more">How 24/7 servers work</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+    </div>
+    <figure class="sp-shot sp-shot-wide"><img src="/img/play30-palworld.jpg" alt="" loading="lazy" width="1600" height="990"><figcaption><span data-t="g_shot">How it looks in Tandem</span></figcaption></figure>
+    <h2 class="display sp-h2"><span data-t="g_steps_h">Three steps</span></h2>
+    <ol class="sp-steps"><li><span class="sp-step-no" aria-hidden="true"></span><div><h3 data-t="g_s1t">Get Tandem</h3><p data-t="c_free">Free, for Windows and Linux.</p></div></li><li><span class="sp-step-no" aria-hidden="true"></span><div><h3 data-t="g_s2t" data-game="⁦Palworld⁩">Pick ⁦Palworld⁩ and press Host</h3><p data-t="g_s2p" data-game="⁦Palworld⁩">Tandem gets everything ready on your PC.</p></div></li><li><span class="sp-step-no" aria-hidden="true"></span><div><h3 data-t="g_s3t">Send the invite</h3><p data-t="g_s3p">Friends join with one press, and you let them in.</p></div></li></ol>
+    <h2 class="sp-h sp-others-h"><span data-t="g_others">The other games</span></h2>
+    <ul class="sp-others"><li style="--g: #ff7a1a"><a href="/games/beamng-drive/"><span class="sp-dot" aria-hidden="true"></span><bdi>BeamNG.drive</bdi></a></li><li style="--g: #ff3d42"><a href="/games/assetto-corsa/"><span class="sp-dot" aria-hidden="true"></span><bdi>Assetto Corsa</bdi></a></li><li style="--g: #ffb020"><a href="/games/euro-truck-simulator-2/"><span class="sp-dot" aria-hidden="true"></span><bdi>Euro Truck Simulator 2</bdi></a></li><li style="--g: #3b9dff"><a href="/games/american-truck-simulator/"><span class="sp-dot" aria-hidden="true"></span><bdi>American Truck Simulator</bdi></a></li><li style="--g: #4fd1c5"><a href="/games/snowrunner/"><span class="sp-dot" aria-hidden="true"></span><bdi>SnowRunner</bdi></a></li><li style="--g: #6fd04a"><a href="/games/minecraft/"><span class="sp-dot" aria-hidden="true"></span><bdi>Minecraft</bdi></a></li><li style="--g: #49c6a0"><a href="/games/valheim/"><span class="sp-dot" aria-hidden="true"></span><bdi>Valheim</bdi></a></li><li style="--g: #f5c542"><a href="/games/terraria/"><span class="sp-dot" aria-hidden="true"></span><bdi>Terraria</bdi></a></li><li style="--g: #ff5533"><a href="/games/7-days-to-die/"><span class="sp-dot" aria-hidden="true"></span><bdi>7 Days to Die</bdi></a></li><li style="--g: #b8c94a"><a href="/games/project-zomboid/"><span class="sp-dot" aria-hidden="true"></span><bdi>Project Zomboid</bdi></a></li></ul>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><img src="/img/logo.webp" alt="Tandem" width="800" height="422"><span data-t="foot_made">Made by mhmd8p</span></div>
+    <nav class="foot-links" aria-label="Links" data-t-aria="links_label">
+      <a href="https://discord.gg/DTv4Fja7rg" target="_blank" rel="noopener">Discord</a>
+      <a href="https://www.instagram.com/mhmd8p2/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@m0ha13" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@Moha_Bald" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://github.com/moha701" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.paypal.com/paypalme/porcha911" target="_blank" rel="noopener" data-t="foot_support">Support the app</a>
+    </nav>
+    <nav class="foot-links foot-small" aria-label="About" data-t-aria="about_label">
+      <a href="/help/" data-t="c_help">Help</a>
+      <a href="/safety/" data-t="nav_safe">Safety</a>
+      <a href="/status/" data-t="c_status">Status</a>
+      <a href="/privacy.html" data-t="foot_privacy">Privacy</a>
+      <a href="/terms.html" data-t="foot_terms">Terms of use</a>
+      <a href="mailto:support@tandembeamng.com"><span data-t="foot_mail">E-mail</span>: <bdi dir="ltr">support@tandembeamng.com</bdi></a>
+    </nav>
+    <p class="legal" data-t="foot_legal">Game names are trademarks of their owners: BeamNG.drive of BeamNG GmbH, Assetto Corsa of Kunos Simulazioni, Minecraft of Mojang Studios and Microsoft, Euro Truck Simulator 2 and American Truck Simulator of SCS Software, SnowRunner of Saber Interactive and Focus Entertainment. Tandem is a fan-made app, not affiliated with any of them. Not an official Minecraft product; not approved by or associated with Mojang or Microsoft.</p>
+    <p class="legal" data-t="foot_legal2">Valheim is a trademark of Iron Gate AB, Terraria of Re-Logic, 7 Days to Die of The Fun Pimps, Palworld of Pocketpair and Project Zomboid of The Indie Stone.</p>
+  </div>
+</footer>
+<script>window.TANDEM_TEXT = {"en":{"nav_label":"Main","c_games":"Games","c_servers":"24/7 servers","c_help":"Help","nav_safe":"Safety","nav_community":"Community","nav_download":"Download","h30_247":"24/7 server","g_h":"Play {game} with friends","g_sub_pc":"Free. No port forwarding, no VPN, no server to rent.","gl_palworld":"Catch, build and explore with friends. Tandem gets Palworld’s dedicated server and runs it on your PC; friends join with Join Multiplayer Game.","c_dl":"Download Tandem","g_247_more":"How 24/7 servers work","g_own":"Everyone needs their own copy of the game.","f_noport":"No port forwarding","f_allow":"Only friends you let in","f_rules":"Every rule of the game","f_voice":"Voice chat","f_backup":"Backups","g_pc_h":"With friends, from your PC","gp_palworld":"Rates, death penalty, raids, PvP and crossplay: every rule of the game is yours to set.","g_247_own":"Your own 24/7 {game} server","gs_palworld":"Your Palworld world online all the time, with saves and backups.","g_shot":"How it looks in Tandem","g_steps_h":"Three steps","g_s1t":"Get Tandem","c_free":"Free, for Windows and Linux.","g_s2t":"Pick {game} and press Host","g_s2p":"Tandem gets everything ready on your PC.","g_s3t":"Send the invite","g_s3p":"Friends join with one press, and you let them in.","g_others":"The other games","foot_made":"Made by mhmd8p","links_label":"Links","foot_support":"Support the app","about_label":"About","c_status":"Status","foot_privacy":"Privacy","foot_terms":"Terms of use","foot_mail":"E-mail","foot_legal":"Game names are trademarks of their owners: BeamNG.drive of BeamNG GmbH, Assetto Corsa of Kunos Simulazioni, Minecraft of Mojang Studios and Microsoft, Euro Truck Simulator 2 and American Truck Simulator of SCS Software, SnowRunner of Saber Interactive and Focus Entertainment. Tandem is a fan-made app, not affiliated with any of them. Not an official Minecraft product; not approved by or associated with Mojang or Microsoft.","foot_legal2":"Valheim is a trademark of Iron Gate AB, Terraria of Re-Logic, 7 Days to Die of The Fun Pimps, Palworld of Pocketpair and Project Zomboid of The Indie Stone."},"ar":{"nav_label":"القائمة الرئيسية","c_games":"الألعاب","c_servers":"سيرفرات 24/7","c_help":"المساعدة","nav_safe":"الأمان","nav_community":"المجتمع","nav_download":"تحميل","h30_247":"سيرفر 24/7","g_h":"العب {game} مع أصدقائك","g_sub_pc":"مجاناً. بدون فتح منافذ، بدون VPN، وبدون استئجار سيرفر.","gl_palworld":"امسك وابنِ واستكشف مع أصدقائك. تاندم يجيب سيرفر بالوورلد المخصص ويشغّله على جهازك، وأصدقاؤك ينضمون من Join Multiplayer Game.","c_dl":"حمّل تاندم","g_247_more":"كيف تشتغل سيرفرات 24/7","g_own":"كل لاعب يحتاج نسخته الخاصة من اللعبة.","f_noport":"بدون فتح منافذ","f_allow":"فقط الأصدقاء اللي تسمح لهم","f_rules":"كل قوانين اللعبة بيدك","f_voice":"دردشة صوتية","f_backup":"نسخ احتياطية","g_pc_h":"مع أصدقائك، من جهازك","gp_palworld":"المعدلات وعقوبة الموت والغارات والقتال بين اللاعبين واللعب عبر المنصات: كل قوانين اللعبة بيدك.","g_247_own":"سيرفر {game} خاص فيك 24/7","gs_palworld":"عالم بالوورلد حقك شغّال طول الوقت، مع حفظ ونسخ احتياطية.","g_shot":"كيف تبدو في تاندم","g_steps_h":"ثلاث خطوات","g_s1t":"حمّل تاندم","c_free":"مجاني، لويندوز ولينكس.","g_s2t":"اختر {game} واضغط استضف","g_s2p":"تاندم يجهّز كل شيء على جهازك.","g_s3t":"أرسل الدعوة","g_s3p":"أصدقاؤك ينضمون بضغطة واحدة، وأنت تسمح لهم بالدخول.","g_others":"باقي الألعاب","foot_made":"صنعه mhmd8p","links_label":"الروابط","foot_support":"ادعم التطبيق","about_label":"عن التطبيق","c_status":"الحالة","foot_privacy":"الخصوصية","foot_terms":"شروط الاستخدام","foot_mail":"البريد","foot_legal":"أسماء الألعاب علامات تجارية لأصحابها: BeamNG.drive لـ BeamNG GmbH، و Assetto Corsa لـ Kunos Simulazioni، و Minecraft لـ Mojang Studios و Microsoft، و Euro Truck Simulator 2 و American Truck Simulator لـ SCS Software، و SnowRunner لـ Saber Interactive و Focus Entertainment. تاندم تطبيق من صنع المعجبين وما له علاقة بأي منهم. ليس منتجًا رسميًا لـ Minecraft، ولا معتمدًا من Mojang أو Microsoft ولا مرتبطًا بهما.","foot_legal2":"Valheim علامة تجارية لـ Iron Gate AB، وTerraria لـ Re-Logic، و7 Days to Die لـ The Fun Pimps، وPalworld لـ Pocketpair، وProject Zomboid لـ The Indie Stone."},"zh":{"nav_label":"主导航","c_games":"游戏","c_servers":"24/7 服务器","c_help":"帮助","nav_safe":"安全","nav_community":"社区","nav_download":"下载","h30_247":"24/7 服务器","g_h":"和朋友一起玩 {game}","g_sub_pc":"免费。无需端口转发，无需 VPN，也不用租服务器。","gl_palworld":"和朋友一起捕捉、建造、探索。Tandem 下载 Palworld 的专用服务器并在你的电脑上运行；朋友用 Join Multiplayer Game 加入。","c_dl":"下载 Tandem","g_247_more":"24/7 服务器如何运作","g_own":"每个人都需要自己的游戏副本。","f_noport":"无需端口转发","f_allow":"只有你放行的朋友能进","f_rules":"游戏规则由你定","f_voice":"语音聊天","f_backup":"备份","g_pc_h":"和朋友一起，用你的电脑","gp_palworld":"倍率、死亡惩罚、袭击、PvP 和跨平台：游戏的每条规则都由你设定。","g_247_own":"你自己的 24/7 {game} 服务器","gs_palworld":"你的 Palworld 世界一直在线，有存档和备份。","g_shot":"在 Tandem 里的样子","g_steps_h":"三个步骤","g_s1t":"获取 Tandem","c_free":"免费，支持 Windows 和 Linux。","g_s2t":"选择 {game}，按下主持","g_s2p":"Tandem 会在你的电脑上准备好一切。","g_s3t":"发送邀请","g_s3p":"朋友一键加入，由你放行。","g_others":"其他游戏","foot_made":"由 mhmd8p 制作","links_label":"链接","foot_support":"支持本应用","about_label":"关于","c_status":"运行状态","foot_privacy":"隐私","foot_terms":"使用条款","foot_mail":"电子邮件","foot_legal":"游戏名称是其所有者的商标：BeamNG.drive 属于 BeamNG GmbH，Assetto Corsa 属于 Kunos Simulazioni，Minecraft 属于 Mojang Studios 和 Microsoft，Euro Truck Simulator 2 和 American Truck Simulator 属于 SCS Software，SnowRunner 属于 Saber Interactive 和 Focus Entertainment。Tandem 是玩家自制的应用，与以上任何一方均无关联。非 Minecraft 官方产品，未经 Mojang 或 Microsoft 批准，也与其无关。","foot_legal2":"Valheim 是 Iron Gate AB 的商标，Terraria 属于 Re-Logic，7 Days to Die 属于 The Fun Pimps，Palworld 属于 Pocketpair，Project Zomboid 属于 The Indie Stone。"},"fr":{"nav_label":"Navigation principale","c_games":"Jeux","c_servers":"Serveurs 24/7","c_help":"Aide","nav_safe":"Sécurité","nav_community":"Communauté","nav_download":"Télécharger","h30_247":"Serveur 24/7","g_h":"Joue à {game} avec tes amis","g_sub_pc":"Gratuit. Sans redirection de ports, sans VPN, sans serveur à louer.","gl_palworld":"Attrape, construis et explore avec tes amis. Tandem récupère le serveur dédié de Palworld et le lance sur ton PC ; tes amis rejoignent avec Join Multiplayer Game.","c_dl":"Télécharger Tandem","g_247_more":"Comment marchent les serveurs 24/7","g_own":"Chacun a besoin de sa propre copie du jeu.","f_noport":"Sans redirection de ports","f_allow":"Seulement les amis que tu acceptes","f_rules":"Toutes les règles du jeu","f_voice":"Chat vocal","f_backup":"Sauvegardes","g_pc_h":"Avec tes amis, depuis ton PC","gp_palworld":"Taux, pénalité de mort, raids, PvP et crossplay : toutes les règles du jeu, c’est toi qui les fixes.","g_247_own":"Ton propre serveur {game} 24/7","gs_palworld":"Ton monde Palworld en ligne tout le temps, avec sauvegardes et copies.","g_shot":"À quoi ça ressemble dans Tandem","g_steps_h":"Trois étapes","g_s1t":"Installe Tandem","c_free":"Gratuit, pour Windows et Linux.","g_s2t":"Choisis {game} et appuie sur Héberger","g_s2p":"Tandem prépare tout sur ton PC.","g_s3t":"Envoie l’invitation","g_s3p":"Tes amis rejoignent en un clic, et c’est toi qui les laisses entrer.","g_others":"Les autres jeux","foot_made":"Créé par mhmd8p","links_label":"Liens","foot_support":"Soutenir l’app","about_label":"À propos","c_status":"État du service","foot_privacy":"Confidentialité","foot_terms":"Conditions d’utilisation","foot_mail":"E-mail","foot_legal":"Les noms des jeux sont des marques de leurs propriétaires : BeamNG.drive de BeamNG GmbH, Assetto Corsa de Kunos Simulazioni, Minecraft de Mojang Studios et Microsoft, Euro Truck Simulator 2 et American Truck Simulator de SCS Software, SnowRunner de Saber Interactive et Focus Entertainment. Tandem est une application de fan, affiliée à aucun d’eux. Ce n’est pas un produit officiel Minecraft ; ni approuvé par Mojang ou Microsoft, ni associé à eux.","foot_legal2":"Valheim est une marque d’Iron Gate AB, Terraria de Re-Logic, 7 Days to Die de The Fun Pimps, Palworld de Pocketpair et Project Zomboid de The Indie Stone."},"de":{"nav_label":"Hauptnavigation","c_games":"Spiele","c_servers":"24/7-Server","c_help":"Hilfe","nav_safe":"Sicherheit","nav_community":"Community","nav_download":"Download","h30_247":"24/7-Server","g_h":"Spiel {game} mit Freunden","g_sub_pc":"Kostenlos. Ohne Portfreigabe, ohne VPN, ohne gemieteten Server.","gl_palworld":"Fange, baue und erkunde mit Freunden. Tandem holt den dedizierten Server von Palworld und startet ihn auf deinem PC; Freunde treten über Join Multiplayer Game bei.","c_dl":"Tandem herunterladen","g_247_more":"So funktionieren 24/7-Server","g_own":"Jeder braucht eine eigene Kopie des Spiels.","f_noport":"Ohne Portfreigabe","f_allow":"Nur Freunde, die du reinlässt","f_rules":"Jede Regel des Spiels","f_voice":"Sprachchat","f_backup":"Backups","g_pc_h":"Mit Freunden, von deinem PC","gp_palworld":"Raten, Todesstrafe, Überfälle, PvP und Crossplay: Jede Regel des Spiels legst du fest.","g_247_own":"Dein eigener 24/7-{game}-Server","gs_palworld":"Deine Palworld-Welt immer online, mit Speicherständen und Backups.","g_shot":"So sieht es in Tandem aus","g_steps_h":"Drei Schritte","g_s1t":"Hol dir Tandem","c_free":"Kostenlos, für Windows und Linux.","g_s2t":"Wähle {game} und drück auf Hosten","g_s2p":"Tandem macht auf deinem PC alles bereit.","g_s3t":"Schick die Einladung","g_s3p":"Freunde treten mit einem Klick bei, und du lässt sie rein.","g_others":"Die anderen Spiele","foot_made":"Gemacht von mhmd8p","links_label":"Links","foot_support":"Die App unterstützen","about_label":"Über","c_status":"Status","foot_privacy":"Datenschutz","foot_terms":"Nutzungsbedingungen","foot_mail":"E-Mail","foot_legal":"Spielenamen sind Marken ihrer Inhaber: BeamNG.drive von BeamNG GmbH, Assetto Corsa von Kunos Simulazioni, Minecraft von Mojang Studios und Microsoft, Euro Truck Simulator 2 und American Truck Simulator von SCS Software, SnowRunner von Saber Interactive und Focus Entertainment. Tandem ist eine Fan-App und mit keinem von ihnen verbunden. Kein offizielles Minecraft-Produkt; nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.","foot_legal2":"Valheim ist eine Marke von Iron Gate AB, Terraria von Re-Logic, 7 Days to Die von The Fun Pimps, Palworld von Pocketpair und Project Zomboid von The Indie Stone."},"ja":{"nav_label":"メインメニュー","c_games":"ゲーム","c_servers":"24時間サーバー","c_help":"ヘルプ","nav_safe":"安全性","nav_community":"コミュニティ","nav_download":"ダウンロード","h30_247":"24時間サーバー","g_h":"フレンドと {game} を遊ぼう","g_sub_pc":"無料。ポート開放も VPN もサーバーのレンタルも不要。","gl_palworld":"フレンドと捕まえて、建てて、探検しよう。Tandem が Palworld の専用サーバーを取得してあなたのPCで動かし、フレンドは Join Multiplayer Game から参加します。","c_dl":"Tandem をダウンロード","g_247_more":"24時間サーバーのしくみ","g_own":"ゲームは各自で持っている必要があります。","f_noport":"ポート開放不要","f_allow":"入れるのは許可したフレンドだけ","f_rules":"ゲームのルールを全部設定","f_voice":"ボイスチャット","f_backup":"バックアップ","g_pc_h":"フレンドと、自分のPCから","gp_palworld":"倍率、デスペナルティ、襲撃、PvP、クロスプレイ。ゲームのルールはすべてあなたが決めます。","g_247_own":"自分だけの24時間 {game} サーバー","gs_palworld":"Palworld のワールドをずっとオンラインに。セーブとバックアップ付き。","g_shot":"Tandem での見た目","g_steps_h":"3つのステップ","g_s1t":"Tandem を入手","c_free":"無料。Windows と Linux に対応。","g_s2t":"{game} を選んでホストを押す","g_s2p":"Tandem があなたのPCで全部準備します。","g_s3t":"招待を送る","g_s3p":"フレンドはワンクリックで参加、入れるかはあなたが決めます。","g_others":"ほかのゲーム","foot_made":"制作：mhmd8p","links_label":"リンク","foot_support":"アプリを応援する","about_label":"概要","c_status":"稼働状況","foot_privacy":"プライバシー","foot_terms":"利用規約","foot_mail":"メール","foot_legal":"ゲーム名は各所有者の商標です: BeamNG.drive は BeamNG GmbH、Assetto Corsa は Kunos Simulazioni、Minecraft は Mojang Studios と Microsoft、Euro Truck Simulator 2 と American Truck Simulator は SCS Software、SnowRunner は Saber Interactive と Focus Entertainment。Tandem はファンが作ったアプリで、いずれとも関係ありません。Minecraft の公式製品ではなく、Mojang や Microsoft の承認や関係もありません。","foot_legal2":"Valheim は Iron Gate AB、Terraria は Re-Logic、7 Days to Die は The Fun Pimps、Palworld は Pocketpair、Project Zomboid は The Indie Stone の商標です。"},"ko":{"nav_label":"주 메뉴","c_games":"게임","c_servers":"24/7 서버","c_help":"도움말","nav_safe":"안전","nav_community":"커뮤니티","nav_download":"다운로드","h30_247":"24/7 서버","g_h":"친구와 {game} 플레이","g_sub_pc":"무료. 포트 포워딩도, VPN도, 서버 임대도 필요 없습니다.","gl_palworld":"친구와 잡고, 짓고, 탐험하세요. Tandem이 Palworld 전용 서버를 받아 내 PC에서 실행하고, 친구는 Join Multiplayer Game으로 참여합니다.","c_dl":"Tandem 다운로드","g_247_more":"24/7 서버 작동 방식","g_own":"게임은 각자 가지고 있어야 합니다.","f_noport":"포트 포워딩 불필요","f_allow":"허락한 친구만 입장","f_rules":"게임 규칙을 모두 설정","f_voice":"음성 채팅","f_backup":"백업","g_pc_h":"친구와 함께, 내 PC에서","gp_palworld":"배율, 사망 패널티, 습격, PvP, 크로스플레이까지 게임 규칙은 모두 내가 정합니다.","g_247_own":"나만의 24/7 {game} 서버","gs_palworld":"내 Palworld 월드가 항상 켜져 있고, 저장과 백업까지.","g_shot":"Tandem에서 보이는 모습","g_steps_h":"세 단계","g_s1t":"Tandem 받기","c_free":"무료, Windows와 Linux용.","g_s2t":"{game}을(를) 고르고 호스트 누르기","g_s2p":"Tandem이 내 PC에서 모든 준비를 합니다.","g_s3t":"초대 보내기","g_s3p":"친구는 한 번에 참여하고, 들여보내는 건 내가 정합니다.","g_others":"다른 게임","foot_made":"만든 사람: mhmd8p","links_label":"링크","foot_support":"앱 후원하기","about_label":"정보","c_status":"상태","foot_privacy":"개인정보","foot_terms":"이용 약관","foot_mail":"이메일","foot_legal":"게임 이름은 각 소유자의 상표입니다: BeamNG.drive는 BeamNG GmbH, Assetto Corsa는 Kunos Simulazioni, Minecraft는 Mojang Studios와 Microsoft, Euro Truck Simulator 2와 American Truck Simulator는 SCS Software, SnowRunner는 Saber Interactive와 Focus Entertainment. Tandem은 팬이 만든 앱이며 이들 누구와도 관련이 없어요. 공식 Minecraft 제품이 아니며, Mojang이나 Microsoft의 승인을 받거나 그들과 관련되어 있지 않아요.","foot_legal2":"Valheim은 Iron Gate AB, Terraria는 Re-Logic, 7 Days to Die는 The Fun Pimps, Palworld는 Pocketpair, Project Zomboid는 The Indie Stone의 상표입니다."},"pl":{"nav_label":"Menu główne","c_games":"Gry","c_servers":"Serwery 24/7","c_help":"Pomoc","nav_safe":"Bezpieczeństwo","nav_community":"Społeczność","nav_download":"Pobierz","h30_247":"Serwer 24/7","g_h":"Graj w {game} ze znajomymi","g_sub_pc":"Za darmo. Bez przekierowania portów, bez VPN, bez wynajmu serwera.","gl_palworld":"Łap, buduj i odkrywaj ze znajomymi. Tandem pobiera serwer dedykowany Palworld i uruchamia go na twoim PC; znajomi dołączają przez Join Multiplayer Game.","c_dl":"Pobierz Tandem","g_247_more":"Jak działają serwery 24/7","g_own":"Każdy potrzebuje własnej kopii gry.","f_noport":"Bez przekierowania portów","f_allow":"Tylko znajomi, których wpuścisz","f_rules":"Każda zasada gry","f_voice":"Czat głosowy","f_backup":"Kopie zapasowe","g_pc_h":"Ze znajomymi, z twojego PC","gp_palworld":"Mnożniki, kara za śmierć, najazdy, PvP i crossplay: każdą zasadę gry ustalasz ty.","g_247_own":"Twój własny serwer {game} 24/7","gs_palworld":"Twój świat Palworld stale online, z zapisami i kopiami.","g_shot":"Jak to wygląda w Tandem","g_steps_h":"Trzy kroki","g_s1t":"Pobierz Tandem","c_free":"Darmowy, na Windows i Linux.","g_s2t":"Wybierz {game} i naciśnij Hostuj","g_s2p":"Tandem przygotuje wszystko na twoim PC.","g_s3t":"Wyślij zaproszenie","g_s3p":"Znajomi dołączają jednym kliknięciem, a ty ich wpuszczasz.","g_others":"Pozostałe gry","foot_made":"Stworzone przez mhmd8p","links_label":"Linki","foot_support":"Wesprzyj aplikację","about_label":"O aplikacji","c_status":"Status","foot_privacy":"Prywatność","foot_terms":"Warunki korzystania","foot_mail":"E-mail","foot_legal":"Nazwy gier są znakami towarowymi ich właścicieli: BeamNG.drive firmy BeamNG GmbH, Assetto Corsa firmy Kunos Simulazioni, Minecraft firm Mojang Studios i Microsoft, Euro Truck Simulator 2 i American Truck Simulator firmy SCS Software, SnowRunner firm Saber Interactive i Focus Entertainment. Tandem to aplikacja fana, niepowiązana z żadną z nich. To nie jest oficjalny produkt Minecraft; nie jest zatwierdzony przez Mojang ani Microsoft ani z nimi powiązany.","foot_legal2":"Valheim jest znakiem towarowym Iron Gate AB, Terraria — Re-Logic, 7 Days to Die — The Fun Pimps, Palworld — Pocketpair, a Project Zomboid — The Indie Stone."},"pt":{"nav_label":"Menu principal","c_games":"Jogos","c_servers":"Servidores 24/7","c_help":"Ajuda","nav_safe":"Segurança","nav_community":"Comunidade","nav_download":"Baixar","h30_247":"Servidor 24/7","g_h":"Jogue {game} com os amigos","g_sub_pc":"Grátis. Sem redirecionar portas, sem VPN, sem alugar servidor.","gl_palworld":"Capture, construa e explore com os amigos. O Tandem baixa o servidor dedicado do Palworld e o roda no seu PC; os amigos entram com Join Multiplayer Game.","c_dl":"Baixar o Tandem","g_247_more":"Como funcionam os servidores 24/7","g_own":"Cada um precisa da sua cópia do jogo.","f_noport":"Sem redirecionar portas","f_allow":"Só os amigos que você deixar entrar","f_rules":"Todas as regras do jogo","f_voice":"Chat de voz","f_backup":"Backups","g_pc_h":"Com os amigos, no seu PC","gp_palworld":"Taxas, penalidade de morte, ataques, PvP e crossplay: todas as regras do jogo ficam com você.","g_247_own":"Seu próprio servidor de {game} 24/7","gs_palworld":"Seu mundo de Palworld online o tempo todo, com saves e backups.","g_shot":"Como fica no Tandem","g_steps_h":"Três passos","g_s1t":"Baixe o Tandem","c_free":"Grátis, para Windows e Linux.","g_s2t":"Escolha {game} e aperte Hospedar","g_s2p":"O Tandem prepara tudo no seu PC.","g_s3t":"Envie o convite","g_s3p":"Os amigos entram com um clique, e você os deixa entrar.","g_others":"Os outros jogos","foot_made":"Feito por mhmd8p","links_label":"Links","foot_support":"Apoiar o app","about_label":"Sobre","c_status":"Status","foot_privacy":"Privacidade","foot_terms":"Termos de uso","foot_mail":"E-mail","foot_legal":"Os nomes dos jogos são marcas de seus donos: BeamNG.drive da BeamNG GmbH, Assetto Corsa da Kunos Simulazioni, Minecraft da Mojang Studios e da Microsoft, Euro Truck Simulator 2 e American Truck Simulator da SCS Software, SnowRunner da Saber Interactive e da Focus Entertainment. O Tandem é um app feito por fã, sem ligação com nenhuma delas. Não é um produto oficial do Minecraft; não é aprovado pela Mojang ou pela Microsoft nem associado a elas.","foot_legal2":"Valheim é marca da Iron Gate AB, Terraria da Re-Logic, 7 Days to Die da The Fun Pimps, Palworld da Pocketpair e Project Zomboid da The Indie Stone."},"ru":{"nav_label":"Главное меню","c_games":"Игры","c_servers":"Серверы 24/7","c_help":"Помощь","nav_safe":"Безопасность","nav_community":"Сообщество","nav_download":"Скачать","h30_247":"Сервер 24/7","g_h":"Играй в {game} с друзьями","g_sub_pc":"Бесплатно. Без проброса портов, без VPN, без аренды сервера.","gl_palworld":"Лови, строй и исследуй с друзьями. Tandem скачивает выделенный сервер Palworld и запускает его на твоём ПК; друзья заходят через Join Multiplayer Game.","c_dl":"Скачать Tandem","g_247_more":"Как работают серверы 24/7","g_own":"Каждому нужна своя копия игры.","f_noport":"Без проброса портов","f_allow":"Только друзья, которых ты впустил","f_rules":"Все правила игры","f_voice":"Голосовой чат","f_backup":"Резервные копии","g_pc_h":"С друзьями, с твоего ПК","gp_palworld":"Множители, штраф за смерть, рейды, PvP и кроссплей — все правила игры задаёшь ты.","g_247_own":"Свой сервер {game} 24/7","gs_palworld":"Твой мир Palworld онлайн всё время, с сохранениями и копиями.","g_shot":"Как это выглядит в Tandem","g_steps_h":"Три шага","g_s1t":"Установи Tandem","c_free":"Бесплатно, для Windows и Linux.","g_s2t":"Выбери {game} и нажми «Хостить»","g_s2p":"Tandem всё подготовит на твоём ПК.","g_s3t":"Отправь приглашение","g_s3p":"Друзья заходят одним нажатием, а впускаешь их ты.","g_others":"Другие игры","foot_made":"Создано mhmd8p","links_label":"Ссылки","foot_support":"Поддержать приложение","about_label":"О приложении","c_status":"Статус","foot_privacy":"Конфиденциальность","foot_terms":"Условия использования","foot_mail":"Почта","foot_legal":"Названия игр — товарные знаки их владельцев: BeamNG.drive — BeamNG GmbH, Assetto Corsa — Kunos Simulazioni, Minecraft — Mojang Studios и Microsoft, Euro Truck Simulator 2 и American Truck Simulator — SCS Software, SnowRunner — Saber Interactive и Focus Entertainment. Tandem — фанатское приложение и ни с кем из них не связано. Не официальный продукт Minecraft; не одобрено Mojang или Microsoft и не связано с ними.","foot_legal2":"Valheim — товарный знак Iron Gate AB, Terraria — Re-Logic, 7 Days to Die — The Fun Pimps, Palworld — Pocketpair, Project Zomboid — The Indie Stone."},"es":{"nav_label":"Menú principal","c_games":"Juegos","c_servers":"Servidores 24/7","c_help":"Ayuda","nav_safe":"Seguridad","nav_community":"Comunidad","nav_download":"Descargar","h30_247":"Servidor 24/7","g_h":"Juega a {game} con tus amigos","g_sub_pc":"Gratis. Sin abrir puertos, sin VPN, sin alquilar un servidor.","gl_palworld":"Captura, construye y explora con tus amigos. Tandem descarga el servidor dedicado de Palworld y lo ejecuta en tu PC; tus amigos se unen con Join Multiplayer Game.","c_dl":"Descargar Tandem","g_247_more":"Cómo funcionan los servidores 24/7","g_own":"Cada uno necesita su propia copia del juego.","f_noport":"Sin abrir puertos","f_allow":"Solo los amigos que dejes entrar","f_rules":"Todas las reglas del juego","f_voice":"Chat de voz","f_backup":"Copias de seguridad","g_pc_h":"Con tus amigos, desde tu PC","gp_palworld":"Multiplicadores, penalización por muerte, asaltos, PvP y crossplay: todas las reglas del juego las eliges tú.","g_247_own":"Tu propio servidor de {game} 24/7","gs_palworld":"Tu mundo de Palworld en línea todo el tiempo, con guardado y copias.","g_shot":"Así se ve en Tandem","g_steps_h":"Tres pasos","g_s1t":"Consigue Tandem","c_free":"Gratis, para Windows y Linux.","g_s2t":"Elige {game} y pulsa Hospedar","g_s2p":"Tandem lo prepara todo en tu PC.","g_s3t":"Envía la invitación","g_s3p":"Tus amigos se unen con un clic y tú los dejas entrar.","g_others":"Los demás juegos","foot_made":"Hecho por mhmd8p","links_label":"Enlaces","foot_support":"Apoyar la app","about_label":"Acerca de","c_status":"Estado","foot_privacy":"Privacidad","foot_terms":"Términos de uso","foot_mail":"Correo","foot_legal":"Los nombres de los juegos son marcas de sus dueños: BeamNG.drive de BeamNG GmbH, Assetto Corsa de Kunos Simulazioni, Minecraft de Mojang Studios y Microsoft, Euro Truck Simulator 2 y American Truck Simulator de SCS Software, SnowRunner de Saber Interactive y Focus Entertainment. Tandem es una app hecha por un fan, sin afiliación con ninguno de ellos. No es un producto oficial de Minecraft; no está aprobado por Mojang o Microsoft ni asociado con ellos.","foot_legal2":"Valheim es una marca de Iron Gate AB, Terraria de Re-Logic, 7 Days to Die de The Fun Pimps, Palworld de Pocketpair y Project Zomboid de The Indie Stone."},"tr":{"nav_label":"Ana menü","c_games":"Oyunlar","c_servers":"7/24 sunucular","c_help":"Yardım","nav_safe":"Güvenlik","nav_community":"Topluluk","nav_download":"İndir","h30_247":"7/24 sunucu","g_h":"Arkadaşlarınla {game} oyna","g_sub_pc":"Ücretsiz. Port yönlendirme, VPN ya da kiralık sunucu gerekmez.","gl_palworld":"Arkadaşlarınla yakala, inşa et ve keşfet. Tandem, Palworld’ün özel sunucusunu indirip bilgisayarında çalıştırır; arkadaşların Join Multiplayer Game ile katılır.","c_dl":"Tandem’i indir","g_247_more":"7/24 sunucular nasıl çalışır","g_own":"Herkesin kendi oyun kopyası olmalı.","f_noport":"Port yönlendirme yok","f_allow":"Sadece içeri aldığın arkadaşlar","f_rules":"Oyunun tüm kuralları","f_voice":"Sesli sohbet","f_backup":"Yedekler","g_pc_h":"Arkadaşlarınla, kendi bilgisayarından","gp_palworld":"Oranlar, ölüm cezası, baskınlar, PvP ve platformlar arası oyun: oyunun her kuralı senin elinde.","g_247_own":"Kendi 7/24 {game} sunucun","gs_palworld":"Palworld dünyan sürekli açık; kayıtlar ve yedeklerle.","g_shot":"Tandem’de nasıl görünür","g_steps_h":"Üç adım","g_s1t":"Tandem’i edin","c_free":"Ücretsiz, Windows ve Linux için.","g_s2t":"{game} seç ve Ev sahipliği yap’a bas","g_s2p":"Tandem bilgisayarında her şeyi hazırlar.","g_s3t":"Daveti gönder","g_s3p":"Arkadaşların tek tıkla katılır, içeri sen alırsın.","g_others":"Diğer oyunlar","foot_made":"Yapan: mhmd8p","links_label":"Bağlantılar","foot_support":"Uygulamayı destekle","about_label":"Hakkında","c_status":"Durum","foot_privacy":"Gizlilik","foot_terms":"Kullanım koşulları","foot_mail":"E-posta","foot_legal":"Oyun adları sahiplerinin ticari markalarıdır: BeamNG.drive BeamNG GmbH’ye, Assetto Corsa Kunos Simulazioni’ye, Minecraft Mojang Studios ve Microsoft’a, Euro Truck Simulator 2 ve American Truck Simulator SCS Software’e, SnowRunner Saber Interactive ve Focus Entertainment’a aittir. Tandem bir hayran uygulamasıdır ve hiçbiriyle bağlantılı değildir. Resmî bir Minecraft ürünü değildir; Mojang ya da Microsoft tarafından onaylanmamıştır ve onlarla ilişkili değildir.","foot_legal2":"Valheim, Iron Gate AB’nin; Terraria, Re-Logic’in; 7 Days to Die, The Fun Pimps’in; Palworld, Pocketpair’in; Project Zomboid ise The Indie Stone’un ticari markasıdır."},"bg":{"nav_label":"Главно меню","c_games":"Игри","c_servers":"Сървъри 24/7","c_help":"Помощ","nav_safe":"Сигурност","nav_community":"Общност","nav_download":"Изтегляне","h30_247":"Сървър 24/7","g_h":"Играй {game} с приятели","g_sub_pc":"Безплатно. Без пренасочване на портове, без VPN, без наем на сървър.","gl_palworld":"Лови, строй и изследвай с приятели. Tandem изтегля специалния сървър на Palworld и го пуска на твоя компютър; приятелите влизат с Join Multiplayer Game.","c_dl":"Изтегли Tandem","g_247_more":"Как работят сървърите 24/7","g_own":"Всеки има нужда от собствено копие на играта.","f_noport":"Без пренасочване на портове","f_allow":"Само приятелите, които пуснеш","f_rules":"Всички правила на играта","f_voice":"Гласов чат","f_backup":"Резервни копия","g_pc_h":"С приятели, от твоя компютър","gp_palworld":"Множители, наказание при смърт, набези, PvP и кросплей: всяко правило на играта го определяш ти.","g_247_own":"Твой собствен сървър за {game} 24/7","gs_palworld":"Твоят свят в Palworld онлайн през цялото време, със записи и резервни копия.","g_shot":"Как изглежда в Tandem","g_steps_h":"Три стъпки","g_s1t":"Вземи Tandem","c_free":"Безплатно, за Windows и Linux.","g_s2t":"Избери {game} и натисни Хост","g_s2p":"Tandem подготвя всичко на твоя компютър.","g_s3t":"Изпрати поканата","g_s3p":"Приятелите влизат с едно натискане, а ти ги пускаш.","g_others":"Другите игри","foot_made":"Направено от mhmd8p","links_label":"Връзки","foot_support":"Подкрепи приложението","about_label":"Относно","c_status":"Статус","foot_privacy":"Поверителност","foot_terms":"Условия за ползване","foot_mail":"Имейл","foot_legal":"Имената на игрите са търговски марки на собствениците си: BeamNG.drive на BeamNG GmbH, Assetto Corsa на Kunos Simulazioni, Minecraft на Mojang Studios и Microsoft, Euro Truck Simulator 2 и American Truck Simulator на SCS Software, SnowRunner на Saber Interactive и Focus Entertainment. Tandem е приложение, направено от фен, и не е свързано с никого от тях. Не е официален продукт на Minecraft; не е одобрен от Mojang или Microsoft и не е свързан с тях.","foot_legal2":"Valheim е търговска марка на Iron Gate AB, Terraria — на Re-Logic, 7 Days to Die — на The Fun Pimps, Palworld — на Pocketpair, а Project Zomboid — на The Indie Stone."}};</script>
+<script>(() => {
+  'use strict';
+  // (3.0.0) The script of the website's other pages (games, 24/7 servers, safety, status, help): the language, its
+  // menu, and the status page's checks. The home page has its own (app.js); both keep the language in the same place.
+  const T = window.TANDEM_TEXT;
+  const LANGS = [['en', 'English'], ['ar', 'العربية'], ['zh', '中文'], ['fr', 'Français'], ['de', 'Deutsch'], ['ja', '日本語'], ['ko', '한국어'], ['pl', 'Polski'], ['pt', 'Português'], ['ru', 'Русский'], ['es', 'Español'], ['tr', 'Türkçe'], ['bg', 'Български']];
+  const FONTS = {
+    ru: 'family=Roboto:wght@400;500;600;700&family=Roboto+Condensed:ital,wght@0,700;0,800;1,700;1,800',
+    bg: 'family=Roboto:wght@400;500;600;700&family=Roboto+Condensed:ital,wght@0,700;0,800;1,700;1,800',
+    zh: 'family=Noto+Sans+SC:wght@400;500;700;900',
+    ja: 'family=Noto+Sans+JP:wght@400;500;700;900',
+    ko: 'family=Noto+Sans+KR:wght@400;500;700;900',
+  };
+  const SERVICE = ['https://play.tandembeamng.com', 'https://tandem-sessions.mhmd8p.workers.dev'];
+  const REPO = 'moha701/beamng-friends-launcher';
+  const root = document.documentElement;
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
+  let lang = 'en';
+  const fmt = (text, data) => text.replace(/\{(\w+)\}/g, (all, key) => (data && data[key] != null ? data[key] : all));
+  const say = (key, data) => fmt((T[lang] && T[lang][key]) ?? T.en[key] ?? '', data);
+
+  function pickLanguage() {
+    const fromHash = location.hash.slice(1).toLowerCase(); if (T[fromHash]) return fromHash;
+    try { const fromQuery = new URLSearchParams(location.search).get('lang'); if (fromQuery && T[fromQuery]) return fromQuery; } catch { /* no query */ }
+    const saved = store.get('tandem-lang'); if (saved && T[saved]) return saved;
+    for (const item of navigator.languages || [navigator.language || 'en']) { const code = String(item).toLowerCase().split('-')[0]; if (T[code]) return code; }
+    return 'en';
+  }
+  const loadedFonts = new Set();
+  function loadFonts(code) {
+    if (!FONTS[code] || loadedFonts.has(code)) return; loadedFonts.add(code);
+    const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = `https://fonts.googleapis.com/css2?${FONTS[code]}&display=swap`; document.head.appendChild(link);
+  }
+  const redraw = [];
+  function apply(code) {
+    lang = T[code] ? code : 'en';
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    loadFonts(lang);
+    document.querySelectorAll('[data-t]').forEach(el => { const text = say(el.dataset.t, el.dataset); if (text) el.textContent = text; });
+    document.querySelectorAll('[data-t-alt]').forEach(el => { el.alt = say(el.dataset.tAlt); });
+    document.querySelectorAll('[data-t-aria]').forEach(el => { el.setAttribute('aria-label', say(el.dataset.tAria)); });
+    const now = LANGS.find(item => item[0] === lang); document.getElementById('lang-now').textContent = now ? now[1] : 'English';
+    document.querySelectorAll('#lang-list li').forEach(li => li.setAttribute('aria-selected', String(li.dataset.lang === lang)));
+    redraw.forEach(fn => fn());
+  }
+
+  const button = document.getElementById('lang-btn');
+  const list = document.getElementById('lang-list');
+  for (const [code, name] of LANGS) {
+    const li = document.createElement('li'); li.setAttribute('role', 'option'); li.tabIndex = -1; li.dataset.lang = code; li.lang = code;
+    const label = document.createElement('span'); label.textContent = name; const tag = document.createElement('span'); tag.className = 'code'; tag.textContent = code;
+    li.append(label, tag); list.appendChild(li);
+  }
+  const items = () => [...list.querySelectorAll('li')];
+  function openMenu() { list.hidden = false; button.setAttribute('aria-expanded', 'true'); (items().find(li => li.dataset.lang === lang) || items()[0]).focus(); }
+  function closeMenu(focusButton) { list.hidden = true; button.setAttribute('aria-expanded', 'false'); if (focusButton) button.focus(); }
+  function choose(code) { apply(code); store.set('tandem-lang', code); closeMenu(true); }
+  button.addEventListener('click', () => (list.hidden ? openMenu() : closeMenu(false)));
+  list.addEventListener('click', event => { const li = event.target.closest('li'); if (li) choose(li.dataset.lang); });
+  list.addEventListener('keydown', event => {
+    const all = items(); const at = all.indexOf(document.activeElement);
+    if (event.key === 'ArrowDown') { event.preventDefault(); all[(at + 1) % all.length].focus(); }
+    else if (event.key === 'ArrowUp') { event.preventDefault(); all[(at - 1 + all.length) % all.length].focus(); }
+    else if (event.key === 'Home') { event.preventDefault(); all[0].focus(); }
+    else if (event.key === 'End') { event.preventDefault(); all[all.length - 1].focus(); }
+    else if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (at >= 0) choose(all[at].dataset.lang); }
+    else if (event.key === 'Escape' || event.key === 'Tab') closeMenu(event.key === 'Escape');
+  });
+  document.addEventListener('click', event => { if (!list.hidden && !event.target.closest('.lang')) closeMenu(false); });
+
+  /* ---------- The status page: three checks, made from the visitor's own browser ---------- */
+  const statusList = document.getElementById('status-list');
+  if (statusList) {
+    const results = {}; let checkedAt = null;
+    const draw = () => {
+      for (const [id, result] of Object.entries(results)) {
+        const row = document.getElementById(id); row.dataset.state = result.state;
+        const word = row.querySelector('.sp-state b'); word.dataset.t = result.state === 'ok' ? 'st_ok' : result.state === 'down' ? 'st_down' : 'st_wait'; word.textContent = say(word.dataset.t);
+        row.querySelector('.sp-detail').textContent = result.detail || '';
+      }
+      const at = document.getElementById('status-at');
+      at.textContent = checkedAt ? say('st_checked', { time: checkedAt.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }) }) : '';
+    };
+    redraw.push(draw);
+    const within = (ms, work) => { const stop = new AbortController(); const timer = setTimeout(() => stop.abort(), ms); return work(stop.signal).finally(() => clearTimeout(timer)); };
+    const checks = {
+      // (The service answers this website's "Playing now" list; an answer of any kind means it is up.)
+      'st-service': async () => { for (const base of SERVICE) { try { const answer = await within(8000, signal => fetch(`${base}/v1/public/list-web`, { signal, cache: 'no-store' })); if (answer.ok) return { state: 'ok' }; } catch { /* the next address */ } } return { state: 'down' }; },
+      'st-app': async () => { const answer = await within(8000, signal => fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { signal, headers: { accept: 'application/vnd.github+json' } })); if (!answer.ok) return { state: 'down' }; const data = await answer.json(); const tag = String(data && data.tag_name || '').replace(/^v/, ''); return { state: 'ok', detail: /^[0-9][0-9.]{0,15}$/.test(tag) ? tag : '' }; },
+      'st-server': async () => { const answer = await within(8000, signal => fetch('/server/version.txt', { signal, cache: 'no-store' })); if (!answer.ok) return { state: 'down' }; const text = (await answer.text()).trim(); return { state: 'ok', detail: /^[0-9][0-9.]{0,15}$/.test(text) ? text : '' }; },
+    };
+    const run = () => {
+      for (const id of Object.keys(checks)) results[id] = { state: 'wait' };
+      draw();
+      Promise.all(Object.entries(checks).map(([id, check]) => check().catch(() => ({ state: 'down' })).then(result => { results[id] = result; draw(); }))).then(() => { checkedAt = new Date(); draw(); });
+    };
+    document.getElementById('status-again').addEventListener('click', run);
+    run();
+  }
+
+  apply(pickLanguage());
+  window.addEventListener('hashchange', () => { const code = location.hash.slice(1).toLowerCase(); if (T[code] && code !== lang) apply(code); });
+})();
+</script>
+</body>
+</html>

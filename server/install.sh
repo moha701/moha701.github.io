@@ -102,15 +102,68 @@ AmbientCapabilities=
 SystemCallArchitectures=native
 UMask=0077
 ReadWritePaths=/var/lib/tandem-server
-LimitNOFILE=8192
+LimitNOFILE=65536
 
 [Install]
 WantedBy=multi-user.target
 UNIT
 
+say "Tuning the machine for games"
+# (3.0.0, Part F "at install, the machine itself is tuned once") Each part is skipped quietly where it cannot be done
+# (a container, an old kernel): the install never stops for it. Running the install again keeps the same settings.
+tune_machine() {
+  etc="${TANDEM_ETC:-/etc}"
+  # Memory compression: part of memory used as compressed swap (zram), so a full memory slows down instead of crashing.
+  if [ ! -e "$etc/default/zramswap" ] && apt-get install -y -qq zram-tools >/dev/null 2>&1; then
+    printf 'ALGO=zstd\nPERCENT=25\nPRIORITY=100\n' > "$etc/default/zramswap"; systemctl restart zramswap >/dev/null 2>&1 || true
+    echo "Memory compression is on (a quarter of the memory, zstd)."
+  fi
+  # A safety cushion on the disk: a swap file of 2 GB when there is no swap file yet and the disk has room (over 15 GB free).
+  swap="${TANDEM_SWAPFILE:-/swapfile-tandem}"
+  free_gb=$(df -P -BG / 2>/dev/null | awk 'NR==2{gsub("G","",$4); print $4+0}')
+  if [ ! -e "$swap" ] && [ "${free_gb:-0}" -gt 15 ] && ! awk '$2 == "file" { found = 1 } END { exit !found }' /proc/swaps 2>/dev/null; then
+    if { fallocate -l 2G "$swap" 2>/dev/null || dd if=/dev/zero of="$swap" bs=1M count=2048 status=none 2>/dev/null; } && chmod 600 "$swap" && mkswap "$swap" >/dev/null 2>&1 && swapon -p 10 "$swap" 2>/dev/null; then
+      grep -q "^$swap " "$etc/fstab" 2>/dev/null || echo "$swap none swap sw,pri=10 0 0" >> "$etc/fstab"
+      echo "A 2 GB safety cushion on the disk is on (used only when memory and its compression are full)."
+    else rm -f "$swap"; fi
+  fi
+  # Memory and network settings for game servers: swap only when needed, bigger buffers for games' UDP, and BBR (smoother
+  # sending over long distances) where the kernel has it.
+  {
+    echo "# Tandem Server: settings for game servers (written by the installer)"
+    echo "vm.swappiness = 10"
+    echo "net.core.rmem_max = 8388608"; echo "net.core.wmem_max = 8388608"
+    echo "net.core.rmem_default = 1048576"; echo "net.core.wmem_default = 1048576"
+    echo "net.core.netdev_max_backlog = 5000"
+    if modprobe tcp_bbr >/dev/null 2>&1 || grep -qw bbr /proc/sys/net/ipv4/tcp_available_congestion_control 2>/dev/null; then echo "net.core.default_qdisc = fq"; echo "net.ipv4.tcp_congestion_control = bbr"; fi
+  } > "$etc/sysctl.d/90-tandem-server.conf"
+  sysctl -q -p "$etc/sysctl.d/90-tandem-server.conf" >/dev/null 2>&1 || true
+  # The clock, kept right by the internet's time servers (sign-ins, backups and schedules need the right time).
+  timedatectl set-ntp true >/dev/null 2>&1 || true
+  echo "Memory, network and clock are set for games."
+}
+tune_machine || true
+
+# (3.0.0, milestone 6) Games from Steam (Valheim and the next ones) are downloaded by Valve's SteamCMD, which needs the
+# 32-bit C library; Valheim's server also asks for libatomic and libpulse. Small packages; a failure here only means
+# those games cannot be downloaded (said by the server when one is chosen).
+apt-get install -y -qq lib32gcc-s1 libatomic1 libpulse0 >/dev/null 2>&1 || apt-get install -y -qq lib32gcc1 >/dev/null 2>&1 || echo "The 32-bit library for Steam games could not be installed: Valheim cannot run on this server."
+
 say "Ports"
 if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
   ufw allow 30814/tcp >/dev/null; ufw allow 30814/udp >/dev/null; ufw allow 30815/tcp >/dev/null; echo "Opened 30814 (TCP and UDP) and 30815 (TCP) in the firewall."
+  # (3.0.0, H8) Minecraft's own port, used only when the owner turns on "Open to Minecraft directly" (nothing listens on it otherwise).
+  ufw allow 25565/tcp >/dev/null; echo "Opened 25565 (TCP) for Minecraft, used only when you open the server to Minecraft directly."
+  # (3.0.0, H8) Geyser's port for Bedrock players (phones, tablets, consoles), used only when the owner lets them in.
+  ufw allow 19132/udp >/dev/null; echo "Opened 19132 (UDP) for Minecraft Bedrock players, used only when you let them in."
+  # (3.0.0, Part I) The live web map of a Paper server (squaremap's own web server), used only when the owner turns it on.
+  ufw allow 8080/tcp >/dev/null; echo "Opened 8080 (TCP) for the live web map, used only when you turn it on."
+  # (3.0.0, milestone 6) Valheim's own two ports (Join IP), used only by a Valheim server.
+  ufw allow 2456:2457/udp >/dev/null; echo "Opened 2456-2457 (UDP) for Valheim, used only by a Valheim server."
+  ufw allow 7777/tcp >/dev/null; echo "Opened 7777 (TCP) for Terraria, used only by a Terraria server."
+  ufw allow 26900/tcp >/dev/null; ufw allow 26900:26902/udp >/dev/null; echo "Opened 26900 (TCP) and 26900-26902 (UDP) for 7 Days to Die, used only by a 7 Days to Die server."
+  ufw allow 8211/udp >/dev/null; echo "Opened 8211 (UDP) for Palworld, used only by a Palworld server."
+  ufw allow 16261:16262/udp >/dev/null; echo "Opened 16261-16262 (UDP) for Project Zomboid, used only by a Project Zomboid server."
 else echo "No firewall is on: ports 30814 and 30815 are open."; fi
 
 systemctl daemon-reload
