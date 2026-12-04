@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yKIzwGDs2XMZKuS5GMV5sEaq5QpJWgPTaF3A2xofwSk=' 'sha256-5Ce9iPVU4CsvNKmvlS3e0LBPfDjpuUAADTX0ccDN9c4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; connect-src https://api.github.com https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yKIzwGDs2XMZKuS5GMV5sEaq5QpJWgPTaF3A2xofwSk=' 'sha256-MHSXVEWhcleOf2XtruQUkZd3S6gDiKCt2gbxMjWVN90='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; connect-src https://api.github.com https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Tandem · Play with friends and create your own 24/7 game servers: BeamNG.drive, Minecraft, Valheim and more, free</title>
 <meta name="description" content="Free app to play with friends: host BeamNG.drive, Assetto Corsa, Minecraft, Valheim, Terraria, 7 Days to Die, Palworld and Project Zomboid from your own PC or on a 24/7 server, and share mods for Euro Truck Simulator 2, American Truck Simulator and SnowRunner. Create your own 24/7 dedicated server on a rented server in a few clicks, too. Friends join with one invite and get the maps, mods and packs they need.">
@@ -2952,8 +2952,8 @@ bg: {
   if (isPhone) document.querySelectorAll('.phone-note').forEach(el => { el.hidden = false; });
   // A Linux PC is offered the Linux version first (the release page until a Linux file is in the release)
   const setLabel = (el, key, data) => { el.dataset.t = key; if (data) Object.assign(el.dataset, data); el.textContent = say(key, el.dataset); };
-  // The Microsoft Store button: on Windows only, and only for Tandem's own Store page.
-  if (!isLinux && !isPhone && /^https:\/\/apps\.microsoft\.com\/detail\/[A-Za-z0-9]{6,20}(?:\?[\w=&-]{0,80})?$/.test(STORE_URL)) { const store = document.getElementById('store-btn'); if (store) { store.href = STORE_URL; store.hidden = false; } }
+  // The Microsoft Store button: on Windows and on phones (his word 23:53: people from Instagram trust the app more), never on Linux; only for Tandem's own Store page.
+  if (!isLinux && /^https:\/\/apps\.microsoft\.com\/detail\/[A-Za-z0-9]{6,20}(?:\?[\w=&-]{0,80})?$/.test(STORE_URL)) { const store = document.getElementById('store-btn'); if (store) { store.href = STORE_URL; store.hidden = false; } }
   if (isLinux) document.querySelectorAll('a.dl').forEach(link => { setLabel(link.querySelector('.dl-main'), 'dl_linux'); setLabel(link.querySelector('.dl-sub'), 'dl_sub_linux'); });
   document.querySelectorAll(`.plat[data-plat="${isLinux ? 'linux' : 'win'}"]`).forEach(el => el.classList.add('here'));
   document.querySelectorAll('.copy-link').forEach(copy => copy.addEventListener('click', () => {
