@@ -1,4 +1,4 @@
-// Tandem Server 3.0.0. All rights reserved.
+// Tandem Server 3.0.1. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -1229,10 +1229,10 @@ function __disposeResources(env) {
   }
   return next();
 }
-function __rewriteRelativeImportExtension(path38, preserveJsx) {
-  return typeof path38 == "string" && /^\.\.?\//.test(path38) ? path38.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m2, tsx, d, ext, cm) {
+function __rewriteRelativeImportExtension(path40, preserveJsx) {
+  return typeof path40 == "string" && /^\.\.?\//.test(path40) ? path40.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m2, tsx, d, ext, cm) {
     return tsx ? preserveJsx ? ".jsx" : ".js" : d && (!ext || !cm) ? m2 : d + ext + "." + cm.toLowerCase() + "js";
-  }) : path38;
+  }) : path40;
 }
 var extendStatics, __assign, __createBinding, __setModuleDefault, ownKeys, _SuppressedError, tslib_es6_default, init_tslib_es6 = __esm({
   "../t/node_modules/tslib/tslib.es6.mjs"() {
@@ -11539,12 +11539,12 @@ var require_dependency_container = __commonJS({
         this.ensureNotDisposed();
         let provider;
         if (provider_1.isProvider(providerOrConstructor) ? provider = providerOrConstructor : provider = { useClass: providerOrConstructor }, providers_1.isTokenProvider(provider)) {
-          let path38 = [token], tokenProvider = provider;
+          let path40 = [token], tokenProvider = provider;
           for (; tokenProvider != null; ) {
             let currentToken = tokenProvider.useToken;
-            if (path38.includes(currentToken))
-              throw new Error(`Token registration cycle detected! ${[...path38, currentToken].join(" -> ")}`);
-            path38.push(currentToken);
+            if (path40.includes(currentToken))
+              throw new Error(`Token registration cycle detected! ${[...path40, currentToken].join(" -> ")}`);
+            path40.push(currentToken);
             let registration = this._registry.get(currentToken);
             registration && providers_1.isTokenProvider(registration.provider) ? tokenProvider = registration.provider : tokenProvider = null;
           }
@@ -17168,7 +17168,7 @@ var require_extension2 = __commonJS({
 var require_websocket = __commonJS({
   "../t/node_modules/ws/lib/websocket.js"(exports2, module2) {
     "use strict";
-    var EventEmitter8 = require("events"), https9 = require("https"), http6 = require("http"), net11 = require("net"), tls2 = require("tls"), { randomBytes: randomBytes21, createHash: createHash26 } = require("crypto"), { Duplex: Duplex2, Readable: Readable4 } = require("stream"), { URL: URL2 } = require("url"), PerMessageDeflate2 = require_permessage_deflate(), Receiver2 = require_receiver(), Sender2 = require_sender(), { isBlob: isBlob2 } = require_validation(), {
+    var EventEmitter8 = require("events"), https9 = require("https"), http6 = require("http"), net11 = require("net"), tls2 = require("tls"), { randomBytes: randomBytes21, createHash: createHash27 } = require("crypto"), { Duplex: Duplex2, Readable: Readable4 } = require("stream"), { URL: URL2 } = require("url"), PerMessageDeflate2 = require_permessage_deflate(), Receiver2 = require_receiver(), Sender2 = require_sender(), { isBlob: isBlob2 } = require_validation(), {
       BINARY_TYPES,
       CLOSE_TIMEOUT,
       EMPTY_BUFFER,
@@ -17631,7 +17631,7 @@ var require_websocket = __commonJS({
           abortHandshake(websocket, socket, "Invalid Upgrade header");
           return;
         }
-        let digest = createHash26("sha1").update(key + GUID).digest("base64");
+        let digest = createHash27("sha1").update(key + GUID).digest("base64");
         if (res.headers["sec-websocket-accept"] !== digest) {
           abortHandshake(websocket, socket, "Invalid Sec-WebSocket-Accept header");
           return;
@@ -17869,7 +17869,7 @@ var require_subprotocol = __commonJS({
 var require_websocket_server = __commonJS({
   "../t/node_modules/ws/lib/websocket-server.js"(exports2, module2) {
     "use strict";
-    var EventEmitter8 = require("events"), http6 = require("http"), { Duplex: Duplex2 } = require("stream"), { createHash: createHash26 } = require("crypto"), extension2 = require_extension2(), PerMessageDeflate2 = require_permessage_deflate(), subprotocol2 = require_subprotocol(), WebSocket2 = require_websocket(), { CLOSE_TIMEOUT, GUID, kWebSocket } = require_constants(), keyRegex = /^[+/0-9A-Za-z]{22}==$/, RUNNING = 0, CLOSING = 1, CLOSED = 2, WebSocketServer2 = class extends EventEmitter8 {
+    var EventEmitter8 = require("events"), http6 = require("http"), { Duplex: Duplex2 } = require("stream"), { createHash: createHash27 } = require("crypto"), extension2 = require_extension2(), PerMessageDeflate2 = require_permessage_deflate(), subprotocol2 = require_subprotocol(), WebSocket2 = require_websocket(), { CLOSE_TIMEOUT, GUID, kWebSocket } = require_constants(), keyRegex = /^[+/0-9A-Za-z]{22}==$/, RUNNING = 0, CLOSING = 1, CLOSED = 2, WebSocketServer2 = class extends EventEmitter8 {
       /**
        * Create a `WebSocketServer` instance.
        *
@@ -18116,7 +18116,7 @@ var require_websocket_server = __commonJS({
           "HTTP/1.1 101 Switching Protocols",
           "Upgrade: websocket",
           "Connection: Upgrade",
-          `Sec-WebSocket-Accept: ${createHash26("sha1").update(key + GUID).digest("base64")}`
+          `Sec-WebSocket-Accept: ${createHash27("sha1").update(key + GUID).digest("base64")}`
         ], ws = new this.options.WebSocket(null, void 0, this.options);
         if (protocols.size) {
           let protocol = this.options.handleProtocols ? this.options.handleProtocols(protocols, req) : protocols.values().next().value;
@@ -19254,9 +19254,9 @@ var require_yauzl = __commonJS({
     exports2.Entry = Entry;
     exports2.LocalFileHeader = LocalFileHeader;
     exports2.RandomAccessReader = RandomAccessReader;
-    function openPromise(path38, options2) {
+    function openPromise(path40, options2) {
       return new Promise((resolve, reject) => {
-        open11(path38, { ...options2, lazyEntries: !0 }, function(err, zipfile) {
+        open11(path40, { ...options2, lazyEntries: !0 }, function(err, zipfile) {
           if (err) return reject(err);
           resolve(zipfile);
         });
@@ -19286,8 +19286,8 @@ var require_yauzl = __commonJS({
         });
       });
     }
-    function open11(path38, options2, callback) {
-      typeof options2 == "function" && (callback = options2, options2 = null), options2 == null && (options2 = {}), options2.autoClose == null && (options2.autoClose = !0), options2.lazyEntries == null && (options2.lazyEntries = !1), options2.decodeStrings == null && (options2.decodeStrings = !0), options2.validateEntrySizes == null && (options2.validateEntrySizes = !0), options2.strictFileNames == null && (options2.strictFileNames = !1), callback == null && (callback = defaultCallback), fs2.open(path38, "r", function(err, fd) {
+    function open11(path40, options2, callback) {
+      typeof options2 == "function" && (callback = options2, options2 = null), options2 == null && (options2 = {}), options2.autoClose == null && (options2.autoClose = !0), options2.lazyEntries == null && (options2.lazyEntries = !1), options2.decodeStrings == null && (options2.decodeStrings = !0), options2.validateEntrySizes == null && (options2.validateEntrySizes = !0), options2.strictFileNames == null && (options2.strictFileNames = !1), callback == null && (callback = defaultCallback), fs2.open(path40, "r", function(err, fd) {
         if (err) return callback(err);
         fromFd(fd, options2, function(err2, zipfile) {
           err2 && fs2.close(fd, defaultCallback), callback(err2, zipfile);
@@ -19829,27 +19829,27 @@ var require_windows = __commonJS({
     module2.exports = isexe;
     isexe.sync = sync2;
     var fs2 = require("fs");
-    function checkPathExt(path38, options2) {
+    function checkPathExt(path40, options2) {
       var pathext = options2.pathExt !== void 0 ? options2.pathExt : process.env.PATHEXT;
       if (!pathext || (pathext = pathext.split(";"), pathext.indexOf("") !== -1))
         return !0;
       for (var i2 = 0; i2 < pathext.length; i2++) {
         var p = pathext[i2].toLowerCase();
-        if (p && path38.substr(-p.length).toLowerCase() === p)
+        if (p && path40.substr(-p.length).toLowerCase() === p)
           return !0;
       }
       return !1;
     }
-    function checkStat(stat24, path38, options2) {
-      return !stat24.isSymbolicLink() && !stat24.isFile() ? !1 : checkPathExt(path38, options2);
+    function checkStat(stat24, path40, options2) {
+      return !stat24.isSymbolicLink() && !stat24.isFile() ? !1 : checkPathExt(path40, options2);
     }
-    function isexe(path38, options2, cb) {
-      fs2.stat(path38, function(er, stat24) {
-        cb(er, er ? !1 : checkStat(stat24, path38, options2));
+    function isexe(path40, options2, cb) {
+      fs2.stat(path40, function(er, stat24) {
+        cb(er, er ? !1 : checkStat(stat24, path40, options2));
       });
     }
-    function sync2(path38, options2) {
-      return checkStat(fs2.statSync(path38), path38, options2);
+    function sync2(path40, options2) {
+      return checkStat(fs2.statSync(path40), path40, options2);
     }
   }
 });
@@ -19860,13 +19860,13 @@ var require_mode = __commonJS({
     module2.exports = isexe;
     isexe.sync = sync2;
     var fs2 = require("fs");
-    function isexe(path38, options2, cb) {
-      fs2.stat(path38, function(er, stat24) {
+    function isexe(path40, options2, cb) {
+      fs2.stat(path40, function(er, stat24) {
         cb(er, er ? !1 : checkStat(stat24, options2));
       });
     }
-    function sync2(path38, options2) {
-      return checkStat(fs2.statSync(path38), options2);
+    function sync2(path40, options2) {
+      return checkStat(fs2.statSync(path40), options2);
     }
     function checkStat(stat24, options2) {
       return stat24.isFile() && checkMode(stat24, options2);
@@ -19885,23 +19885,23 @@ var require_isexe = __commonJS({
     process.platform === "win32" || global.TESTING_WINDOWS ? core = require_windows() : core = require_mode();
     module2.exports = isexe;
     isexe.sync = sync2;
-    function isexe(path38, options2, cb) {
+    function isexe(path40, options2, cb) {
       if (typeof options2 == "function" && (cb = options2, options2 = {}), !cb) {
         if (typeof Promise != "function")
           throw new TypeError("callback not provided");
         return new Promise(function(resolve, reject) {
-          isexe(path38, options2 || {}, function(er, is) {
+          isexe(path40, options2 || {}, function(er, is) {
             er ? reject(er) : resolve(is);
           });
         });
       }
-      core(path38, options2 || {}, function(er, is) {
+      core(path40, options2 || {}, function(er, is) {
         er && (er.code === "EACCES" || options2 && options2.ignoreErrors) && (er = null, is = !1), cb(er, is);
       });
     }
-    function sync2(path38, options2) {
+    function sync2(path40, options2) {
       try {
-        return core.sync(path38, options2 || {});
+        return core.sync(path40, options2 || {});
       } catch (er) {
         if (options2 && options2.ignoreErrors || er.code === "EACCES")
           return !1;
@@ -19914,7 +19914,7 @@ var require_isexe = __commonJS({
 // ../t/node_modules/which/which.js
 var require_which = __commonJS({
   "../t/node_modules/which/which.js"(exports2, module2) {
-    var isWindows = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys", path38 = require("path"), COLON2 = isWindows ? ";" : ":", isexe = require_isexe(), getNotFoundError = (cmd) => Object.assign(new Error(`not found: ${cmd}`), { code: "ENOENT" }), getPathInfo = (cmd, opt) => {
+    var isWindows = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys", path40 = require("path"), COLON2 = isWindows ? ";" : ":", isexe = require_isexe(), getNotFoundError = (cmd) => Object.assign(new Error(`not found: ${cmd}`), { code: "ENOENT" }), getPathInfo = (cmd, opt) => {
       let colon = opt.colon || COLON2, pathEnv = cmd.match(/\//) || isWindows && cmd.match(/\\/) ? [""] : [
         // windows always checks the cwd first
         ...isWindows ? [process.cwd()] : [],
@@ -19931,7 +19931,7 @@ var require_which = __commonJS({
       let { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt), found = [], step = (i2) => new Promise((resolve, reject) => {
         if (i2 === pathEnv.length)
           return opt.all && found.length ? resolve(found) : reject(getNotFoundError(cmd));
-        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path38.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
+        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path40.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
         resolve(subStep(p, i2, 0));
       }), subStep = (p, i2, ii) => new Promise((resolve, reject) => {
         if (ii === pathExt.length)
@@ -19951,7 +19951,7 @@ var require_which = __commonJS({
       opt = opt || {};
       let { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt), found = [];
       for (let i2 = 0; i2 < pathEnv.length; i2++) {
-        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path38.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
+        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path40.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
         for (let j = 0; j < pathExt.length; j++) {
           let cur = p + pathExt[j];
           try {
@@ -19992,7 +19992,7 @@ var require_path_key = __commonJS({
 var require_resolveCommand = __commonJS({
   "../t/node_modules/cross-spawn/lib/util/resolveCommand.js"(exports2, module2) {
     "use strict";
-    var path38 = require("path"), which = require_which(), getPathKey = require_path_key();
+    var path40 = require("path"), which = require_which(), getPathKey = require_path_key();
     function resolveCommandAttempt(parsed, withoutPathExt) {
       let env = parsed.options.env || process.env, cwd = process.cwd(), hasCustomCwd = parsed.options.cwd != null, shouldSwitchCwd = hasCustomCwd && process.chdir !== void 0 && !process.chdir.disabled;
       if (shouldSwitchCwd)
@@ -20004,13 +20004,13 @@ var require_resolveCommand = __commonJS({
       try {
         resolved = which.sync(parsed.command, {
           path: env[getPathKey({ env })],
-          pathExt: withoutPathExt ? path38.delimiter : void 0
+          pathExt: withoutPathExt ? path40.delimiter : void 0
         });
       } catch {
       } finally {
         shouldSwitchCwd && process.chdir(cwd);
       }
-      return resolved && (resolved = path38.resolve(hasCustomCwd ? parsed.options.cwd : "", resolved)), resolved;
+      return resolved && (resolved = path40.resolve(hasCustomCwd ? parsed.options.cwd : "", resolved)), resolved;
     }
     function resolveCommand(parsed) {
       return resolveCommandAttempt(parsed) || resolveCommandAttempt(parsed, !0);
@@ -20052,7 +20052,7 @@ var require_shebang_command = __commonJS({
       let match = string4.match(shebangRegex);
       if (!match)
         return null;
-      let [path38, argument] = match[0].replace(/#! ?/, "").split(" "), binary = path38.split("/").pop();
+      let [path40, argument] = match[0].replace(/#! ?/, "").split(" "), binary = path40.split("/").pop();
       return binary === "env" ? argument : argument ? `${binary} ${argument}` : binary;
     };
   }
@@ -20079,7 +20079,7 @@ var require_readShebang = __commonJS({
 var require_parse = __commonJS({
   "../t/node_modules/cross-spawn/lib/parse.js"(exports2, module2) {
     "use strict";
-    var path38 = require("path"), resolveCommand = require_resolveCommand(), escape3 = require_escape(), readShebang = require_readShebang(), isWin = process.platform === "win32", isExecutableRegExp = /\.(?:com|exe)$/i, isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
+    var path40 = require("path"), resolveCommand = require_resolveCommand(), escape3 = require_escape(), readShebang = require_readShebang(), isWin = process.platform === "win32", isExecutableRegExp = /\.(?:com|exe)$/i, isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
     function detectShebang(parsed) {
       parsed.file = resolveCommand(parsed);
       let shebang = parsed.file && readShebang(parsed.file);
@@ -20091,7 +20091,7 @@ var require_parse = __commonJS({
       let commandFile = detectShebang(parsed), needsShell = !isExecutableRegExp.test(commandFile);
       if (parsed.options.forceShell || needsShell) {
         let needsDoubleEscapeMetaChars = isCmdShimRegExp.test(commandFile);
-        parsed.command = path38.normalize(parsed.command), parsed.command = escape3.command(parsed.command), parsed.args = parsed.args.map((arg) => escape3.argument(arg, needsDoubleEscapeMetaChars));
+        parsed.command = path40.normalize(parsed.command), parsed.command = escape3.command(parsed.command), parsed.args = parsed.args.map((arg) => escape3.argument(arg, needsDoubleEscapeMetaChars));
         let shellCommand = [parsed.command].concat(parsed.args).join(" ");
         parsed.args = ["/d", "/s", "/c", `"${shellCommand}"`], parsed.command = process.env.comspec || "cmd.exe", parsed.options.windowsVerbatimArguments = !0;
       }
@@ -20162,7 +20162,7 @@ var require_cross_spawn = __commonJS({
   "../t/node_modules/cross-spawn/index.js"(exports2, module2) {
     "use strict";
     var cp3 = require("child_process"), parse3 = require_parse(), enoent = require_enoent();
-    function spawn12(command, args2, options2) {
+    function spawn14(command, args2, options2) {
       let parsed = parse3(command, args2, options2), spawned = cp3.spawn(parsed.command, parsed.args, parsed.options);
       return enoent.hookChildProcess(spawned, parsed), spawned;
     }
@@ -20170,8 +20170,8 @@ var require_cross_spawn = __commonJS({
       let parsed = parse3(command, args2, options2), result = cp3.spawnSync(parsed.command, parsed.args, parsed.options);
       return result.error = result.error || enoent.verifyENOENTSync(result.status, parsed), result;
     }
-    module2.exports = spawn12;
-    module2.exports.spawn = spawn12;
+    module2.exports = spawn14;
+    module2.exports.spawn = spawn14;
     module2.exports.sync = spawnSync;
     module2.exports._parse = parse3;
     module2.exports._enoent = enoent;
@@ -30154,7 +30154,7 @@ function withoutFolders(text4) {
 }
 
 // src/server/main.ts
-var import_node_https8 = __toESM(require("node:https"), 1), import_node_os13 = __toESM(require("node:os"), 1), import_node_path37 = __toESM(require("node:path"), 1), import_node_crypto37 = require("node:crypto"), import_promises47 = require("node:fs/promises"), import_selfsigned5 = __toESM(require_selfsigned(), 1);
+var import_node_https8 = __toESM(require("node:https"), 1), import_node_os13 = __toESM(require("node:os"), 1), import_node_path39 = __toESM(require("node:path"), 1), import_node_crypto38 = require("node:crypto"), import_promises49 = require("node:fs/promises"), import_selfsigned5 = __toESM(require_selfsigned(), 1);
 
 // src/main/cloud.ts
 var import_node_crypto = require("node:crypto"), import_node_events = require("node:events");
@@ -30840,6 +30840,14 @@ var LINE = {
   wait = LINE.retryFirst;
   stopped = !1;
   phones = /* @__PURE__ */ new Map();
+  /**
+   * (3.0.1) The line goes over IPv4 first. The service gives the server's name (smp.tandembeamng.com) the address the
+   * line comes from, and an OVH server with IPv6 reached the service over IPv6: the name pointed at an IPv6 address
+   * only, and Minecraft on a home line without IPv6 said "Server not found" (his SMP, 4 Dec 2026). A line that cannot
+   * open over IPv4 tries any address next time (a server with IPv6 only), and back.
+   */
+  ipv4 = !0;
+  opened = !1;
   /** The service said this server's id is ready: phones can reach it now. */
   online = !1;
   get rid() {
@@ -30861,17 +30869,20 @@ var LINE = {
   }
   connect() {
     if (this.stopped) return;
-    let url2 = `${this.options.base.replace(/^http/, "ws")}/v1/relay/server`, socket;
+    let url2 = `${this.options.base.replace(/^http/, "ws")}/v1/relay/server`, socket, family = this.ipv4 ? 4 : void 0;
+    this.opened = !1;
     try {
-      socket = new wrapper_default(url2, { maxPayload: 1e6, handshakeTimeout: 15e3 });
+      socket = new wrapper_default(url2, { maxPayload: 1e6, handshakeTimeout: 15e3, ...family ? { family } : {} });
     } catch {
-      this.again();
+      this.ipv4 = !this.ipv4, this.again();
       return;
     }
-    this.socket = socket, socket.on("message", (data, binary) => {
+    this.socket = socket, socket.on("open", () => {
+      this.opened = !0;
+    }), socket.on("message", (data, binary) => {
       binary || this.message(socket, data.toString()).catch((error62) => this.options.log(`Phone line: ${error62.message}`));
     }), socket.on("close", () => {
-      this.socket === socket && (this.socket = void 0, this.phones.clear(), this.setOnline(!1), clearInterval(this.alive), this.again());
+      this.socket === socket && (this.opened || (this.ipv4 = !this.ipv4), this.socket = void 0, this.phones.clear(), this.setOnline(!1), clearInterval(this.alive), this.again());
     }), socket.on("error", () => {
     });
   }
@@ -31100,10 +31111,10 @@ function cleanClaimCode(input2) {
     return `${plain3.slice(0, 4)}-${plain3.slice(4, 8)}-${plain3.slice(8, 12)}`;
 }
 var codeMatches = (code, fingerprint) => code.slice(-4) === fingerprintPart(fingerprint), bodyHash = (body) => (0, import_node_crypto3.createHash)("sha256").update(body, "utf8").digest("hex");
-function requestText(method, path38, time3, nonce2, body) {
+function requestText(method, path40, time3, nonce2, body) {
   return `tandem-server-v1
 ${method.toUpperCase()}
-${path38}
+${path40}
 ${time3}
 ${nonce2}
 ${bodyHash(body)}`;
@@ -32485,8 +32496,8 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path38) {
-  return path38 ? path38.reduce((acc, key) => acc?.[key], obj) : obj;
+function getElementAtPath(obj, path40) {
+  return path40 ? path40.reduce((acc, key) => acc?.[key], obj) : obj;
 }
 function promiseAllObject(promisesObj) {
   let keys = Object.keys(promisesObj), promises = keys.map((key) => promisesObj[key]);
@@ -32724,10 +32735,10 @@ function explicitlyAborted(x2, startIndex = 0) {
       return !0;
   return !1;
 }
-function prefixIssues(path38, issues) {
+function prefixIssues(path40, issues) {
   return issues.map((iss) => {
     var _a3;
-    return (_a3 = iss).path ?? (_a3.path = []), iss.path.unshift(path38), iss;
+    return (_a3 = iss).path ?? (_a3.path = []), iss.path.unshift(path40), iss;
   });
 }
 function unwrapMessage(message) {
@@ -33060,16 +33071,16 @@ function flattenError(error62, mapper = (issue2) => issue2.message) {
   return { formErrors, fieldErrors };
 }
 function formatError(error62, mapper = (issue2) => issue2.message) {
-  let fieldErrors = { _errors: [] }, processError = (error63, path38 = []) => {
+  let fieldErrors = { _errors: [] }, processError = (error63, path40 = []) => {
     for (let issue2 of error63.issues)
       if (issue2.code === "invalid_union" && issue2.errors.length)
-        issue2.errors.map((issues) => processError({ issues }, [...path38, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path40, ...issue2.path]));
       else if (issue2.code === "invalid_key")
-        processError({ issues: issue2.issues }, [...path38, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path40, ...issue2.path]);
       else if (issue2.code === "invalid_element")
-        processError({ issues: issue2.issues }, [...path38, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path40, ...issue2.path]);
       else {
-        let fullpath = [...path38, ...issue2.path];
+        let fullpath = [...path40, ...issue2.path];
         if (fullpath.length === 0)
           fieldErrors._errors.push(mapper(issue2));
         else {
@@ -33095,17 +33106,17 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
   return processError(error62), fieldErrors;
 }
 function treeifyError(error62, mapper = (issue2) => issue2.message) {
-  let result = { errors: [] }, processError = (error63, path38 = []) => {
+  let result = { errors: [] }, processError = (error63, path40 = []) => {
     var _a3;
     for (let issue2 of error63.issues)
       if (issue2.code === "invalid_union" && issue2.errors.length)
-        issue2.errors.map((issues) => processError({ issues }, [...path38, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path40, ...issue2.path]));
       else if (issue2.code === "invalid_key")
-        processError({ issues: issue2.issues }, [...path38, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path40, ...issue2.path]);
       else if (issue2.code === "invalid_element")
-        processError({ issues: issue2.issues }, [...path38, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path40, ...issue2.path]);
       else {
-        let fullpath = [...path38, ...issue2.path];
+        let fullpath = [...path40, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -33125,8 +33136,8 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
   return processError(error62), result;
 }
 function toDotPath(_path) {
-  let segs = [], path38 = _path.map((seg) => typeof seg == "object" ? seg.key : seg);
-  for (let seg of path38)
+  let segs = [], path40 = _path.map((seg) => typeof seg == "object" ? seg.key : seg);
+  for (let seg of path40)
     typeof seg == "number" ? segs.push(`[${seg}]`) : typeof seg == "symbol" ? segs.push(`[${JSON.stringify(String(seg))}]`) : /[^\w$]/.test(seg) ? segs.push(`[${JSON.stringify(seg)}]`) : (segs.length && segs.push("."), segs.push(seg));
   return segs.join("");
 }
@@ -46310,12 +46321,12 @@ function decodeJSONPointerSegment(segment) {
 function resolveRef(ref, ctx) {
   if (!ref.startsWith("#"))
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
-  let path38 = ref.slice(1).split("/").filter(Boolean);
-  if (path38.length === 0)
+  let path40 = ref.slice(1).split("/").filter(Boolean);
+  if (path40.length === 0)
     return ctx.rootSchema;
   let defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path38[0] === defsKey) {
-    let key = path38[1] === void 0 ? void 0 : decodeJSONPointerSegment(path38[1]);
+  if (path40[0] === defsKey) {
+    let key = path40[1] === void 0 ? void 0 : decodeJSONPointerSegment(path40[1]);
     if (!key || !ctx.defs[key])
       throw new Error(`Reference not found: ${ref}`);
     return ctx.defs[key];
@@ -47860,6 +47871,15 @@ var text = (max, message) => external_exports.string().transform((value2) => val
     antiXray: external_exports.enum(["off", "ores", "bases"]).optional(),
     randomOres: external_exports.boolean().optional(),
     anticheat: external_exports.boolean().optional(),
+    /**
+     * (3.0.1, the official Tandem SMP) Paper only, each a free plugin from Modrinth (src/server/mc-plugins.ts): land claims
+     * (GriefPrevention), a block log with roll-back (CoreProtect), homes, spawn and teleport requests (HuskHomes), graves
+     * (GravesX). An older server program leaves them out (an unknown key is dropped there, never refused).
+     */
+    claims: external_exports.boolean().optional(),
+    blockLog: external_exports.boolean().optional(),
+    homes: external_exports.boolean().optional(),
+    graves: external_exports.boolean().optional(),
     /** (3.0.0, H8) The description in Minecraft's server list: two lines, "&" colour codes (src/shared/mc-motd.ts). None: the server's name. */
     motd: external_exports.string().max(400).refine((value2) => cleanMotd(value2) !== void 0, "The description: two lines at most, 60 letters each.").optional(),
     /** (3.0.0, Part F) Paper only: the land within this many blocks of spawn is pre-built while nobody is on (0 or none: off). */
@@ -47908,7 +47928,7 @@ var text = (max, message) => external_exports.string().transform((value2) => val
       let bad = valheimPasswordProblem(config2.valheim.password, config2.name);
       bad && ctx.addIssue({ code: "custom", path: ["valheim", "password"], message: bad });
     }
-  config2.game === "beamng" && !config2.beamng && ctx.addIssue({ code: "custom", message: "Choose a map." }), config2.game === "assetto" && !config2.assetto && ctx.addIssue({ code: "custom", message: "Choose a track and cars." }), config2.game === "minecraft" && !config2.minecraft && ctx.addIssue({ code: "custom", message: "Choose a Minecraft version." }), config2.minecraft?.prebuild && !pluginServer(config2.minecraft.kind) && ctx.addIssue({ code: "custom", path: ["minecraft", "prebuild"], message: "Pre-building the world needs Paper as the server program." }), config2.minecraft?.webmap && !pluginServer(config2.minecraft.kind) && ctx.addIssue({ code: "custom", path: ["minecraft", "webmap"], message: "The web map needs Paper as the server program." }), config2.minecraft?.crossplay && (!pluginServer(config2.minecraft.kind) || !config2.minecraft.direct) && ctx.addIssue({ code: "custom", path: ["minecraft", "crossplay"], message: "Bedrock players need Paper as the server program and the server open to Minecraft directly." }), config2.minecraft?.pack && pluginServer(config2.minecraft.kind) && ctx.addIssue({ code: "custom", path: ["minecraft", "kind"], message: "A modpack runs on its own (Fabric): choose Paper or the modpack, not both." });
+  config2.game === "beamng" && !config2.beamng && ctx.addIssue({ code: "custom", message: "Choose a map." }), config2.game === "assetto" && !config2.assetto && ctx.addIssue({ code: "custom", message: "Choose a track and cars." }), config2.game === "minecraft" && !config2.minecraft && ctx.addIssue({ code: "custom", message: "Choose a Minecraft version." }), config2.minecraft?.prebuild && !pluginServer(config2.minecraft.kind) && ctx.addIssue({ code: "custom", path: ["minecraft", "prebuild"], message: "Pre-building the world needs Paper as the server program." }), config2.minecraft?.webmap && !pluginServer(config2.minecraft.kind) && ctx.addIssue({ code: "custom", path: ["minecraft", "webmap"], message: "The web map needs Paper as the server program." }), (config2.minecraft?.claims || config2.minecraft?.blockLog || config2.minecraft?.homes || config2.minecraft?.graves) && (!pluginServer(config2.minecraft.kind) || config2.minecraft.pack) && ctx.addIssue({ code: "custom", path: ["minecraft", "kind"], message: "Land claims, the block log, homes and graves need Paper as the server program." }), config2.minecraft?.crossplay && (!pluginServer(config2.minecraft.kind) || !config2.minecraft.direct) && ctx.addIssue({ code: "custom", path: ["minecraft", "crossplay"], message: "Bedrock players need Paper as the server program and the server open to Minecraft directly." }), config2.minecraft?.pack && pluginServer(config2.minecraft.kind) && ctx.addIssue({ code: "custom", path: ["minecraft", "kind"], message: "A modpack runs on its own (Fabric): choose Paper or the modpack, not both." });
   for (let [key, value2] of Object.entries(config2.minecraft?.props ?? {})) {
     let item = mcProperty(key);
     (!item || item.locked || item.easy || cleanMcValue(item, value2) !== value2) && ctx.addIssue({ code: "custom", path: ["minecraft", "props", key], message: `The setting ${key.slice(0, 64)} cannot be set to that.` });
@@ -48181,28 +48201,28 @@ var header = (req, name) => {
     };
   }
   async handle(req) {
-    let path38 = req.path.split("?")[0];
-    if (req.method === "GET" && path38 === "/v1/info") return { status: 200, json: this.info() };
-    if (req.method === "POST" && path38 === "/v1/claim") return this.claim(req);
-    if (req.method === "GET" && path38 === "/v1/photo") {
+    let path40 = req.path.split("?")[0];
+    if (req.method === "GET" && path40 === "/v1/info") return { status: 200, json: this.info() };
+    if (req.method === "POST" && path40 === "/v1/claim") return this.claim(req);
+    if (req.method === "GET" && path40 === "/v1/photo") {
       let photo = this.game.photo();
       return photo ? { status: 200, json: null, raw: photo } : { status: 404, json: { error: "No photo." } };
     }
-    let who = this.signedBy(req, path38);
+    let who = this.signedBy(req, path40);
     if (!who.ok) return { status: who.status, json: { error: who.error } };
     let me = who.device;
     if (!me) return { status: 403, json: { error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } };
-    let reply = await this.signed(req, path38, me);
+    let reply = await this.signed(req, path40, me);
     return me.role === "owner" && reply.status === 200 ? { ...reply, byOwner: !0 } : reply;
   }
   /** A request signed by one of the server's devices. */
-  async signed(req, path38, me) {
+  async signed(req, path40, me) {
     let moved = this.state.move?.moved;
     if (moved) return { status: 410, json: { error: "This server moved to another machine. Tandem follows it by itself.", moved: { host: moved.host, port: moved.port } } };
-    if (me.used = this.now(), me.kind === "card" && path38 !== "/v1/devices/add") return { status: 403, json: { error: "A recovery card can only add a device. Use it in Tandem: My servers > Add a server > Use a recovery card." } };
-    if (OWNER_ONLY.includes(path38) && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } };
+    if (me.used = this.now(), me.kind === "card" && path40 !== "/v1/devices/add") return { status: 403, json: { error: "A recovery card can only add a device. Use it in Tandem: My servers > Add a server > Use a recovery card." } };
+    if (OWNER_ONLY.includes(path40) && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } };
     let admin = () => this.admin(me);
-    if (req.method === "GET" && path38 === "/v1/admin") return { status: 200, json: admin() };
+    if (req.method === "GET" && path40 === "/v1/admin") return { status: 200, json: admin() };
     let body;
     try {
       body = req.body ? JSON.parse(req.body) : {};
@@ -48210,7 +48230,7 @@ var header = (req, name) => {
       return { status: 400, json: { error: "That request could not be read." } };
     }
     if (!body || typeof body != "object" || Array.isArray(body)) return { status: 400, json: { error: "That request could not be read." } };
-    if (req.method === "POST" && path38 === "/v1/config") {
+    if (req.method === "POST" && path40 === "/v1/config") {
       let parsed = serverConfigSchema.safeParse(body.config);
       if (!parsed.success) return { status: 400, json: { error: settingsProblem(parsed.error.issues) } };
       let config2 = parsed.data;
@@ -48232,21 +48252,21 @@ var header = (req, name) => {
         }
       return parts.length && (this.note(me, "settings", { parts }), this.state.undo = [...this.state.undo ?? [], { at: this.now(), by: me.name, config: this.state.config, plan: this.state.plan }].slice(-10)), this.state.config = config2, this.state.plan = plan, await this.save(this.state), parts.length && parts.every((part) => LIGHT_PARTS.includes(part)) && this.game.settingsSaved ? this.game.settingsSaved() : await this.game.apply(config2, me.role === "owner" ? "The owner changed the settings." : `${me.name} (a helper) changed the settings.`), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path38 === "/v1/kick") {
+    if (req.method === "POST" && path40 === "/v1/kick") {
       let id3 = typeof body.playerId == "string" ? body.playerId : "", out = this.game.kick(id3, body.ban === !0);
       return out ? (this.note(me, body.ban === !0 ? "ban" : "kick", { about: out.name }), body.ban === !0 && out.key && !this.state.bans.some((ban) => ban.key === out.key) && (this.state.bans = [...this.state.bans, { key: out.key, name: out.name.slice(0, 32), at: this.now(), ...out.mc ? { mc: out.mc } : {} }].slice(-500)), await this.save(this.state), { status: 200, json: admin() }) : { status: 404, json: { error: "That player is not on the server any more." } };
     }
-    if (req.method === "POST" && path38 === "/v1/unban") {
+    if (req.method === "POST" && path40 === "/v1/unban") {
       let key = typeof body.key == "string" ? body.key : "", was = this.state.bans.find((ban) => ban.key === key);
       return was && (this.note(me, "unban", { about: was.name }), this.game.unban?.(was)), this.state.bans = this.state.bans.filter((ban) => ban.key !== key), await this.save(this.state), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path38 === "/v1/mapvote") {
+    if (req.method === "POST" && path40 === "/v1/mapvote") {
       let problem = this.game.voteNow ? this.game.voteNow() : "This server cannot hold a map vote.";
       return problem ? { status: 409, json: { error: problem } } : (this.note(me, "vote"), { status: 200, json: admin() });
     }
-    if (req.method === "POST" && path38 === "/v1/restart")
+    if (req.method === "POST" && path40 === "/v1/restart")
       return this.note(me, "restart"), await this.save(this.state), await this.game.apply(this.state.config, me.role === "owner" ? "The owner restarted the server." : `${me.name} (a helper) restarted the server.`), { status: 200, json: admin() };
-    if (req.method === "POST" && path38 === "/v1/photo") {
+    if (req.method === "POST" && path40 === "/v1/photo") {
       if (body.data === void 0 && typeof body.icon == "string") {
         let icon = body.icon.length < 9e4 ? Buffer.from(body.icon, "base64") : void 0;
         return !this.game.photo() || !icon || !isMcIcon(icon) || !this.game.setIcon ? { status: 400, json: { error: "That picture is not a 64 x 64 PNG." } } : (await this.game.setIcon(icon), { status: 200, json: admin() });
@@ -48261,28 +48281,28 @@ var header = (req, name) => {
       }
       return this.note(me, "photo"), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path38.startsWith("/v1/mods/")) {
+    if (req.method === "POST" && path40.startsWith("/v1/mods/")) {
       let sha256 = typeof body.sha256 == "string" && /^[a-f0-9]{64}$/.test(body.sha256) ? body.sha256 : void 0;
       if (!sha256) return { status: 400, json: { error: "That mod cannot be read." } };
       try {
-        if (path38 === "/v1/mods/begin") {
+        if (path40 === "/v1/mods/begin") {
           let size = typeof body.size == "number" && Number.isSafeInteger(body.size) ? body.size : -1;
           if (size <= 0 || size > SERVER_MODS.MAX_BYTES) return { status: 400, json: { error: "A mod can be at most 8 GB." } };
           let name = typeof body.name == "string" ? body.name : "", begun = await this.game.modBegin({ sha256, size, name, lua: body.lua === !0 });
           return begun.have < size && (this.sending.set(sha256, name.slice(0, 120)), this.sending.size > 300 && this.sending.delete(this.sending.keys().next().value)), { status: 200, json: begun };
         }
-        if (path38 === "/v1/mods/get") {
+        if (path40 === "/v1/mods/get") {
           if (me.role !== "owner" || me.kind !== "pc" || !this.game.modPieceOut) return { status: 403, json: { error: "Mods are read from the server by an owner\u2019s PC." } };
           let at = typeof body.at == "number" && Number.isSafeInteger(body.at) && body.at >= 0 ? body.at : -1, piece = await this.game.modPieceOut(sha256, at);
           return { status: 200, json: { size: piece.size, data: piece.data.toString("base64") } };
         }
-        if (path38 === "/v1/mods/piece") {
+        if (path40 === "/v1/mods/piece") {
           let at = typeof body.at == "number" && Number.isSafeInteger(body.at) && body.at >= 0 ? body.at : -1, data = typeof body.data == "string" && body.data.length <= Math.ceil(SERVER_MODS.PIECE / 3) * 4 + 4 ? Buffer.from(body.data, "base64") : void 0;
           if (at < 0 || !data || !data.length) return { status: 400, json: { error: "That piece cannot be read." } };
           let result = await this.game.modPiece(sha256, at, data);
           return result.done && (this.note(me, "mod-add", { about: (this.sending.get(sha256) || this.game.mods().list.find((mod) => mod.sha256 === sha256)?.name || sha256.slice(0, 12)).replace(/\.zip$/i, "") }), this.sending.delete(sha256)), { status: 200, json: { ...result, ...result.done ? { admin: admin() } : {} } };
         }
-        if (path38 === "/v1/mods/remove") {
+        if (path40 === "/v1/mods/remove") {
           if (this.state.config.beamng?.map.mod === sha256) return { status: 409, json: { error: "This mod holds the server\u2019s map. Pick another map and save first." } };
           let name = this.game.mods().list.find((mod) => mod.sha256 === sha256)?.name;
           return this.game.backupNow && await this.game.backupNow("before", "mods", me.name).catch(() => {
@@ -48293,9 +48313,9 @@ var header = (req, name) => {
       }
       return { status: 404, json: { error: "Not found." } };
     }
-    if (req.method === "POST" && (path38 === "/v1/command" || path38 === "/v1/newworld")) {
+    if (req.method === "POST" && (path40 === "/v1/command" || path40 === "/v1/newworld")) {
       if (this.state.config.game !== "minecraft") return { status: 400, json: { error: "That is for Minecraft servers." } };
-      if (path38 === "/v1/newworld") {
+      if (path40 === "/v1/newworld") {
         if (this.game.backupNow)
           try {
             await this.game.backupNow("before", "world", me.name);
@@ -48307,40 +48327,40 @@ var header = (req, name) => {
       let line6 = typeof body.line == "string" ? body.line : "";
       return !line6.trim() || line6.length > 200 || /[\u0000-\u001f]/.test(line6) ? { status: 400, json: { error: "Type one command (at most 200 letters)." } } : this.game.command(line6) ? (this.note(me, "command", { about: line6 }), { status: 200, json: admin() }) : { status: 409, json: { error: "Minecraft is not running right now. Try again when it is." } };
     }
-    if (req.method === "POST" && (path38 === "/v1/files/get" || path38 === "/v1/files/put" || path38 === "/v1/files/undo")) {
+    if (req.method === "POST" && (path40 === "/v1/files/get" || path40 === "/v1/files/put" || path40 === "/v1/files/undo")) {
       let name = typeof body.name == "string" ? body.name : "";
       if (!this.game.files || !this.game.files().includes(name)) return { status: 404, json: { error: "This server has no such file." } };
       try {
-        if (path38 === "/v1/files/get") return { status: 200, json: { file: await this.game.fileGet(name) } };
-        let text4 = path38 === "/v1/files/undo" ? await this.game.fileBefore(name) : typeof body.text == "string" ? body.text : void 0;
-        if (text4 === void 0) return { status: 400, json: { error: path38 === "/v1/files/undo" ? "There is no earlier version of this file." : "That request could not be read." } };
+        if (path40 === "/v1/files/get") return { status: 200, json: { file: await this.game.fileGet(name) } };
+        let text4 = path40 === "/v1/files/undo" ? await this.game.fileBefore(name) : typeof body.text == "string" ? body.text : void 0;
+        if (text4 === void 0) return { status: 400, json: { error: path40 === "/v1/files/undo" ? "There is no earlier version of this file." : "That request could not be read." } };
         let read = await this.game.fileSettings(name, text4, this.state.config);
         if ("error" in read) return { status: 400, json: { error: read.error, ...read.line ? { line: read.line } : {} } };
         let parsed = serverConfigSchema.safeParse(read.config);
         if (!parsed.success) return { status: 400, json: { error: settingsProblem(parsed.error.issues) } };
-        await this.game.fileKeep(name, text4, me.name, path38 === "/v1/files/undo");
+        await this.game.fileKeep(name, text4, me.name, path40 === "/v1/files/undo");
         let parts = changedParts(this.state.config, parsed.data);
         return this.note(me, "settings", { parts: parts.length ? parts : ["minecraft"] }), this.state.undo = [...this.state.undo ?? [], { at: this.now(), by: me.name, config: this.state.config, plan: this.state.plan }].slice(-10), this.state.config = parsed.data, await this.save(this.state), await this.game.apply(parsed.data, `The owner changed ${name}.`), { status: 200, json: { ...admin(), file: await this.game.fileGet(name) } };
       } catch (error62) {
         return { status: 409, json: { error: error62.message } };
       }
     }
-    if (req.method === "POST" && path38 === "/v1/update") {
+    if (req.method === "POST" && path40 === "/v1/update") {
       this.game.backupNow && await this.game.backupNow("before", "update", me.name).catch(() => {
       });
       let version2 = await this.game.update();
       return this.note(me, "update", { about: version2 }), await this.save(this.state), { status: 200, json: { updating: version2 } };
     }
-    if (req.method === "POST" && path38 === "/v1/release")
+    if (req.method === "POST" && path40 === "/v1/release")
       return this.ownersLeft(me.id) === 0 ? (await this.resetOwner(), { status: 200, json: { released: !0 } }) : (this.state.devices = this.devices.filter((device) => device.id !== me.id), this.note(me, "leave"), this.keepOwner(), await this.save(this.state), this.game.dropped?.(me.id), { status: 200, json: { released: !0 } });
-    if (path38.startsWith("/v1/devices/") && req.method === "POST") return this.deviceRequest(path38, body, me);
-    if (path38.startsWith("/v1/pc/") && req.method === "POST") return this.pcRequest(path38, body, me);
-    if (path38.startsWith("/v1/backups/") && req.method === "POST") return this.backupRequest(path38, body, me);
-    if (path38.startsWith("/v1/move/") && req.method === "POST") return this.moveRequest(path38, body, me);
-    if (req.method === "POST" && (path38 === "/v1/push/on" || path38 === "/v1/push/off")) {
+    if (path40.startsWith("/v1/devices/") && req.method === "POST") return this.deviceRequest(path40, body, me);
+    if (path40.startsWith("/v1/pc/") && req.method === "POST") return this.pcRequest(path40, body, me);
+    if (path40.startsWith("/v1/backups/") && req.method === "POST") return this.backupRequest(path40, body, me);
+    if (path40.startsWith("/v1/move/") && req.method === "POST") return this.moveRequest(path40, body, me);
+    if (req.method === "POST" && (path40 === "/v1/push/on" || path40 === "/v1/push/off")) {
       if (me.kind !== "phone") return { status: 403, json: { error: "Alerts are for phones." } };
       let others = (this.state.push ?? []).filter((sub) => sub.device !== me.id);
-      if (path38 === "/v1/push/on") {
+      if (path40 === "/v1/push/on") {
         let sub = cleanSub(body, me.id, this.now(), this.game.pushHostOk?.bind(this.game));
         if (!sub) return { status: 400, json: { error: "This browser\u2019s alerts cannot be used here." } };
         this.state.push = [...others, sub].slice(-DEVICES.MAX);
@@ -48354,14 +48374,14 @@ var header = (req, name) => {
    * backup's settings, bans, world and mods come back), undo the last change of the settings, and a piece of one to
    * download. Read docs/SERVERS.md "Backups".
    */
-  async backupRequest(path38, body, me) {
+  async backupRequest(path40, body, me) {
     let id3 = typeof body.id == "string" && /^[a-z0-9-]{8,40}$/.test(body.id) ? body.id : void 0;
     try {
-      if (path38 === "/v1/backups/make")
+      if (path40 === "/v1/backups/make")
         return this.game.backupNow ? (await this.game.backupNow("manual", "asked", me.name), this.note(me, "backup"), await this.save(this.state), { status: 200, json: this.admin(me) }) : { status: 404, json: { error: "Not found." } };
-      if (path38 === "/v1/backups/restore")
+      if (path40 === "/v1/backups/restore")
         return me.role !== "owner" ? { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } } : !this.game.restoreBackup || !id3 ? { status: 400, json: { error: "Choose a backup." } } : await this.putBack(id3, me, "put a backup back");
-      if (path38 === "/v1/backups/undo") {
+      if (path40 === "/v1/backups/undo") {
         let last = this.state.undo?.at(-1);
         if (!last) return { status: 409, json: { error: "There is no change to undo." } };
         if (me.role !== "owner") {
@@ -48372,10 +48392,10 @@ var header = (req, name) => {
         let parts = changedParts(this.state.config, last.config);
         return last.plan !== this.state.plan && parts.push("plan"), this.state.config = last.config, this.state.plan = last.plan, this.note(me, "undo", { parts }), await this.save(this.state), await this.game.apply(this.state.config, `${me.name} undid the last change.`), { status: 200, json: this.admin(me) };
       }
-      if (path38 === "/v1/backups/receive" || path38 === "/v1/backups/receive-piece") {
+      if (path40 === "/v1/backups/receive" || path40 === "/v1/backups/receive-piece") {
         if (me.role !== "owner" || me.kind !== "pc") return { status: 403, json: { error: "Backups are sent from an owner\u2019s PC." } };
         if (!this.game.receiveBegin || !this.game.receivePiece) return { status: 404, json: { error: "Not found." } };
-        if (path38 === "/v1/backups/receive") {
+        if (path40 === "/v1/backups/receive") {
           let size = typeof body.size == "number" ? body.size : -1, token = typeof body.token == "string" ? body.token : "";
           return { status: 200, json: await this.game.receiveBegin(size, token, me.name) };
         }
@@ -48384,7 +48404,7 @@ var header = (req, name) => {
         let got = await this.game.receivePiece(at, data, typeof body.sha256 == "string" ? body.sha256 : void 0);
         return { status: 200, json: { have: got.have, ...got.done ? { done: got.done, admin: this.admin(me) } : {} } };
       }
-      if (path38 === "/v1/backups/piece") {
+      if (path40 === "/v1/backups/piece") {
         if (me.role !== "owner" || me.kind === "phone") return { status: 403, json: { error: "Backups are downloaded to an owner\u2019s PC." } };
         let at = typeof body.at == "number" ? body.at : -1;
         if (!this.game.backupPiece || !id3) return { status: 400, json: { error: "Choose a backup." } };
@@ -48415,20 +48435,20 @@ var header = (req, name) => {
    *   `resume` (the move was given up: the game runs again).
    * Backups travel with `/v1/backups/receive*` and `/v1/backups/piece`; the PC can read nothing of the identity.
    */
-  async moveRequest(path38, body, me) {
+  async moveRequest(path40, body, me) {
     if (me.role !== "owner" || me.kind !== "pc") return { status: 403, json: { error: "A server is moved from an owner\u2019s PC." } };
     if (!this.game.exportIdentity || !this.game.importIdentity || !this.game.backupNow || !this.game.restoreBackup) return { status: 404, json: { error: "Not found." } };
     let move = this.state.move ?? {};
     try {
-      if (path38 === "/v1/move/key")
+      if (path40 === "/v1/move/key")
         return this.devices.length !== 1 || move.leaving ? { status: 409, json: { error: "That machine already runs a server with other devices. Move onto a new machine (install Tandem Server on it first)." } } : { status: 200, json: { key: await this.moveKey.open() } };
-      if (path38 === "/v1/move/out") {
+      if (path40 === "/v1/move/out") {
         let to = typeof body.to == "string" && /^[A-Za-z0-9_-]{80,100}$/.test(body.to) ? body.to : void 0;
         if (!to) return { status: 400, json: { error: "The new machine\u2019s key cannot be read." } };
         let backup = await this.game.backupNow("before", "move", me.name), sealed = await sealIdentity({ v: 1, ...await this.game.exportIdentity(), devices: this.devices.map((device) => ({ ...device })), changes: [...this.state.changes ?? []], subs: [...this.state.push ?? []] }, to);
         return this.note(me, "move"), await this.save(this.state), { status: 200, json: { backup, sealed } };
       }
-      if (path38 === "/v1/move/in") {
+      if (path40 === "/v1/move/in") {
         let id3 = typeof body.backup == "string" && /^[a-z0-9-]{8,40}$/.test(body.backup) ? body.backup : void 0;
         if (!id3) return { status: 400, json: { error: "Choose a backup." } };
         if (body.sealed !== void 0) {
@@ -48439,15 +48459,15 @@ var header = (req, name) => {
         } else if (!move.standby) return { status: 409, json: { error: "This machine is not waiting for a move." } };
         return await this.putBack(id3, me, "moved the server here");
       }
-      if (path38 === "/v1/move/forget")
+      if (path40 === "/v1/move/forget")
         return !move.standby || !this.game.forgetIdentity ? { status: 409, json: { error: "This machine is not waiting for a move." } } : (this.fingerprint = await this.game.forgetIdentity(), delete this.state.move, await this.resetOwner(), this.game.moving?.(), { status: 200, json: { forgotten: !0 } });
-      if (path38 === "/v1/move/live")
+      if (path40 === "/v1/move/live")
         return move.standby ? (delete this.state.move, this.note(me, "move", { about: "live" }), await this.save(this.state), this.game.moving?.("The move is finished: this machine is the server now."), { status: 200, json: this.admin(me) }) : { status: 409, json: { error: "This machine is not waiting for a move." } };
-      if (path38 === "/v1/move/stop")
+      if (path40 === "/v1/move/stop")
         return move.standby ? { status: 409, json: { error: "This is the new machine." } } : (this.state.move = { leaving: { at: this.now() } }, await this.save(this.state), await this.game.apply(this.state.config, "The server stopped for the last copy of a move."), this.game.moving?.(), { status: 200, json: { backup: await this.game.backupNow("before", "move", me.name) } });
-      if (path38 === "/v1/move/resume")
+      if (path40 === "/v1/move/resume")
         return move.leaving ? (delete this.state.move, await this.save(this.state), this.game.moving?.(), await this.game.apply(this.state.config, "The move was given up: the server runs here again."), { status: 200, json: this.admin(me) }) : { status: 200, json: this.admin(me) };
-      if (path38 === "/v1/move/done") {
+      if (path40 === "/v1/move/done") {
         let host = typeof body.host == "string" && body.host.length <= 64 && /^[0-9a-fA-F.:]+$/.test(body.host) ? body.host : void 0, port = typeof body.port == "number" && Number.isInteger(body.port) && body.port > 0 && body.port < 65536 ? body.port : void 0;
         return !move.leaving || !host || !port ? { status: 409, json: { error: "Stop the server for its last copy first." } } : (this.note(me, "move", { about: "done" }), this.state.move = { moved: { host, port, at: this.now() } }, await this.save(this.state), this.game.moving?.(), await this.game.apply(this.state.config, "The server moved to another machine. This machine runs nothing now; its backups stay here."), { status: 200, json: { moved: { host, port } } });
       }
@@ -48461,11 +48481,11 @@ var header = (req, name) => {
    * name and size: only what its owner's Tandem lists as shareable); a phone (or any device) asks that PC for some
    * (`/v1/pc/ask`); the PC reads what it was asked (`/v1/pc/inbox`) and sends them the usual way. The phone sends no file.
    */
-  async pcRequest(path38, body, me) {
-    if (path38 === "/v1/pc/pic" || path38 === "/v1/pc/pic-get") {
+  async pcRequest(path40, body, me) {
+    if (path40 === "/v1/pc/pic" || path40 === "/v1/pc/pic-get") {
       let pics = this.game.modPics?.(), sha256 = typeof body.sha256 == "string" && /^[a-f0-9]{64}$/.test(body.sha256) ? body.sha256 : void 0;
       if (!pics || !sha256) return { status: 400, json: { error: "That picture cannot be read." } };
-      if (path38 === "/v1/pc/pic-get") {
+      if (path40 === "/v1/pc/pic-get") {
         let pic = await pics.get(sha256);
         return pic ? { status: 200, json: null, raw: pic } : { status: 404, json: { error: "No picture." } };
       }
@@ -48473,7 +48493,7 @@ var header = (req, name) => {
       let known = this.pcLists.get(me.id)?.mods.some((mod) => mod.sha256 === sha256) || this.game.mods().list.some((mod) => mod.sha256 === sha256), data = typeof body.data == "string" && body.data.length <= 9e4 ? Buffer.from(body.data, "base64") : void 0;
       return !known || !data || !await pics.put(sha256, data) ? { status: 400, json: { error: "That picture is not kept here (a JPEG, PNG or WebP of a mod this server knows, 64 KB at most)." } } : { status: 200, json: { kept: !0 } };
     }
-    if (path38 === "/v1/pc/mods") {
+    if (path40 === "/v1/pc/mods") {
       if (me.kind !== "pc") return { status: 403, json: { error: "Only a PC can offer its mods." } };
       let mods = (Array.isArray(body.mods) ? body.mods : []).slice(0, SERVER_MODS.MAX_MODS).flatMap((item) => {
         let mod = item;
@@ -48481,7 +48501,7 @@ var header = (req, name) => {
       });
       return this.pcLists.set(me.id, { at: this.now(), mods }), { status: 200, json: { ok: !0 } };
     }
-    if (path38 === "/v1/pc/ask") {
+    if (path40 === "/v1/pc/ask") {
       let pc = typeof body.pc == "string" ? body.pc : "", list2 = this.pcLists.get(pc);
       if (!list2 || !this.devices.some((device) => device.id === pc && device.kind === "pc")) return { status: 404, json: { error: "That PC has not told the server its mods. Open Tandem on it." } };
       let known = new Set(list2.mods.map((mod) => mod.sha256)), mods = [...new Set((Array.isArray(body.mods) ? body.mods : []).filter((sha) => typeof sha == "string" && known.has(sha)))].slice(0, 64);
@@ -48489,7 +48509,7 @@ var header = (req, name) => {
       let waiting = [...this.pcAsks.get(pc) ?? [], { at: this.now(), by: me.name, mods }].slice(-10);
       return this.pcAsks.set(pc, waiting), { status: 200, json: { ok: !0, waiting: waiting.length } };
     }
-    if (path38 === "/v1/pc/inbox") {
+    if (path40 === "/v1/pc/inbox") {
       if (me.kind !== "pc") return { status: 403, json: { error: "Only a PC has an inbox." } };
       let asks = this.pcAsks.get(me.id) ?? [];
       return this.pcAsks.delete(me.id), { status: 200, json: { asks } };
@@ -48497,9 +48517,9 @@ var header = (req, name) => {
     return { status: 404, json: { error: "Not found." } };
   }
   /** (3.0.0) The device list: codes that add a device, removing one, its role, its name, the recovery card. */
-  async deviceRequest(path38, body, me) {
+  async deviceRequest(path40, body, me) {
     let name = (value2, fallback) => typeof value2 == "string" && value2.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 32) || fallback, target = typeof body.id == "string" ? this.devices.find((device) => device.id === body.id) : void 0;
-    if (path38 === "/v1/devices/add") {
+    if (path40 === "/v1/devices/add") {
       let role = body.role === "helper" ? "helper" : body.role === "owner" ? "owner" : void 0;
       if (!role) return { status: 400, json: { error: "Choose owner or helper." } };
       if (this.devices.length >= DEVICES.MAX) return { status: 409, json: { error: `A server keeps ${DEVICES.MAX} devices at most. Remove one first.` } };
@@ -48509,19 +48529,19 @@ var header = (req, name) => {
       let code = makeClaimCode((0, import_node_crypto5.randomBytes)(16), this.fingerprint), until = now + DEVICE_CODE.LIFE_MS;
       return this.adding.set(code, { role, name: name(body.name, role === "owner" ? "Owner" : "Helper"), by: me.name, until }), me.kind === "card" && this.note(me, "card-used"), await this.save(this.state), { status: 200, json: { code, until, role } };
     }
-    if (path38 === "/v1/devices/name") {
+    if (path40 === "/v1/devices/name") {
       if (!target) return { status: 404, json: { error: "That device is not on the server\u2019s list." } };
       if (target.id !== me.id && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that." } };
       let was = target.name;
       return target.name = name(body.name, target.name), was !== target.name && this.note(me, "device-name", { about: `${was} \u2192 ${target.name}` }), this.keepOwner(), await this.save(this.state), { status: 200, json: this.admin(me) };
     }
-    if (path38 === "/v1/devices/remove")
+    if (path40 === "/v1/devices/remove")
       return target ? target.role === "owner" && target.kind !== "card" && this.ownersLeft(target.id) === 0 ? { status: 409, json: { error: "This is the server\u2019s last owner. Make another device an owner first." } } : (this.state.devices = this.devices.filter((device) => device.id !== target.id), this.state.push = (this.state.push ?? []).filter((sub) => sub.device !== target.id), this.note(me, "device-remove", { about: target.name }), this.keepOwner(), await this.save(this.state), this.game.dropped?.(target.id), this.game.pushChanged?.(), { status: 200, json: this.devices.some((device) => device.id === me.id) ? this.admin(me) : { removed: !0 } }) : { status: 404, json: { error: "That device is not on the server\u2019s list." } };
-    if (path38 === "/v1/devices/role") {
+    if (path40 === "/v1/devices/role") {
       let role = body.role === "helper" ? "helper" : body.role === "owner" ? "owner" : void 0;
       return !target || !role ? { status: 400, json: { error: "Choose a device and owner or helper." } } : target.kind === "card" ? { status: 400, json: { error: "A recovery card is always an owner\u2019s." } } : target.role === "owner" && role === "helper" && this.ownersLeft(target.id) === 0 ? { status: 409, json: { error: "This is the server\u2019s last owner. Make another device an owner first." } } : (target.role !== role && (target.role = role, this.note(me, "device-role", { about: target.name }), this.keepOwner(), await this.save(this.state)), { status: 200, json: this.admin(me) });
     }
-    if (path38 === "/v1/devices/card") {
+    if (path40 === "/v1/devices/card") {
       let card = typeof body.card == "string" && DEVICE_KEY.test(body.card) && body.card.length === 43 ? body.card : void 0;
       if (!card || !verifyDevice(card, body.proof, cardProofText(this.fingerprint, card))) return { status: 400, json: { error: "That recovery card could not be read. Make a new one." } };
       let others = this.devices.filter((device) => device.kind !== "card" && device.id !== card);
@@ -48587,7 +48607,7 @@ var header = (req, name) => {
     return device.used = now, this.note({ ...device, name: waiting.by, role: "owner" }, "device-add", { about: device.name }), this.keepOwner(), await this.save(this.state), { status: 200, json: this.admin(device), ...device.role === "owner" ? { byOwner: !0 } : {} };
   }
   /** The request is signed by one of the server's devices (or, for a claim, by any key: it becomes a device). */
-  signedBy(req, path38) {
+  signedBy(req, path40) {
     let id3 = header(req, "x-tandem-id"), sig = header(req, "x-tandem-sig"), nonce2 = header(req, "x-tandem-nonce"), time3 = Number(header(req, "x-tandem-time"));
     if (!id3 || !DEVICE_KEY.test(id3) || !sig || !nonce2 || !NONCE.test(nonce2) || !Number.isFinite(time3)) return { ok: !1, status: 401, error: "Only the owner\u2019s Tandem can do that." };
     let now = this.now();
@@ -48596,10 +48616,10 @@ var header = (req, name) => {
     if (this.seen.has(nonce2)) return { ok: !1, status: 401, error: "That request was already used." };
     let bound = header(req, "x-tandem-for");
     if ((req.via === "relay" || bound !== void 0) && (!this.relayId || bound !== this.relayId)) return { ok: !1, status: 401, error: "That request is not for this server." };
-    if (!verifyDevice(id3, sig, `${requestText(req.method, path38, time3, nonce2, req.body ?? "")}${bound !== void 0 ? `
+    if (!verifyDevice(id3, sig, `${requestText(req.method, path40, time3, nonce2, req.body ?? "")}${bound !== void 0 ? `
 for:${bound}` : ""}`)) return { ok: !1, status: 401, error: "Only the owner\u2019s Tandem can do that." };
     let device = this.devices.find((item) => item.id === id3);
-    return path38 !== "/v1/claim" && !device ? { ok: !1, status: 403, error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } : (this.seen.set(nonce2, now), { ok: !0, id: id3, ...device ? { device } : {} });
+    return path40 !== "/v1/claim" && !device ? { ok: !1, status: 403, error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } : (this.seen.set(nonce2, now), { ok: !0, id: id3, ...device ? { device } : {} });
   }
 };
 function settingsProblem(issues) {
@@ -50246,7 +50266,7 @@ var PackInstaller = class {
    * (libraries/.../unix_args.txt; a Forge before Minecraft 1.17 makes a forge-<version>.jar instead).
    */
   async runInstaller(dir, loader, mc, loaderVersion) {
-    let java = this.env.java ?? runJava, installer = import_node_path7.default.join(dir, ".tandem-installer.jar"), url2;
+    let bin = this.env.java ? "java" : await (this.env.javaBin?.(mc) ?? Promise.resolve("java")), java = this.env.java ?? ((args3, cwd) => runJava(args3, cwd, bin)), installer = import_node_path7.default.join(dir, ".tandem-installer.jar"), url2;
     if (loader === "quilt") {
       let base = this.env.quiltMaven ?? "https://maven.quiltmc.org/repository/release", meta3 = await this.env.fetch(`${base}/org/quiltmc/quilt-installer/maven-metadata.xml`, { signal: AbortSignal.timeout(3e4), headers: UA }), release2 = meta3.ok ? /<release>([0-9][0-9A-Za-z.+-]{0,30})<\/release>/.exec(Buffer.from(await meta3.arrayBuffer()).toString("utf8"))?.[1] : void 0;
       if (!release2) throw new Error("Quilt\u2019s installer could not be found. Try again later.");
@@ -50293,11 +50313,11 @@ var PackInstaller = class {
     }
   }
 };
-function runJava(args2, cwd) {
+function runJava(args2, cwd, bin = "java") {
   return new Promise((resolve) => {
     let tail = "", keep = (data) => {
       tail = (tail + data.toString("utf8")).slice(-4e3);
-    }, child = (0, import_node_child_process4.spawn)("java", args2, { cwd, stdio: ["ignore", "pipe", "pipe"] }), timer = setTimeout(() => {
+    }, child = (0, import_node_child_process4.spawn)(bin, args2, { cwd, stdio: ["ignore", "pipe", "pipe"] }), timer = setTimeout(() => {
       child.kill("SIGKILL");
     }, 15 * 6e4);
     child.stdout.on("data", keep), child.stderr.on("data", keep), child.on("error", (error62) => {
@@ -50310,7 +50330,7 @@ function runJava(args2, cwd) {
 
 // src/server/runtime.ts
 var import_node_path8 = __toESM(require("node:path"), 1), import_node_crypto12 = require("node:crypto"), import_promises9 = require("node:fs/promises");
-var VERSION = "3.0.0", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.1", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path8.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -53691,6 +53711,14 @@ async function buildKit(game, setup, catalog, out, onPart, signal) {
 // src/main/assetto/bots.ts
 var import_node_net14 = __toESM(require("node:net"), 1), import_node_dgram5 = __toESM(require("node:dgram"), 1), import_node_path20 = __toESM(require("node:path"), 1), import_node_crypto24 = require("node:crypto"), import_promises24 = require("node:fs/promises");
 
+// src/shared/server-fixes.ts
+var SERVER_UPDATE_LINE = "sudo tandem-server update", SERVER_UPDATE_HINT = `On the server, run: ${SERVER_UPDATE_LINE} (it keeps the owner, the settings and the worlds), then press Restart.`;
+function thirtyTwoBitProblem(what, exit) {
+  let output2 = exit.output ?? "";
+  if (exit.signal === "SIGSYS" || exit.code === 159 || /Bad system call/i.test(output2)) return `${what} is a 32-bit program, and this server\u2019s Tandem service was installed in a way that stops 32-bit programs. ${SERVER_UPDATE_HINT}`;
+  if (exit.code === 127 || /linux32\/steamcmd: (?:No such file or directory|cannot execute)|cannot execute: required file not found/i.test(output2)) return `${what} needs the 32-bit system library, and this server does not have it yet. ${SERVER_UPDATE_HINT}`;
+}
+
 // src/main/assetto/server.ts
 var import_node_events4 = require("node:events"), import_node_child_process9 = require("node:child_process"), import_node_util9 = require("node:util"), import_node_dgram4 = __toESM(require("node:dgram"), 1), import_node_http3 = __toESM(require("node:http"), 1), import_node_net13 = __toESM(require("node:net"), 1), import_node_path19 = __toESM(require("node:path"), 1), import_promises23 = require("node:fs/promises"), run = (0, import_node_util9.promisify)(import_node_child_process9.execFile), MSG = {
   NEW_SESSION: 50,
@@ -53884,9 +53912,12 @@ var STARTED = /Server started/i, AcServer = class extends import_node_events4.Ev
 `).catch(() => {
           })), STARTED.test(line6) && done());
       };
-      child.stdout?.on("data", onData), child.stderr?.on("data", onData), child.once("error", (error62) => done(new Error(`The Assetto Corsa server could not be started: ${error62.message}`))), child.once("exit", (code) => {
+      child.stdout?.on("data", onData), child.stderr?.on("data", onData), child.once("error", (error62) => done(new Error(`The Assetto Corsa server could not be started: ${error62.message}`))), child.once("exit", (code, signal) => {
         let wasStopping = this.stopping;
-        this.child = void 0, done(new Error(`The Assetto Corsa server closed while starting (code ${code ?? "none"}).${this.tail()}`)), this.emit("exit", { code, expected: wasStopping, lines: [...this.lastLines] });
+        this.child = void 0;
+        let plain3 = process.platform === "linux" ? thirtyTwoBitProblem("Assetto Corsa\u2019s server program", { code, signal, output: this.lastLines.join(`
+`) }) : void 0;
+        done(new Error(plain3 ?? `The Assetto Corsa server closed while starting (code ${code ?? "none"}).${this.tail()}`)), this.emit("exit", { code, expected: wasStopping, lines: [...this.lastLines] });
       });
     }), child.pid && await (0, import_promises23.writeFile)(import_node_path19.default.join(folder, "server.pid"), String(child.pid), "utf8").catch(() => {
     });
@@ -55170,12 +55201,12 @@ var id = external_exports.string().regex(AC_ID), shortText = external_exports.st
   headers(extra = {}) {
     return { Authorization: `Bearer ${this.target.secret}`, ...this.pass ? { "X-AC-Pass": this.pass } : {}, Connection: "close", ...extra };
   }
-  call(method, path38, body, timeout = 1e4, signal, extra = {}) {
+  call(method, path40, body, timeout = 1e4, signal, extra = {}) {
     return new Promise((resolve, reject) => {
       let text4 = body === void 0 ? void 0 : JSON.stringify(body), request = import_node_https5.default.request({
         host: this.target.host,
         port: this.target.port,
-        path: path38,
+        path: path40,
         method,
         agent: this.agent(timeout),
         timeout,
@@ -59397,10 +59428,76 @@ var BeamNGRunner = class {
 };
 
 // src/server/packs/valheim.ts
-var import_node_path27 = __toESM(require("node:path"), 1), import_node_child_process12 = require("node:child_process"), import_promises35 = require("node:fs/promises");
+var import_node_path28 = __toESM(require("node:path"), 1), import_node_child_process13 = require("node:child_process"), import_promises36 = require("node:fs/promises");
 
 // src/server/steamcmd.ts
-var import_node_path25 = __toESM(require("node:path"), 1), import_node_child_process11 = require("node:child_process"), import_node_fs11 = require("node:fs"), import_promises32 = require("node:fs/promises"), import_node_stream6 = require("node:stream"), import_promises33 = require("node:stream/promises"), STEAMCMD_URL = "https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz", STEAMCMD_WINDOWS_URL = "https://steamcdn-a.akamaihd.net/client/installer/steamcmd.zip";
+var import_node_path26 = __toESM(require("node:path"), 1), import_node_child_process12 = require("node:child_process"), import_node_fs12 = require("node:fs"), import_promises33 = require("node:fs/promises"), import_node_stream6 = require("node:stream"), import_promises34 = require("node:stream/promises");
+
+// src/server/userspace32.ts
+var import_node_path25 = __toESM(require("node:path"), 1), import_node_child_process11 = require("node:child_process"), import_promises32 = require("node:fs/promises"), import_node_fs11 = require("node:fs"), KIT_PACKAGES = ["libc6-i386", "lib32gcc-s1", "lib32stdc++6"], KIT_EMULATORS = ["qemu-user-static", "qemu-user"];
+function runProgram(file2, args2, cwd) {
+  return new Promise((resolve, reject) => {
+    let text4 = "", child = (0, import_node_child_process11.spawn)(file2, args2, { cwd, stdio: ["ignore", "pipe", "pipe"] }), timer = setTimeout(() => child.kill("SIGKILL"), 10 * 6e4);
+    child.stdout.on("data", (data) => {
+      text4 = (text4 + data.toString("utf8")).slice(-8e3);
+    }), child.stderr.on("data", (data) => {
+      text4 = (text4 + data.toString("utf8")).slice(-8e3);
+    }), child.on("error", (error62) => {
+      clearTimeout(timer), reject(error62);
+    }), child.on("close", (code) => {
+      clearTimeout(timer), code === 0 ? resolve(text4) : reject(new Error(text4.trim().split(`
+`).slice(-2).join(" ").slice(0, 300) || `stopped with code ${code}`));
+    });
+  });
+}
+function kitPaths(root) {
+  let prefix = import_node_path25.default.join(root, "files"), emulator = ["qemu-i386-static", "qemu-i386"].map((name) => import_node_path25.default.join(prefix, "usr", "bin", name)).find((file2) => (0, import_node_fs11.existsSync)(file2));
+  return { ...emulator ? { emulator } : {}, prefix, lib32: import_node_path25.default.join(prefix, "usr", "lib32") };
+}
+var making = /* @__PURE__ */ new Map();
+function ensureKit(env) {
+  let have = kitPaths(env.root);
+  if (have.emulator && (0, import_node_fs11.existsSync)(import_node_path25.default.join(have.lib32, "ld-linux.so.2")) && (0, import_node_fs11.existsSync)(import_node_path25.default.join(have.prefix, "lib", "ld-linux.so.2"))) return Promise.resolve({ ...have, emulator: have.emulator });
+  let job = making.get(env.root);
+  return job || (job = makeKit(env).finally(() => making.delete(env.root)), making.set(env.root, job)), job;
+}
+async function makeKit(env) {
+  let run4 = env.run ?? runProgram;
+  env.log("This server cannot run 32-bit programs by itself: Tandem gets the 32-bit C library and an emulator from the system\u2019s own package source, into its own folder (once, about 20 MB).");
+  let debs = import_node_path25.default.join(env.root, "debs"), { prefix } = kitPaths(env.root);
+  await (0, import_promises32.rm)(debs, { recursive: !0, force: !0 }), await (0, import_promises32.mkdir)(debs, { recursive: !0 }), await (0, import_promises32.mkdir)(prefix, { recursive: !0 });
+  try {
+    await run4("apt-get", ["download", ...KIT_PACKAGES], debs);
+    let emulated = !1, why = "";
+    for (let name of KIT_EMULATORS)
+      try {
+        await run4("apt-get", ["download", name], debs), emulated = !0;
+        break;
+      } catch (error62) {
+        why = error62.message;
+      }
+    if (!emulated) throw new Error(`the emulator could not be downloaded (${why})`);
+    for (let file2 of (await (0, import_promises32.readdir)(debs)).filter((name) => name.endsWith(".deb"))) await run4("dpkg-deb", ["-x", import_node_path25.default.join(debs, file2), prefix], debs);
+    await (0, import_promises32.mkdir)(import_node_path25.default.join(prefix, "lib"), { recursive: !0 });
+    let link = import_node_path25.default.join(prefix, "lib", "ld-linux.so.2");
+    await (0, import_promises32.lstat)(link).catch(() => {
+    }) || await (0, import_promises32.symlink)("../usr/lib32/ld-linux.so.2", link);
+    let got = kitPaths(env.root);
+    if (!got.emulator || !(0, import_node_fs11.existsSync)(import_node_path25.default.join(got.lib32, "ld-linux.so.2"))) throw new Error("the packages did not have what was expected");
+    return env.log("The 32-bit kit is ready in Tandem Server\u2019s own folder: 32-bit programs (Steam\u2019s downloader) run through it."), { ...got, emulator: got.emulator };
+  } catch (error62) {
+    throw new Error(`Tandem could not get the 32-bit kit (${error62.message}).`);
+  } finally {
+    await (0, import_promises32.rm)(debs, { recursive: !0, force: !0 }).catch(() => {
+    });
+  }
+}
+function throughKit(kit, program, args2, libraryPath = []) {
+  return { file: kit.emulator, args: ["-L", kit.prefix, program, ...args2], env: { LD_LIBRARY_PATH: [...libraryPath, kit.lib32].join(":") } };
+}
+
+// src/server/steamcmd.ts
+var STEAMCMD_URL = "https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz", STEAMCMD_WINDOWS_URL = "https://steamcdn-a.akamaihd.net/client/installer/steamcmd.zip";
 function readSteamProgress(line6) {
   let m2 = /Update state \(0x[0-9a-f]+\) [a-z ,]+, progress: (\d{1,3}(?:\.\d+)?)/i.exec(line6);
   return m2 ? Math.max(0, Math.min(100, Number(m2[1]))) : void 0;
@@ -59417,24 +59514,55 @@ var steamFailed = (output2, appId) => !new RegExp(`Success! App '${appId}' (?:fu
     this.options = options2;
   }
   ready;
+  /** (3.0.1) Once SteamCMD could not run plainly (no 32-bit library, or a service that stops 32-bit programs): through the kit. */
+  emulated = !1;
+  /**
+   * (3.0.1) Runs SteamCMD with these words. Plainly first; when this server cannot run 32-bit programs (code 127, or
+   * killed by the service's filter), through the 32-bit kit from then on (it is fetched once), without anyone doing
+   * anything. Its exit code and the signal that stopped it.
+   */
+  async steam(args2, onLine) {
+    let program = await this.ensure(), output2 = "", keep = (line6) => {
+      output2.length < 2e4 && (output2 += `${line6}
+`), onLine(line6);
+    };
+    if (!this.emulated) {
+      let signal2 = null, code2 = await run3(program, args2, keep, (killed) => {
+        signal2 = killed;
+      }).catch((error62) => {
+        if (error62.code === "ENOENT" && (0, import_node_fs12.existsSync)(program)) return 127;
+        throw error62;
+      });
+      if ((this.options.windows ?? process.platform === "win32") || code2 === 0 || !thirtyTwoBitProblem("SteamCMD", { code: code2, signal: signal2, output: output2 })) return { code: code2, signal: signal2, output: output2 };
+      this.emulated = !0, this.options.log("Steam\u2019s downloader (SteamCMD) cannot run plainly on this server: Tandem runs it through its 32-bit kit from now on.");
+    }
+    let kit = await ensureKit({ root: this.options.kit ?? import_node_path26.default.join(import_node_path26.default.dirname(this.options.dir), "lib32kit"), log: this.options.log }), binary = this.options.binary ?? (this.options.program && !/\.sh$/.test(this.options.program) ? this.options.program : import_node_path26.default.join(this.options.dir, "linux32", "steamcmd")), code = 0, signal = null;
+    for (let round2 = 0; round2 < 4; round2++) {
+      let how = throughKit(kit, binary, args2, [import_node_path26.default.join(import_node_path26.default.dirname(binary))]);
+      if (signal = null, code = await run3(how.file, how.args, keep, (killed) => {
+        signal = killed;
+      }, how.env, import_node_path26.default.dirname(binary)), code !== 42) break;
+    }
+    return { code, signal, output: output2 };
+  }
   /** steamcmd.sh, downloaded and unpacked the first time. */
   ensure() {
     if (this.options.program) return Promise.resolve(this.options.program);
     let windows = this.options.windows ?? process.platform === "win32";
     return this.ready ??= (async () => {
-      let dir = this.options.dir, script = import_node_path25.default.join(dir, windows ? "steamcmd.exe" : "steamcmd.sh");
-      if ((await (0, import_promises32.stat)(script).catch(() => {
+      let dir = this.options.dir, script = import_node_path26.default.join(dir, windows ? "steamcmd.exe" : "steamcmd.sh");
+      if ((await (0, import_promises33.stat)(script).catch(() => {
       }))?.isFile()) return script;
-      await (0, import_promises32.mkdir)(dir, { recursive: !0 }), this.options.log("Getting Valve\u2019s SteamCMD (the official downloader for game servers).");
+      await (0, import_promises33.mkdir)(dir, { recursive: !0 }), this.options.log("Getting Valve\u2019s SteamCMD (the official downloader for game servers).");
       let response = await fetch(this.options.url ?? (windows ? STEAMCMD_WINDOWS_URL : STEAMCMD_URL), { signal: AbortSignal.timeout(12e4) });
       if (!response.ok || !response.body) throw new Error(`Valve\u2019s download answered ${response.status}.`);
       if (windows) {
-        let archive2 = import_node_path25.default.join(dir, "steamcmd.zip");
-        return await (0, import_promises33.pipeline)(import_node_stream6.Readable.fromWeb(response.body), (0, import_node_fs11.createWriteStream)(archive2)), await unzipOne(archive2, "steamcmd.exe", script), await (0, import_promises32.rm)(archive2, { force: !0 }), script;
+        let archive2 = import_node_path26.default.join(dir, "steamcmd.zip");
+        return await (0, import_promises34.pipeline)(import_node_stream6.Readable.fromWeb(response.body), (0, import_node_fs12.createWriteStream)(archive2)), await unzipOne(archive2, "steamcmd.exe", script), await (0, import_promises33.rm)(archive2, { force: !0 }), script;
       }
-      let archive = import_node_path25.default.join(dir, "steamcmd_linux.tar.gz");
-      return await (0, import_promises33.pipeline)(import_node_stream6.Readable.fromWeb(response.body), (0, import_node_fs11.createWriteStream)(archive)), await run3("tar", ["-xzf", archive, "-C", dir], () => {
-      }), await (0, import_promises32.rm)(archive, { force: !0 }), await (0, import_promises32.chmod)(script, 493), script;
+      let archive = import_node_path26.default.join(dir, "steamcmd_linux.tar.gz");
+      return await (0, import_promises34.pipeline)(import_node_stream6.Readable.fromWeb(response.body), (0, import_node_fs12.createWriteStream)(archive)), await run3("tar", ["-xzf", archive, "-C", dir], () => {
+      }), await (0, import_promises33.rm)(archive, { force: !0 }), await (0, import_promises33.chmod)(script, 493), script;
     })().catch((error62) => {
       throw this.ready = void 0, error62;
     }), this.ready;
@@ -59444,19 +59572,20 @@ var steamFailed = (output2, appId) => !new RegExp(`Success! App '${appId}' (?:fu
    * `branch`: one of the app's public test branches (a game maker's "beta", such as Project Zomboid's "unstable").
    */
   async install(appId, into, onProgress, branch) {
-    let program = await this.ensure();
-    await (0, import_promises32.mkdir)(into, { recursive: !0 });
-    let output2 = "", shown = -10, beta = branch && branch !== "public" && /^[a-z0-9_.-]{1,32}$/i.test(branch) ? ["-beta", branch] : [], code = await run3(program, ["+force_install_dir", into, "+login", "anonymous", "+app_update", String(appId), ...beta, "validate", "+quit"], (line6) => {
+    await (0, import_promises33.mkdir)(into, { recursive: !0 });
+    let output2 = "", shown = -10, beta = branch && branch !== "public" && /^[a-z0-9_.-]{1,32}$/i.test(branch) ? ["-beta", branch] : [], { code, signal } = await this.steam(["+force_install_dir", into, "+login", "anonymous", "+app_update", String(appId), ...beta, "validate", "+quit"], (line6) => {
       output2.length < 2e5 && (output2 += `${line6}
 `);
       let percent = readSteamProgress(line6);
       percent !== void 0 && (percent - shown >= 10 || percent === 100) && (shown = percent, onProgress?.(percent));
     });
     if (code !== 0 || steamFailed(output2, appId)) {
+      let plain3 = code !== 0 ? thirtyTwoBitProblem("Steam\u2019s downloader (SteamCMD)", { code, signal, output: output2 }) : void 0;
+      if (plain3) throw new Error(plain3);
       let why = /ERROR! [^\n]{0,160}/.exec(output2)?.[0] ?? `SteamCMD stopped with code ${code}`;
       throw new Error(`The game\u2019s server could not be downloaded from Steam (${why}).`);
     }
-    let acf = await (0, import_promises32.readFile)(import_node_path25.default.join(into, "steamapps", `appmanifest_${appId}.acf`), "utf8").catch(() => ""), build = readBuildId(acf);
+    let acf = await (0, import_promises33.readFile)(import_node_path26.default.join(into, "steamapps", `appmanifest_${appId}.acf`), "utf8").catch(() => ""), build = readBuildId(acf);
     return build ? { build } : {};
   }
   /**
@@ -59466,20 +59595,20 @@ var steamFailed = (output2, appId) => !new RegExp(`Success! App '${appId}' (?:fu
   async workshop(appId, ids2, into) {
     let wanted = ids2.filter((id3) => /^\d{6,12}$/.test(id3)).slice(0, 100);
     if (!wanted.length) return { failed: [] };
-    let program = await this.ensure();
-    await (0, import_promises32.mkdir)(into, { recursive: !0 });
+    await (0, import_promises33.mkdir)(into, { recursive: !0 });
     let output2 = "";
-    await run3(program, ["+force_install_dir", into, "+login", "anonymous", ...wanted.flatMap((id3) => ["+workshop_download_item", String(appId), id3]), "+quit"], (line6) => {
+    await this.steam(["+force_install_dir", into, "+login", "anonymous", ...wanted.flatMap((id3) => ["+workshop_download_item", String(appId), id3]), "+quit"], (line6) => {
       output2.length < 4e5 && (output2 += `${line6}
 `);
-    }).catch(() => -1);
+    }).catch(() => {
+    });
     let ok = new Set([...output2.matchAll(/Success\. Downloaded item (\d{6,12})/g)].map((match) => match[1]));
     return { failed: wanted.filter((id3) => !ok.has(id3)) };
   }
   /** The newest public build Steam has for an app (to know when an update waits), or nothing when Steam did not say. */
   async latest(appId) {
-    let program = await this.ensure(), output2 = "";
-    return await run3(program, ["+login", "anonymous", "+app_info_update", "1", "+app_info_print", String(appId), "+quit"], (line6) => {
+    let output2 = "";
+    return await this.steam(["+login", "anonymous", "+app_info_update", "1", "+app_info_print", String(appId), "+quit"], (line6) => {
       output2.length < 4e5 && (output2 += `${line6}
 `);
     }).catch(() => {
@@ -59504,7 +59633,7 @@ async function unzipOne(archive, name, to) {
           zip.close(), reject(failed ?? new Error("Valve\u2019s download could not be read."));
           return;
         }
-        (0, import_promises33.pipeline)(stream2, (0, import_node_fs11.createWriteStream)(to)).then(() => {
+        (0, import_promises34.pipeline)(stream2, (0, import_node_fs12.createWriteStream)(to)).then(() => {
           zip.close(), resolve();
         }, (reason) => {
           zip.close(), reject(reason);
@@ -59515,9 +59644,9 @@ async function unzipOne(archive, name, to) {
     }), zip.on("error", reject), zip.readEntry();
   }));
 }
-function run3(program, args2, onLine) {
+function run3(program, args2, onLine, onSignal, env, cwd) {
   return new Promise((resolve, reject) => {
-    let child = (0, import_node_child_process11.spawn)(program, args2, { stdio: ["ignore", "pipe", "pipe"], cwd: import_node_path25.default.dirname(program) }), rest = "", read = (chunk) => {
+    let child = (0, import_node_child_process12.spawn)(program, args2, { stdio: ["ignore", "pipe", "pipe"], cwd: cwd ?? import_node_path26.default.dirname(program), ...env ? { env: { ...process.env, ...env } } : {} }), rest = "", read = (chunk) => {
       rest += chunk.toString("utf8");
       let lines2 = rest.split(/\r?\n|\r/);
       rest = lines2.pop() ?? "";
@@ -59527,14 +59656,14 @@ function run3(program, args2, onLine) {
     let timer = setTimeout(() => child.kill("SIGKILL"), 45 * 6e4);
     timer.unref(), child.on("error", (error62) => {
       clearTimeout(timer), reject(error62);
-    }), child.on("close", (code) => {
-      clearTimeout(timer), rest && onLine(rest), resolve(code ?? -1);
+    }), child.on("close", (code, signal) => {
+      clearTimeout(timer), rest && onLine(rest), signal && onSignal?.(signal), resolve(code ?? -1);
     });
   });
 }
 
 // src/server/valheim-mods.ts
-var import_node_path26 = __toESM(require("node:path"), 1), import_node_fs12 = require("node:fs"), import_promises34 = require("node:fs/promises"), import_node_zlib3 = require("node:zlib"), import_yauzl8 = __toESM(require_yauzl(), 1);
+var import_node_path27 = __toESM(require("node:path"), 1), import_node_fs13 = require("node:fs"), import_promises35 = require("node:fs/promises"), import_node_zlib3 = require("node:zlib"), import_yauzl8 = __toESM(require_yauzl(), 1);
 var LIMIT2 = { zip: 300 * 1024 * 1024, entries: 6e3, unpacked: 800 * 1024 * 1024, list: 64 * 1024 * 1024 }, HOURS = 36e5, ValheimMods = class {
   constructor(options2) {
     this.options = options2;
@@ -59546,7 +59675,7 @@ var LIMIT2 = { zip: 300 * 1024 * 1024, entries: 6e3, unpacked: 800 * 1024 * 1024
     return this.options.base ?? "https://thunderstore.io";
   }
   get dir() {
-    return import_node_path26.default.join(this.options.root, "valheim-mods");
+    return import_node_path27.default.join(this.options.root, "valheim-mods");
   }
   /** Only Thunderstore's own addresses (a list's chunk addresses come from it: they are checked too). */
   allowed(url2) {
@@ -59574,9 +59703,9 @@ var LIMIT2 = { zip: 300 * 1024 * 1024, entries: 6e3, unpacked: 800 * 1024 * 1024
   /** Every Valheim package on Thunderstore, short form (kept for 12 hours on disk). */
   async index() {
     return this.list && Date.now() - this.listAt < 6 * HOURS ? this.list : (this.loading ??= (async () => {
-      let file2 = import_node_path26.default.join(this.dir, "index.json");
+      let file2 = import_node_path27.default.join(this.dir, "index.json");
       try {
-        let kept = JSON.parse(await (0, import_promises34.readFile)(file2, "utf8"));
+        let kept = JSON.parse(await (0, import_promises35.readFile)(file2, "utf8"));
         if (Date.now() - kept.at < 12 * HOURS && Array.isArray(kept.mods))
           return this.list = kept.mods, this.listAt = kept.at, kept.mods;
       } catch {
@@ -59596,7 +59725,7 @@ var LIMIT2 = { zip: 300 * 1024 * 1024, entries: 6e3, unpacked: 800 * 1024 * 1024
       }
       let mods = raw.map(short).filter((mod) => !!mod);
       if (!mods.length) throw new Error("Thunderstore sent no Valheim mods. Try again in a minute.");
-      return await (0, import_promises34.mkdir)(this.dir, { recursive: !0 }), await (0, import_promises34.writeFile)(`${file2}.tmp`, JSON.stringify({ at: Date.now(), mods })), await (0, import_promises34.rename)(`${file2}.tmp`, file2), this.list = mods, this.listAt = Date.now(), this.options.log?.(`Valheim mods: Thunderstore's list read (${mods.length} mods).`), mods;
+      return await (0, import_promises35.mkdir)(this.dir, { recursive: !0 }), await (0, import_promises35.writeFile)(`${file2}.tmp`, JSON.stringify({ at: Date.now(), mods })), await (0, import_promises35.rename)(`${file2}.tmp`, file2), this.list = mods, this.listAt = Date.now(), this.options.log?.(`Valheim mods: Thunderstore's list read (${mods.length} mods).`), mods;
     })().finally(() => {
       this.loading = void 0;
     }), this.loading);
@@ -59622,22 +59751,22 @@ var LIMIT2 = { zip: 300 * 1024 * 1024, entries: 6e3, unpacked: 800 * 1024 * 1024
   async zip(full) {
     let m2 = MOD_FULL.exec(full);
     if (!m2) throw new Error("That is not a Thunderstore mod name.");
-    let file2 = import_node_path26.default.join(this.dir, "cache", `${full}.zip`);
-    if ((await (0, import_promises34.lstat)(file2).catch(() => {
+    let file2 = import_node_path27.default.join(this.dir, "cache", `${full}.zip`);
+    if ((await (0, import_promises35.lstat)(file2).catch(() => {
     }))?.isFile()) return file2;
     this.options.log?.(`Valheim mods: downloading ${full} from Thunderstore.`);
     let data = await this.get(`${this.base}/package/download/${m2[1]}/${m2[2]}/${m2[3]}/`, LIMIT2.zip);
     if (data[0] !== 80 || data[1] !== 75) throw new Error(`${full} is not a ZIP file.`);
-    return await (0, import_promises34.mkdir)(import_node_path26.default.dirname(file2), { recursive: !0 }), await (0, import_promises34.writeFile)(`${file2}.part`, data), await (0, import_promises34.rename)(`${file2}.part`, file2), file2;
+    return await (0, import_promises35.mkdir)(import_node_path27.default.dirname(file2), { recursive: !0 }), await (0, import_promises35.writeFile)(`${file2}.part`, data), await (0, import_promises35.rename)(`${file2}.part`, file2), file2;
   }
   /**
    * Puts exactly these mods (Owner-Name-version) in a Valheim folder (the game, or its dedicated server), with BepInEx,
    * and takes away the mods Tandem put there before that are not in the list. An empty list turns Tandem's BepInEx off.
    */
   async installInto(folder, list2, onStep) {
-    let wanted = cleanModList(list2), marker = import_node_path26.default.join(folder, "BepInEx", "tandem-mods.json"), kept = await readMarker(marker), added = 0, removed = 0, save = async () => {
-      await (0, import_promises34.mkdir)(import_node_path26.default.dirname(marker), { recursive: !0 }), await (0, import_promises34.writeFile)(marker, JSON.stringify(kept, null, 1));
-    }, own2 = (await (0, import_promises34.lstat)(import_node_path26.default.join(folder, "BepInEx", "core")).catch(() => {
+    let wanted = cleanModList(list2), marker = import_node_path27.default.join(folder, "BepInEx", "tandem-mods.json"), kept = await readMarker(marker), added = 0, removed = 0, save = async () => {
+      await (0, import_promises35.mkdir)(import_node_path27.default.dirname(marker), { recursive: !0 }), await (0, import_promises35.writeFile)(marker, JSON.stringify(kept, null, 1));
+    }, own2 = (await (0, import_promises35.lstat)(import_node_path27.default.join(folder, "BepInEx", "core")).catch(() => {
     }))?.isDirectory() === !0 && !kept.pack;
     if (!wanted.length)
       return kept.pack && await doorstop(folder, !1), { added, removed };
@@ -59650,9 +59779,9 @@ var LIMIT2 = { zip: 300 * 1024 * 1024, entries: 6e3, unpacked: 800 * 1024 * 1024
     for (let [full, files] of Object.entries(kept.mods))
       if (!mods.includes(full)) {
         for (let file2 of files)
-          safeInside(folder, file2) && !/^bepinex\/config\//i.test(file2) && await (0, import_promises34.rm)(import_node_path26.default.join(folder, file2), { force: !0 }).catch(() => {
+          safeInside(folder, file2) && !/^bepinex\/config\//i.test(file2) && await (0, import_promises35.rm)(import_node_path27.default.join(folder, file2), { force: !0 }).catch(() => {
           });
-        for (let part of ["plugins", "patchers", "monomod"]) await (0, import_promises34.rm)(import_node_path26.default.join(folder, "BepInEx", part, modId(full)), { recursive: !0, force: !0 }).catch(() => {
+        for (let part of ["plugins", "patchers", "monomod"]) await (0, import_promises35.rm)(import_node_path27.default.join(folder, "BepInEx", part, modId(full)), { recursive: !0, force: !0 }).catch(() => {
         });
         delete kept.mods[full], removed++;
       }
@@ -59666,15 +59795,15 @@ var LIMIT2 = { zip: 300 * 1024 * 1024, entries: 6e3, unpacked: 800 * 1024 * 1024
       try {
         await unzipInto(await this.zip(full), folder, (name) => modPath(name, id3), (written) => files.push(written));
       } catch (error62) {
-        for (let file2 of files) /^bepinex\/config\//i.test(file2) || await (0, import_promises34.rm)(import_node_path26.default.join(folder, file2), { force: !0 }).catch(() => {
+        for (let file2 of files) /^bepinex\/config\//i.test(file2) || await (0, import_promises35.rm)(import_node_path27.default.join(folder, file2), { force: !0 }).catch(() => {
         });
-        for (let part of ["plugins", "patchers", "monomod"]) await (0, import_promises34.rm)(import_node_path26.default.join(folder, "BepInEx", part, id3), { recursive: !0, force: !0 }).catch(() => {
+        for (let part of ["plugins", "patchers", "monomod"]) await (0, import_promises35.rm)(import_node_path27.default.join(folder, "BepInEx", part, id3), { recursive: !0, force: !0 }).catch(() => {
         });
         throw await save(), error62;
       }
       kept.mods[full] = files, added++, done++, await save();
     }
-    return onStep?.(done, total, ""), await save(), (added || removed) && this.options.log?.(`Valheim mods in ${import_node_path26.default.basename(folder)}: ${added} added, ${removed} taken out (${mods.length} in all).`), { added, removed };
+    return onStep?.(done, total, ""), await save(), (added || removed) && this.options.log?.(`Valheim mods in ${import_node_path27.default.basename(folder)}: ${added} added, ${removed} taken out (${mods.length} in all).`), { added, removed };
   }
 };
 function short(raw) {
@@ -59697,7 +59826,7 @@ function short(raw) {
 var cleanDeps = (input2) => (Array.isArray(input2) ? input2 : []).filter((item) => typeof item == "string" && MOD_FULL.test(item)).slice(0, 40);
 async function readMarker(file2) {
   try {
-    let value2 = JSON.parse(await (0, import_promises34.readFile)(file2, "utf8")), mods = {};
+    let value2 = JSON.parse(await (0, import_promises35.readFile)(file2, "utf8")), mods = {};
     for (let [full, files] of Object.entries(value2.mods ?? {})) MOD_FULL.test(full) && Array.isArray(files) && (mods[full] = files.filter((file3) => typeof file3 == "string").slice(0, LIMIT2.entries));
     return { ...typeof value2.pack == "string" && MOD_FULL.test(value2.pack) ? { pack: value2.pack } : {}, mods };
   } catch {
@@ -59705,15 +59834,15 @@ async function readMarker(file2) {
   }
 }
 async function doorstop(folder, on) {
-  let file2 = import_node_path26.default.join(folder, "doorstop_config.ini"), text4 = await (0, import_promises34.readFile)(file2, "utf8").catch(() => {
+  let file2 = import_node_path27.default.join(folder, "doorstop_config.ini"), text4 = await (0, import_promises35.readFile)(file2, "utf8").catch(() => {
   });
   if (text4 === void 0) return;
   let next = text4.replace(/^(\s*enabled\s*=\s*)(true|false)\s*$/im, `$1${on ? "true" : "false"}`);
-  next !== text4 && await (0, import_promises34.writeFile)(file2, next);
+  next !== text4 && await (0, import_promises35.writeFile)(file2, next);
 }
 var safeInside = (folder, relative) => {
-  let full = import_node_path26.default.resolve(folder, relative), from = import_node_path26.default.relative(import_node_path26.default.resolve(folder), full);
-  return !!from && !from.startsWith("..") && !import_node_path26.default.isAbsolute(from);
+  let full = import_node_path27.default.resolve(folder, relative), from = import_node_path27.default.relative(import_node_path27.default.resolve(folder), full);
+  return !!from && !from.startsWith("..") && !import_node_path27.default.isAbsolute(from);
 };
 function packPath2(name) {
   let m2 = /^BepInExPack_Valheim\/(.+)$/i.exec(name);
@@ -59732,7 +59861,7 @@ function unzipInto(file2, folder, place3, wrote) {
   return new Promise((resolve, reject) => {
     import_yauzl8.default.open(file2, { lazyEntries: !0, autoClose: !0, strictFileNames: !1, validateEntrySizes: !0 }, (error62, zip) => {
       if (error62 || !zip) {
-        reject(new Error(`${import_node_path26.default.basename(file2)} could not be opened.`));
+        reject(new Error(`${import_node_path27.default.basename(file2)} could not be opened.`));
         return;
       }
       let count2 = 0, bytes = 0, fail = (problem) => {
@@ -59745,7 +59874,7 @@ function unzipInto(file2, folder, place3, wrote) {
       zip.on("entry", (entry) => {
         let name = entry.fileName.replace(/\\/g, "/").replace(/^\.\//, "");
         if (++count2 > LIMIT2.entries) {
-          fail(new Error(`${import_node_path26.default.basename(file2)} has too many files.`));
+          fail(new Error(`${import_node_path27.default.basename(file2)} has too many files.`));
           return;
         }
         if (name.endsWith("/") || name.includes("..") || /^[/]|^[a-z]:/i.test(name) || /[\x00-\x1f]/.test(name)) {
@@ -59758,33 +59887,33 @@ function unzipInto(file2, folder, place3, wrote) {
           return;
         }
         if (bytes += entry.uncompressedSize, bytes > LIMIT2.unpacked) {
-          fail(new Error(`${import_node_path26.default.basename(file2)} is too big unpacked.`));
+          fail(new Error(`${import_node_path27.default.basename(file2)} is too big unpacked.`));
           return;
         }
-        let target = import_node_path26.default.join(folder, relative);
+        let target = import_node_path27.default.join(folder, relative);
         (async () => {
-          if (/^BepInEx\/config\//i.test(relative) && await (0, import_promises34.lstat)(target).then(() => !0, () => !1)) {
+          if (/^BepInEx\/config\//i.test(relative) && await (0, import_promises35.lstat)(target).then(() => !0, () => !1)) {
             zip.readEntry();
             return;
           }
-          await (0, import_promises34.mkdir)(import_node_path26.default.dirname(target), { recursive: !0 }), zip.openReadStream(entry, (problem, stream2) => {
+          await (0, import_promises35.mkdir)(import_node_path27.default.dirname(target), { recursive: !0 }), zip.openReadStream(entry, (problem, stream2) => {
             if (problem || !stream2) {
-              fail(new Error(`${import_node_path26.default.basename(file2)} could not be read.`));
+              fail(new Error(`${import_node_path27.default.basename(file2)} could not be read.`));
               return;
             }
-            let out = (0, import_node_fs12.createWriteStream)(target);
+            let out = (0, import_node_fs13.createWriteStream)(target);
             stream2.pipe(out), out.on("finish", () => {
               wrote?.(relative.replace(/\\/g, "/")), zip.readEntry();
-            }), out.on("error", (problem2) => fail(new Error(`${relative} could not be written (${problem2.code === "EBUSY" || problem2.code === "EPERM" ? "close Valheim first" : problem2.message}).`))), stream2.on("error", () => fail(new Error(`${import_node_path26.default.basename(file2)} is damaged.`)));
+            }), out.on("error", (problem2) => fail(new Error(`${relative} could not be written (${problem2.code === "EBUSY" || problem2.code === "EPERM" ? "close Valheim first" : problem2.message}).`))), stream2.on("error", () => fail(new Error(`${import_node_path27.default.basename(file2)} is damaged.`)));
           });
         })().catch((problem) => fail(problem));
-      }), zip.on("end", () => resolve()), zip.on("error", (problem) => fail(/invalid (relative|absolute) path|invalid characters/i.test(String(problem.message)) ? new Error(`${import_node_path26.default.basename(file2, ".zip")} has files with unsafe paths: Tandem does not install it.`) : problem)), zip.readEntry();
+      }), zip.on("end", () => resolve()), zip.on("error", (problem) => fail(/invalid (relative|absolute) path|invalid characters/i.test(String(problem.message)) ? new Error(`${import_node_path27.default.basename(file2, ".zip")} has files with unsafe paths: Tandem does not install it.`) : problem)), zip.readEntry();
     });
   });
 }
 
 // src/server/packs/valheim.ts
-var VALHEIM_DIR = import_node_path27.default.join(DATA, "valheim"), SERVER_DIR = import_node_path27.default.join(VALHEIM_DIR, "server"), SAVE_DIR = import_node_path27.default.join(VALHEIM_DIR, "save"), steamcmd = new SteamCmd({ dir: import_node_path27.default.join(DATA, "steamcmd"), log, ...LOOPBACK && process.env.TANDEM_STEAMCMD ? { program: process.env.TANDEM_STEAMCMD } : {} }), thunder = new ValheimMods({ root: VALHEIM_DIR, log, ...LOOPBACK && process.env.TANDEM_THUNDERSTORE ? { base: process.env.TANDEM_THUNDERSTORE } : {} }), PORT = LOOPBACK && Number(process.env.TANDEM_VALHEIM_PORT) > 1024 ? Number(process.env.TANDEM_VALHEIM_PORT) : VALHEIM_PORT, TANDEM_BANS = import_node_path27.default.join(VALHEIM_DIR, "tandem-bans.txt"), RETRY_MS = [1e4, 3e4, 6e4], ValheimRunner = class {
+var VALHEIM_DIR = import_node_path28.default.join(DATA, "valheim"), SERVER_DIR = import_node_path28.default.join(VALHEIM_DIR, "server"), SAVE_DIR = import_node_path28.default.join(VALHEIM_DIR, "save"), steamcmd = new SteamCmd({ dir: import_node_path28.default.join(DATA, "steamcmd"), log, ...LOOPBACK && process.env.TANDEM_STEAMCMD ? { program: process.env.TANDEM_STEAMCMD } : {} }), thunder = new ValheimMods({ root: VALHEIM_DIR, log, ...LOOPBACK && process.env.TANDEM_THUNDERSTORE ? { base: process.env.TANDEM_THUNDERSTORE } : {} }), PORT = LOOPBACK && Number(process.env.TANDEM_VALHEIM_PORT) > 1024 ? Number(process.env.TANDEM_VALHEIM_PORT) : VALHEIM_PORT, TANDEM_BANS = import_node_path28.default.join(VALHEIM_DIR, "tandem-bans.txt"), RETRY_MS = [1e4, 3e4, 6e4], ValheimRunner = class {
   child;
   state = "stopped";
   problem;
@@ -59824,22 +59953,22 @@ var VALHEIM_DIR = import_node_path27.default.join(DATA, "valheim"), SERVER_DIR =
     } catch (error62) {
       log(`Valheim mods could not be put in: ${error62.message} The server starts with the mods it had before.`);
     }
-    let modded = wanted.length > 0 && await (0, import_promises35.readFile)(import_node_path27.default.join(SERVER_DIR, "BepInEx", "core", "BepInEx.Preloader.dll")).then(() => !0, () => !1);
-    await (0, import_promises35.mkdir)(SAVE_DIR, { recursive: !0, mode: 448 });
+    let modded = wanted.length > 0 && await (0, import_promises36.readFile)(import_node_path28.default.join(SERVER_DIR, "BepInEx", "core", "BepInEx.Preloader.dll")).then(() => !0, () => !1);
+    await (0, import_promises36.mkdir)(SAVE_DIR, { recursive: !0, mode: 448 });
     let lists = valheimLists({ ...setup, banned: [.../* @__PURE__ */ new Set([...setup.banned, ...await this.tandemBans()])] });
-    for (let [file2, text4] of Object.entries(lists)) await (0, import_promises35.writeFile)(import_node_path27.default.join(SAVE_DIR, file2), text4);
-    let program = import_node_path27.default.join(SERVER_DIR, "valheim_server.x86_64"), child = (0, import_node_child_process12.spawn)(program, valheimArgs(setup, config2.name, PORT, SAVE_DIR), {
+    for (let [file2, text4] of Object.entries(lists)) await (0, import_promises36.writeFile)(import_node_path28.default.join(SAVE_DIR, file2), text4);
+    let program = import_node_path28.default.join(SERVER_DIR, "valheim_server.x86_64"), child = (0, import_node_child_process13.spawn)(program, valheimArgs(setup, config2.name, PORT, SAVE_DIR), {
       cwd: SERVER_DIR,
       stdio: ["ignore", "pipe", "pipe"],
       env: {
         ...process.env,
         SteamAppId: String(VALHEIM_APP.game),
-        LD_LIBRARY_PATH: `${import_node_path27.default.join(SERVER_DIR, "linux64")}:${process.env.LD_LIBRARY_PATH ?? ""}`,
+        LD_LIBRARY_PATH: `${import_node_path28.default.join(SERVER_DIR, "linux64")}:${process.env.LD_LIBRARY_PATH ?? ""}`,
         ...modded ? {
           DOORSTOP_ENABLE: "TRUE",
-          DOORSTOP_INVOKE_DLL_PATH: import_node_path27.default.join(SERVER_DIR, "BepInEx", "core", "BepInEx.Preloader.dll"),
-          DOORSTOP_CORLIB_OVERRIDE_PATH: import_node_path27.default.join(SERVER_DIR, "unstripped_corlib"),
-          LD_LIBRARY_PATH: `${import_node_path27.default.join(SERVER_DIR, "doorstop_libs")}:${import_node_path27.default.join(SERVER_DIR, "linux64")}:${process.env.LD_LIBRARY_PATH ?? ""}`,
+          DOORSTOP_INVOKE_DLL_PATH: import_node_path28.default.join(SERVER_DIR, "BepInEx", "core", "BepInEx.Preloader.dll"),
+          DOORSTOP_CORLIB_OVERRIDE_PATH: import_node_path28.default.join(SERVER_DIR, "unstripped_corlib"),
+          LD_LIBRARY_PATH: `${import_node_path28.default.join(SERVER_DIR, "doorstop_libs")}:${import_node_path28.default.join(SERVER_DIR, "linux64")}:${process.env.LD_LIBRARY_PATH ?? ""}`,
           LD_PRELOAD: `libdoorstop_x64.so${process.env.LD_PRELOAD ? `:${process.env.LD_PRELOAD}` : ""}`
         } : {}
       }
@@ -59950,16 +60079,16 @@ var VALHEIM_DIR = import_node_path27.default.join(DATA, "valheim"), SERVER_DIR =
     ban.key.startsWith("vh:") && this.setBan(ban.key.slice(3), !1);
   }
   async tandemBans() {
-    return (await (0, import_promises35.readFile)(TANDEM_BANS, "utf8").catch(() => "")).split(`
+    return (await (0, import_promises36.readFile)(TANDEM_BANS, "utf8").catch(() => "")).split(`
 `).map((line6) => line6.trim()).filter((line6) => /^[A-Za-z]{1,16}_[A-Za-z0-9]{1,40}$/.test(line6));
   }
   async setBan(platform2, on) {
     let mine = new Set(await this.tandemBans());
-    on ? mine.add(platform2) : mine.delete(platform2), await (0, import_promises35.mkdir)(VALHEIM_DIR, { recursive: !0 }), await (0, import_promises35.writeFile)(TANDEM_BANS, [...mine].join(`
+    on ? mine.add(platform2) : mine.delete(platform2), await (0, import_promises36.mkdir)(VALHEIM_DIR, { recursive: !0 }), await (0, import_promises36.writeFile)(TANDEM_BANS, [...mine].join(`
 `) + (mine.size ? `
 ` : ""));
     let owner = this.config?.valheim?.banned ?? [];
-    await (0, import_promises35.writeFile)(import_node_path27.default.join(SAVE_DIR, "bannedlist.txt"), [.../* @__PURE__ */ new Set([...owner, ...mine])].join(`
+    await (0, import_promises36.writeFile)(import_node_path28.default.join(SAVE_DIR, "bannedlist.txt"), [.../* @__PURE__ */ new Set([...owner, ...mine])].join(`
 `) + `
 `).catch(() => {
     });
@@ -59988,11 +60117,11 @@ var VALHEIM_DIR = import_node_path27.default.join(DATA, "valheim"), SERVER_DIR =
 };
 
 // src/server/packs/terraria.ts
-var import_node_path29 = __toESM(require("node:path"), 1), import_node_child_process13 = require("node:child_process"), import_node_fs14 = require("node:fs"), import_promises38 = require("node:fs/promises"), import_node_stream8 = require("node:stream"), import_promises39 = require("node:stream/promises");
+var import_node_path30 = __toESM(require("node:path"), 1), import_node_child_process14 = require("node:child_process"), import_node_fs15 = require("node:fs"), import_promises39 = require("node:fs/promises"), import_node_stream8 = require("node:stream"), import_promises40 = require("node:stream/promises");
 
 // src/server/tml.ts
-var import_node_path28 = __toESM(require("node:path"), 1), import_node_fs13 = require("node:fs"), import_promises36 = require("node:fs/promises"), import_node_stream7 = require("node:stream"), import_promises37 = require("node:stream/promises");
-var TML_RELEASES = "https://api.github.com/repos/tModLoader/tModLoader/releases/latest", TML_DOWNLOADS = "https://github.com/tModLoader/tModLoader/releases/download/", isFile3 = (file2) => (0, import_promises36.stat)(file2).then((info) => info.isFile(), () => !1), tmlVersion = (tag) => typeof tag == "string" && /^v?\d{4}\.\d{1,2}(?:\.\d{1,3}){0,2}$/.test(tag) ? tag.replace(/^v/, "") : void 0;
+var import_node_path29 = __toESM(require("node:path"), 1), import_node_fs14 = require("node:fs"), import_promises37 = require("node:fs/promises"), import_node_stream7 = require("node:stream"), import_promises38 = require("node:stream/promises");
+var TML_RELEASES = "https://api.github.com/repos/tModLoader/tModLoader/releases/latest", TML_DOWNLOADS = "https://github.com/tModLoader/tModLoader/releases/download/", isFile3 = (file2) => (0, import_promises37.stat)(file2).then((info) => info.isFile(), () => !1), tmlVersion = (tag) => typeof tag == "string" && /^v?\d{4}\.\d{1,2}(?:\.\d{1,3}){0,2}$/.test(tag) ? tag.replace(/^v/, "") : void 0;
 function tmlAsset(raw) {
   let release2 = raw, version2 = tmlVersion(release2?.tag_name);
   if (!version2) return;
@@ -60000,7 +60129,7 @@ function tmlAsset(raw) {
   return url2.startsWith(TML_DOWNLOADS) && !/[\s"'<>]/.test(url2) ? { version: version2, url: url2 } : void 0;
 }
 async function ensureTml(options2) {
-  let marker = import_node_path28.default.join(options2.dir, "tandem-version.txt"), script = import_node_path28.default.join(options2.dir, "start-tModLoaderServer.sh"), have = (await (0, import_promises36.readFile)(marker, "utf8").catch(() => "")).trim(), wanted;
+  let marker = import_node_path29.default.join(options2.dir, "tandem-version.txt"), script = import_node_path29.default.join(options2.dir, "start-tModLoaderServer.sh"), have = (await (0, import_promises37.readFile)(marker, "utf8").catch(() => "")).trim(), wanted;
   if (options2.standIn) wanted = { version: "stand-in", url: options2.standIn };
   else
     try {
@@ -60011,22 +60140,22 @@ async function ensureTml(options2) {
   if ((!wanted || wanted.version === have) && have && await isFile3(script)) return { version: have, script };
   if (!wanted) throw new Error("tModLoader\u2019s newest release could not be found on GitHub. Try again in a few minutes.");
   options2.log(`Terraria (tModLoader): getting tModLoader ${wanted.version} from its GitHub releases.`);
-  let parent = import_node_path28.default.dirname(options2.dir);
-  await (0, import_promises36.mkdir)(parent, { recursive: !0 });
-  let archive = import_node_path28.default.join(parent, "tmodloader.zip");
+  let parent = import_node_path29.default.dirname(options2.dir);
+  await (0, import_promises37.mkdir)(parent, { recursive: !0 });
+  let archive = import_node_path29.default.join(parent, "tmodloader.zip");
   if (/^https:\/\//.test(wanted.url)) {
     let response = await fetch(wanted.url, { signal: AbortSignal.timeout(6e5) });
     if (!response.ok || !response.body) throw new Error(`tModLoader\u2019s download answered ${response.status}.`);
-    await (0, import_promises37.pipeline)(import_node_stream7.Readable.fromWeb(response.body), (0, import_node_fs13.createWriteStream)(archive));
-  } else await (0, import_promises37.pipeline)((0, import_node_fs13.createReadStream)(wanted.url), (0, import_node_fs13.createWriteStream)(archive));
-  if (await (0, import_promises36.rm)(options2.dir, { recursive: !0, force: !0 }), await (0, import_promises36.mkdir)(options2.dir, { recursive: !0 }), await options2.unzip(archive, "", options2.dir), await (0, import_promises36.rm)(archive, { force: !0 }), !await isFile3(script)) throw new Error("The tModLoader download has no start-tModLoaderServer.sh in it.");
-  for (let file2 of await (0, import_promises36.readdir)(options2.dir, { recursive: !0 }).catch(() => [])) /\.sh$/.test(String(file2)) && await (0, import_promises36.chmod)(import_node_path28.default.join(options2.dir, String(file2)), 493).catch(() => {
+    await (0, import_promises38.pipeline)(import_node_stream7.Readable.fromWeb(response.body), (0, import_node_fs14.createWriteStream)(archive));
+  } else await (0, import_promises38.pipeline)((0, import_node_fs14.createReadStream)(wanted.url), (0, import_node_fs14.createWriteStream)(archive));
+  if (await (0, import_promises37.rm)(options2.dir, { recursive: !0, force: !0 }), await (0, import_promises37.mkdir)(options2.dir, { recursive: !0 }), await options2.unzip(archive, "", options2.dir), await (0, import_promises37.rm)(archive, { force: !0 }), !await isFile3(script)) throw new Error("The tModLoader download has no start-tModLoaderServer.sh in it.");
+  for (let file2 of await (0, import_promises37.readdir)(options2.dir, { recursive: !0 }).catch(() => [])) /\.sh$/.test(String(file2)) && await (0, import_promises37.chmod)(import_node_path29.default.join(options2.dir, String(file2)), 493).catch(() => {
   });
-  return await (0, import_promises36.writeFile)(marker, `${wanted.version}
+  return await (0, import_promises37.writeFile)(marker, `${wanted.version}
 `), { version: wanted.version, script };
 }
 async function newestTmods(item) {
-  let entries3 = await (0, import_promises36.readdir)(item, { withFileTypes: !0 }).catch(() => []), direct = entries3.filter((entry) => entry.isFile() && entry.name.endsWith(".tmod")).map((entry) => import_node_path28.default.join(item, entry.name)), versions = entries3.filter((entry) => entry.isDirectory() && /^\d{4}\.\d{1,2}(?:\.\d+)*$/.test(entry.name)).map((entry) => entry.name).sort((a, b) => {
+  let entries3 = await (0, import_promises37.readdir)(item, { withFileTypes: !0 }).catch(() => []), direct = entries3.filter((entry) => entry.isFile() && entry.name.endsWith(".tmod")).map((entry) => import_node_path29.default.join(item, entry.name)), versions = entries3.filter((entry) => entry.isDirectory() && /^\d{4}\.\d{1,2}(?:\.\d+)*$/.test(entry.name)).map((entry) => entry.name).sort((a, b) => {
     let x2 = a.split(".").map(Number), y = b.split(".").map(Number);
     for (let i2 = 0; i2 < Math.max(x2.length, y.length); i2++) {
       let d = (y[i2] ?? 0) - (x2[i2] ?? 0);
@@ -60035,19 +60164,19 @@ async function newestTmods(item) {
     return 0;
   });
   for (let version2 of versions) {
-    let files = (await (0, import_promises36.readdir)(import_node_path28.default.join(item, version2)).catch(() => [])).filter((name) => name.endsWith(".tmod")).map((name) => import_node_path28.default.join(item, version2, name));
+    let files = (await (0, import_promises37.readdir)(import_node_path29.default.join(item, version2)).catch(() => [])).filter((name) => name.endsWith(".tmod")).map((name) => import_node_path29.default.join(item, version2, name));
     if (files.length) return files;
   }
   return direct;
 }
 async function tmlWorkshop(steam, ids2, downloads, save, log2) {
-  let mods = import_node_path28.default.join(save, "Mods");
-  await (0, import_promises36.mkdir)(mods, { recursive: !0 });
-  let markerFile = import_node_path28.default.join(mods, "tandem-mods.json"), before = await (0, import_promises36.readFile)(markerFile, "utf8").then((text4) => {
+  let mods = import_node_path29.default.join(save, "Mods");
+  await (0, import_promises37.mkdir)(mods, { recursive: !0 });
+  let markerFile = import_node_path29.default.join(mods, "tandem-mods.json"), before = await (0, import_promises37.readFile)(markerFile, "utf8").then((text4) => {
     let value2 = JSON.parse(text4);
     return Array.isArray(value2) ? value2.filter((name) => typeof name == "string") : [];
-  }, () => []), content = import_node_path28.default.join(downloads, "steamapps", "workshop", "content", String(TML_APP)), missingHere = [];
-  for (let id3 of ids2) (await newestTmods(import_node_path28.default.join(content, id3))).length || missingHere.push(id3);
+  }, () => []), content = import_node_path29.default.join(downloads, "steamapps", "workshop", "content", String(TML_APP)), missingHere = [];
+  for (let id3 of ids2) (await newestTmods(import_node_path29.default.join(content, id3))).length || missingHere.push(id3);
   if (missingHere.length && steam) {
     log2(`Terraria (tModLoader): getting ${missingHere.length} Workshop mod(s) from Steam.`);
     let { failed } = await steam.workshop(TML_APP, missingHere, downloads).catch(() => ({ failed: missingHere }));
@@ -60055,41 +60184,41 @@ async function tmlWorkshop(steam, ids2, downloads, save, log2) {
   }
   let names = [], missing = [];
   for (let id3 of ids2) {
-    let files = await newestTmods(import_node_path28.default.join(content, id3));
+    let files = await newestTmods(import_node_path29.default.join(content, id3));
     if (!files.length) {
       missing.push(id3);
       continue;
     }
     for (let file2 of files) {
-      let name = import_node_path28.default.basename(file2, ".tmod");
-      /^[A-Za-z0-9_]{1,64}$/.test(name) && (await (0, import_promises36.copyFile)(file2, import_node_path28.default.join(mods, `${name}.tmod`)), names.includes(name) || names.push(name));
+      let name = import_node_path29.default.basename(file2, ".tmod");
+      /^[A-Za-z0-9_]{1,64}$/.test(name) && (await (0, import_promises37.copyFile)(file2, import_node_path29.default.join(mods, `${name}.tmod`)), names.includes(name) || names.push(name));
     }
   }
-  for (let name of before) !names.includes(name) && /^[A-Za-z0-9_]{1,64}$/.test(name) && await (0, import_promises36.rm)(import_node_path28.default.join(mods, `${name}.tmod`), { force: !0 });
-  let enabledFile = import_node_path28.default.join(mods, "enabled.json"), was = await (0, import_promises36.readFile)(enabledFile, "utf8").then((text4) => {
+  for (let name of before) !names.includes(name) && /^[A-Za-z0-9_]{1,64}$/.test(name) && await (0, import_promises37.rm)(import_node_path29.default.join(mods, `${name}.tmod`), { force: !0 });
+  let enabledFile = import_node_path29.default.join(mods, "enabled.json"), was = await (0, import_promises37.readFile)(enabledFile, "utf8").then((text4) => {
     let value2 = JSON.parse(text4);
     return Array.isArray(value2) ? value2.filter((name) => typeof name == "string") : [];
   }, () => []), enabled = [.../* @__PURE__ */ new Set([...was.filter((name) => !before.includes(name)), ...names])];
-  return await (0, import_promises36.writeFile)(enabledFile, `${JSON.stringify(enabled, null, 2)}
-`), await (0, import_promises36.writeFile)(markerFile, JSON.stringify(names)), ids2.length && log2(`Terraria (tModLoader): ${names.length} mod(s) on${missing.length ? `, ${missing.length} missing` : ""}.`), { enabled, missing };
+  return await (0, import_promises37.writeFile)(enabledFile, `${JSON.stringify(enabled, null, 2)}
+`), await (0, import_promises37.writeFile)(markerFile, JSON.stringify(names)), ids2.length && log2(`Terraria (tModLoader): ${names.length} mod(s) on${missing.length ? `, ${missing.length} missing` : ""}.`), { enabled, missing };
 }
 
 // src/server/packs/terraria.ts
-var TERRARIA_DIR = import_node_path29.default.join(DATA, "terraria"), SERVER_DIR2 = import_node_path29.default.join(TERRARIA_DIR, "server"), WORLDS = import_node_path29.default.join(TERRARIA_DIR, "worlds"), BANLIST = import_node_path29.default.join(TERRARIA_DIR, "banlist.txt"), STAND_IN = LOOPBACK && process.env.TANDEM_TERRARIA_ZIP ? process.env.TANDEM_TERRARIA_ZIP : void 0, PORT2 = LOOPBACK && Number(process.env.TANDEM_TERRARIA_PORT) > 1024 ? Number(process.env.TANDEM_TERRARIA_PORT) : 7777, PROGRAM = import_node_path29.default.join(SERVER_DIR2, "TerrariaServer.bin.x86_64"), TML_DIR = import_node_path29.default.join(TERRARIA_DIR, "tmodloader"), TML_SAVE = import_node_path29.default.join(TERRARIA_DIR, "tmodloader-save"), TML_DOWNLOADS2 = import_node_path29.default.join(TERRARIA_DIR, "tmodloader-workshop"), TML_STAND_IN = LOOPBACK && process.env.TANDEM_TML_ZIP ? process.env.TANDEM_TML_ZIP : void 0, steamcmd2 = new SteamCmd({ dir: import_node_path29.default.join(DATA, "steamcmd"), log, ...LOOPBACK && process.env.TANDEM_STEAMCMD ? { program: process.env.TANDEM_STEAMCMD } : {} }), RETRY_MS2 = [1e4, 3e4, 6e4];
+var TERRARIA_DIR = import_node_path30.default.join(DATA, "terraria"), SERVER_DIR2 = import_node_path30.default.join(TERRARIA_DIR, "server"), WORLDS = import_node_path30.default.join(TERRARIA_DIR, "worlds"), BANLIST = import_node_path30.default.join(TERRARIA_DIR, "banlist.txt"), STAND_IN = LOOPBACK && process.env.TANDEM_TERRARIA_ZIP ? process.env.TANDEM_TERRARIA_ZIP : void 0, PORT2 = LOOPBACK && Number(process.env.TANDEM_TERRARIA_PORT) > 1024 ? Number(process.env.TANDEM_TERRARIA_PORT) : 7777, PROGRAM = import_node_path30.default.join(SERVER_DIR2, "TerrariaServer.bin.x86_64"), TML_DIR = import_node_path30.default.join(TERRARIA_DIR, "tmodloader"), TML_SAVE = import_node_path30.default.join(TERRARIA_DIR, "tmodloader-save"), TML_DOWNLOADS2 = import_node_path30.default.join(TERRARIA_DIR, "tmodloader-workshop"), TML_STAND_IN = LOOPBACK && process.env.TANDEM_TML_ZIP ? process.env.TANDEM_TML_ZIP : void 0, steamcmd2 = new SteamCmd({ dir: import_node_path30.default.join(DATA, "steamcmd"), log, ...LOOPBACK && process.env.TANDEM_STEAMCMD ? { program: process.env.TANDEM_STEAMCMD } : {} }), RETRY_MS2 = [1e4, 3e4, 6e4];
 async function ensureServer(version2) {
-  let marker = import_node_path29.default.join(SERVER_DIR2, "tandem-version.txt"), { url: url2, folder } = terrariaServerZip(version2), DOWNLOAD = STAND_IN ?? url2;
-  if ((await (0, import_promises38.readFile)(marker, "utf8").catch(() => "")).trim() === version2 && (await (0, import_promises38.stat)(PROGRAM).catch(() => {
+  let marker = import_node_path30.default.join(SERVER_DIR2, "tandem-version.txt"), { url: url2, folder } = terrariaServerZip(version2), DOWNLOAD = STAND_IN ?? url2;
+  if ((await (0, import_promises39.readFile)(marker, "utf8").catch(() => "")).trim() === version2 && (await (0, import_promises39.stat)(PROGRAM).catch(() => {
   }))?.isFile()) return;
-  log(`Terraria: getting the official server ${version2} from terraria.org.`), await (0, import_promises38.rm)(SERVER_DIR2, { recursive: !0, force: !0 }), await (0, import_promises38.mkdir)(SERVER_DIR2, { recursive: !0 });
-  let archive = import_node_path29.default.join(TERRARIA_DIR, "terraria-server.zip");
+  log(`Terraria: getting the official server ${version2} from terraria.org.`), await (0, import_promises39.rm)(SERVER_DIR2, { recursive: !0, force: !0 }), await (0, import_promises39.mkdir)(SERVER_DIR2, { recursive: !0 });
+  let archive = import_node_path30.default.join(TERRARIA_DIR, "terraria-server.zip");
   if (/^https:\/\//.test(DOWNLOAD)) {
     let response = await fetch(DOWNLOAD, { signal: AbortSignal.timeout(3e5) });
     if (!response.ok || !response.body) throw new Error(response.status === 404 ? `terraria.org has no server ${version2}. Check the version in Tandem (the game\u2019s own, like ${TERRARIA_SERVER.version}).` : `terraria.org answered ${response.status}.`);
-    await (0, import_promises39.pipeline)(import_node_stream8.Readable.fromWeb(response.body), (0, import_node_fs14.createWriteStream)(archive));
-  } else await (0, import_promises39.pipeline)((await import("node:fs")).createReadStream(DOWNLOAD), (0, import_node_fs14.createWriteStream)(archive));
-  if (await unzipFolder(archive, `${folder}/Linux/`, SERVER_DIR2), await (0, import_promises38.rm)(archive, { force: !0 }), !(await (0, import_promises38.stat)(PROGRAM).catch(() => {
+    await (0, import_promises40.pipeline)(import_node_stream8.Readable.fromWeb(response.body), (0, import_node_fs15.createWriteStream)(archive));
+  } else await (0, import_promises40.pipeline)((await import("node:fs")).createReadStream(DOWNLOAD), (0, import_node_fs15.createWriteStream)(archive));
+  if (await unzipFolder(archive, `${folder}/Linux/`, SERVER_DIR2), await (0, import_promises39.rm)(archive, { force: !0 }), !(await (0, import_promises39.stat)(PROGRAM).catch(() => {
   }))?.isFile()) throw new Error("The download from terraria.org has no Linux server in it.");
-  await (0, import_promises38.chmod)(PROGRAM, 493), await (0, import_promises38.writeFile)(marker, `${version2}
+  await (0, import_promises39.chmod)(PROGRAM, 493), await (0, import_promises39.writeFile)(marker, `${version2}
 `);
 }
 async function unzipFolder(archive, prefix, to) {
@@ -60106,8 +60235,8 @@ async function unzipFolder(archive, prefix, to) {
         zip.readEntry();
         return;
       }
-      let rest = name.slice(prefix.length), target = import_node_path29.default.resolve(to, rest);
-      if (total += entry.uncompressedSize, !target.startsWith(import_node_path29.default.resolve(to) + import_node_path29.default.sep) || rest.split("/").includes("..") || total > 2 * 1024 * 1024 * 1024) {
+      let rest = name.slice(prefix.length), target = import_node_path30.default.resolve(to, rest);
+      if (total += entry.uncompressedSize, !target.startsWith(import_node_path30.default.resolve(to) + import_node_path30.default.sep) || rest.split("/").includes("..") || total > 2 * 1024 * 1024 * 1024) {
         zip.close(), reject(new Error("The download from terraria.org has a file Tandem does not take."));
         return;
       }
@@ -60116,7 +60245,7 @@ async function unzipFolder(archive, prefix, to) {
           zip.close(), reject(failed ?? new Error("The download could not be read."));
           return;
         }
-        (0, import_promises38.mkdir)(import_node_path29.default.dirname(target), { recursive: !0 }).then(() => (0, import_promises39.pipeline)(stream2, (0, import_node_fs14.createWriteStream)(target))).then(() => zip.readEntry(), (reason) => {
+        (0, import_promises39.mkdir)(import_node_path30.default.dirname(target), { recursive: !0 }).then(() => (0, import_promises40.pipeline)(stream2, (0, import_node_fs15.createWriteStream)(target))).then(() => zip.readEntry(), (reason) => {
           zip.close(), reject(reason);
         });
       });
@@ -60144,14 +60273,14 @@ var TerrariaRunner = class {
   async run(config2) {
     let setup = config2.terraria;
     if (!setup) throw new Error("Save the Terraria settings in Tandem first.");
-    let program = PROGRAM, args2, cwd = SERVER_DIR2, worlds = WORLDS, file2 = import_node_path29.default.join(TERRARIA_DIR, "serverconfig.txt");
+    let program = PROGRAM, args2, cwd = SERVER_DIR2, worlds = WORLDS, file2 = import_node_path30.default.join(TERRARIA_DIR, "serverconfig.txt");
     if (setup.tml) {
       let tml = await ensureTml({ dir: TML_DIR, log, unzip: unzipFolder, ...TML_STAND_IN ? { standIn: TML_STAND_IN } : {} });
-      await tmlWorkshop(steamcmd2, setup.workshop ?? [], TML_DOWNLOADS2, TML_SAVE, log), worlds = import_node_path29.default.join(TML_SAVE, "Worlds"), file2 = import_node_path29.default.join(TERRARIA_DIR, "tmodloader-serverconfig.txt"), program = "bash", args2 = [tml.script, "-nosteam", "-tmlsavedirectory", TML_SAVE, "-config", file2], cwd = TML_DIR, log(`Terraria (tModLoader ${tml.version}) is ready.`);
+      await tmlWorkshop(steamcmd2, setup.workshop ?? [], TML_DOWNLOADS2, TML_SAVE, log), worlds = import_node_path30.default.join(TML_SAVE, "Worlds"), file2 = import_node_path30.default.join(TERRARIA_DIR, "tmodloader-serverconfig.txt"), program = "bash", args2 = [tml.script, "-nosteam", "-tmlsavedirectory", TML_SAVE, "-config", file2], cwd = TML_DIR, log(`Terraria (tModLoader ${tml.version}) is ready.`);
     } else
       await ensureServer(setup.serverVersion || TERRARIA_SERVER.version), args2 = ["-config", file2];
-    await (0, import_promises38.mkdir)(worlds, { recursive: !0, mode: 448 }), await (0, import_promises38.writeFile)(file2, terrariaConfig(setup, { worldPath: worlds, port: PORT2, players: config2.maxPlayers, password: setup.password, banlist: BANLIST }));
-    let child = (0, import_node_child_process13.spawn)(program, args2, { cwd, stdio: ["pipe", "pipe", "pipe"] });
+    await (0, import_promises39.mkdir)(worlds, { recursive: !0, mode: 448 }), await (0, import_promises39.writeFile)(file2, terrariaConfig(setup, { worldPath: worlds, port: PORT2, players: config2.maxPlayers, password: setup.password, banlist: BANLIST }));
+    let child = (0, import_node_child_process14.spawn)(program, args2, { cwd, stdio: ["pipe", "pipe", "pipe"] });
     this.child = child, this.people.clear(), child.stdin.on("error", () => {
     });
     let rest = "", read = (chunk) => {
@@ -60250,7 +60379,7 @@ var TerrariaRunner = class {
   unban(ban) {
     if (!ban.key.startsWith("tr:")) return;
     let name = ban.key.slice(3);
-    (0, import_promises38.readFile)(BANLIST, "utf8").then((text4) => {
+    (0, import_promises39.readFile)(BANLIST, "utf8").then((text4) => {
       let lines2 = text4.split(/\r?\n/), out = [];
       for (let n = 0; n < lines2.length; n++) {
         if (lines2[n] === `//${name}`) {
@@ -60259,7 +60388,7 @@ var TerrariaRunner = class {
         }
         out.push(lines2[n]);
       }
-      return (0, import_promises38.writeFile)(BANLIST, out.join(`
+      return (0, import_promises39.writeFile)(BANLIST, out.join(`
 `));
     }).catch(() => {
     });
@@ -60284,7 +60413,7 @@ var TerrariaRunner = class {
 };
 
 // src/server/packs/seven-days.ts
-var import_node_path30 = __toESM(require("node:path"), 1), import_node_child_process14 = require("node:child_process"), import_promises40 = require("node:fs/promises");
+var import_node_path31 = __toESM(require("node:path"), 1), import_node_child_process15 = require("node:child_process"), import_promises41 = require("node:fs/promises");
 
 // src/shared/xml-properties.ts
 var PROPERTY = /<property\s+name="([A-Za-z_][A-Za-z0-9_]{0,79})"\s+value="([^"]*)"\s*\/>(?:\s*<!--([\s\S]*?)-->)?/;
@@ -60378,7 +60507,7 @@ function freeLocalPort() {
 }
 
 // src/server/packs/seven-days.ts
-var SDTD_DIR = import_node_path30.default.join(DATA, "7dtd"), SERVER_DIR3 = import_node_path30.default.join(SDTD_DIR, "server"), USER_DATA = import_node_path30.default.join(SDTD_DIR, "userdata"), steamcmd3 = new SteamCmd({ dir: import_node_path30.default.join(DATA, "steamcmd"), log, ...LOOPBACK && process.env.TANDEM_STEAMCMD ? { program: process.env.TANDEM_STEAMCMD } : {} }), PORT3 = LOOPBACK && Number(process.env.TANDEM_7DTD_PORT) > 1024 ? Number(process.env.TANDEM_7DTD_PORT) : SDTD_PORT, RETRY_MS3 = [15e3, 45e3, 9e4], EMPTY = `<?xml version="1.0"?>
+var SDTD_DIR = import_node_path31.default.join(DATA, "7dtd"), SERVER_DIR3 = import_node_path31.default.join(SDTD_DIR, "server"), USER_DATA = import_node_path31.default.join(SDTD_DIR, "userdata"), steamcmd3 = new SteamCmd({ dir: import_node_path31.default.join(DATA, "steamcmd"), log, ...LOOPBACK && process.env.TANDEM_STEAMCMD ? { program: process.env.TANDEM_STEAMCMD } : {} }), PORT3 = LOOPBACK && Number(process.env.TANDEM_7DTD_PORT) > 1024 ? Number(process.env.TANDEM_7DTD_PORT) : SDTD_PORT, RETRY_MS3 = [15e3, 45e3, 9e4], EMPTY = `<?xml version="1.0"?>
 <ServerSettings>
 </ServerSettings>
 `, SevenDaysRunner = class {
@@ -60407,12 +60536,12 @@ var SDTD_DIR = import_node_path30.default.join(DATA, "7dtd"), SERVER_DIR3 = impo
     if (!setup) throw new Error("Save the 7 Days to Die settings in Tandem first.");
     log("7 Days to Die: getting the newest server from Steam (the first time this is many gigabytes).");
     let got = await steamcmd3.install(SDTD_APP.server, SERVER_DIR3, (percent) => log(`7 Days to Die: download ${Math.round(percent)}%.`));
-    got.build && log(`7 Days to Die server build ${got.build} is ready.`), await (0, import_promises40.mkdir)(USER_DATA, { recursive: !0, mode: 448 });
-    let shipped = await (0, import_promises40.readFile)(import_node_path30.default.join(SERVER_DIR3, "serverconfig.xml"), "utf8").catch(() => EMPTY), control = await freeLocalPort(), file2 = import_node_path30.default.join(SDTD_DIR, "serverconfig.xml");
-    await (0, import_promises40.writeFile)(file2, editXmlProperties(shipped, sevenDaysProperties(setup, { name: config2.name, port: PORT3, players: config2.maxPlayers, password: setup.password, listed: setup.listed, control, userData: USER_DATA })));
-    let program = import_node_path30.default.join(SERVER_DIR3, "7DaysToDieServer.x86_64"), child = (0, import_node_child_process14.spawn)(
+    got.build && log(`7 Days to Die server build ${got.build} is ready.`), await (0, import_promises41.mkdir)(USER_DATA, { recursive: !0, mode: 448 });
+    let shipped = await (0, import_promises41.readFile)(import_node_path31.default.join(SERVER_DIR3, "serverconfig.xml"), "utf8").catch(() => EMPTY), control = await freeLocalPort(), file2 = import_node_path31.default.join(SDTD_DIR, "serverconfig.xml");
+    await (0, import_promises41.writeFile)(file2, editXmlProperties(shipped, sevenDaysProperties(setup, { name: config2.name, port: PORT3, players: config2.maxPlayers, password: setup.password, listed: setup.listed, control, userData: USER_DATA })));
+    let program = import_node_path31.default.join(SERVER_DIR3, "7DaysToDieServer.x86_64"), child = (0, import_node_child_process15.spawn)(
       program,
-      ["-logfile", import_node_path30.default.join(SDTD_DIR, "server-log.txt"), "-quit", "-batchmode", "-nographics", `-configfile=${file2}`, "-dedicated"],
+      ["-logfile", import_node_path31.default.join(SDTD_DIR, "server-log.txt"), "-quit", "-batchmode", "-nographics", `-configfile=${file2}`, "-dedicated"],
       { cwd: SERVER_DIR3, stdio: ["ignore", "ignore", "ignore"], env: { ...process.env, SteamAppId: String(SDTD_APP.game), LD_LIBRARY_PATH: `${SERVER_DIR3}:${process.env.LD_LIBRARY_PATH ?? ""}` } }
     );
     this.child = child, this.people.clear(), child.on("exit", (code) => {
@@ -60517,7 +60646,7 @@ var SDTD_DIR = import_node_path30.default.join(DATA, "7dtd"), SERVER_DIR3 = impo
 };
 
 // src/server/packs/palworld.ts
-var import_node_path31 = __toESM(require("node:path"), 1), import_node_crypto32 = require("node:crypto"), import_node_child_process15 = require("node:child_process"), import_promises41 = require("node:fs/promises");
+var import_node_path32 = __toESM(require("node:path"), 1), import_node_crypto32 = require("node:crypto"), import_node_child_process16 = require("node:child_process"), import_promises42 = require("node:fs/promises");
 
 // src/server/pal-rest.ts
 var PalRest = class {
@@ -60582,7 +60711,7 @@ var PalRest = class {
 };
 
 // src/server/packs/palworld.ts
-var PAL_DIR = import_node_path31.default.join(DATA, "palworld"), SERVER_DIR4 = import_node_path31.default.join(PAL_DIR, "server"), SAVED = import_node_path31.default.join(SERVER_DIR4, "Pal", "Saved"), HOME = import_node_path31.default.join(PAL_DIR, "home"), STEAMCMD_DIR = import_node_path31.default.join(DATA, "steamcmd"), steamcmd4 = new SteamCmd({ dir: STEAMCMD_DIR, log, ...LOOPBACK && process.env.TANDEM_STEAMCMD ? { program: process.env.TANDEM_STEAMCMD } : {} }), PORT4 = LOOPBACK && Number(process.env.TANDEM_PAL_PORT) > 1024 ? Number(process.env.TANDEM_PAL_PORT) : PAL_PORT, RETRY_MS4 = [15e3, 45e3, 9e4], ID3 = /^[A-Za-z0-9_\-:]{1,80}$/, PalworldRunner = class {
+var PAL_DIR = import_node_path32.default.join(DATA, "palworld"), SERVER_DIR4 = import_node_path32.default.join(PAL_DIR, "server"), SAVED = import_node_path32.default.join(SERVER_DIR4, "Pal", "Saved"), HOME = import_node_path32.default.join(PAL_DIR, "home"), STEAMCMD_DIR = import_node_path32.default.join(DATA, "steamcmd"), steamcmd4 = new SteamCmd({ dir: STEAMCMD_DIR, log, ...LOOPBACK && process.env.TANDEM_STEAMCMD ? { program: process.env.TANDEM_STEAMCMD } : {} }), PORT4 = LOOPBACK && Number(process.env.TANDEM_PAL_PORT) > 1024 ? Number(process.env.TANDEM_PAL_PORT) : PAL_PORT, RETRY_MS4 = [15e3, 45e3, 9e4], ID3 = /^[A-Za-z0-9_\-:]{1,80}$/, PalworldRunner = class {
   child;
   rest;
   state = "stopped";
@@ -60607,13 +60736,13 @@ var PAL_DIR = import_node_path31.default.join(DATA, "palworld"), SERVER_DIR4 = i
     if (!setup) throw new Error("Save the Palworld settings in Tandem first.");
     log("Palworld: getting the newest server from Steam (the first time this is a few gigabytes).");
     let got = await steamcmd4.install(PAL_APP.server, SERVER_DIR4, (percent) => log(`Palworld: download ${Math.round(percent)}%.`));
-    got.build && log(`Palworld server build ${got.build} is ready.`), await (0, import_promises41.mkdir)(import_node_path31.default.join(HOME, ".steam", "sdk64"), { recursive: !0, mode: 448 }), await (0, import_promises41.copyFile)(import_node_path31.default.join(STEAMCMD_DIR, "linux64", "steamclient.so"), import_node_path31.default.join(HOME, ".steam", "sdk64", "steamclient.so")).catch(() => {
+    got.build && log(`Palworld server build ${got.build} is ready.`), await (0, import_promises42.mkdir)(import_node_path32.default.join(HOME, ".steam", "sdk64"), { recursive: !0, mode: 448 }), await (0, import_promises42.copyFile)(import_node_path32.default.join(STEAMCMD_DIR, "linux64", "steamclient.so"), import_node_path32.default.join(HOME, ".steam", "sdk64", "steamclient.so")).catch(() => {
     });
-    let control = await freeLocalPort(), admin = (0, import_node_crypto32.randomBytes)(18).toString("base64url"), rest = new PalRest(control, admin), shipped = await (0, import_promises41.readFile)(import_node_path31.default.join(SERVER_DIR4, "DefaultPalWorldSettings.ini"), "utf8").catch(() => ""), { file: file2, missing } = palSettingsFile(shipped, palChanges(setup, { name: config2.name, players: config2.maxPlayers, port: PORT4, password: setup.password, admin, rest: control }));
+    let control = await freeLocalPort(), admin = (0, import_node_crypto32.randomBytes)(18).toString("base64url"), rest = new PalRest(control, admin), shipped = await (0, import_promises42.readFile)(import_node_path32.default.join(SERVER_DIR4, "DefaultPalWorldSettings.ini"), "utf8").catch(() => ""), { file: file2, missing } = palSettingsFile(shipped, palChanges(setup, { name: config2.name, players: config2.maxPlayers, port: PORT4, password: setup.password, admin, rest: control }));
     missing.length && log(`Palworld: this server version has no ${missing.slice(0, 6).join(", ")}${missing.length > 6 ? " \u2026" : ""}; those rules are left as the game has them.`);
-    let configDir = import_node_path31.default.join(SAVED, "Config", "LinuxServer");
-    await (0, import_promises41.mkdir)(configDir, { recursive: !0 }), await (0, import_promises41.writeFile)(import_node_path31.default.join(configDir, "PalWorldSettings.ini"), file2);
-    let child = (0, import_node_child_process15.spawn)(import_node_path31.default.join(SERVER_DIR4, "PalServer.sh"), palArgs(PORT4, setup.listed), { cwd: SERVER_DIR4, stdio: ["ignore", "ignore", "ignore"], detached: !0, env: { ...process.env, HOME } });
+    let configDir = import_node_path32.default.join(SAVED, "Config", "LinuxServer");
+    await (0, import_promises42.mkdir)(configDir, { recursive: !0 }), await (0, import_promises42.writeFile)(import_node_path32.default.join(configDir, "PalWorldSettings.ini"), file2);
+    let child = (0, import_node_child_process16.spawn)(import_node_path32.default.join(SERVER_DIR4, "PalServer.sh"), palArgs(PORT4, setup.listed), { cwd: SERVER_DIR4, stdio: ["ignore", "ignore", "ignore"], detached: !0, env: { ...process.env, HOME } });
     this.child = child, this.rest = rest, this.people.clear(), child.on("exit", (code) => {
       this.child === child && (this.child = void 0, this.exited(code));
     });
@@ -60712,7 +60841,7 @@ var PAL_DIR = import_node_path31.default.join(DATA, "palworld"), SERVER_DIR4 = i
 };
 
 // src/server/packs/zomboid.ts
-var import_node_path33 = __toESM(require("node:path"), 1), import_node_crypto33 = require("node:crypto"), import_node_child_process16 = require("node:child_process"), import_promises43 = require("node:fs/promises");
+var import_node_path34 = __toESM(require("node:path"), 1), import_node_crypto33 = require("node:crypto"), import_node_child_process17 = require("node:child_process"), import_promises44 = require("node:fs/promises");
 
 // src/shared/ini-file.ts
 var KEY2 = /^([A-Za-z_][A-Za-z0-9_.]{0,79})=(.*)$/;
@@ -60736,8 +60865,8 @@ function editIni(text4, changes) {
 }
 
 // src/server/zomboid-workshop.ts
-var import_node_path32 = __toESM(require("node:path"), 1), import_promises42 = require("node:fs/promises");
-var isDir3 = (dir) => (0, import_promises42.stat)(dir).then((info) => info.isDirectory(), () => !1), list = (dir) => (0, import_promises42.readdir)(dir, { withFileTypes: !0 }).then((entries3) => entries3.filter((entry) => entry.isDirectory()).map((entry) => entry.name).slice(0, 200), () => []);
+var import_node_path33 = __toESM(require("node:path"), 1), import_promises43 = require("node:fs/promises");
+var isDir3 = (dir) => (0, import_promises43.stat)(dir).then((info) => info.isDirectory(), () => !1), list = (dir) => (0, import_promises43.readdir)(dir, { withFileTypes: !0 }).then((entries3) => entries3.filter((entry) => entry.isDirectory()).map((entry) => entry.name).slice(0, 200), () => []);
 function modInfoId(text4) {
   let id3 = /^\s*id\s*=\s*([^\r\n;]{1,100})\s*$/m.exec(text4)?.[1]?.trim();
   return id3 && !/[\\/"]/.test(id3) ? id3 : void 0;
@@ -60746,28 +60875,28 @@ async function readWorkshopMods(contentDirs, ids2) {
   let mods = [], maps = [], found = [];
   for (let id3 of ids2) {
     let item;
-    for (let dir of contentDirs) if (await isDir3(import_node_path32.default.join(dir, id3, "mods"))) {
-      item = import_node_path32.default.join(dir, id3, "mods");
+    for (let dir of contentDirs) if (await isDir3(import_node_path33.default.join(dir, id3, "mods"))) {
+      item = import_node_path33.default.join(dir, id3, "mods");
       break;
     }
     if (item) {
       found.push(id3);
       for (let mod of await list(item)) {
-        let root = import_node_path32.default.join(item, mod);
+        let root = import_node_path33.default.join(item, mod);
         for (let part of ["42", "common", ""]) {
-          let info = await (0, import_promises42.readFile)(import_node_path32.default.join(root, part, "mod.info"), "utf8").catch(() => ""), modId2 = modInfoId(info);
+          let info = await (0, import_promises43.readFile)(import_node_path33.default.join(root, part, "mod.info"), "utf8").catch(() => ""), modId2 = modInfoId(info);
           if (modId2) {
             mods.includes(modId2) || mods.push(modId2);
             break;
           }
         }
-        for (let part of ["42", "common", ""]) for (let map2 of await list(import_node_path32.default.join(root, part, "media", "maps"))) !maps.includes(map2) && /^[^;\\/"]{1,80}$/.test(map2) && maps.push(map2);
+        for (let part of ["42", "common", ""]) for (let map2 of await list(import_node_path33.default.join(root, part, "media", "maps"))) !maps.includes(map2) && /^[^;\\/"]{1,80}$/.test(map2) && maps.push(map2);
       }
     }
   }
   return { mods, maps, found };
 }
-var workshopContent = (steamRoot) => import_node_path32.default.join(steamRoot, "steamapps", "workshop", "content", String(ZOMBOID_APP.game));
+var workshopContent = (steamRoot) => import_node_path33.default.join(steamRoot, "steamapps", "workshop", "content", String(ZOMBOID_APP.game));
 async function prepareZomboidWorkshop(steam, ids2, into, also, log2) {
   if (!ids2.length) return;
   let dirs = [workshopContent(into), ...also], before = await readWorkshopMods(dirs, ids2), missing = ids2.filter((id3) => !before.found.includes(id3));
@@ -60781,7 +60910,7 @@ async function prepareZomboidWorkshop(steam, ids2, into, also, log2) {
 }
 
 // src/server/packs/zomboid.ts
-var ZOMBOID_DIR = import_node_path33.default.join(DATA, "zomboid"), SERVER_DIR5 = import_node_path33.default.join(ZOMBOID_DIR, "server"), CACHE = import_node_path33.default.join(ZOMBOID_DIR, "data"), steamcmd5 = new SteamCmd({ dir: import_node_path33.default.join(DATA, "steamcmd"), log, ...LOOPBACK && process.env.TANDEM_STEAMCMD ? { program: process.env.TANDEM_STEAMCMD } : {} }), PORT5 = LOOPBACK && Number(process.env.TANDEM_ZOMBOID_PORT) > 1024 ? Number(process.env.TANDEM_ZOMBOID_PORT) : ZOMBOID_PORT, RETRY_MS5 = [15e3, 45e3, 9e4], ZomboidRunner = class {
+var ZOMBOID_DIR = import_node_path34.default.join(DATA, "zomboid"), SERVER_DIR5 = import_node_path34.default.join(ZOMBOID_DIR, "server"), CACHE = import_node_path34.default.join(ZOMBOID_DIR, "data"), steamcmd5 = new SteamCmd({ dir: import_node_path34.default.join(DATA, "steamcmd"), log, ...LOOPBACK && process.env.TANDEM_STEAMCMD ? { program: process.env.TANDEM_STEAMCMD } : {} }), PORT5 = LOOPBACK && Number(process.env.TANDEM_ZOMBOID_PORT) > 1024 ? Number(process.env.TANDEM_ZOMBOID_PORT) : ZOMBOID_PORT, RETRY_MS5 = [15e3, 45e3, 9e4], ZomboidRunner = class {
   child;
   state = "stopped";
   problem;
@@ -60809,14 +60938,14 @@ var ZOMBOID_DIR = import_node_path33.default.join(DATA, "zomboid"), SERVER_DIR5 
     log(`Project Zomboid: getting the newest server from Steam${setup.branch === "public" ? "" : ` (${setup.branch} branch)`} (the first time this takes a few minutes).`);
     let got = await steamcmd5.install(ZOMBOID_APP.server, SERVER_DIR5, (percent) => log(`Project Zomboid: download ${Math.round(percent)}%.`), setup.branch);
     got.build && log(`Project Zomboid server build ${got.build} is ready.`);
-    let server = import_node_path33.default.join(CACHE, "Server");
-    await (0, import_promises43.mkdir)(server, { recursive: !0, mode: 448 });
-    let ini2 = import_node_path33.default.join(server, `${setup.world}.ini`), workshop = await prepareZomboidWorkshop(steamcmd5, setup.workshop ?? [], SERVER_DIR5, [], log);
-    await (0, import_promises43.writeFile)(ini2, editIni(await (0, import_promises43.readFile)(ini2, "utf8").catch(() => ""), zomboidOptions(setup, { name: config2.name, port: PORT5, players: config2.maxPlayers, password: setup.password, listed: setup.listed, ...workshop ? { workshop } : {} })));
-    let preset = await (0, import_promises43.readFile)(import_node_path33.default.join(SERVER_DIR5, "media", "lua", "shared", "Sandbox", `${setup.preset}.lua`), "utf8").catch(() => "");
-    preset ? await (0, import_promises43.writeFile)(import_node_path33.default.join(server, `${setup.world}_SandboxVars.lua`), zomboidSandbox(preset, setup.zombies)) : log(`Project Zomboid: the game's preset ${setup.preset} was not found in this server version; the world keeps the game's own rules.`);
-    let child = (0, import_node_child_process16.spawn)(
-      import_node_path33.default.join(SERVER_DIR5, "start-server.sh"),
+    let server = import_node_path34.default.join(CACHE, "Server");
+    await (0, import_promises44.mkdir)(server, { recursive: !0, mode: 448 });
+    let ini2 = import_node_path34.default.join(server, `${setup.world}.ini`), workshop = await prepareZomboidWorkshop(steamcmd5, setup.workshop ?? [], SERVER_DIR5, [], log);
+    await (0, import_promises44.writeFile)(ini2, editIni(await (0, import_promises44.readFile)(ini2, "utf8").catch(() => ""), zomboidOptions(setup, { name: config2.name, port: PORT5, players: config2.maxPlayers, password: setup.password, listed: setup.listed, ...workshop ? { workshop } : {} })));
+    let preset = await (0, import_promises44.readFile)(import_node_path34.default.join(SERVER_DIR5, "media", "lua", "shared", "Sandbox", `${setup.preset}.lua`), "utf8").catch(() => "");
+    preset ? await (0, import_promises44.writeFile)(import_node_path34.default.join(server, `${setup.world}_SandboxVars.lua`), zomboidSandbox(preset, setup.zombies)) : log(`Project Zomboid: the game's preset ${setup.preset} was not found in this server version; the world keeps the game's own rules.`);
+    let child = (0, import_node_child_process17.spawn)(
+      import_node_path34.default.join(SERVER_DIR5, "start-server.sh"),
       zomboidArgs(CACHE, setup.world, (0, import_node_crypto33.randomBytes)(12).toString("base64url")),
       { cwd: SERVER_DIR5, stdio: ["pipe", "pipe", "pipe"], detached: !0, env: { ...process.env, SteamAppId: String(ZOMBOID_APP.game) } }
     );
@@ -60962,7 +61091,7 @@ var ZOMBOID_DIR = import_node_path33.default.join(DATA, "zomboid"), SERVER_DIR5 
 };
 
 // src/server/packs/minecraft.ts
-var import_node_os12 = __toESM(require("node:os"), 1), import_node_path36 = __toESM(require("node:path"), 1), import_node_crypto36 = require("node:crypto"), import_promises46 = require("node:fs/promises"), import_node_fs15 = require("node:fs"), import_node_child_process17 = require("node:child_process");
+var import_node_os12 = __toESM(require("node:os"), 1), import_node_path38 = __toESM(require("node:path"), 1), import_node_crypto37 = require("node:crypto"), import_promises48 = require("node:fs/promises"), import_node_fs17 = require("node:fs"), import_node_child_process19 = require("node:child_process");
 
 // src/main/minecraft/host.ts
 var import_node_https7 = __toESM(require("node:https"), 1), import_node_net19 = __toESM(require("node:net"), 1), import_node_os11 = require("node:os"), import_node_crypto34 = require("node:crypto");
@@ -61418,7 +61547,7 @@ function encodeMcInvite(session, now = Date.now(), punch) {
 }
 
 // src/server/mc-homes.ts
-var import_promises44 = require("node:fs/promises"), import_node_path34 = __toESM(require("node:path"), 1), import_node_zlib4 = require("node:zlib");
+var import_promises45 = require("node:fs/promises"), import_node_path35 = __toESM(require("node:path"), 1), import_node_zlib4 = require("node:zlib");
 
 // src/main/server-world.ts
 var import_yazl4 = __toESM(require_yazl(), 1), import_yauzl9 = __toESM(require_yauzl(), 1);
@@ -61539,12 +61668,12 @@ function homeOf(player) {
   if (Array.isArray(pos) && pos.length === 3) return place2(player.Dimension ?? "minecraft:overworld", pos[0], pos[2]);
 }
 async function mcHomes(world, now = Date.now()) {
-  let dir = import_node_path34.default.join(world, "playerdata"), found = [];
-  for (let name of (await (0, import_promises44.readdir)(dir).catch(() => [])).filter((item) => /^[0-9a-f-]{36}\.dat$/.test(item)).slice(0, 2e3))
+  let dir = import_node_path35.default.join(world, "playerdata"), found = [];
+  for (let name of (await (0, import_promises45.readdir)(dir).catch(() => [])).filter((item) => /^[0-9a-f-]{36}\.dat$/.test(item)).slice(0, 2e3))
     try {
-      let file2 = import_node_path34.default.join(dir, name), info = await (0, import_promises44.stat)(file2);
+      let file2 = import_node_path35.default.join(dir, name), info = await (0, import_promises45.stat)(file2);
       if (now - info.mtimeMs > MC_HOMES.days * 864e5 || info.size > 4 * 1024 * 1024) continue;
-      let raw = await (0, import_promises44.readFile)(file2), home = homeOf(readNbt(raw[0] === 31 && raw[1] === 139 ? (0, import_node_zlib4.gunzipSync)(raw, { maxOutputLength: 32 * 1024 * 1024 }) : raw));
+      let raw = await (0, import_promises45.readFile)(file2), home = homeOf(readNbt(raw[0] === 31 && raw[1] === 139 ? (0, import_node_zlib4.gunzipSync)(raw, { maxOutputLength: 32 * 1024 * 1024 }) : raw));
       home && found.push({ at: info.mtimeMs, home });
     } catch {
     }
@@ -61555,7 +61684,7 @@ async function mcHomes(world, now = Date.now()) {
 var forceloadLines = (homes, add) => homes.map((home) => `execute in ${home.dimension} run forceload ${add ? "add" : "remove"} ${home.x - MC_HOMES.reach} ${home.z - MC_HOMES.reach} ${home.x + MC_HOMES.reach} ${home.z + MC_HOMES.reach}`), KEPT = "tandem-homes.json";
 async function keptHomes(root) {
   try {
-    let list2 = JSON.parse(await (0, import_promises44.readFile)(import_node_path34.default.join(root, KEPT), "utf8"));
+    let list2 = JSON.parse(await (0, import_promises45.readFile)(import_node_path35.default.join(root, KEPT), "utf8"));
     return Array.isArray(list2) ? list2.flatMap((item) => {
       let home = place2(item.dimension, item.x, item.z);
       return home ? [home] : [];
@@ -61565,7 +61694,7 @@ async function keptHomes(root) {
   }
 }
 async function keepHomes(root, homes) {
-  homes.length ? await (0, import_promises44.writeFile)(import_node_path34.default.join(root, KEPT), JSON.stringify(homes)) : await (0, import_promises44.rm)(import_node_path34.default.join(root, KEPT), { force: !0 });
+  homes.length ? await (0, import_promises45.writeFile)(import_node_path35.default.join(root, KEPT), JSON.stringify(homes)) : await (0, import_promises45.rm)(import_node_path35.default.join(root, KEPT), { force: !0 });
 }
 
 // src/shared/autopilot.ts
@@ -61603,6 +61732,23 @@ function updateMoment(input2) {
   if (input2.players === 0) return "now";
   let waited = input2.now - input2.waitingSince;
   return waited >= AUTOPILOT.updateMostMs || waited >= AUTOPILOT.updateWaitMs && quietHour(input2.week, input2.now) ? "warn" : "wait";
+}
+function newerVersion(a, b) {
+  let x2 = a.split(".").map(Number), y = b.split(".").map(Number);
+  for (let i2 = 0; i2 < 3; i2++)
+    if ((x2[i2] ?? 0) !== (y[i2] ?? 0)) return (x2[i2] ?? 0) > (y[i2] ?? 0);
+  return !1;
+}
+function programUpdate(input2) {
+  let { latest, memory: memory2 } = input2;
+  if (!latest || !/^\d+\.\d+\.\d+$/.test(latest) || !newerVersion(latest, input2.running)) {
+    let { program: _gone, ...rest } = memory2;
+    return { moment: "wait", memory: rest };
+  }
+  let program = memory2.program?.version === latest ? memory2.program : { version: latest, since: input2.now };
+  if (!input2.on || program.tried !== void 0 && input2.now - program.tried < 6 * 36e5) return { moment: "wait", memory: { ...memory2, program } };
+  let moment = updateMoment({ players: input2.players, waitingSince: program.since, now: input2.now, ...memory2.week ? { week: memory2.week } : {} });
+  return { moment, memory: { ...memory2, program: moment === "wait" ? program : { ...program, tried: input2.now } } };
 }
 function quietHour(week, at) {
   if (!week || week.length !== 168 || week.every((value2) => value2 === 0)) return !1;
@@ -61801,7 +61947,7 @@ function setYamlKeys(text4, keys) {
 }
 
 // src/server/mc-plugins.ts
-var import_node_crypto35 = require("node:crypto"), import_promises45 = require("node:fs/promises"), import_node_path35 = __toESM(require("node:path"), 1), PLUGINS = {
+var import_node_crypto35 = require("node:crypto"), import_promises46 = require("node:fs/promises"), import_node_path36 = __toESM(require("node:path"), 1), PLUGINS = {
   chunky: { slug: "chunky", why: "pre-builds the world" },
   /** (3.0.0, Part I) squaremap: the live web map (its own small web server, port 8080, as squaremap's Config.java has it). */
   squaremap: { slug: "squaremap", why: "draws the live web map" },
@@ -61809,7 +61955,15 @@ var import_node_crypto35 = require("node:crypto"), import_promises45 = require("
    * PacketEvents fork on Modrinth, MIT), which hides a base's blocks next to air unless the player can see them. */
   grimac: { slug: "grimac", why: "stops cheats such as flying, speed and reach" },
   packetevents: { slug: "packetevents", why: "lets the anti-X-ray see what each player can see" },
-  raytrace: { slug: "9eBJnGrb", why: "hides bases from X-ray" }
+  raytrace: { slug: "9eBJnGrb", why: "hides bases from X-ray" },
+  /** (3.0.1, the official Tandem SMP: "the community pack") Free, open plugins on Modrinth, each its own switch (Paper only):
+   * GriefPrevention (GPL-3.0, land claims with a golden shovel), CoreProtect (Artistic-2.0, a log of every block with
+   * roll-back), HuskHomes (Apache-2.0, homes, spawn, teleport requests with a wait), GravesX (GPL-3.0, a grave keeps
+   * what a player dropped). Each works as installed: no setup the owner has to do. */
+  griefprevention: { slug: "griefprevention", why: "lets players claim their land" },
+  coreprotect: { slug: "coreprotect", why: "logs every block, so griefing can be undone" },
+  huskhomes: { slug: "huskhomes", why: "gives homes, spawn and teleport requests" },
+  gravesx: { slug: "gravesx", why: "keeps what a player drops in a grave" }
 }, LOADERS = ["paper", "bukkit", "spigot", "purpur", "folia"], UA2 = { "user-agent": "tandem-server (https://tandembeamng.com)" }, MAX = 64 * 1024 * 1024;
 function pickPluginVersion(list2, local = !1) {
   if (!Array.isArray(list2)) return;
@@ -61835,7 +61989,7 @@ var PluginInstaller = class {
   api;
   async kept(dir) {
     try {
-      return JSON.parse(await (0, import_promises45.readFile)(import_node_path35.default.join(dir, "plugins", ".tandem-plugins.json"), "utf8"));
+      return JSON.parse(await (0, import_promises46.readFile)(import_node_path36.default.join(dir, "plugins", ".tandem-plugins.json"), "utf8"));
     } catch {
       return {};
     }
@@ -61844,20 +61998,20 @@ var PluginInstaller = class {
   async ensure(dir, id3, mc) {
     let plugin = PLUGINS[id3];
     if (!plugin || !/^\d+\.\d+(\.\d+)?$/.test(mc)) throw new Error("That plugin cannot be put on this server.");
-    let folder = import_node_path35.default.join(dir, "plugins");
-    await (0, import_promises45.mkdir)(folder, { recursive: !0 });
+    let folder = import_node_path36.default.join(dir, "plugins");
+    await (0, import_promises46.mkdir)(folder, { recursive: !0 });
     let kept = await this.kept(dir), query = `loaders=${encodeURIComponent(JSON.stringify(LOADERS))}&game_versions=${encodeURIComponent(JSON.stringify([mc]))}`, answer = await this.env.fetch(`${this.api}/project/${plugin.slug}/version?${query}`, { signal: AbortSignal.timeout(3e4), headers: UA2 });
     if (!answer.ok) {
       let have2 = kept[id3];
-      if (have2) return import_node_path35.default.join(folder, have2.file);
+      if (have2) return import_node_path36.default.join(folder, have2.file);
       throw new Error(`Modrinth answered ${answer.status} for the plugin ${plugin.slug}. Try again later.`);
     }
     let pick6 = pickPluginVersion(await answer.json().catch(() => {
     }), this.env.local);
     if (!pick6) throw new Error(`The plugin ${plugin.slug} has no version for Minecraft ${mc} yet.`);
-    let file2 = `tandem-${plugin.slug}.jar`, target = import_node_path35.default.join(folder, file2);
+    let file2 = `tandem-${plugin.slug}.jar`, target = import_node_path36.default.join(folder, file2);
     if (kept[id3]?.version === pick6.id) {
-      let data2 = await (0, import_promises45.readFile)(target).catch(() => {
+      let data2 = await (0, import_promises46.readFile)(target).catch(() => {
       });
       if (data2 && (0, import_node_crypto35.createHash)("sha512").update(data2).digest("hex") === pick6.sha512) return target;
     }
@@ -61866,7 +62020,7 @@ var PluginInstaller = class {
     if (!download.ok) throw new Error(`The plugin ${plugin.slug} could not be downloaded (${download.status}).`);
     let data = Buffer.from(await download.arrayBuffer());
     if (data.length > MAX || (0, import_node_crypto35.createHash)("sha512").update(data).digest("hex") !== pick6.sha512) throw new Error(`The plugin ${plugin.slug} arrived damaged. Try again.`);
-    return await (0, import_promises45.writeFile)(target, data), await (0, import_promises45.writeFile)(import_node_path35.default.join(folder, ".tandem-plugins.json"), JSON.stringify({ ...kept, [id3]: { file: file2, version: pick6.id, sha512: pick6.sha512 } }, null, 2)), target;
+    return await (0, import_promises46.writeFile)(target, data), await (0, import_promises46.writeFile)(import_node_path36.default.join(folder, ".tandem-plugins.json"), JSON.stringify({ ...kept, [id3]: { file: file2, version: pick6.id, sha512: pick6.sha512 } }, null, 2)), target;
   }
   /**
    * (3.0.0, H8 crossplay) Geyser and Floodgate for Paper, from GeyserMC's own download service, the way GeyserMC's own
@@ -61876,9 +62030,9 @@ var PluginInstaller = class {
    * match that SHA-256 (a build that came out in between: the list is read once more). Kept as tandem-<project>.jar.
    */
   async ensureGeyser(dir, project) {
-    let api = this.env.geyserApi ?? "https://download.geysermc.org", folder = import_node_path35.default.join(dir, "plugins");
-    await (0, import_promises45.mkdir)(folder, { recursive: !0 });
-    let kept = await this.kept(dir), file2 = `tandem-${project}.jar`, target = import_node_path35.default.join(folder, file2), read = async () => {
+    let api = this.env.geyserApi ?? "https://download.geysermc.org", folder = import_node_path36.default.join(dir, "plugins");
+    await (0, import_promises46.mkdir)(folder, { recursive: !0 });
+    let kept = await this.kept(dir), file2 = `tandem-${project}.jar`, target = import_node_path36.default.join(folder, file2), read = async () => {
       let answer = await this.env.fetch(`${api}/v2/projects/${project}/versions/latest/builds/latest`, { signal: AbortSignal.timeout(3e4), headers: UA2 });
       if (!answer.ok) throw new Error(`GeyserMC answered ${answer.status} for ${project}. Try again later.`);
       let build = await answer.json().catch(() => {
@@ -61889,11 +62043,11 @@ var PluginInstaller = class {
     try {
       wanted = await read();
     } catch (error62) {
-      if (kept[project]) return import_node_path35.default.join(folder, kept[project].file);
+      if (kept[project]) return import_node_path36.default.join(folder, kept[project].file);
       throw error62;
     }
     if (kept[project]?.version === wanted.tag) {
-      let data = await (0, import_promises45.readFile)(target).catch(() => {
+      let data = await (0, import_promises46.readFile)(target).catch(() => {
       });
       if (data && (0, import_node_crypto35.createHash)("sha256").update(data).digest("hex") === wanted.sha256) return target;
     }
@@ -61903,7 +62057,7 @@ var PluginInstaller = class {
       if (!download.ok) throw new Error(`${project} could not be downloaded (${download.status}).`);
       let data = Buffer.from(await download.arrayBuffer());
       if (data.length <= MAX && (0, import_node_crypto35.createHash)("sha256").update(data).digest("hex") === wanted.sha256)
-        return await (0, import_promises45.writeFile)(target, data), await (0, import_promises45.writeFile)(import_node_path35.default.join(folder, ".tandem-plugins.json"), JSON.stringify({ ...await this.kept(dir), [project]: { file: file2, version: wanted.tag, sha512: (0, import_node_crypto35.createHash)("sha512").update(data).digest("hex") } }, null, 2)), target;
+        return await (0, import_promises46.writeFile)(target, data), await (0, import_promises46.writeFile)(import_node_path36.default.join(folder, ".tandem-plugins.json"), JSON.stringify({ ...await this.kept(dir), [project]: { file: file2, version: wanted.tag, sha512: (0, import_node_crypto35.createHash)("sha512").update(data).digest("hex") } }, null, 2)), target;
       wanted = await read();
     }
     throw new Error(`${project} arrived damaged. Try again.`);
@@ -61912,26 +62066,142 @@ var PluginInstaller = class {
   async remove(dir, id3) {
     let kept = await this.kept(dir), have = kept[id3];
     if (!have || !/^tandem-[\w.+-]+\.jar$/.test(have.file)) return;
-    await (0, import_promises45.rm)(import_node_path35.default.join(dir, "plugins", have.file), { force: !0 });
+    await (0, import_promises46.rm)(import_node_path36.default.join(dir, "plugins", have.file), { force: !0 });
     let { [id3]: _gone, ...rest } = kept;
-    await (0, import_promises45.writeFile)(import_node_path35.default.join(dir, "plugins", ".tandem-plugins.json"), JSON.stringify(rest, null, 2));
+    await (0, import_promises46.writeFile)(import_node_path36.default.join(dir, "plugins", ".tandem-plugins.json"), JSON.stringify(rest, null, 2));
+  }
+};
+
+// src/server/java.ts
+var import_node_path37 = __toESM(require("node:path"), 1), import_node_crypto36 = require("node:crypto"), import_node_fs16 = require("node:fs"), import_promises47 = require("node:fs/promises"), import_node_child_process18 = require("node:child_process"), JAVA_LTS = [8, 17, 21, 25];
+function javaFor(version2, mojang) {
+  if (typeof mojang == "number" && Number.isInteger(mojang) && mojang >= 8 && mojang <= 99) return mojang === 16 ? 17 : mojang;
+  let parts = /^(\d+)\.(\d+)(?:\.(\d+))?/.exec(version2 ?? "");
+  if (!parts) return 25;
+  let [first, minor, patch] = [Number(parts[1]), Number(parts[2]), Number(parts[3] ?? 0)];
+  return first >= 26 || first !== 1 ? 25 : minor >= 21 || minor === 20 && patch >= 5 ? 21 : minor >= 17 ? 17 : 8;
+}
+function javaMajor(text4) {
+  let found = /version "(\d+)(?:\.(\d+))?[^"]*"/.exec(text4);
+  if (!found) return;
+  let first = Number(found[1]);
+  return first === 1 ? Number(found[2]) : first;
+}
+function javaRuns(have, need) {
+  return have ? need >= 17 ? have >= need : have >= need && have <= 17 : !1;
+}
+function javaFromClassError(text4) {
+  let found = /UnsupportedClassVersionError[\s\S]*?class file version (\d+)(?:\.\d+)?/.exec(text4);
+  return found ? Number(found[1]) - 44 : void 0;
+}
+var MAX_DOWNLOAD = 250 * 1024 * 1024;
+function runProgram2(file2, args2) {
+  return new Promise((resolve, reject) => {
+    let text4 = "", child = (0, import_node_child_process18.spawn)(file2, args2, { stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, JAVA_TOOL_OPTIONS: "" } }), timer = setTimeout(() => child.kill("SIGKILL"), 6e4);
+    child.stdout.on("data", (data) => {
+      text4 = (text4 + data.toString("utf8")).slice(-8e3);
+    }), child.stderr.on("data", (data) => {
+      text4 = (text4 + data.toString("utf8")).slice(-8e3);
+    }), child.on("error", (error62) => {
+      clearTimeout(timer), reject(error62);
+    }), child.on("close", (code) => {
+      clearTimeout(timer), code === 0 ? resolve(text4) : reject(new Error(text4.trim().slice(-300) || `stopped with code ${code}`));
+    });
+  });
+}
+var JavaPicker = class {
+  constructor(env) {
+    this.env = env;
+  }
+  getting = /* @__PURE__ */ new Map();
+  run(file2, args2) {
+    return (this.env.run ?? runProgram2)(file2, args2);
+  }
+  get folder() {
+    return import_node_path37.default.join(this.env.root, "java");
+  }
+  /** The major version of a java program, or undefined when it does not run. */
+  async majorOf(bin) {
+    try {
+      return javaMajor(await this.run(bin, ["-version"]));
+    } catch {
+      return;
+    }
+  }
+  /** The system's Java right now (asked at every start: the owner may have installed another since). */
+  system() {
+    return this.majorOf(this.env.system ?? "java");
+  }
+  /** The Java for a Minecraft that needs `need`: the system's when it runs it, else one of the server's own (downloaded once). */
+  async pick(need, what) {
+    let system = await this.system();
+    if (javaRuns(system, need)) return { bin: this.env.system ?? "java", major: system, own: !1 };
+    let mine = (await (0, import_promises47.readdir)(this.folder).catch(() => [])).map(Number).filter((major) => Number.isInteger(major) && major > 0).sort((a, b) => a === need ? -1 : b === need ? 1 : a - b);
+    for (let major of mine) {
+      if (!javaRuns(major, need)) continue;
+      let bin = import_node_path37.default.join(this.folder, String(major), "bin", "java");
+      if ((0, import_node_fs16.existsSync)(bin) && await this.majorOf(bin) === major) return { bin, major, own: !0 };
+    }
+    let want = JAVA_LTS.find((major) => major >= need) ?? need, job = this.getting.get(want);
+    return job || (job = this.download(want, system, what).finally(() => this.getting.delete(want)), this.getting.set(want, job)), job;
+  }
+  async download(major, system, what) {
+    let has = system ? `Java ${system}` : "no Java", fail = (why) => new Error(`${what} needs Java ${major}, and this server has ${has}. Tandem could not download Java ${major} just now (${why}). Press Restart to try again, or run this on the server: sudo tandem-server update`);
+    this.env.log(`${what} needs Java ${major}, and this server has ${has}: downloading Java ${major} (Eclipse Temurin) into Tandem Server\u2019s own folder, once\u2026`);
+    let arch = (this.env.arch ?? process.arch) === "arm64" ? "aarch64" : "x64", api = (this.env.api ?? "https://api.adoptium.net").replace(/\/+$/, ""), link, checksum2, size, name;
+    try {
+      let response = await this.env.fetch(`${api}/v3/assets/latest/${major}/hotspot?architecture=${arch}&image_type=jre&os=linux&vendor=eclipse`, { signal: AbortSignal.timeout(3e4), headers: { accept: "application/json" } });
+      if (!response.ok) throw new Error(`Adoptium answered ${response.status}`);
+      let list2 = await response.json(), found = Array.isArray(list2) ? list2.find((item) => typeof item?.binary?.package?.link == "string") : void 0, pack = found?.binary?.package;
+      if (!pack || typeof pack.link != "string" || !(/^https:\/\//.test(pack.link) || this.env.allowLocal && /^http:\/\/127\.0\.0\.1[:/]/.test(pack.link))) throw new Error("Adoptium has no such build");
+      if (typeof pack.checksum != "string" || !/^[0-9a-f]{64}$/i.test(pack.checksum)) throw new Error("Adoptium gave no checksum");
+      link = pack.link, checksum2 = pack.checksum.toLowerCase(), size = typeof pack.size == "number" ? pack.size : 0, name = typeof found?.version?.semver == "string" ? String(found.version.semver).slice(0, 40) : String(major);
+    } catch (error62) {
+      throw fail(error62.message || "no answer");
+    }
+    if (size > MAX_DOWNLOAD) throw fail("the file is too big");
+    await (0, import_promises47.mkdir)(this.folder, { recursive: !0 });
+    let archive = import_node_path37.default.join(this.folder, `.get-${major}.tar.gz`), part = import_node_path37.default.join(this.folder, `.part-${major}`), final = import_node_path37.default.join(this.folder, String(major));
+    try {
+      let response = await this.env.fetch(link, { signal: AbortSignal.timeout(9e5) });
+      if (!response.ok) throw new Error(`the download answered ${response.status}`);
+      let data = Buffer.from(await response.arrayBuffer());
+      if (data.length > MAX_DOWNLOAD) throw new Error("the file is too big");
+      if ((0, import_node_crypto36.createHash)("sha256").update(data).digest("hex") !== checksum2) throw new Error("the file arrived damaged");
+      await (0, import_promises47.writeFile)(archive, data, { mode: 384 }), await (0, import_promises47.rm)(part, { recursive: !0, force: !0 }), await (0, import_promises47.mkdir)(part, { recursive: !0 }), await this.run("tar", ["-xzf", archive, "-C", part, "--strip-components=1", "--no-same-owner", "--no-same-permissions"]);
+      let bin = import_node_path37.default.join(part, "bin", "java"), got = await this.majorOf(bin);
+      if (got !== major) throw new Error(got ? `it is Java ${got}` : "it does not run on this server");
+      return await (0, import_promises47.rm)(final, { recursive: !0, force: !0 }), await (0, import_promises47.rename)(part, final), this.env.log(`Java ${major} (Eclipse Temurin ${name}) is ready in Tandem Server\u2019s own folder: ${what} uses it.`), { bin: import_node_path37.default.join(final, "bin", "java"), major, own: !0 };
+    } catch (error62) {
+      throw await (0, import_promises47.rm)(part, { recursive: !0, force: !0 }).catch(() => {
+      }), fail(error62.message || "unknown");
+    } finally {
+      await (0, import_promises47.rm)(archive, { force: !0 }).catch(() => {
+      });
+    }
   }
 };
 
 // src/server/packs/minecraft.ts
-var MC_LOCAL_PORT = 25565, MC_BEDROCK_PORT = 19132, MC_MAP_PORT = 8080;
+var MC_LOCAL_PORT = 25565, JAVAS = new JavaPicker({
+  root: DATA,
+  fetch: (url2, init) => fetch(url2, init),
+  log: (line6) => log(line6),
+  ...LOOPBACK && process.env.TANDEM_ADOPTIUM_API ? { api: process.env.TANDEM_ADOPTIUM_API, allowLocal: !0 } : {},
+  ...LOOPBACK && process.env.TANDEM_SYSTEM_JAVA ? { system: process.env.TANDEM_SYSTEM_JAVA } : {}
+}), MC_BEDROCK_PORT = 19132, MC_MAP_PORT = 8080;
 function hideAddresses(row) {
   return row.replace(/\/(?:\d{1,3}\.){3}\d{1,3}(?::\d{1,5})?/g, "/(address)").replace(/\/\[?[0-9a-fA-F]{0,4}(?::[0-9a-fA-F]{0,4}){2,7}(?:%[\w.]+)?\]?(?::\d{1,5})?/g, "/(address)");
 }
 var MC_FLOOD = { perMinute: 30, quietMs: 10 * 6e4 };
 async function pardonInFolders(name, folders) {
   for (let dir of folders) {
-    let file2 = import_node_path36.default.join(dir, "banned-players.json");
+    let file2 = import_node_path38.default.join(dir, "banned-players.json");
     try {
-      let list2 = JSON.parse(await (0, import_promises46.readFile)(file2, "utf8"));
+      let list2 = JSON.parse(await (0, import_promises48.readFile)(file2, "utf8"));
       if (!Array.isArray(list2)) continue;
       let kept = list2.filter((entry) => String(entry?.name ?? "").toLowerCase() !== name.toLowerCase());
-      kept.length !== list2.length && await (0, import_promises46.writeFile)(file2, JSON.stringify(kept, null, 2));
+      kept.length !== list2.length && await (0, import_promises48.writeFile)(file2, JSON.stringify(kept, null, 2));
     } catch {
     }
   }
@@ -61963,7 +62233,7 @@ function jvmFlags(memoryMb) {
 function isLoopback2(address) {
   return /^127\./.test(address) || /^(?:0:){7}1$|^::1$|^localhost$/i.test(address) || /^::ffff:127\./i.test(address);
 }
-var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = import_node_path36.default.join(DATA, "minecraft-paper"), PAPER_SAVES = [...MC_WORLD_FOLDERS, "plugins"], MinecraftRunner = class _MinecraftRunner {
+var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = import_node_path38.default.join(DATA, "minecraft-paper"), PAPER_SAVES = [...MC_WORLD_FOLDERS, "plugins"], MinecraftRunner = class _MinecraftRunner {
   constructor(banned, packs, autopilot = () => {
   }) {
     this.banned = banned;
@@ -61989,7 +62259,7 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
   purpur = !1;
   /** (2.4.2) The modpack running now (each pack has a folder, and so a world, of its own; plain Minecraft is in DATA/minecraft). */
   pack;
-  folder = import_node_path36.default.join(DATA, "minecraft");
+  folder = import_node_path38.default.join(DATA, "minecraft");
   paper = !1;
   /** (2.4.2) Minecraft's last lines (to find the mod a crash at start names), the mods taken off since the owner's start, and that start. */
   recent = [];
@@ -62018,13 +62288,13 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
   updatedTo;
   async versionMark() {
     try {
-      return JSON.parse(await (0, import_promises46.readFile)(import_node_path36.default.join(this.dir(), "tandem-version.json"), "utf8"));
+      return JSON.parse(await (0, import_promises48.readFile)(import_node_path38.default.join(this.dir(), "tandem-version.json"), "utf8"));
     } catch {
       return {};
     }
   }
   async saveMark(mark) {
-    await (0, import_promises46.writeFile)(import_node_path36.default.join(this.dir(), "tandem-version.json"), JSON.stringify(mark));
+    await (0, import_promises48.writeFile)(import_node_path38.default.join(this.dir(), "tandem-version.json"), JSON.stringify(mark));
   }
   async latestToRun(newest, label) {
     this.updatedTo = void 0, this.pending = void 0;
@@ -62061,10 +62331,15 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
   dir() {
     return this.folder;
   }
+  /** (3.0.1) What Mojang's version file says this Minecraft needs (plain Minecraft only), and the Java it was started with. */
+  mojangJava;
+  javaUsed;
+  /** (3.0.1) A version that said by itself it needs a newer Java (UnsupportedClassVersionError): the next start takes that one. */
+  javaFloor;
   async start(config2, address, retry = !1) {
     await this.stop(), this.closed = !1, delete this.problem;
     let mc = config2.minecraft;
-    if (this.pinUpdates = config2.autopilot?.on !== !1, retry || (this.retries = 0), this.last = { config: config2, address }, this.recent = [], this.bedrock = !1, this.webmap = !1, this.purpur = !1, !mc.eula) {
+    if (this.pinUpdates = config2.autopilot?.on !== !1, this.mojangJava = void 0, retry || (this.retries = 0), this.last = { config: config2, address }, this.recent = [], this.bedrock = !1, this.webmap = !1, this.purpur = !1, !mc.eula) {
       this.state = "waiting", this.problem = "Minecraft needs Mojang\u2019s EULA accepted in Tandem first.";
       return;
     }
@@ -62074,7 +62349,7 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
       if (mc.pack)
         this.pack = await this.packs.install(mc.pack, { speedMods: config2.autopilot?.on !== !1 }), this.paper = !1, this.folder = this.pack.dir, jar = this.pack.jar, this.version = this.pack.mc;
       else if (pluginServer(mc.kind)) {
-        this.pack = void 0, this.paper = !0, this.purpur = mc.kind === "purpur", this.folder = PAPER_DIR, await (0, import_promises46.mkdir)(this.folder, { recursive: !0 }), jar = this.purpur ? await this.purpurJar(mc.version) : await this.paperJar(mc.version);
+        this.pack = void 0, this.paper = !0, this.purpur = mc.kind === "purpur", this.folder = PAPER_DIR, await (0, import_promises48.mkdir)(this.folder, { recursive: !0 }), jar = this.purpur ? await this.purpurJar(mc.version) : await this.paperJar(mc.version);
         try {
           mc.prebuild ? await this.plugins.ensure(this.folder, "chunky", this.version) : await this.plugins.remove(this.folder, "chunky");
         } catch (error62) {
@@ -62090,10 +62365,10 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
         } catch (error62) {
           log(`Bedrock players cannot join this time: ${error62.message} Minecraft starts without it.`);
         }
-        await this.protect(mc);
+        await this.protect(mc), await this.community(mc);
       } else
-        this.pack = void 0, this.paper = !1, this.folder = import_node_path36.default.join(DATA, "minecraft"), await (0, import_promises46.mkdir)(this.folder, { recursive: !0 }), jar = await this.serverJar(mc.version);
-      await (0, import_promises46.writeFile)(import_node_path36.default.join(this.dir(), "eula.txt"), `# Accepted by the server's owner in Tandem (https://aka.ms/MinecraftEULA)
+        this.pack = void 0, this.paper = !1, this.folder = import_node_path38.default.join(DATA, "minecraft"), await (0, import_promises48.mkdir)(this.folder, { recursive: !0 }), jar = await this.serverJar(mc.version);
+      await (0, import_promises48.writeFile)(import_node_path38.default.join(this.dir(), "eula.txt"), `# Accepted by the server's owner in Tandem (https://aka.ms/MinecraftEULA)
 eula=true
 `), await this.placeIcon().catch(() => {
       });
@@ -62101,11 +62376,11 @@ eula=true
       (dials["view-distance"] !== (mc.viewDistance ?? 8) || dials["simulation-distance"] !== (mc.simulationDistance ?? 8)) && log(`Autopilot: Minecraft starts with view distance ${dials["view-distance"]} and simulation distance ${dials["simulation-distance"]} (your settings: ${mc.viewDistance ?? 8} and ${mc.simulationDistance ?? 8}).`);
       let setup = minecraftSetup(running, this.version, MC_LOCAL_PORT);
       this.rules = setup.commands;
-      let file2 = import_node_path36.default.join(this.dir(), "server.properties");
-      await (0, import_promises46.writeFile)(file2, mergeProperties(await (0, import_promises46.readFile)(file2, "utf8").catch(() => ""), setup.properties));
-      let memory2 = javaMemoryMb(import_node_os12.default.totalmem() / 1048576);
-      this.ready = !1;
-      let java = (0, import_node_child_process17.spawn)("java", [...jvmFlags(memory2), ...this.pack ? this.pack.launch.map((part) => part === "-jar" ? part : part.startsWith("@") ? `@${import_node_path36.default.join(this.dir(), part.slice(1))}` : import_node_path36.default.join(this.dir(), part)) : ["-jar", jar], "nogui"], { cwd: this.dir(), stdio: ["pipe", "pipe", "pipe"] });
+      let file2 = import_node_path38.default.join(this.dir(), "server.properties");
+      await (0, import_promises48.writeFile)(file2, mergeProperties(await (0, import_promises48.readFile)(file2, "utf8").catch(() => ""), setup.properties));
+      let memory2 = javaMemoryMb(import_node_os12.default.totalmem() / 1048576), need = Math.max(javaFor(this.version, this.mojangJava), this.javaFloor && this.javaFloor.version === this.version ? this.javaFloor.major : 0), picked = await JAVAS.pick(need, `Minecraft ${this.version ?? ""}`.trim());
+      this.javaUsed = picked.major, picked.own && log(`Minecraft ${this.version} needs Java ${need}: it starts with Java ${picked.major} from Tandem Server\u2019s own folder (the server\u2019s own Java is older).`), this.ready = !1;
+      let java = (0, import_node_child_process19.spawn)(picked.bin, [...jvmFlags(memory2), ...this.pack ? this.pack.launch.map((part) => part === "-jar" ? part : part.startsWith("@") ? `@${import_node_path38.default.join(this.dir(), part.slice(1))}` : import_node_path38.default.join(this.dir(), part)) : ["-jar", jar], "nogui"], { cwd: this.dir(), stdio: ["pipe", "pipe", "pipe"] });
       this.java = java;
       let read = (chunk) => {
         for (let row of chunk.toString("utf8").split(/\r?\n/)) row.trim() && this.line(row);
@@ -62133,6 +62408,13 @@ eula=true
           }, 1e4);
           return;
         }
+        let needs = javaFromClassError(this.recent.join(`
+`));
+        if (code && !killed && !ran && needs && needs > (this.javaUsed ?? 0) && last && !this.closed && this.version && !(this.javaFloor?.version === this.version && this.javaFloor.major >= needs)) {
+          this.javaFloor = { version: this.version, major: needs }, this.state = "starting", this.problem = `Minecraft ${this.version} needs Java ${needs}. Tandem gets it and starts Minecraft again.`, log(`Minecraft ${this.version} needs Java ${needs} (it says so itself, and it had Java ${this.javaUsed ?? "?"}): Tandem starts it again with Java ${needs}.`), this.start(last.config, last.address, !0).catch(() => {
+          });
+          return;
+        }
         if (code && !killed && pack && last && this.retries < 5) {
           let culprit = crashCulprit(this.recent);
           culprit && this.packs.takeOff(pack.dir, [culprit]).then((names) => {
@@ -62154,7 +62436,7 @@ eula=true
       }), java.on("error", (error62) => {
         this.state = "error", this.problem = error62.message.includes("ENOENT") ? "Java is not installed on the server. Run the install command again." : error62.message;
       });
-      let id3 = (0, import_node_crypto36.randomUUID)(), secret = (0, import_node_crypto36.randomBytes)(32).toString("hex");
+      let id3 = (0, import_node_crypto37.randomUUID)(), secret = (0, import_node_crypto37.randomBytes)(32).toString("hex");
       this.session = { id: id3, name: config2.name, port: GAME_PORT, secret, expiresAt: Date.now() + SESSION_MS, address, max: config2.maxPlayers };
       let host = new McHostServer({
         session: { id: id3, name: config2.name, port: GAME_PORT, secret },
@@ -62250,20 +62532,38 @@ eula=true
     }
     this.protection = { antiXray, randomOres: mc.randomOres === !0 }, await this.writeProtection() || (this.protectLater = !0);
   }
+  /**
+   * (3.0.1, the official Tandem SMP) The community plugins: each put in when asked for and taken out when not. Never a
+   * reason not to start: one that cannot be had for this Minecraft is said in the log, and Minecraft starts without it.
+   */
+  async community(mc) {
+    let want = [
+      ["griefprevention", mc.claims === !0, "Land claims"],
+      ["coreprotect", mc.blockLog === !0, "The block log"],
+      ["huskhomes", mc.homes === !0, "Homes and teleports"],
+      ["gravesx", mc.graves === !0, "Graves"]
+    ];
+    for (let [plugin, on, what] of want)
+      try {
+        on ? await this.plugins.ensure(this.folder, plugin, this.version) : await this.plugins.remove(this.folder, plugin);
+      } catch (error62) {
+        log(`${what} could not be put on: ${error62.message} Minecraft starts without it.`);
+      }
+  }
   /** Paper's world settings with the protections in; false when Paper has not written its file yet (a first start). */
   async writeProtection() {
     let protection = this.protection;
     if (!protection) return !0;
-    let file2 = import_node_path36.default.join(this.folder, "config", "paper-world-defaults.yml"), text4 = await (0, import_promises46.readFile)(file2, "utf8").catch(() => {
+    let file2 = import_node_path38.default.join(this.folder, "config", "paper-world-defaults.yml"), text4 = await (0, import_promises48.readFile)(file2, "utf8").catch(() => {
     });
     if (text4 === void 0) return !1;
     let next = setYamlKeys(text4, protectionKeys(protection));
-    next !== text4 && await (0, import_promises46.writeFile)(file2, next);
-    let nether = import_node_path36.default.join(this.folder, "world_nether", "paper-world.yml"), own2 = await (0, import_promises46.readFile)(nether, "utf8").catch(() => {
+    next !== text4 && await (0, import_promises48.writeFile)(file2, next);
+    let nether = import_node_path38.default.join(this.folder, "world_nether", "paper-world.yml"), own2 = await (0, import_promises48.readFile)(nether, "utf8").catch(() => {
     });
     if (own2 !== void 0) {
       let changed = setYamlKeys(own2, netherKeys(protection));
-      changed !== own2 && await (0, import_promises46.writeFile)(nether, changed);
+      changed !== own2 && await (0, import_promises48.writeFile)(nether, changed);
     }
     return log(`Protection: anti-X-ray ${protection.antiXray === "off" ? "off" : protection.antiXray === "bases" ? "on (ores and bases)" : "on (ores)"}, unpredictable ores ${protection.randomOres ? "on" : "off"}.`), !0;
   }
@@ -62274,7 +62574,7 @@ eula=true
     this.pardons.clear();
     let had = [];
     try {
-      had = JSON.parse(await (0, import_promises46.readFile)(import_node_path36.default.join(this.dir(), "ops.json"), "utf8")).map((op) => String(op.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
+      had = JSON.parse(await (0, import_promises48.readFile)(import_node_path38.default.join(this.dir(), "ops.json"), "utf8")).map((op) => String(op.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
     } catch {
     }
     let want = new Set((mc.ops ?? []).map((name) => name.toLowerCase()));
@@ -62285,7 +62585,7 @@ eula=true
       this.ready && this.command("tick query", !1) && (this.tickAsked = Date.now());
     }, 3e4), this.tickTimer.unref?.()), await this.letHomesGo(), this.online.size || (await this.keepHomesNow(), await this.prebuildGo());
     try {
-      let unknown2 = [...readProperties(await (0, import_promises46.readFile)(import_node_path36.default.join(this.dir(), "server.properties"), "utf8")).keys()].filter((key) => !mcProperty(key) && !MC_GONE_PROPERTIES.includes(key)), mark = `${this.version}|${unknown2.join(",")}`;
+      let unknown2 = [...readProperties(await (0, import_promises48.readFile)(import_node_path38.default.join(this.dir(), "server.properties"), "utf8")).keys()].filter((key) => !mcProperty(key) && !MC_GONE_PROPERTIES.includes(key)), mark = `${this.version}|${unknown2.join(",")}`;
       unknown2.length && _MinecraftRunner.told !== mark && (_MinecraftRunner.told = mark, log(`Minecraft ${this.version ?? ""} has settings Tandem does not list yet: ${unknown2.slice(0, 20).join(", ")}. They are kept as they are (change them under Files).`));
     } catch {
     }
@@ -62298,30 +62598,30 @@ eula=true
    */
   async prebuildMark() {
     try {
-      return JSON.parse(await (0, import_promises46.readFile)(import_node_path36.default.join(this.dir(), "tandem-prebuild.json"), "utf8"));
+      return JSON.parse(await (0, import_promises48.readFile)(import_node_path38.default.join(this.dir(), "tandem-prebuild.json"), "utf8"));
     } catch {
       return {};
     }
   }
   async prebuildGo() {
     let radius = this.last?.config.minecraft?.prebuild;
-    if (!this.paper || !radius || !this.ready || this.online.size || this.prebuilding || !(0, import_node_fs15.existsSync)(import_node_path36.default.join(this.dir(), "plugins", "tandem-chunky.jar"))) return;
+    if (!this.paper || !radius || !this.ready || this.online.size || this.prebuilding || !(0, import_node_fs17.existsSync)(import_node_path38.default.join(this.dir(), "plugins", "tandem-chunky.jar"))) return;
     let mark = await this.prebuildMark();
-    mark.done && (mark.radius ?? 0) >= radius || this.online.size || !this.ready || (mark.started && mark.radius === radius ? this.command("chunky continue", !1) : (this.command(`chunky radius ${radius}`, !1), this.command("chunky start", !1), await (0, import_promises46.writeFile)(import_node_path36.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ radius, started: !0 }))), this.prebuilding = !0, log(`Nobody is on: the world around spawn is being pre-built (${radius} blocks each way). It pauses when someone joins.`));
+    mark.done && (mark.radius ?? 0) >= radius || this.online.size || !this.ready || (mark.started && mark.radius === radius ? this.command("chunky continue", !1) : (this.command(`chunky radius ${radius}`, !1), this.command("chunky start", !1), await (0, import_promises48.writeFile)(import_node_path38.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ radius, started: !0 }))), this.prebuilding = !0, log(`Nobody is on: the world around spawn is being pre-built (${radius} blocks each way). It pauses when someone joins.`));
   }
   prebuildPause() {
     this.prebuilding && (this.prebuilding = !1, this.command("chunky pause", !1), log("A player joined: the pre-building pauses until nobody is on."));
   }
   async prebuildDone() {
     let radius = this.last?.config.minecraft?.prebuild;
-    this.prebuilding = !1, radius && (await (0, import_promises46.writeFile)(import_node_path36.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ radius, started: !0, done: !0 })).catch(() => {
+    this.prebuilding = !1, radius && (await (0, import_promises48.writeFile)(import_node_path38.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ radius, started: !0, done: !0 })).catch(() => {
     }), log(`The world is pre-built around spawn (${radius} blocks each way): exploring there does not make the server lag any more.`));
   }
   /** (3.0.0, his word of 3 Dec) While nobody is on: the areas around recent players' homes keep working (mc-homes.ts). */
   async keepHomesNow() {
     if (!(this.last?.config.minecraft?.keepGoing === !1 || !this.ready || this.online.size))
       try {
-        let homes = await mcHomes(import_node_path36.default.join(this.dir(), "world"));
+        let homes = await mcHomes(import_node_path38.default.join(this.dir(), "world"));
         if (!homes.length || this.online.size || !this.ready) return;
         await keepHomes(this.dir(), homes);
         for (let line6 of forceloadLines(homes, !0)) this.command(line6, !1);
@@ -62350,15 +62650,15 @@ eula=true
    * server-icon.png. When the photo is taken off, the picture Tandem put there goes too (never one the folder had of its own).
    */
   async placeIcon() {
-    let icon = await (0, import_promises46.readFile)(import_node_path36.default.join(DATA, "mc-icon.png")).catch(() => {
-    }), target = import_node_path36.default.join(this.dir(), "server-icon.png"), mark = import_node_path36.default.join(this.dir(), ".tandem-icon");
+    let icon = await (0, import_promises48.readFile)(import_node_path38.default.join(DATA, "mc-icon.png")).catch(() => {
+    }), target = import_node_path38.default.join(this.dir(), "server-icon.png"), mark = import_node_path38.default.join(this.dir(), ".tandem-icon");
     if (icon) {
-      await (0, import_promises46.writeFile)(target, icon), await (0, import_promises46.writeFile)(mark, (0, import_node_crypto36.createHash)("sha256").update(icon).digest("hex"));
+      await (0, import_promises48.writeFile)(target, icon), await (0, import_promises48.writeFile)(mark, (0, import_node_crypto37.createHash)("sha256").update(icon).digest("hex"));
       return;
     }
-    let was = await (0, import_promises46.readFile)(mark, "utf8").catch(() => ""), there = await (0, import_promises46.readFile)(target).catch(() => {
+    let was = await (0, import_promises48.readFile)(mark, "utf8").catch(() => ""), there = await (0, import_promises48.readFile)(target).catch(() => {
     });
-    was && there && (0, import_node_crypto36.createHash)("sha256").update(there).digest("hex") === was && await (0, import_promises46.rm)(target, { force: !0 }), await (0, import_promises46.rm)(mark, { force: !0 });
+    was && there && (0, import_node_crypto37.createHash)("sha256").update(there).digest("hex") === was && await (0, import_promises48.rm)(target, { force: !0 }), await (0, import_promises48.rm)(mark, { force: !0 });
   }
   /** (3.0.0, H3) A line for everyone in the game (Minecraft's own "say"). */
   announce(text4) {
@@ -62393,8 +62693,8 @@ eula=true
     let last = this.last;
     if (!last) throw new Error("Minecraft is not set up yet.");
     await this.stop();
-    for (let name of MC_WORLD_FOLDERS) await (0, import_promises46.rm)(import_node_path36.default.join(this.dir(), name), { recursive: !0, force: !0 });
-    await (0, import_promises46.rm)(import_node_path36.default.join(this.dir(), "tandem-prebuild.json"), { force: !0 }), log("The owner started a new world."), await this.start(last.config, last.address);
+    for (let name of MC_WORLD_FOLDERS) await (0, import_promises48.rm)(import_node_path38.default.join(this.dir(), name), { recursive: !0, force: !0 });
+    await (0, import_promises48.rm)(import_node_path38.default.join(this.dir(), "tandem-prebuild.json"), { force: !0 }), log("The owner started a new world."), await this.start(last.config, last.address);
   }
   /**
    * (3.0.0, Part I) Paper's server program from PaperMC's download service (src/shared/mc-paper.ts): the version asked,
@@ -62428,14 +62728,14 @@ eula=true
       }
     }
     this.version = version2;
-    let file2 = import_node_path36.default.join(this.dir(), `paper-${version2}-${build.id}.jar`);
-    if ((0, import_node_fs15.existsSync)(file2) && (0, import_node_crypto36.createHash)("sha256").update(await (0, import_promises46.readFile)(file2)).digest("hex") === build.sha256) return file2;
+    let file2 = import_node_path38.default.join(this.dir(), `paper-${version2}-${build.id}.jar`);
+    if ((0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto37.createHash)("sha256").update(await (0, import_promises48.readFile)(file2)).digest("hex") === build.sha256) return file2;
     log(`Downloading Paper ${version2} (build ${build.id}${build.channel === "BETA" ? ", a beta: Paper has no stable build of this version yet" : ""}) from PaperMC\u2026`);
     let response = await fetch(build.url, { signal: AbortSignal.timeout(3e5), headers: { "user-agent": PAPER_AGENT } });
     if (!response.ok) throw new Error("Could not download Paper\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
-    if ((0, import_node_crypto36.createHash)("sha256").update(data).digest("hex") !== build.sha256) throw new Error("Paper\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises46.writeFile)(file2, data), file2;
+    if ((0, import_node_crypto37.createHash)("sha256").update(data).digest("hex") !== build.sha256) throw new Error("Paper\u2019s server program arrived damaged. Try again.");
+    return await (0, import_promises48.writeFile)(file2, data), file2;
   }
   /**
    * (3.0.0, Part I) Purpur's server program (src/shared/mc-purpur.ts): the version asked, or for "latest" the newest of
@@ -62469,14 +62769,14 @@ eula=true
       }
     }
     this.version = version2;
-    let file2 = import_node_path36.default.join(this.dir(), `purpur-${version2}-${build.build}.jar`);
-    if ((0, import_node_fs15.existsSync)(file2) && (0, import_node_crypto36.createHash)("md5").update(await (0, import_promises46.readFile)(file2)).digest("hex") === build.md5) return file2;
+    let file2 = import_node_path38.default.join(this.dir(), `purpur-${version2}-${build.build}.jar`);
+    if ((0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto37.createHash)("md5").update(await (0, import_promises48.readFile)(file2)).digest("hex") === build.md5) return file2;
     log(`Downloading Purpur ${version2} (build ${build.build}) from PurpurMC\u2026`);
     let response = await fetch(`${api}/${encodeURIComponent(version2)}/${build.build}/download`, { signal: AbortSignal.timeout(3e5), headers: { "user-agent": PAPER_AGENT } });
     if (!response.ok) throw new Error("Could not download Purpur\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
-    if (data.length > 200 * 1024 * 1024 || (0, import_node_crypto36.createHash)("md5").update(data).digest("hex") !== build.md5) throw new Error("Purpur\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises46.writeFile)(file2, data), file2;
+    if (data.length > 200 * 1024 * 1024 || (0, import_node_crypto37.createHash)("md5").update(data).digest("hex") !== build.md5) throw new Error("Purpur\u2019s server program arrived damaged. Try again.");
+    return await (0, import_promises48.writeFile)(file2, data), file2;
   }
   /** Mojang's server program for that version: downloaded from Mojang once, checked by its checksum. */
   async serverJar(wanted) {
@@ -62484,15 +62784,15 @@ eula=true
     this.version = id3;
     let entry = manifest.versions.find((v) => v.id === id3);
     if (!entry) throw new Error(`Minecraft ${id3} was not found at Mojang.`);
-    let file2 = import_node_path36.default.join(this.dir(), `server-${id3}.jar`), server = (await (await fetch(entry.url, { signal: AbortSignal.timeout(3e4) })).json()).downloads?.server;
+    let file2 = import_node_path38.default.join(this.dir(), `server-${id3}.jar`), meta3 = await (await fetch(entry.url, { signal: AbortSignal.timeout(3e4) })).json(), server = meta3.downloads?.server;
     if (!server) throw new Error(`Minecraft ${id3} has no server program.`);
-    if ((0, import_node_fs15.existsSync)(file2) && (0, import_node_crypto36.createHash)("sha1").update(await (0, import_promises46.readFile)(file2)).digest("hex") === server.sha1) return file2;
+    if (this.mojangJava = typeof meta3.javaVersion?.majorVersion == "number" ? meta3.javaVersion.majorVersion : void 0, (0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto37.createHash)("sha1").update(await (0, import_promises48.readFile)(file2)).digest("hex") === server.sha1) return file2;
     log(`Downloading Minecraft ${id3}'s server program from Mojang\u2026`);
     let response = await fetch(server.url, { signal: AbortSignal.timeout(3e5) });
     if (!response.ok || !response.body) throw new Error("Could not download Minecraft\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
-    if ((0, import_node_crypto36.createHash)("sha1").update(data).digest("hex") !== server.sha1) throw new Error("Minecraft\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises46.writeFile)(file2, data), file2;
+    if ((0, import_node_crypto37.createHash)("sha1").update(data).digest("hex") !== server.sha1) throw new Error("Minecraft\u2019s server program arrived damaged. Try again.");
+    return await (0, import_promises48.writeFile)(file2, data), file2;
   }
   async stop() {
     this.closed = !0, clearTimeout(this.wake), this.wake = void 0, clearInterval(this.tickTimer), this.tickTimer = void 0, this.tickMs = void 0;
@@ -62555,7 +62855,7 @@ eula=true
     if (!name || !/^\.?[A-Za-z0-9_]{1,16}$/.test(name)) return;
     let live = this.java && this.java.exitCode === null ? this.dir() : void 0;
     live && this.ready && this.java?.stdin ? this.java.stdin.write(`pardon ${name}
-`) : live && this.pardons.add(name), this.packs.serverFolders().then((packs) => pardonInFolders(name, [import_node_path36.default.join(DATA, "minecraft"), PAPER_DIR, ...packs].filter((dir) => dir !== live)));
+`) : live && this.pardons.add(name), this.packs.serverFolders().then((packs) => pardonInFolders(name, [import_node_path38.default.join(DATA, "minecraft"), PAPER_DIR, ...packs].filter((dir) => dir !== live)));
   }
   invite() {
     let s2 = this.session, host = this.host;
@@ -62577,7 +62877,7 @@ eula=true
   /** Plain Minecraft's folder, or the pack's (each pack has a world of its own). */
   world: (config2, tools) => {
     try {
-      return config2.minecraft?.pack ? { root: tools.mcPacks.dirOf(config2.minecraft.pack.project), folders: [...GAME_FACTS.minecraft.saves] } : pluginServer(config2.minecraft?.kind) ? { root: PAPER_DIR, folders: [...PAPER_SAVES] } : { root: import_node_path36.default.join(DATA, "minecraft"), folders: [...GAME_FACTS.minecraft.saves] };
+      return config2.minecraft?.pack ? { root: tools.mcPacks.dirOf(config2.minecraft.pack.project), folders: [...GAME_FACTS.minecraft.saves] } : pluginServer(config2.minecraft?.kind) ? { root: PAPER_DIR, folders: [...PAPER_SAVES] } : { root: import_node_path38.default.join(DATA, "minecraft"), folders: [...GAME_FACTS.minecraft.saves] };
     } catch {
       return;
     }
@@ -62588,7 +62888,7 @@ eula=true
     where: (name, config2, tools) => {
       if (name !== "server.properties") return;
       let world = MINECRAFT_PACK.world(config2, tools);
-      return world ? import_node_path36.default.join(world.root, name) : void 0;
+      return world ? import_node_path38.default.join(world.root, name) : void 0;
     },
     settings: (name, text4, config2, version2) => settingsFromFile(text4, config2, version2),
     fresh: (name, config2, version2) => mergeProperties("", minecraftSetup(config2, version2, MC_LOCAL_PORT).properties)
@@ -62601,25 +62901,25 @@ var PACKS = { beamng: BEAMNG_PACK, minecraft: MINECRAFT_PACK, assetto: ASSETTO_P
 // src/server/main.ts
 async function loadState() {
   try {
-    let saved = JSON.parse(await (0, import_promises47.readFile)(import_node_path37.default.join(DATA, "state.json"), "utf8"));
+    let saved = JSON.parse(await (0, import_promises49.readFile)(import_node_path39.default.join(DATA, "state.json"), "utf8"));
     if (saved.v === 1 && saved.config) return { ...ServerDesk.fresh(), ...saved };
   } catch {
   }
   return ServerDesk.fresh();
 }
 async function controlCert() {
-  let file2 = import_node_path37.default.join(DATA, "control.json");
+  let file2 = import_node_path39.default.join(DATA, "control.json");
   try {
-    let saved = JSON.parse(await (0, import_promises47.readFile)(file2, "utf8"));
-    return { ...saved, fingerprint: new import_node_crypto37.X509Certificate(saved.cert).fingerprint256.replaceAll(":", "").toLowerCase() };
+    let saved = JSON.parse(await (0, import_promises49.readFile)(file2, "utf8"));
+    return { ...saved, fingerprint: new import_node_crypto38.X509Certificate(saved.cert).fingerprint256.replaceAll(":", "").toLowerCase() };
   } catch {
   }
   let made = await (0, import_selfsigned5.generate)([{ name: "commonName", value: "Tandem server" }], { keyType: "ec", curve: "P-256", algorithm: "sha256", notAfterDate: new Date(Date.now() + 20 * 365 * 864e5) });
-  return await saveJson(file2, { key: made.private, cert: made.cert }), { key: made.private, cert: made.cert, fingerprint: new import_node_crypto37.X509Certificate(made.cert).fingerprint256.replaceAll(":", "").toLowerCase() };
+  return await saveJson(file2, { key: made.private, cert: made.cert }), { key: made.private, cert: made.cert, fingerprint: new import_node_crypto38.X509Certificate(made.cert).fingerprint256.replaceAll(":", "").toLowerCase() };
 }
 async function memAvailableMb() {
   try {
-    let m2 = /^MemAvailable:\s+(\d+)\s+kB$/m.exec(await (0, import_promises47.readFile)("/proc/meminfo", "utf8"));
+    let m2 = /^MemAvailable:\s+(\d+)\s+kB$/m.exec(await (0, import_promises49.readFile)("/proc/meminfo", "utf8"));
     return m2 ? Math.round(Number(m2[1]) / 1024) : void 0;
   } catch {
     return;
@@ -62631,14 +62931,14 @@ function machine() {
 var diskNow = { totalMb: 0, freeMb: 0 };
 async function readDisk() {
   try {
-    let s2 = await (0, import_promises47.statfs)(DATA);
+    let s2 = await (0, import_promises49.statfs)(DATA);
     diskNow = { totalMb: Math.round(s2.blocks * s2.bsize / 1048576), freeMb: Math.round(s2.bavail * s2.bsize / 1048576) };
   } catch {
   }
 }
 async function netBytes() {
   try {
-    let text4 = await (0, import_promises47.readFile)("/proc/net/dev", "utf8"), rx = 0, tx = 0;
+    let text4 = await (0, import_promises49.readFile)("/proc/net/dev", "utf8"), rx = 0, tx = 0;
     for (let row of text4.split(`
 `).slice(2)) {
       let [name, rest] = row.split(":");
@@ -62652,11 +62952,18 @@ async function netBytes() {
   }
 }
 async function main() {
-  await (0, import_promises47.mkdir)(DATA, { recursive: !0, mode: 448 });
-  let cert = await controlCert(), state = await loadState(), runner, cloud, address = "127.0.0.1", store = new ModStore(import_node_path37.default.join(DATA, "mods"), (line6) => log(line6));
+  await (0, import_promises49.mkdir)(DATA, { recursive: !0, mode: 448 });
+  let cert = await controlCert(), state = await loadState(), runner, cloud, address = "127.0.0.1", store = new ModStore(import_node_path39.default.join(DATA, "mods"), (line6) => log(line6));
   await store.load(), store.kinds().catch(() => {
   });
-  let cdn = LOOPBACK ? process.env.TANDEM_PACK_CDN : void 0, packs = new PackInstaller(import_node_path37.default.join(DATA, "minecraft"), { fetch: (url2, init) => fetch(cdn ? url2.replace(/^https:\/\/cdn\.modrinth\.com\//, `${cdn}/`) : url2, init), log: (line6) => log(line6), ...process.env.TANDEM_MODRINTH_API ? { api: process.env.TANDEM_MODRINTH_API } : {}, ...process.env.TANDEM_FABRIC_META ? { fabric: process.env.TANDEM_FABRIC_META } : {} }), tools = { banned: (key, addr) => desk.isBanned(key) || desk.isBanned(`addr:${addr}`), store, mcPacks: packs, liveMap: () => liveMap, mapMoved: (map2) => {
+  let cdn = LOOPBACK ? process.env.TANDEM_PACK_CDN : void 0, packs = new PackInstaller(import_node_path39.default.join(DATA, "minecraft"), {
+    fetch: (url2, init) => fetch(cdn ? url2.replace(/^https:\/\/cdn\.modrinth\.com\//, `${cdn}/`) : url2, init),
+    log: (line6) => log(line6),
+    ...process.env.TANDEM_MODRINTH_API ? { api: process.env.TANDEM_MODRINTH_API } : {},
+    ...process.env.TANDEM_FABRIC_META ? { fabric: process.env.TANDEM_FABRIC_META } : {},
+    // ((3.0.1) A loader's installer runs on the Java that Minecraft version needs, the same as Minecraft itself.)
+    javaBin: async (mc) => (await JAVAS.pick(javaFor(mc), `Minecraft ${mc}`)).bin
+  }), tools = { banned: (key, addr) => desk.isBanned(key) || desk.isBanned(`addr:${addr}`), store, mcPacks: packs, liveMap: () => liveMap, mapMoved: (map2) => {
     liveMap = map2, publish();
   }, autopilot: () => desk.state.config.autopilot?.on === !1 ? void 0 : desk.state.autopilot }, liveMap, liveFor = "", game = {
     status: () => runner?.status() ?? { state: "stopped", players: 0 },
@@ -62668,7 +62975,7 @@ async function main() {
     },
     // ((3.0.0, H8) Minecraft's own ban goes with Tandem's, also while another game runs on the server.)
     unban: (ban) => {
-      runner?.unban ? runner.unban(ban) : ban.mc && packs.serverFolders().then((folders) => pardonInFolders(ban.mc, [import_node_path37.default.join(DATA, "minecraft"), PAPER_DIR, ...folders]));
+      runner?.unban ? runner.unban(ban) : ban.mc && packs.serverFolders().then((folders) => pardonInFolders(ban.mc, [import_node_path39.default.join(DATA, "minecraft"), PAPER_DIR, ...folders]));
     },
     apply: async (config2, reason) => {
       log(reason), await applyConfig(config2);
@@ -62712,41 +63019,41 @@ async function main() {
     receivePiece: (at, data, sha256) => backups.receivePiece(at, data, sha256),
     modPieceOut: (sha256, at) => store.read(sha256, at),
     exportIdentity: async () => {
-      let control2 = JSON.parse(await (0, import_promises47.readFile)(import_node_path37.default.join(DATA, "control.json"), "utf8")), relay;
+      let control2 = JSON.parse(await (0, import_promises49.readFile)(import_node_path39.default.join(DATA, "control.json"), "utf8")), relay;
       try {
-        relay = JSON.parse(await (0, import_promises47.readFile)(import_node_path37.default.join(DATA, "relay.json"), "utf8"));
+        relay = JSON.parse(await (0, import_promises49.readFile)(import_node_path39.default.join(DATA, "relay.json"), "utf8"));
       } catch {
       }
       let push;
       try {
-        push = JSON.parse(await (0, import_promises47.readFile)(import_node_path37.default.join(DATA, "push.json"), "utf8"));
+        push = JSON.parse(await (0, import_promises49.readFile)(import_node_path39.default.join(DATA, "push.json"), "utf8"));
       } catch {
       }
       return { control: { key: control2.key, cert: control2.cert }, ...relay ? { relay } : {}, ...push ? { push } : {} };
     },
     importIdentity: async (identity) => {
-      if (await saveJson(import_node_path37.default.join(DATA, "control.json"), identity.control), control.setSecureContext({ key: identity.control.key, cert: identity.control.cert, minVersion: "TLSv1.2" }), identity.relay) {
-        let file2 = import_node_path37.default.join(DATA, "relay.json"), tmp = `${file2}.${process.pid}.tmp`;
-        await (0, import_promises47.writeFile)(tmp, JSON.stringify(identity.relay), { mode: 384 }), await (0, import_promises47.rename)(tmp, file2), relayKeysNow = await relayKeys(file2).catch(() => {
+      if (await saveJson(import_node_path39.default.join(DATA, "control.json"), identity.control), control.setSecureContext({ key: identity.control.key, cert: identity.control.cert, minVersion: "TLSv1.2" }), identity.relay) {
+        let file2 = import_node_path39.default.join(DATA, "relay.json"), tmp = `${file2}.${process.pid}.tmp`;
+        await (0, import_promises49.writeFile)(tmp, JSON.stringify(identity.relay), { mode: 384 }), await (0, import_promises49.rename)(tmp, file2), relayKeysNow = await relayKeys(file2).catch(() => {
         }), desk.relayId = relayKeysNow?.rid;
       }
       if (identity.push) {
-        let file2 = import_node_path37.default.join(DATA, "push.json"), tmp = `${file2}.${process.pid}.tmp`;
-        await (0, import_promises47.writeFile)(tmp, JSON.stringify(identity.push), { mode: 384 }), await (0, import_promises47.rename)(tmp, file2), pushNow = await pushKeys(file2).catch(() => {
+        let file2 = import_node_path39.default.join(DATA, "push.json"), tmp = `${file2}.${process.pid}.tmp`;
+        await (0, import_promises49.writeFile)(tmp, JSON.stringify(identity.push), { mode: 384 }), await (0, import_promises49.rename)(tmp, file2), pushNow = await pushKeys(file2).catch(() => {
         });
       }
       log("This machine took over the server\u2019s keys and devices: it waits until the move is finished.");
     },
     forgetIdentity: async () => {
-      await (0, import_promises47.rm)(import_node_path37.default.join(DATA, "control.json"), { force: !0 });
+      await (0, import_promises49.rm)(import_node_path39.default.join(DATA, "control.json"), { force: !0 });
       let made = await controlCert();
-      return control.setSecureContext({ key: made.key, cert: made.cert, minVersion: "TLSv1.2" }), await (0, import_promises47.rm)(import_node_path37.default.join(DATA, "relay.json"), { force: !0 }), relayKeysNow = await relayKeys(import_node_path37.default.join(DATA, "relay.json")).catch(() => {
-      }), desk.relayId = relayKeysNow?.rid, await (0, import_promises47.rm)(import_node_path37.default.join(DATA, "push.json"), { force: !0 }), pushNow = await pushKeys(import_node_path37.default.join(DATA, "push.json")).catch(() => {
+      return control.setSecureContext({ key: made.key, cert: made.cert, minVersion: "TLSv1.2" }), await (0, import_promises49.rm)(import_node_path39.default.join(DATA, "relay.json"), { force: !0 }), relayKeysNow = await relayKeys(import_node_path39.default.join(DATA, "relay.json")).catch(() => {
+      }), desk.relayId = relayKeysNow?.rid, await (0, import_promises49.rm)(import_node_path39.default.join(DATA, "push.json"), { force: !0 }), pushNow = await pushKeys(import_node_path39.default.join(DATA, "push.json")).catch(() => {
       }), await backups.clear(), log("The move was given up: this machine forgot the server\u2019s keys and what it received, and waits for an owner."), made.fingerprint;
     },
     // ((The listing and the phones' line follow the move's state; the game follows it through `apply`.))
     moving: (line6) => {
-      line6 && log(line6), !desk.state.owner && desk.claimCode && (0, import_promises47.writeFile)(import_node_path37.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
+      line6 && log(line6), !desk.state.owner && desk.claimCode && (0, import_promises49.writeFile)(import_node_path39.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
 `).catch(() => {
       }), downAlerts(), publish(), relayWanted();
     },
@@ -62771,7 +63078,7 @@ async function main() {
     fileGet: async (name) => {
       let where = fileOf(name);
       if (!where) throw new Error("This server has no such file.");
-      let pack = packFor(desk.state.config.game), text4 = await (0, import_promises47.readFile)(where, "utf8").catch(() => pack.files.fresh(name, desk.state.config, runner?.status().mc));
+      let pack = packFor(desk.state.config.game), text4 = await (0, import_promises49.readFile)(where, "utf8").catch(() => pack.files.fresh(name, desk.state.config, runner?.status().mc));
       return { name, text: text4, history: (await fileHistory(where)).map(({ at, by }) => ({ at, by })) };
     },
     fileSettings: async (name, text4, config2) => packFor(config2.game)?.files?.settings(name, text4, config2, runner?.status().mc) ?? { error: "This server has no such file." },
@@ -62779,16 +63086,16 @@ async function main() {
       let where = fileOf(name);
       if (!where) throw new Error("This server has no such file.");
       let dir = fileHistoryDir(where);
-      if (await (0, import_promises47.mkdir)(dir, { recursive: !0, mode: 448 }), undo) {
+      if (await (0, import_promises49.mkdir)(dir, { recursive: !0, mode: 448 }), undo) {
         let newest = (await fileHistory(where))[0];
-        newest && await (0, import_promises47.rm)(import_node_path37.default.join(dir, newest.file), { force: !0 });
+        newest && await (0, import_promises49.rm)(import_node_path39.default.join(dir, newest.file), { force: !0 });
       } else {
-        let before = await (0, import_promises47.readFile)(where, "utf8").catch(() => {
+        let before = await (0, import_promises49.readFile)(where, "utf8").catch(() => {
         });
-        before !== void 0 && await saveJson(import_node_path37.default.join(dir, `${Date.now()}-${(0, import_node_crypto37.randomBytes)(4).toString("hex")}.json`), { at: Date.now(), by: by.slice(0, 32), text: before });
-        for (let old of (await fileHistory(where)).slice(10)) await (0, import_promises47.rm)(import_node_path37.default.join(dir, old.file), { force: !0 });
+        before !== void 0 && await saveJson(import_node_path39.default.join(dir, `${Date.now()}-${(0, import_node_crypto38.randomBytes)(4).toString("hex")}.json`), { at: Date.now(), by: by.slice(0, 32), text: before });
+        for (let old of (await fileHistory(where)).slice(10)) await (0, import_promises49.rm)(import_node_path39.default.join(dir, old.file), { force: !0 });
       }
-      await (0, import_promises47.mkdir)(import_node_path37.default.dirname(where), { recursive: !0 }), await (0, import_promises47.writeFile)(where, text4), log(undo ? `${by} took back the last change of ${name}.` : `${by} changed ${name}.`);
+      await (0, import_promises49.mkdir)(import_node_path39.default.dirname(where), { recursive: !0 }), await (0, import_promises49.writeFile)(where, text4), log(undo ? `${by} took back the last change of ${name}.` : `${by} changed ${name}.`);
     },
     fileBefore: async (name) => {
       let where = fileOf(name);
@@ -62800,7 +63107,7 @@ async function main() {
     pushChanged: () => downAlerts(),
     // ((3.0.0, H8) Minecraft's server picture: kept here, put into the game's folder at its next start.)
     setIcon: async (icon) => {
-      icon ? await (0, import_promises47.writeFile)(import_node_path37.default.join(DATA, "mc-icon.png"), icon) : await (0, import_promises47.rm)(import_node_path37.default.join(DATA, "mc-icon.png"), { force: !0 }), iconNow = !!icon;
+      icon ? await (0, import_promises49.writeFile)(import_node_path39.default.join(DATA, "mc-icon.png"), icon) : await (0, import_promises49.rm)(import_node_path39.default.join(DATA, "mc-icon.png"), { force: !0 }), iconNow = !!icon;
     },
     hasIcon: () => iconNow,
     settingsSaved: () => {
@@ -62811,8 +63118,8 @@ async function main() {
       return want ? desk.state.named === want ? { host: nameHost(want) } : { problem: nameProblem ?? (relayLine?.online ? "dns" : "line") } : {};
     },
     setPhoto: async (photo) => {
-      photoNow = photo, photo ? await (0, import_promises47.writeFile)(import_node_path37.default.join(DATA, "photo.bin"), Buffer.concat([Buffer.from(`${photo.type}
-`), photo.data])) : await (0, import_promises47.rm)(import_node_path37.default.join(DATA, "photo.bin"), { force: !0 }), log(photo ? "The owner put a new photo on the server." : "The owner took the photo off."), cloud?.setPhoto(photo);
+      photoNow = photo, photo ? await (0, import_promises49.writeFile)(import_node_path39.default.join(DATA, "photo.bin"), Buffer.concat([Buffer.from(`${photo.type}
+`), photo.data])) : await (0, import_promises49.rm)(import_node_path39.default.join(DATA, "photo.bin"), { force: !0 }), log(photo ? "The owner put a new photo on the server." : "The owner took the photo off."), cloud?.setPhoto(photo);
     },
     update: async () => {
       let base = process.env.TANDEM_SERVER_BASE ?? SERVER_DOWNLOADS, sums = await (await fetch(`${base}/SHA256SUMS`, { signal: AbortSignal.timeout(15e3) })).text(), want = /^([a-f0-9]{64})\s+tandem-server\.cjs$/m.exec(sums)?.[1];
@@ -62820,22 +63127,22 @@ async function main() {
       let response = await fetch(`${base}/tandem-server.cjs`, { signal: AbortSignal.timeout(12e4) });
       if (!response.ok) throw new Error("The update could not be downloaded.");
       let data = Buffer.from(await response.arrayBuffer());
-      if ((0, import_node_crypto37.createHash)("sha256").update(data).digest("hex") !== want) throw new Error("The update arrived damaged. Try again.");
+      if ((0, import_node_crypto38.createHash)("sha256").update(data).digest("hex") !== want) throw new Error("The update arrived damaged. Try again.");
       let version2 = /Tandem Server (\d+\.\d+\.\d+)/.exec(data.subarray(0, 200).toString("utf8"))?.[1] ?? "new";
-      return await (0, import_promises47.mkdir)(import_node_path37.default.join(DATA, "app"), { recursive: !0 }), await (0, import_promises47.writeFile)(import_node_path37.default.join(DATA, "app", "tandem-server.cjs.new"), data), await (0, import_promises47.rename)(import_node_path37.default.join(DATA, "app", "tandem-server.cjs.new"), import_node_path37.default.join(DATA, "app", "tandem-server.cjs")), log(`Updating Tandem Server to ${version2}: restarting in a moment.`), setTimeout(() => void quitSoon(), 1500).unref(), version2;
+      return await (0, import_promises49.mkdir)(import_node_path39.default.join(DATA, "app"), { recursive: !0 }), await (0, import_promises49.writeFile)(import_node_path39.default.join(DATA, "app", "tandem-server.cjs.new"), data), await (0, import_promises49.rename)(import_node_path39.default.join(DATA, "app", "tandem-server.cjs.new"), import_node_path39.default.join(DATA, "app", "tandem-server.cjs")), log(`Updating Tandem Server to ${version2}: restarting in a moment.`), setTimeout(() => void quitSoon(), 1500).unref(), version2;
     }
-  }, latestVersion, photoNow, iconNow = !1, nameProblem, backups = new Backups(import_node_path37.default.join(DATA, "backups"), { freeMb: async () => (await readDisk(), diskNow.freeMb || Number.MAX_SAFE_INTEGER), log: (line6) => log(line6) });
+  }, latestVersion, photoNow, iconNow = !1, nameProblem, backups = new Backups(import_node_path39.default.join(DATA, "backups"), { freeMb: async () => (await readDisk(), diskNow.freeMb || Number.MAX_SAFE_INTEGER), log: (line6) => log(line6) });
   await backups.load(), store.keepAlso = () => backups.modsNeeded();
-  let modPics = new ModPics(import_node_path37.default.join(DATA, "mod-pics"));
+  let modPics = new ModPics(import_node_path39.default.join(DATA, "mod-pics"));
   await modPics.load();
   let fileOf = (name) => {
     let config2 = desk.state.config, pack = packFor(config2.game);
     return pack?.files?.list(config2).includes(name) ? pack.files.where(name, config2, tools) : void 0;
-  }, fileHistoryDir = (where) => import_node_path37.default.join(DATA, "file-history", (0, import_node_crypto37.createHash)("sha256").update(where).digest("hex").slice(0, 16)), fileHistory = async (where) => {
-    let dir = fileHistoryDir(where), names = (await (0, import_promises47.readdir)(dir).catch(() => [])).filter((item) => /^\d{13}-[0-9a-f]{8}\.json$/.test(item)).sort().reverse(), out = [];
+  }, fileHistoryDir = (where) => import_node_path39.default.join(DATA, "file-history", (0, import_node_crypto38.createHash)("sha256").update(where).digest("hex").slice(0, 16)), fileHistory = async (where) => {
+    let dir = fileHistoryDir(where), names = (await (0, import_promises49.readdir)(dir).catch(() => [])).filter((item) => /^\d{13}-[0-9a-f]{8}\.json$/.test(item)).sort().reverse(), out = [];
     for (let file2 of names)
       try {
-        let kept = JSON.parse(await (0, import_promises47.readFile)(import_node_path37.default.join(dir, file2), "utf8"));
+        let kept = JSON.parse(await (0, import_promises49.readFile)(import_node_path39.default.join(dir, file2), "utf8"));
         typeof kept.text == "string" && out.push({ file: file2, at: typeof kept.at == "number" ? kept.at : 0, by: typeof kept.by == "string" ? kept.by : "", text: kept.text });
       } catch {
       }
@@ -62851,9 +63158,9 @@ async function main() {
     }, world = worldFor(config2), live = runner?.worldPlace && runner.quiet ? runner : void 0;
     return backups.make(kind, why, content, world ? { ...world, ...live && live.worldPlace().root === world.root ? { quiet: (read) => live.quiet(read) } : {} } : void 0, by);
   }, relayKeysNow, relayLine, relayFor = "";
-  iconNow = await (0, import_promises47.stat)(import_node_path37.default.join(DATA, "mc-icon.png")).then(() => !0, () => !1);
+  iconNow = await (0, import_promises49.stat)(import_node_path39.default.join(DATA, "mc-icon.png")).then(() => !0, () => !1);
   try {
-    let saved = await (0, import_promises47.readFile)(import_node_path37.default.join(DATA, "photo.bin")), cut = saved.indexOf(10);
+    let saved = await (0, import_promises49.readFile)(import_node_path39.default.join(DATA, "photo.bin")), cut = saved.indexOf(10);
     cut > 0 && (photoNow = { type: saved.subarray(0, cut).toString(), data: saved.subarray(cut + 1) });
   } catch {
   }
@@ -62888,7 +63195,7 @@ async function main() {
     let last2 = warned.get(k) ?? 0;
     Date.now() - last2 < again || (warned.set(k, Date.now()), alert({ k, ...more }));
   }, quitSoon = async () => {
-  }, desk = new ServerDesk(state, cert.fingerprint, game, (value2) => saveJson(import_node_path37.default.join(DATA, "state.json"), value2), VERSION);
+  }, desk = new ServerDesk(state, cert.fingerprint, game, (value2) => saveJson(import_node_path39.default.join(DATA, "state.json"), value2), VERSION);
   if (COMMAND === "code") {
     process.stdout.write(desk.claimCode ? `${desk.claimCode}
 ` : `This server already has an owner. To give it to someone else: sudo tandem-server reset-owner
@@ -62901,9 +63208,9 @@ async function main() {
 `);
     return;
   }
-  await saveJson(import_node_path37.default.join(DATA, "state.json"), desk.state), relayKeysNow = await relayKeys(import_node_path37.default.join(DATA, "relay.json")).catch((error62) => {
+  await saveJson(import_node_path39.default.join(DATA, "state.json"), desk.state), relayKeysNow = await relayKeys(import_node_path39.default.join(DATA, "relay.json")).catch((error62) => {
     log(`The phones' line has no keys: ${error62.message}`);
-  }), pushNow = await pushKeys(import_node_path37.default.join(DATA, "push.json")).catch((error62) => {
+  }), pushNow = await pushKeys(import_node_path39.default.join(DATA, "push.json")).catch((error62) => {
     log(`Alerts for phones have no key: ${error62.message}`);
   }), relayKeysNow && (desk.relayId = relayKeysNow.rid);
   let relayWanted = () => {
@@ -63025,17 +63332,17 @@ async function main() {
   });
   control.headersTimeout = 1e4, control.requestTimeout = 6e4, await new Promise((resolve, reject) => {
     control.once("error", reject), control.listen(CONTROL_PORT, LOOPBACK ? "127.0.0.1" : "0.0.0.0", () => resolve());
-  }), log(`Tandem Server ${VERSION} is ready. Control port ${CONTROL_PORT}, game port ${GAME_PORT}.`), desk.claimCode ? (await (0, import_promises47.writeFile)(import_node_path37.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
-`), log(`Not owned yet. In Tandem: My servers > Add a server, then type this code: ${desk.claimCode}`)) : await (0, import_promises47.rm)(import_node_path37.default.join(DATA, "claim-code.txt"), { force: !0 }), await readDisk(), desk.state.owner && await applyConfig(desk.state.config), relayWanted();
+  }), log(`Tandem Server ${VERSION} is ready. Control port ${CONTROL_PORT}, game port ${GAME_PORT}.`), desk.claimCode ? (await (0, import_promises49.writeFile)(import_node_path39.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
+`), log(`Not owned yet. In Tandem: My servers > Add a server, then type this code: ${desk.claimCode}`)) : await (0, import_promises49.rm)(import_node_path39.default.join(DATA, "claim-code.txt"), { force: !0 }), await readDisk(), desk.state.owner && await applyConfig(desk.state.config), relayWanted();
   let autoBackup = !1, logsTrimmedAt = 0, trimGameLogs = async () => {
     let world = worldFor(desk.state.config);
     if (!world) return;
-    let dir = import_node_path37.default.join(world.root, "logs"), gone = 0;
-    for (let name of await (0, import_promises47.readdir)(dir).catch(() => [])) {
+    let dir = import_node_path39.default.join(world.root, "logs"), gone = 0;
+    for (let name of await (0, import_promises49.readdir)(dir).catch(() => [])) {
       if (!/^\d{4}-\d{2}-\d{2}-\d+\.log\.gz$/.test(name)) continue;
-      let file2 = import_node_path37.default.join(dir, name), info = await (0, import_promises47.stat)(file2).catch(() => {
+      let file2 = import_node_path39.default.join(dir, name), info = await (0, import_promises49.stat)(file2).catch(() => {
       });
-      info?.isFile() && Date.now() - info.mtimeMs > 14 * 864e5 && (await (0, import_promises47.rm)(file2, { force: !0 }), gone++);
+      info?.isFile() && Date.now() - info.mtimeMs > 14 * 864e5 && (await (0, import_promises49.rm)(file2, { force: !0 }), gone++);
     }
     if (gone) {
       let memory2 = { ...desk.state.autopilot ?? {} };
@@ -63120,6 +63427,32 @@ async function main() {
       }, 9 * 6e4).unref(), setTimeout(() => {
         update().catch(() => {
         }).finally(() => {
+          autoRestarting = !1;
+        });
+      }, 10 * 6e4).unref());
+    }
+    if (!autoRestarting) {
+      let program = programUpdate({ ...latestVersion ? { latest: latestVersion } : {}, running: VERSION, on: config2.autopilot?.on !== !1, players: status.players, now, memory: memory2 });
+      Object.assign(memory2, program.memory), program.memory.program || delete memory2.program;
+      let putIn = async () => {
+        try {
+          await makeBackup("before", "update", "Autopilot");
+        } catch (error62) {
+          log(`Autopilot: the backup before the program update failed (${error62.message}); it waits.`);
+          return;
+        }
+        try {
+          await game.update();
+        } catch (error62) {
+          log(`Autopilot: Tandem Server ${latestVersion} could not be put in (${error62.message}); it is tried again later.`);
+        }
+      };
+      program.moment === "now" ? (autoRestarting = !0, autoSay(memory2, `Tandem Server ${latestVersion} is out and nobody is on: a backup, then the server program updates itself.`), putIn().finally(() => {
+        autoRestarting = !1;
+      })) : program.moment === "warn" && (autoRestarting = !0, autoSay(memory2, `Tandem Server ${latestVersion} has waited a day for an empty server. This is the quietest hour: a 10-minute warning in the game, a backup, then the update.`), live.announce?.("The server restarts in 10 minutes for an update. The world is saved first."), setTimeout(() => {
+        runner?.announce?.("The server restarts in 1 minute.");
+      }, 9 * 6e4).unref(), setTimeout(() => {
+        putIn().finally(() => {
           autoRestarting = !1;
         });
       }, 10 * 6e4).unref());
