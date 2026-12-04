@@ -1,4 +1,4 @@
-// Tandem Server 3.0.3. All rights reserved.
+// Tandem Server 3.0.4. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -1229,10 +1229,10 @@ function __disposeResources(env) {
   }
   return next();
 }
-function __rewriteRelativeImportExtension(path42, preserveJsx) {
-  return typeof path42 == "string" && /^\.\.?\//.test(path42) ? path42.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m2, tsx, d, ext, cm) {
+function __rewriteRelativeImportExtension(path43, preserveJsx) {
+  return typeof path43 == "string" && /^\.\.?\//.test(path43) ? path43.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m2, tsx, d, ext, cm) {
     return tsx ? preserveJsx ? ".jsx" : ".js" : d && (!ext || !cm) ? m2 : d + ext + "." + cm.toLowerCase() + "js";
-  }) : path42;
+  }) : path43;
 }
 var extendStatics, __assign, __createBinding, __setModuleDefault, ownKeys, _SuppressedError, tslib_es6_default, init_tslib_es6 = __esm({
   "../t/node_modules/tslib/tslib.es6.mjs"() {
@@ -11539,12 +11539,12 @@ var require_dependency_container = __commonJS({
         this.ensureNotDisposed();
         let provider;
         if (provider_1.isProvider(providerOrConstructor) ? provider = providerOrConstructor : provider = { useClass: providerOrConstructor }, providers_1.isTokenProvider(provider)) {
-          let path42 = [token], tokenProvider = provider;
+          let path43 = [token], tokenProvider = provider;
           for (; tokenProvider != null; ) {
             let currentToken = tokenProvider.useToken;
-            if (path42.includes(currentToken))
-              throw new Error(`Token registration cycle detected! ${[...path42, currentToken].join(" -> ")}`);
-            path42.push(currentToken);
+            if (path43.includes(currentToken))
+              throw new Error(`Token registration cycle detected! ${[...path43, currentToken].join(" -> ")}`);
+            path43.push(currentToken);
             let registration = this._registry.get(currentToken);
             registration && providers_1.isTokenProvider(registration.provider) ? tokenProvider = registration.provider : tokenProvider = null;
           }
@@ -17168,7 +17168,7 @@ var require_extension2 = __commonJS({
 var require_websocket = __commonJS({
   "../t/node_modules/ws/lib/websocket.js"(exports2, module2) {
     "use strict";
-    var EventEmitter8 = require("events"), https9 = require("https"), http6 = require("http"), net11 = require("net"), tls2 = require("tls"), { randomBytes: randomBytes21, createHash: createHash27 } = require("crypto"), { Duplex: Duplex2, Readable: Readable4 } = require("stream"), { URL: URL2 } = require("url"), PerMessageDeflate2 = require_permessage_deflate(), Receiver2 = require_receiver(), Sender2 = require_sender(), { isBlob: isBlob2 } = require_validation(), {
+    var EventEmitter8 = require("events"), https9 = require("https"), http7 = require("http"), net11 = require("net"), tls2 = require("tls"), { randomBytes: randomBytes21, createHash: createHash28 } = require("crypto"), { Duplex: Duplex2, Readable: Readable4 } = require("stream"), { URL: URL2 } = require("url"), PerMessageDeflate2 = require_permessage_deflate(), Receiver2 = require_receiver(), Sender2 = require_sender(), { isBlob: isBlob2 } = require_validation(), {
       BINARY_TYPES,
       CLOSE_TIMEOUT,
       EMPTY_BUFFER,
@@ -17555,7 +17555,7 @@ var require_websocket = __commonJS({
         emitErrorAndClose(websocket, err);
         return;
       }
-      let defaultPort = isSecure ? 443 : 80, key = randomBytes21(16).toString("base64"), request = isSecure ? https9.request : http6.request, protocolSet = /* @__PURE__ */ new Set(), perMessageDeflate;
+      let defaultPort = isSecure ? 443 : 80, key = randomBytes21(16).toString("base64"), request = isSecure ? https9.request : http7.request, protocolSet = /* @__PURE__ */ new Set(), perMessageDeflate;
       if (opts.createConnection = opts.createConnection || (isSecure ? tlsConnect : netConnect), opts.defaultPort = opts.defaultPort || defaultPort, opts.port = parsedUrl.port || defaultPort, opts.host = parsedUrl.hostname.startsWith("[") ? parsedUrl.hostname.slice(1, -1) : parsedUrl.hostname, opts.headers = {
         ...opts.headers,
         "Sec-WebSocket-Version": opts.protocolVersion,
@@ -17631,7 +17631,7 @@ var require_websocket = __commonJS({
           abortHandshake(websocket, socket, "Invalid Upgrade header");
           return;
         }
-        let digest = createHash27("sha1").update(key + GUID).digest("base64");
+        let digest = createHash28("sha1").update(key + GUID).digest("base64");
         if (res.headers["sec-websocket-accept"] !== digest) {
           abortHandshake(websocket, socket, "Invalid Sec-WebSocket-Accept header");
           return;
@@ -17869,7 +17869,7 @@ var require_subprotocol = __commonJS({
 var require_websocket_server = __commonJS({
   "../t/node_modules/ws/lib/websocket-server.js"(exports2, module2) {
     "use strict";
-    var EventEmitter8 = require("events"), http6 = require("http"), { Duplex: Duplex2 } = require("stream"), { createHash: createHash27 } = require("crypto"), extension2 = require_extension2(), PerMessageDeflate2 = require_permessage_deflate(), subprotocol2 = require_subprotocol(), WebSocket2 = require_websocket(), { CLOSE_TIMEOUT, GUID, kWebSocket } = require_constants(), keyRegex = /^[+/0-9A-Za-z]{22}==$/, RUNNING = 0, CLOSING = 1, CLOSED = 2, WebSocketServer2 = class extends EventEmitter8 {
+    var EventEmitter8 = require("events"), http7 = require("http"), { Duplex: Duplex2 } = require("stream"), { createHash: createHash28 } = require("crypto"), extension2 = require_extension2(), PerMessageDeflate2 = require_permessage_deflate(), subprotocol2 = require_subprotocol(), WebSocket2 = require_websocket(), { CLOSE_TIMEOUT, GUID, kWebSocket } = require_constants(), keyRegex = /^[+/0-9A-Za-z]{22}==$/, RUNNING = 0, CLOSING = 1, CLOSED = 2, WebSocketServer2 = class extends EventEmitter8 {
       /**
        * Create a `WebSocketServer` instance.
        *
@@ -17934,8 +17934,8 @@ var require_websocket_server = __commonJS({
           throw new TypeError(
             'One and only one of the "port", "server", or "noServer" options must be specified'
           );
-        if (options2.port != null ? (this._server = http6.createServer((req, res) => {
-          let body = http6.STATUS_CODES[426];
+        if (options2.port != null ? (this._server = http7.createServer((req, res) => {
+          let body = http7.STATUS_CODES[426];
           res.writeHead(426, {
             "Content-Length": body.length,
             "Content-Type": "text/plain"
@@ -18116,7 +18116,7 @@ var require_websocket_server = __commonJS({
           "HTTP/1.1 101 Switching Protocols",
           "Upgrade: websocket",
           "Connection: Upgrade",
-          `Sec-WebSocket-Accept: ${createHash27("sha1").update(key + GUID).digest("base64")}`
+          `Sec-WebSocket-Accept: ${createHash28("sha1").update(key + GUID).digest("base64")}`
         ], ws = new this.options.WebSocket(null, void 0, this.options);
         if (protocols.size) {
           let protocol = this.options.handleProtocols ? this.options.handleProtocols(protocols, req) : protocols.values().next().value;
@@ -18156,13 +18156,13 @@ var require_websocket_server = __commonJS({
       this.destroy();
     }
     function abortHandshake(socket, code, message, headers) {
-      message = message || http6.STATUS_CODES[code], headers = {
+      message = message || http7.STATUS_CODES[code], headers = {
         Connection: "close",
         "Content-Type": "text/html",
         "Content-Length": Buffer.byteLength(message),
         ...headers
       }, socket.once("finish", socket.destroy), socket.end(
-        `HTTP/1.1 ${code} ${http6.STATUS_CODES[code]}\r
+        `HTTP/1.1 ${code} ${http7.STATUS_CODES[code]}\r
 ` + Object.keys(headers).map((h2) => `${h2}: ${headers[h2]}`).join(`\r
 `) + `\r
 \r
@@ -19254,9 +19254,9 @@ var require_yauzl = __commonJS({
     exports2.Entry = Entry;
     exports2.LocalFileHeader = LocalFileHeader;
     exports2.RandomAccessReader = RandomAccessReader;
-    function openPromise(path42, options2) {
+    function openPromise(path43, options2) {
       return new Promise((resolve, reject) => {
-        open11(path42, { ...options2, lazyEntries: !0 }, function(err, zipfile) {
+        open11(path43, { ...options2, lazyEntries: !0 }, function(err, zipfile) {
           if (err) return reject(err);
           resolve(zipfile);
         });
@@ -19286,8 +19286,8 @@ var require_yauzl = __commonJS({
         });
       });
     }
-    function open11(path42, options2, callback) {
-      typeof options2 == "function" && (callback = options2, options2 = null), options2 == null && (options2 = {}), options2.autoClose == null && (options2.autoClose = !0), options2.lazyEntries == null && (options2.lazyEntries = !1), options2.decodeStrings == null && (options2.decodeStrings = !0), options2.validateEntrySizes == null && (options2.validateEntrySizes = !0), options2.strictFileNames == null && (options2.strictFileNames = !1), callback == null && (callback = defaultCallback), fs2.open(path42, "r", function(err, fd) {
+    function open11(path43, options2, callback) {
+      typeof options2 == "function" && (callback = options2, options2 = null), options2 == null && (options2 = {}), options2.autoClose == null && (options2.autoClose = !0), options2.lazyEntries == null && (options2.lazyEntries = !1), options2.decodeStrings == null && (options2.decodeStrings = !0), options2.validateEntrySizes == null && (options2.validateEntrySizes = !0), options2.strictFileNames == null && (options2.strictFileNames = !1), callback == null && (callback = defaultCallback), fs2.open(path43, "r", function(err, fd) {
         if (err) return callback(err);
         fromFd(fd, options2, function(err2, zipfile) {
           err2 && fs2.close(fd, defaultCallback), callback(err2, zipfile);
@@ -19829,27 +19829,27 @@ var require_windows = __commonJS({
     module2.exports = isexe;
     isexe.sync = sync2;
     var fs2 = require("fs");
-    function checkPathExt(path42, options2) {
+    function checkPathExt(path43, options2) {
       var pathext = options2.pathExt !== void 0 ? options2.pathExt : process.env.PATHEXT;
       if (!pathext || (pathext = pathext.split(";"), pathext.indexOf("") !== -1))
         return !0;
       for (var i2 = 0; i2 < pathext.length; i2++) {
         var p = pathext[i2].toLowerCase();
-        if (p && path42.substr(-p.length).toLowerCase() === p)
+        if (p && path43.substr(-p.length).toLowerCase() === p)
           return !0;
       }
       return !1;
     }
-    function checkStat(stat26, path42, options2) {
-      return !stat26.isSymbolicLink() && !stat26.isFile() ? !1 : checkPathExt(path42, options2);
+    function checkStat(stat27, path43, options2) {
+      return !stat27.isSymbolicLink() && !stat27.isFile() ? !1 : checkPathExt(path43, options2);
     }
-    function isexe(path42, options2, cb) {
-      fs2.stat(path42, function(er, stat26) {
-        cb(er, er ? !1 : checkStat(stat26, path42, options2));
+    function isexe(path43, options2, cb) {
+      fs2.stat(path43, function(er, stat27) {
+        cb(er, er ? !1 : checkStat(stat27, path43, options2));
       });
     }
-    function sync2(path42, options2) {
-      return checkStat(fs2.statSync(path42), path42, options2);
+    function sync2(path43, options2) {
+      return checkStat(fs2.statSync(path43), path43, options2);
     }
   }
 });
@@ -19860,19 +19860,19 @@ var require_mode = __commonJS({
     module2.exports = isexe;
     isexe.sync = sync2;
     var fs2 = require("fs");
-    function isexe(path42, options2, cb) {
-      fs2.stat(path42, function(er, stat26) {
-        cb(er, er ? !1 : checkStat(stat26, options2));
+    function isexe(path43, options2, cb) {
+      fs2.stat(path43, function(er, stat27) {
+        cb(er, er ? !1 : checkStat(stat27, options2));
       });
     }
-    function sync2(path42, options2) {
-      return checkStat(fs2.statSync(path42), options2);
+    function sync2(path43, options2) {
+      return checkStat(fs2.statSync(path43), options2);
     }
-    function checkStat(stat26, options2) {
-      return stat26.isFile() && checkMode(stat26, options2);
+    function checkStat(stat27, options2) {
+      return stat27.isFile() && checkMode(stat27, options2);
     }
-    function checkMode(stat26, options2) {
-      var mod = stat26.mode, uid = stat26.uid, gid = stat26.gid, myUid = options2.uid !== void 0 ? options2.uid : process.getuid && process.getuid(), myGid = options2.gid !== void 0 ? options2.gid : process.getgid && process.getgid(), u = parseInt("100", 8), g = parseInt("010", 8), o = parseInt("001", 8), ug = u | g, ret = mod & o || mod & g && gid === myGid || mod & u && uid === myUid || mod & ug && myUid === 0;
+    function checkMode(stat27, options2) {
+      var mod = stat27.mode, uid = stat27.uid, gid = stat27.gid, myUid = options2.uid !== void 0 ? options2.uid : process.getuid && process.getuid(), myGid = options2.gid !== void 0 ? options2.gid : process.getgid && process.getgid(), u = parseInt("100", 8), g = parseInt("010", 8), o = parseInt("001", 8), ug = u | g, ret = mod & o || mod & g && gid === myGid || mod & u && uid === myUid || mod & ug && myUid === 0;
       return ret;
     }
   }
@@ -19885,23 +19885,23 @@ var require_isexe = __commonJS({
     process.platform === "win32" || global.TESTING_WINDOWS ? core = require_windows() : core = require_mode();
     module2.exports = isexe;
     isexe.sync = sync2;
-    function isexe(path42, options2, cb) {
+    function isexe(path43, options2, cb) {
       if (typeof options2 == "function" && (cb = options2, options2 = {}), !cb) {
         if (typeof Promise != "function")
           throw new TypeError("callback not provided");
         return new Promise(function(resolve, reject) {
-          isexe(path42, options2 || {}, function(er, is) {
+          isexe(path43, options2 || {}, function(er, is) {
             er ? reject(er) : resolve(is);
           });
         });
       }
-      core(path42, options2 || {}, function(er, is) {
+      core(path43, options2 || {}, function(er, is) {
         er && (er.code === "EACCES" || options2 && options2.ignoreErrors) && (er = null, is = !1), cb(er, is);
       });
     }
-    function sync2(path42, options2) {
+    function sync2(path43, options2) {
       try {
-        return core.sync(path42, options2 || {});
+        return core.sync(path43, options2 || {});
       } catch (er) {
         if (options2 && options2.ignoreErrors || er.code === "EACCES")
           return !1;
@@ -19914,7 +19914,7 @@ var require_isexe = __commonJS({
 // ../t/node_modules/which/which.js
 var require_which = __commonJS({
   "../t/node_modules/which/which.js"(exports2, module2) {
-    var isWindows = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys", path42 = require("path"), COLON2 = isWindows ? ";" : ":", isexe = require_isexe(), getNotFoundError = (cmd) => Object.assign(new Error(`not found: ${cmd}`), { code: "ENOENT" }), getPathInfo = (cmd, opt) => {
+    var isWindows = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys", path43 = require("path"), COLON2 = isWindows ? ";" : ":", isexe = require_isexe(), getNotFoundError = (cmd) => Object.assign(new Error(`not found: ${cmd}`), { code: "ENOENT" }), getPathInfo = (cmd, opt) => {
       let colon = opt.colon || COLON2, pathEnv = cmd.match(/\//) || isWindows && cmd.match(/\\/) ? [""] : [
         // windows always checks the cwd first
         ...isWindows ? [process.cwd()] : [],
@@ -19931,7 +19931,7 @@ var require_which = __commonJS({
       let { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt), found = [], step = (i2) => new Promise((resolve, reject) => {
         if (i2 === pathEnv.length)
           return opt.all && found.length ? resolve(found) : reject(getNotFoundError(cmd));
-        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path42.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
+        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path43.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
         resolve(subStep(p, i2, 0));
       }), subStep = (p, i2, ii) => new Promise((resolve, reject) => {
         if (ii === pathExt.length)
@@ -19951,7 +19951,7 @@ var require_which = __commonJS({
       opt = opt || {};
       let { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt), found = [];
       for (let i2 = 0; i2 < pathEnv.length; i2++) {
-        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path42.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
+        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path43.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
         for (let j = 0; j < pathExt.length; j++) {
           let cur = p + pathExt[j];
           try {
@@ -19992,7 +19992,7 @@ var require_path_key = __commonJS({
 var require_resolveCommand = __commonJS({
   "../t/node_modules/cross-spawn/lib/util/resolveCommand.js"(exports2, module2) {
     "use strict";
-    var path42 = require("path"), which = require_which(), getPathKey = require_path_key();
+    var path43 = require("path"), which = require_which(), getPathKey = require_path_key();
     function resolveCommandAttempt(parsed, withoutPathExt) {
       let env = parsed.options.env || process.env, cwd = process.cwd(), hasCustomCwd = parsed.options.cwd != null, shouldSwitchCwd = hasCustomCwd && process.chdir !== void 0 && !process.chdir.disabled;
       if (shouldSwitchCwd)
@@ -20004,13 +20004,13 @@ var require_resolveCommand = __commonJS({
       try {
         resolved = which.sync(parsed.command, {
           path: env[getPathKey({ env })],
-          pathExt: withoutPathExt ? path42.delimiter : void 0
+          pathExt: withoutPathExt ? path43.delimiter : void 0
         });
       } catch {
       } finally {
         shouldSwitchCwd && process.chdir(cwd);
       }
-      return resolved && (resolved = path42.resolve(hasCustomCwd ? parsed.options.cwd : "", resolved)), resolved;
+      return resolved && (resolved = path43.resolve(hasCustomCwd ? parsed.options.cwd : "", resolved)), resolved;
     }
     function resolveCommand(parsed) {
       return resolveCommandAttempt(parsed) || resolveCommandAttempt(parsed, !0);
@@ -20052,7 +20052,7 @@ var require_shebang_command = __commonJS({
       let match = string4.match(shebangRegex);
       if (!match)
         return null;
-      let [path42, argument] = match[0].replace(/#! ?/, "").split(" "), binary = path42.split("/").pop();
+      let [path43, argument] = match[0].replace(/#! ?/, "").split(" "), binary = path43.split("/").pop();
       return binary === "env" ? argument : argument ? `${binary} ${argument}` : binary;
     };
   }
@@ -20079,7 +20079,7 @@ var require_readShebang = __commonJS({
 var require_parse = __commonJS({
   "../t/node_modules/cross-spawn/lib/parse.js"(exports2, module2) {
     "use strict";
-    var path42 = require("path"), resolveCommand = require_resolveCommand(), escape3 = require_escape(), readShebang = require_readShebang(), isWin = process.platform === "win32", isExecutableRegExp = /\.(?:com|exe)$/i, isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
+    var path43 = require("path"), resolveCommand = require_resolveCommand(), escape3 = require_escape(), readShebang = require_readShebang(), isWin = process.platform === "win32", isExecutableRegExp = /\.(?:com|exe)$/i, isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
     function detectShebang(parsed) {
       parsed.file = resolveCommand(parsed);
       let shebang = parsed.file && readShebang(parsed.file);
@@ -20091,7 +20091,7 @@ var require_parse = __commonJS({
       let commandFile = detectShebang(parsed), needsShell = !isExecutableRegExp.test(commandFile);
       if (parsed.options.forceShell || needsShell) {
         let needsDoubleEscapeMetaChars = isCmdShimRegExp.test(commandFile);
-        parsed.command = path42.normalize(parsed.command), parsed.command = escape3.command(parsed.command), parsed.args = parsed.args.map((arg) => escape3.argument(arg, needsDoubleEscapeMetaChars));
+        parsed.command = path43.normalize(parsed.command), parsed.command = escape3.command(parsed.command), parsed.args = parsed.args.map((arg) => escape3.argument(arg, needsDoubleEscapeMetaChars));
         let shellCommand = [parsed.command].concat(parsed.args).join(" ");
         parsed.args = ["/d", "/s", "/c", `"${shellCommand}"`], parsed.command = process.env.comspec || "cmd.exe", parsed.options.windowsVerbatimArguments = !0;
       }
@@ -30154,7 +30154,7 @@ function withoutFolders(text4) {
 }
 
 // src/server/main.ts
-var import_node_https8 = __toESM(require("node:https"), 1), import_node_os13 = __toESM(require("node:os"), 1), import_node_path41 = __toESM(require("node:path"), 1), import_node_crypto38 = require("node:crypto"), import_promises51 = require("node:fs/promises"), import_selfsigned5 = __toESM(require_selfsigned(), 1);
+var import_node_https8 = __toESM(require("node:https"), 1), import_node_os13 = __toESM(require("node:os"), 1), import_node_path42 = __toESM(require("node:path"), 1), import_node_crypto40 = require("node:crypto"), import_promises52 = require("node:fs/promises"), import_selfsigned5 = __toESM(require_selfsigned(), 1);
 
 // src/main/cloud.ts
 var import_node_crypto = require("node:crypto"), import_node_events = require("node:events");
@@ -31114,10 +31114,10 @@ function cleanClaimCode(input2) {
     return `${plain3.slice(0, 4)}-${plain3.slice(4, 8)}-${plain3.slice(8, 12)}`;
 }
 var codeMatches = (code, fingerprint) => code.slice(-4) === fingerprintPart(fingerprint), bodyHash = (body) => (0, import_node_crypto3.createHash)("sha256").update(body, "utf8").digest("hex");
-function requestText(method, path42, time3, nonce2, body) {
+function requestText(method, path43, time3, nonce2, body) {
   return `tandem-server-v1
 ${method.toUpperCase()}
-${path42}
+${path43}
 ${time3}
 ${nonce2}
 ${bodyHash(body)}`;
@@ -32499,8 +32499,8 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path42) {
-  return path42 ? path42.reduce((acc, key) => acc?.[key], obj) : obj;
+function getElementAtPath(obj, path43) {
+  return path43 ? path43.reduce((acc, key) => acc?.[key], obj) : obj;
 }
 function promiseAllObject(promisesObj) {
   let keys = Object.keys(promisesObj), promises = keys.map((key) => promisesObj[key]);
@@ -32738,10 +32738,10 @@ function explicitlyAborted(x2, startIndex = 0) {
       return !0;
   return !1;
 }
-function prefixIssues(path42, issues) {
+function prefixIssues(path43, issues) {
   return issues.map((iss) => {
     var _a3;
-    return (_a3 = iss).path ?? (_a3.path = []), iss.path.unshift(path42), iss;
+    return (_a3 = iss).path ?? (_a3.path = []), iss.path.unshift(path43), iss;
   });
 }
 function unwrapMessage(message) {
@@ -33074,16 +33074,16 @@ function flattenError(error62, mapper = (issue2) => issue2.message) {
   return { formErrors, fieldErrors };
 }
 function formatError(error62, mapper = (issue2) => issue2.message) {
-  let fieldErrors = { _errors: [] }, processError = (error63, path42 = []) => {
+  let fieldErrors = { _errors: [] }, processError = (error63, path43 = []) => {
     for (let issue2 of error63.issues)
       if (issue2.code === "invalid_union" && issue2.errors.length)
-        issue2.errors.map((issues) => processError({ issues }, [...path42, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path43, ...issue2.path]));
       else if (issue2.code === "invalid_key")
-        processError({ issues: issue2.issues }, [...path42, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path43, ...issue2.path]);
       else if (issue2.code === "invalid_element")
-        processError({ issues: issue2.issues }, [...path42, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path43, ...issue2.path]);
       else {
-        let fullpath = [...path42, ...issue2.path];
+        let fullpath = [...path43, ...issue2.path];
         if (fullpath.length === 0)
           fieldErrors._errors.push(mapper(issue2));
         else {
@@ -33109,17 +33109,17 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
   return processError(error62), fieldErrors;
 }
 function treeifyError(error62, mapper = (issue2) => issue2.message) {
-  let result = { errors: [] }, processError = (error63, path42 = []) => {
+  let result = { errors: [] }, processError = (error63, path43 = []) => {
     var _a3;
     for (let issue2 of error63.issues)
       if (issue2.code === "invalid_union" && issue2.errors.length)
-        issue2.errors.map((issues) => processError({ issues }, [...path42, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path43, ...issue2.path]));
       else if (issue2.code === "invalid_key")
-        processError({ issues: issue2.issues }, [...path42, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path43, ...issue2.path]);
       else if (issue2.code === "invalid_element")
-        processError({ issues: issue2.issues }, [...path42, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path43, ...issue2.path]);
       else {
-        let fullpath = [...path42, ...issue2.path];
+        let fullpath = [...path43, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -33139,8 +33139,8 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
   return processError(error62), result;
 }
 function toDotPath(_path) {
-  let segs = [], path42 = _path.map((seg) => typeof seg == "object" ? seg.key : seg);
-  for (let seg of path42)
+  let segs = [], path43 = _path.map((seg) => typeof seg == "object" ? seg.key : seg);
+  for (let seg of path43)
     typeof seg == "number" ? segs.push(`[${seg}]`) : typeof seg == "symbol" ? segs.push(`[${JSON.stringify(String(seg))}]`) : /[^\w$]/.test(seg) ? segs.push(`[${JSON.stringify(seg)}]`) : (segs.length && segs.push("."), segs.push(seg));
   return segs.join("");
 }
@@ -46324,12 +46324,12 @@ function decodeJSONPointerSegment(segment) {
 function resolveRef(ref, ctx) {
   if (!ref.startsWith("#"))
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
-  let path42 = ref.slice(1).split("/").filter(Boolean);
-  if (path42.length === 0)
+  let path43 = ref.slice(1).split("/").filter(Boolean);
+  if (path43.length === 0)
     return ctx.rootSchema;
   let defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path42[0] === defsKey) {
-    let key = path42[1] === void 0 ? void 0 : decodeJSONPointerSegment(path42[1]);
+  if (path43[0] === defsKey) {
+    let key = path43[1] === void 0 ? void 0 : decodeJSONPointerSegment(path43[1]);
     if (!key || !ctx.defs[key])
       throw new Error(`Reference not found: ${ref}`);
     return ctx.defs[key];
@@ -47884,6 +47884,14 @@ var text = (max, message) => external_exports.string().transform((value2) => val
     blockLog: external_exports.boolean().optional(),
     homes: external_exports.boolean().optional(),
     graves: external_exports.boolean().optional(),
+    /**
+     * (3.0.1, his word 4 Dec 2026: "clans... money... quick sell or sell them to other people... a shop dedicated to the
+     * server... This will be the mod pack for the server") Tandem SMP, Tandem's own Paper plugin (plugins/tandem-smp):
+     * clans, money, the Server Shop, /sell and the Player Market. `mapTeams`: the live web map shows each player only
+     * their own clan (each player's own link from /map; src/server/mc-teams.ts), else everyone sees everyone.
+     */
+    smp: external_exports.boolean().optional(),
+    mapTeams: external_exports.boolean().optional(),
     /** (3.0.0, H8) The description in Minecraft's server list: two lines, "&" colour codes (src/shared/mc-motd.ts). None: the server's name. */
     motd: external_exports.string().max(400).refine((value2) => cleanMotd(value2) !== void 0, "The description: two lines at most, 60 letters each.").optional(),
     /** (3.0.0, Part F) Paper only: the land within this many blocks of spawn is pre-built while nobody is on (0 or none: off). */
@@ -47932,7 +47940,7 @@ var text = (max, message) => external_exports.string().transform((value2) => val
       let bad = valheimPasswordProblem(config2.valheim.password, config2.name);
       bad && ctx.addIssue({ code: "custom", path: ["valheim", "password"], message: bad });
     }
-  config2.game === "beamng" && !config2.beamng && ctx.addIssue({ code: "custom", message: "Choose a map." }), config2.game === "assetto" && !config2.assetto && ctx.addIssue({ code: "custom", message: "Choose a track and cars." }), config2.game === "minecraft" && !config2.minecraft && ctx.addIssue({ code: "custom", message: "Choose a Minecraft version." }), config2.minecraft?.prebuild && !pluginServer(config2.minecraft.kind) && ctx.addIssue({ code: "custom", path: ["minecraft", "prebuild"], message: "Pre-building the world needs Paper as the server program." }), config2.minecraft?.webmap && !pluginServer(config2.minecraft.kind) && ctx.addIssue({ code: "custom", path: ["minecraft", "webmap"], message: "The web map needs Paper as the server program." }), (config2.minecraft?.claims || config2.minecraft?.blockLog || config2.minecraft?.homes || config2.minecraft?.graves) && (!pluginServer(config2.minecraft.kind) || config2.minecraft.pack) && ctx.addIssue({ code: "custom", path: ["minecraft", "kind"], message: "Land claims, the block log, homes and graves need Paper as the server program." }), config2.minecraft?.crossplay && (!pluginServer(config2.minecraft.kind) || !config2.minecraft.direct) && ctx.addIssue({ code: "custom", path: ["minecraft", "crossplay"], message: "Bedrock players need Paper as the server program and the server open to Minecraft directly." }), config2.minecraft?.pack && pluginServer(config2.minecraft.kind) && ctx.addIssue({ code: "custom", path: ["minecraft", "kind"], message: "A modpack runs on its own (Fabric): choose Paper or the modpack, not both." });
+  config2.game === "beamng" && !config2.beamng && ctx.addIssue({ code: "custom", message: "Choose a map." }), config2.game === "assetto" && !config2.assetto && ctx.addIssue({ code: "custom", message: "Choose a track and cars." }), config2.game === "minecraft" && !config2.minecraft && ctx.addIssue({ code: "custom", message: "Choose a Minecraft version." }), config2.minecraft?.prebuild && !pluginServer(config2.minecraft.kind) && ctx.addIssue({ code: "custom", path: ["minecraft", "prebuild"], message: "Pre-building the world needs Paper as the server program." }), config2.minecraft?.webmap && !pluginServer(config2.minecraft.kind) && ctx.addIssue({ code: "custom", path: ["minecraft", "webmap"], message: "The web map needs Paper as the server program." }), (config2.minecraft?.claims || config2.minecraft?.blockLog || config2.minecraft?.homes || config2.minecraft?.graves) && (!pluginServer(config2.minecraft.kind) || config2.minecraft.pack) && ctx.addIssue({ code: "custom", path: ["minecraft", "kind"], message: "Land claims, the block log, homes and graves need Paper as the server program." }), config2.minecraft?.smp && (!pluginServer(config2.minecraft.kind) || config2.minecraft.pack) && ctx.addIssue({ code: "custom", path: ["minecraft", "smp"], message: "Clans, money and the shop need Paper as the server program." }), config2.minecraft?.mapTeams && (!config2.minecraft.webmap || !config2.minecraft.smp) && ctx.addIssue({ code: "custom", path: ["minecraft", "mapTeams"], message: "A map that shows only clans needs the live web map and Tandem SMP (clans) on." }), config2.minecraft?.crossplay && (!pluginServer(config2.minecraft.kind) || !config2.minecraft.direct) && ctx.addIssue({ code: "custom", path: ["minecraft", "crossplay"], message: "Bedrock players need Paper as the server program and the server open to Minecraft directly." }), config2.minecraft?.pack && pluginServer(config2.minecraft.kind) && ctx.addIssue({ code: "custom", path: ["minecraft", "kind"], message: "A modpack runs on its own (Fabric): choose Paper or the modpack, not both." });
   for (let [key, value2] of Object.entries(config2.minecraft?.props ?? {})) {
     let item = mcProperty(key);
     (!item || item.locked || item.easy || cleanMcValue(item, value2) !== value2) && ctx.addIssue({ code: "custom", path: ["minecraft", "props", key], message: `The setting ${key.slice(0, 64)} cannot be set to that.` });
@@ -48212,28 +48220,28 @@ var header = (req, name) => {
     };
   }
   async handle(req) {
-    let path42 = req.path.split("?")[0];
-    if (req.method === "GET" && path42 === "/v1/info") return { status: 200, json: this.info() };
-    if (req.method === "POST" && path42 === "/v1/claim") return this.claim(req);
-    if (req.method === "GET" && path42 === "/v1/photo") {
+    let path43 = req.path.split("?")[0];
+    if (req.method === "GET" && path43 === "/v1/info") return { status: 200, json: this.info() };
+    if (req.method === "POST" && path43 === "/v1/claim") return this.claim(req);
+    if (req.method === "GET" && path43 === "/v1/photo") {
       let photo = this.game.photo();
       return photo ? { status: 200, json: null, raw: photo } : { status: 404, json: { error: "No photo." } };
     }
-    let who = this.signedBy(req, path42);
+    let who = this.signedBy(req, path43);
     if (!who.ok) return { status: who.status, json: { error: who.error } };
     let me = who.device;
     if (!me) return { status: 403, json: { error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } };
-    let reply = await this.signed(req, path42, me);
+    let reply = await this.signed(req, path43, me);
     return me.role === "owner" && reply.status === 200 ? { ...reply, byOwner: !0 } : reply;
   }
   /** A request signed by one of the server's devices. */
-  async signed(req, path42, me) {
+  async signed(req, path43, me) {
     let moved = this.state.move?.moved;
     if (moved) return { status: 410, json: { error: "This server moved to another machine. Tandem follows it by itself.", moved: { host: moved.host, port: moved.port } } };
-    if (me.used = this.now(), me.kind === "card" && path42 !== "/v1/devices/add") return { status: 403, json: { error: "A recovery card can only add a device. Use it in Tandem: My servers > Add a server > Use a recovery card." } };
-    if (OWNER_ONLY.includes(path42) && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } };
+    if (me.used = this.now(), me.kind === "card" && path43 !== "/v1/devices/add") return { status: 403, json: { error: "A recovery card can only add a device. Use it in Tandem: My servers > Add a server > Use a recovery card." } };
+    if (OWNER_ONLY.includes(path43) && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } };
     let admin = () => this.admin(me);
-    if (req.method === "GET" && path42 === "/v1/admin") return { status: 200, json: admin() };
+    if (req.method === "GET" && path43 === "/v1/admin") return { status: 200, json: admin() };
     let body;
     try {
       body = req.body ? JSON.parse(req.body) : {};
@@ -48241,7 +48249,7 @@ var header = (req, name) => {
       return { status: 400, json: { error: "That request could not be read." } };
     }
     if (!body || typeof body != "object" || Array.isArray(body)) return { status: 400, json: { error: "That request could not be read." } };
-    if (req.method === "POST" && path42 === "/v1/config") {
+    if (req.method === "POST" && path43 === "/v1/config") {
       let parsed = serverConfigSchema.safeParse(body.config);
       if (!parsed.success) return { status: 400, json: { error: settingsProblem(parsed.error.issues) } };
       let config2 = parsed.data;
@@ -48263,21 +48271,21 @@ var header = (req, name) => {
         }
       return parts.length && (this.note(me, "settings", { parts }), this.state.undo = [...this.state.undo ?? [], { at: this.now(), by: me.name, config: this.state.config, plan: this.state.plan }].slice(-10)), this.state.config = config2, this.state.plan = plan, await this.save(this.state), parts.length && parts.every((part) => LIGHT_PARTS.includes(part)) && this.game.settingsSaved ? this.game.settingsSaved() : await this.game.apply(config2, me.role === "owner" ? "The owner changed the settings." : `${me.name} (a helper) changed the settings.`), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path42 === "/v1/kick") {
+    if (req.method === "POST" && path43 === "/v1/kick") {
       let id3 = typeof body.playerId == "string" ? body.playerId : "", out = this.game.kick(id3, body.ban === !0);
       return out ? (this.note(me, body.ban === !0 ? "ban" : "kick", { about: out.name }), body.ban === !0 && out.key && !this.state.bans.some((ban) => ban.key === out.key) && (this.state.bans = [...this.state.bans, { key: out.key, name: out.name.slice(0, 32), at: this.now(), ...out.mc ? { mc: out.mc } : {} }].slice(-500)), await this.save(this.state), { status: 200, json: admin() }) : { status: 404, json: { error: "That player is not on the server any more." } };
     }
-    if (req.method === "POST" && path42 === "/v1/unban") {
+    if (req.method === "POST" && path43 === "/v1/unban") {
       let key = typeof body.key == "string" ? body.key : "", was = this.state.bans.find((ban) => ban.key === key);
       return was && (this.note(me, "unban", { about: was.name }), this.game.unban?.(was)), this.state.bans = this.state.bans.filter((ban) => ban.key !== key), await this.save(this.state), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path42 === "/v1/mapvote") {
+    if (req.method === "POST" && path43 === "/v1/mapvote") {
       let problem = this.game.voteNow ? this.game.voteNow() : "This server cannot hold a map vote.";
       return problem ? { status: 409, json: { error: problem } } : (this.note(me, "vote"), { status: 200, json: admin() });
     }
-    if (req.method === "POST" && path42 === "/v1/restart")
+    if (req.method === "POST" && path43 === "/v1/restart")
       return this.note(me, "restart"), await this.save(this.state), await this.game.apply(this.state.config, me.role === "owner" ? "The owner restarted the server." : `${me.name} (a helper) restarted the server.`), { status: 200, json: admin() };
-    if (req.method === "POST" && path42 === "/v1/photo") {
+    if (req.method === "POST" && path43 === "/v1/photo") {
       if (body.data === void 0 && typeof body.icon == "string") {
         let icon = body.icon.length < 9e4 ? Buffer.from(body.icon, "base64") : void 0;
         return !this.game.photo() || !icon || !isMcIcon(icon) || !this.game.setIcon ? { status: 400, json: { error: "That picture is not a 64 x 64 PNG." } } : (await this.game.setIcon(icon), { status: 200, json: admin() });
@@ -48292,28 +48300,28 @@ var header = (req, name) => {
       }
       return this.note(me, "photo"), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path42.startsWith("/v1/mods/")) {
+    if (req.method === "POST" && path43.startsWith("/v1/mods/")) {
       let sha256 = typeof body.sha256 == "string" && /^[a-f0-9]{64}$/.test(body.sha256) ? body.sha256 : void 0;
       if (!sha256) return { status: 400, json: { error: "That mod cannot be read." } };
       try {
-        if (path42 === "/v1/mods/begin") {
+        if (path43 === "/v1/mods/begin") {
           let size = typeof body.size == "number" && Number.isSafeInteger(body.size) ? body.size : -1;
           if (size <= 0 || size > SERVER_MODS.MAX_BYTES) return { status: 400, json: { error: "A mod can be at most 8 GB." } };
           let name = typeof body.name == "string" ? body.name : "", begun = await this.game.modBegin({ sha256, size, name, lua: body.lua === !0 });
           return begun.have < size && (this.sending.set(sha256, name.slice(0, 120)), this.sending.size > 300 && this.sending.delete(this.sending.keys().next().value)), { status: 200, json: begun };
         }
-        if (path42 === "/v1/mods/get") {
+        if (path43 === "/v1/mods/get") {
           if (me.role !== "owner" || me.kind !== "pc" || !this.game.modPieceOut) return { status: 403, json: { error: "Mods are read from the server by an owner\u2019s PC." } };
           let at = typeof body.at == "number" && Number.isSafeInteger(body.at) && body.at >= 0 ? body.at : -1, piece = await this.game.modPieceOut(sha256, at);
           return { status: 200, json: { size: piece.size, data: piece.data.toString("base64") } };
         }
-        if (path42 === "/v1/mods/piece") {
+        if (path43 === "/v1/mods/piece") {
           let at = typeof body.at == "number" && Number.isSafeInteger(body.at) && body.at >= 0 ? body.at : -1, data = typeof body.data == "string" && body.data.length <= Math.ceil(SERVER_MODS.PIECE / 3) * 4 + 4 ? Buffer.from(body.data, "base64") : void 0;
           if (at < 0 || !data || !data.length) return { status: 400, json: { error: "That piece cannot be read." } };
           let result = await this.game.modPiece(sha256, at, data);
           return result.done && (this.note(me, "mod-add", { about: (this.sending.get(sha256) || this.game.mods().list.find((mod) => mod.sha256 === sha256)?.name || sha256.slice(0, 12)).replace(/\.zip$/i, "") }), this.sending.delete(sha256)), { status: 200, json: { ...result, ...result.done ? { admin: admin() } : {} } };
         }
-        if (path42 === "/v1/mods/remove") {
+        if (path43 === "/v1/mods/remove") {
           if (this.state.config.beamng?.map.mod === sha256) return { status: 409, json: { error: "This mod holds the server\u2019s map. Pick another map and save first." } };
           let name = this.game.mods().list.find((mod) => mod.sha256 === sha256)?.name;
           return this.game.backupNow && await this.game.backupNow("before", "mods", me.name).catch(() => {
@@ -48324,9 +48332,9 @@ var header = (req, name) => {
       }
       return { status: 404, json: { error: "Not found." } };
     }
-    if (req.method === "POST" && (path42 === "/v1/command" || path42 === "/v1/newworld")) {
+    if (req.method === "POST" && (path43 === "/v1/command" || path43 === "/v1/newworld")) {
       if (this.state.config.game !== "minecraft") return { status: 400, json: { error: "That is for Minecraft servers." } };
-      if (path42 === "/v1/newworld") {
+      if (path43 === "/v1/newworld") {
         if (this.worldWork?.busy) return { status: 409, json: { error: "A new world is being made already." } };
         this.worldWork = { busy: !0, text: "Making a new world: the old one is backed up first.", at: this.now() };
         let work = this.worldWork;
@@ -48348,25 +48356,25 @@ var header = (req, name) => {
       let line6 = typeof body.line == "string" ? body.line : "";
       return !line6.trim() || line6.length > 200 || /[\u0000-\u001f]/.test(line6) ? { status: 400, json: { error: "Type one command (at most 200 letters)." } } : this.game.command(line6) ? (this.note(me, "command", { about: line6 }), { status: 200, json: admin() }) : { status: 409, json: { error: "Minecraft is not running right now. Try again when it is." } };
     }
-    if (req.method === "POST" && (path42 === "/v1/files/get" || path42 === "/v1/files/put" || path42 === "/v1/files/undo")) {
+    if (req.method === "POST" && (path43 === "/v1/files/get" || path43 === "/v1/files/put" || path43 === "/v1/files/undo")) {
       let name = typeof body.name == "string" ? body.name : "";
       if (!this.game.files || !this.game.files().includes(name)) return { status: 404, json: { error: "This server has no such file." } };
       try {
-        if (path42 === "/v1/files/get") return { status: 200, json: { file: await this.game.fileGet(name) } };
-        let text4 = path42 === "/v1/files/undo" ? await this.game.fileBefore(name) : typeof body.text == "string" ? body.text : void 0;
-        if (text4 === void 0) return { status: 400, json: { error: path42 === "/v1/files/undo" ? "There is no earlier version of this file." : "That request could not be read." } };
+        if (path43 === "/v1/files/get") return { status: 200, json: { file: await this.game.fileGet(name) } };
+        let text4 = path43 === "/v1/files/undo" ? await this.game.fileBefore(name) : typeof body.text == "string" ? body.text : void 0;
+        if (text4 === void 0) return { status: 400, json: { error: path43 === "/v1/files/undo" ? "There is no earlier version of this file." : "That request could not be read." } };
         let read = await this.game.fileSettings(name, text4, this.state.config);
         if ("error" in read) return { status: 400, json: { error: read.error, ...read.line ? { line: read.line } : {} } };
         let parsed = serverConfigSchema.safeParse(read.config);
         if (!parsed.success) return { status: 400, json: { error: settingsProblem(parsed.error.issues) } };
-        await this.game.fileKeep(name, text4, me.name, path42 === "/v1/files/undo");
+        await this.game.fileKeep(name, text4, me.name, path43 === "/v1/files/undo");
         let parts = changedParts(this.state.config, parsed.data);
         return this.note(me, "settings", { parts: parts.length ? parts : ["minecraft"] }), this.state.undo = [...this.state.undo ?? [], { at: this.now(), by: me.name, config: this.state.config, plan: this.state.plan }].slice(-10), this.state.config = parsed.data, await this.save(this.state), await this.game.apply(parsed.data, `The owner changed ${name}.`), { status: 200, json: { ...admin(), file: await this.game.fileGet(name) } };
       } catch (error62) {
         return { status: 409, json: { error: error62.message } };
       }
     }
-    if (req.method === "POST" && path42 === "/v1/update") {
+    if (req.method === "POST" && path43 === "/v1/update") {
       let latest = this.game.latest();
       if (this.updateWork?.busy) return { status: 200, json: { updating: this.updateWork.version } };
       if (!latest) {
@@ -48387,16 +48395,16 @@ var header = (req, name) => {
         }
       })(), { status: 200, json: { updating: latest } };
     }
-    if (req.method === "POST" && path42 === "/v1/release")
+    if (req.method === "POST" && path43 === "/v1/release")
       return this.ownersLeft(me.id) === 0 ? (await this.resetOwner(), { status: 200, json: { released: !0 } }) : (this.state.devices = this.devices.filter((device) => device.id !== me.id), this.note(me, "leave"), this.keepOwner(), await this.save(this.state), this.game.dropped?.(me.id), { status: 200, json: { released: !0 } });
-    if (path42.startsWith("/v1/devices/") && req.method === "POST") return this.deviceRequest(path42, body, me);
-    if (path42.startsWith("/v1/pc/") && req.method === "POST") return this.pcRequest(path42, body, me);
-    if (path42.startsWith("/v1/backups/") && req.method === "POST") return this.backupRequest(path42, body, me);
-    if (path42.startsWith("/v1/move/") && req.method === "POST") return this.moveRequest(path42, body, me);
-    if (req.method === "POST" && (path42 === "/v1/push/on" || path42 === "/v1/push/off")) {
+    if (path43.startsWith("/v1/devices/") && req.method === "POST") return this.deviceRequest(path43, body, me);
+    if (path43.startsWith("/v1/pc/") && req.method === "POST") return this.pcRequest(path43, body, me);
+    if (path43.startsWith("/v1/backups/") && req.method === "POST") return this.backupRequest(path43, body, me);
+    if (path43.startsWith("/v1/move/") && req.method === "POST") return this.moveRequest(path43, body, me);
+    if (req.method === "POST" && (path43 === "/v1/push/on" || path43 === "/v1/push/off")) {
       if (me.kind !== "phone") return { status: 403, json: { error: "Alerts are for phones." } };
       let others = (this.state.push ?? []).filter((sub) => sub.device !== me.id);
-      if (path42 === "/v1/push/on") {
+      if (path43 === "/v1/push/on") {
         let sub = cleanSub(body, me.id, this.now(), this.game.pushHostOk?.bind(this.game));
         if (!sub) return { status: 400, json: { error: "This browser\u2019s alerts cannot be used here." } };
         this.state.push = [...others, sub].slice(-DEVICES.MAX);
@@ -48410,14 +48418,14 @@ var header = (req, name) => {
    * backup's settings, bans, world and mods come back), undo the last change of the settings, and a piece of one to
    * download. Read docs/SERVERS.md "Backups".
    */
-  async backupRequest(path42, body, me) {
+  async backupRequest(path43, body, me) {
     let id3 = typeof body.id == "string" && /^[a-z0-9-]{8,40}$/.test(body.id) ? body.id : void 0;
     try {
-      if (path42 === "/v1/backups/make")
+      if (path43 === "/v1/backups/make")
         return this.game.backupNow ? (await this.game.backupNow("manual", "asked", me.name), this.note(me, "backup"), await this.save(this.state), { status: 200, json: this.admin(me) }) : { status: 404, json: { error: "Not found." } };
-      if (path42 === "/v1/backups/restore")
+      if (path43 === "/v1/backups/restore")
         return me.role !== "owner" ? { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } } : !this.game.restoreBackup || !id3 ? { status: 400, json: { error: "Choose a backup." } } : await this.putBack(id3, me, "put a backup back");
-      if (path42 === "/v1/backups/undo") {
+      if (path43 === "/v1/backups/undo") {
         let last = this.state.undo?.at(-1);
         if (!last) return { status: 409, json: { error: "There is no change to undo." } };
         if (me.role !== "owner") {
@@ -48428,10 +48436,10 @@ var header = (req, name) => {
         let parts = changedParts(this.state.config, last.config);
         return last.plan !== this.state.plan && parts.push("plan"), this.state.config = last.config, this.state.plan = last.plan, this.note(me, "undo", { parts }), await this.save(this.state), await this.game.apply(this.state.config, `${me.name} undid the last change.`), { status: 200, json: this.admin(me) };
       }
-      if (path42 === "/v1/backups/receive" || path42 === "/v1/backups/receive-piece") {
+      if (path43 === "/v1/backups/receive" || path43 === "/v1/backups/receive-piece") {
         if (me.role !== "owner" || me.kind !== "pc") return { status: 403, json: { error: "Backups are sent from an owner\u2019s PC." } };
         if (!this.game.receiveBegin || !this.game.receivePiece) return { status: 404, json: { error: "Not found." } };
-        if (path42 === "/v1/backups/receive") {
+        if (path43 === "/v1/backups/receive") {
           let size = typeof body.size == "number" ? body.size : -1, token = typeof body.token == "string" ? body.token : "";
           return { status: 200, json: await this.game.receiveBegin(size, token, me.name) };
         }
@@ -48440,7 +48448,7 @@ var header = (req, name) => {
         let got = await this.game.receivePiece(at, data, typeof body.sha256 == "string" ? body.sha256 : void 0);
         return { status: 200, json: { have: got.have, ...got.done ? { done: got.done, admin: this.admin(me) } : {} } };
       }
-      if (path42 === "/v1/backups/piece") {
+      if (path43 === "/v1/backups/piece") {
         if (me.role !== "owner" || me.kind === "phone") return { status: 403, json: { error: "Backups are downloaded to an owner\u2019s PC." } };
         let at = typeof body.at == "number" ? body.at : -1;
         if (!this.game.backupPiece || !id3) return { status: 400, json: { error: "Choose a backup." } };
@@ -48471,20 +48479,20 @@ var header = (req, name) => {
    *   `resume` (the move was given up: the game runs again).
    * Backups travel with `/v1/backups/receive*` and `/v1/backups/piece`; the PC can read nothing of the identity.
    */
-  async moveRequest(path42, body, me) {
+  async moveRequest(path43, body, me) {
     if (me.role !== "owner" || me.kind !== "pc") return { status: 403, json: { error: "A server is moved from an owner\u2019s PC." } };
     if (!this.game.exportIdentity || !this.game.importIdentity || !this.game.backupNow || !this.game.restoreBackup) return { status: 404, json: { error: "Not found." } };
     let move = this.state.move ?? {};
     try {
-      if (path42 === "/v1/move/key")
+      if (path43 === "/v1/move/key")
         return this.devices.length !== 1 || move.leaving ? { status: 409, json: { error: "That machine already runs a server with other devices. Move onto a new machine (install Tandem Server on it first)." } } : { status: 200, json: { key: await this.moveKey.open() } };
-      if (path42 === "/v1/move/out") {
+      if (path43 === "/v1/move/out") {
         let to = typeof body.to == "string" && /^[A-Za-z0-9_-]{80,100}$/.test(body.to) ? body.to : void 0;
         if (!to) return { status: 400, json: { error: "The new machine\u2019s key cannot be read." } };
         let backup = await this.game.backupNow("before", "move", me.name), sealed = await sealIdentity({ v: 1, ...await this.game.exportIdentity(), devices: this.devices.map((device) => ({ ...device })), changes: [...this.state.changes ?? []], subs: [...this.state.push ?? []] }, to);
         return this.note(me, "move"), await this.save(this.state), { status: 200, json: { backup, sealed } };
       }
-      if (path42 === "/v1/move/in") {
+      if (path43 === "/v1/move/in") {
         let id3 = typeof body.backup == "string" && /^[a-z0-9-]{8,40}$/.test(body.backup) ? body.backup : void 0;
         if (!id3) return { status: 400, json: { error: "Choose a backup." } };
         if (body.sealed !== void 0) {
@@ -48495,15 +48503,15 @@ var header = (req, name) => {
         } else if (!move.standby) return { status: 409, json: { error: "This machine is not waiting for a move." } };
         return await this.putBack(id3, me, "moved the server here");
       }
-      if (path42 === "/v1/move/forget")
+      if (path43 === "/v1/move/forget")
         return !move.standby || !this.game.forgetIdentity ? { status: 409, json: { error: "This machine is not waiting for a move." } } : (this.fingerprint = await this.game.forgetIdentity(), delete this.state.move, await this.resetOwner(), this.game.moving?.(), { status: 200, json: { forgotten: !0 } });
-      if (path42 === "/v1/move/live")
+      if (path43 === "/v1/move/live")
         return move.standby ? (delete this.state.move, this.note(me, "move", { about: "live" }), await this.save(this.state), this.game.moving?.("The move is finished: this machine is the server now."), { status: 200, json: this.admin(me) }) : { status: 409, json: { error: "This machine is not waiting for a move." } };
-      if (path42 === "/v1/move/stop")
+      if (path43 === "/v1/move/stop")
         return move.standby ? { status: 409, json: { error: "This is the new machine." } } : (this.state.move = { leaving: { at: this.now() } }, await this.save(this.state), await this.game.apply(this.state.config, "The server stopped for the last copy of a move."), this.game.moving?.(), { status: 200, json: { backup: await this.game.backupNow("before", "move", me.name) } });
-      if (path42 === "/v1/move/resume")
+      if (path43 === "/v1/move/resume")
         return move.leaving ? (delete this.state.move, await this.save(this.state), this.game.moving?.(), await this.game.apply(this.state.config, "The move was given up: the server runs here again."), { status: 200, json: this.admin(me) }) : { status: 200, json: this.admin(me) };
-      if (path42 === "/v1/move/done") {
+      if (path43 === "/v1/move/done") {
         let host = typeof body.host == "string" && body.host.length <= 64 && /^[0-9a-fA-F.:]+$/.test(body.host) ? body.host : void 0, port = typeof body.port == "number" && Number.isInteger(body.port) && body.port > 0 && body.port < 65536 ? body.port : void 0;
         return !move.leaving || !host || !port ? { status: 409, json: { error: "Stop the server for its last copy first." } } : (this.note(me, "move", { about: "done" }), this.state.move = { moved: { host, port, at: this.now() } }, await this.save(this.state), this.game.moving?.(), await this.game.apply(this.state.config, "The server moved to another machine. This machine runs nothing now; its backups stay here."), { status: 200, json: { moved: { host, port } } });
       }
@@ -48517,11 +48525,11 @@ var header = (req, name) => {
    * name and size: only what its owner's Tandem lists as shareable); a phone (or any device) asks that PC for some
    * (`/v1/pc/ask`); the PC reads what it was asked (`/v1/pc/inbox`) and sends them the usual way. The phone sends no file.
    */
-  async pcRequest(path42, body, me) {
-    if (path42 === "/v1/pc/pic" || path42 === "/v1/pc/pic-get") {
+  async pcRequest(path43, body, me) {
+    if (path43 === "/v1/pc/pic" || path43 === "/v1/pc/pic-get") {
       let pics = this.game.modPics?.(), sha256 = typeof body.sha256 == "string" && /^[a-f0-9]{64}$/.test(body.sha256) ? body.sha256 : void 0;
       if (!pics || !sha256) return { status: 400, json: { error: "That picture cannot be read." } };
-      if (path42 === "/v1/pc/pic-get") {
+      if (path43 === "/v1/pc/pic-get") {
         let pic = await pics.get(sha256);
         return pic ? { status: 200, json: null, raw: pic } : { status: 404, json: { error: "No picture." } };
       }
@@ -48529,7 +48537,7 @@ var header = (req, name) => {
       let known = this.pcLists.get(me.id)?.mods.some((mod) => mod.sha256 === sha256) || this.game.mods().list.some((mod) => mod.sha256 === sha256), data = typeof body.data == "string" && body.data.length <= 9e4 ? Buffer.from(body.data, "base64") : void 0;
       return !known || !data || !await pics.put(sha256, data) ? { status: 400, json: { error: "That picture is not kept here (a JPEG, PNG or WebP of a mod this server knows, 64 KB at most)." } } : { status: 200, json: { kept: !0 } };
     }
-    if (path42 === "/v1/pc/mods") {
+    if (path43 === "/v1/pc/mods") {
       if (me.kind !== "pc") return { status: 403, json: { error: "Only a PC can offer its mods." } };
       let mods = (Array.isArray(body.mods) ? body.mods : []).slice(0, SERVER_MODS.MAX_MODS).flatMap((item) => {
         let mod = item;
@@ -48537,7 +48545,7 @@ var header = (req, name) => {
       });
       return this.pcLists.set(me.id, { at: this.now(), mods }), { status: 200, json: { ok: !0 } };
     }
-    if (path42 === "/v1/pc/ask") {
+    if (path43 === "/v1/pc/ask") {
       let pc = typeof body.pc == "string" ? body.pc : "", list2 = this.pcLists.get(pc);
       if (!list2 || !this.devices.some((device) => device.id === pc && device.kind === "pc")) return { status: 404, json: { error: "That PC has not told the server its mods. Open Tandem on it." } };
       let known = new Set(list2.mods.map((mod) => mod.sha256)), mods = [...new Set((Array.isArray(body.mods) ? body.mods : []).filter((sha) => typeof sha == "string" && known.has(sha)))].slice(0, 64);
@@ -48545,7 +48553,7 @@ var header = (req, name) => {
       let waiting = [...this.pcAsks.get(pc) ?? [], { at: this.now(), by: me.name, mods }].slice(-10);
       return this.pcAsks.set(pc, waiting), { status: 200, json: { ok: !0, waiting: waiting.length } };
     }
-    if (path42 === "/v1/pc/inbox") {
+    if (path43 === "/v1/pc/inbox") {
       if (me.kind !== "pc") return { status: 403, json: { error: "Only a PC has an inbox." } };
       let asks = this.pcAsks.get(me.id) ?? [];
       return this.pcAsks.delete(me.id), { status: 200, json: { asks } };
@@ -48553,9 +48561,9 @@ var header = (req, name) => {
     return { status: 404, json: { error: "Not found." } };
   }
   /** (3.0.0) The device list: codes that add a device, removing one, its role, its name, the recovery card. */
-  async deviceRequest(path42, body, me) {
+  async deviceRequest(path43, body, me) {
     let name = (value2, fallback) => typeof value2 == "string" && value2.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 32) || fallback, target = typeof body.id == "string" ? this.devices.find((device) => device.id === body.id) : void 0;
-    if (path42 === "/v1/devices/add") {
+    if (path43 === "/v1/devices/add") {
       let role = body.role === "helper" ? "helper" : body.role === "owner" ? "owner" : void 0;
       if (!role) return { status: 400, json: { error: "Choose owner or helper." } };
       if (this.devices.length >= DEVICES.MAX) return { status: 409, json: { error: `A server keeps ${DEVICES.MAX} devices at most. Remove one first.` } };
@@ -48565,19 +48573,19 @@ var header = (req, name) => {
       let code = makeClaimCode((0, import_node_crypto5.randomBytes)(16), this.fingerprint), until = now + DEVICE_CODE.LIFE_MS;
       return this.adding.set(code, { role, name: name(body.name, role === "owner" ? "Owner" : "Helper"), by: me.name, until }), me.kind === "card" && this.note(me, "card-used"), await this.save(this.state), { status: 200, json: { code, until, role } };
     }
-    if (path42 === "/v1/devices/name") {
+    if (path43 === "/v1/devices/name") {
       if (!target) return { status: 404, json: { error: "That device is not on the server\u2019s list." } };
       if (target.id !== me.id && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that." } };
       let was = target.name;
       return target.name = name(body.name, target.name), was !== target.name && this.note(me, "device-name", { about: `${was} \u2192 ${target.name}` }), this.keepOwner(), await this.save(this.state), { status: 200, json: this.admin(me) };
     }
-    if (path42 === "/v1/devices/remove")
+    if (path43 === "/v1/devices/remove")
       return target ? target.role === "owner" && target.kind !== "card" && this.ownersLeft(target.id) === 0 ? { status: 409, json: { error: "This is the server\u2019s last owner. Make another device an owner first." } } : (this.state.devices = this.devices.filter((device) => device.id !== target.id), this.state.push = (this.state.push ?? []).filter((sub) => sub.device !== target.id), this.note(me, "device-remove", { about: target.name }), this.keepOwner(), await this.save(this.state), this.game.dropped?.(target.id), this.game.pushChanged?.(), { status: 200, json: this.devices.some((device) => device.id === me.id) ? this.admin(me) : { removed: !0 } }) : { status: 404, json: { error: "That device is not on the server\u2019s list." } };
-    if (path42 === "/v1/devices/role") {
+    if (path43 === "/v1/devices/role") {
       let role = body.role === "helper" ? "helper" : body.role === "owner" ? "owner" : void 0;
       return !target || !role ? { status: 400, json: { error: "Choose a device and owner or helper." } } : target.kind === "card" ? { status: 400, json: { error: "A recovery card is always an owner\u2019s." } } : target.role === "owner" && role === "helper" && this.ownersLeft(target.id) === 0 ? { status: 409, json: { error: "This is the server\u2019s last owner. Make another device an owner first." } } : (target.role !== role && (target.role = role, this.note(me, "device-role", { about: target.name }), this.keepOwner(), await this.save(this.state)), { status: 200, json: this.admin(me) });
     }
-    if (path42 === "/v1/devices/card") {
+    if (path43 === "/v1/devices/card") {
       let card = typeof body.card == "string" && DEVICE_KEY.test(body.card) && body.card.length === 43 ? body.card : void 0;
       if (!card || !verifyDevice(card, body.proof, cardProofText(this.fingerprint, card))) return { status: 400, json: { error: "That recovery card could not be read. Make a new one." } };
       let others = this.devices.filter((device) => device.kind !== "card" && device.id !== card);
@@ -48643,7 +48651,7 @@ var header = (req, name) => {
     return device.used = now, this.note({ ...device, name: waiting.by, role: "owner" }, "device-add", { about: device.name }), this.keepOwner(), await this.save(this.state), { status: 200, json: this.admin(device), ...device.role === "owner" ? { byOwner: !0 } : {} };
   }
   /** The request is signed by one of the server's devices (or, for a claim, by any key: it becomes a device). */
-  signedBy(req, path42) {
+  signedBy(req, path43) {
     let id3 = header(req, "x-tandem-id"), sig = header(req, "x-tandem-sig"), nonce2 = header(req, "x-tandem-nonce"), time3 = Number(header(req, "x-tandem-time"));
     if (!id3 || !DEVICE_KEY.test(id3) || !sig || !nonce2 || !NONCE.test(nonce2) || !Number.isFinite(time3)) return { ok: !1, status: 401, error: "Only the owner\u2019s Tandem can do that." };
     let now = this.now();
@@ -48652,10 +48660,10 @@ var header = (req, name) => {
     if (this.seen.has(nonce2)) return { ok: !1, status: 401, error: "That request was already used." };
     let bound = header(req, "x-tandem-for");
     if ((req.via === "relay" || bound !== void 0) && (!this.relayId || bound !== this.relayId)) return { ok: !1, status: 401, error: "That request is not for this server." };
-    if (!verifyDevice(id3, sig, `${requestText(req.method, path42, time3, nonce2, req.body ?? "")}${bound !== void 0 ? `
+    if (!verifyDevice(id3, sig, `${requestText(req.method, path43, time3, nonce2, req.body ?? "")}${bound !== void 0 ? `
 for:${bound}` : ""}`)) return { ok: !1, status: 401, error: "Only the owner\u2019s Tandem can do that." };
     let device = this.devices.find((item) => item.id === id3);
-    return path42 !== "/v1/claim" && !device ? { ok: !1, status: 403, error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } : (this.seen.set(nonce2, now), { ok: !0, id: id3, ...device ? { device } : {} });
+    return path43 !== "/v1/claim" && !device ? { ok: !1, status: 403, error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } : (this.seen.set(nonce2, now), { ok: !0, id: id3, ...device ? { device } : {} });
   }
 };
 function settingsProblem(issues) {
@@ -50368,7 +50376,7 @@ function runJava(args2, cwd, bin = "java") {
 
 // src/server/runtime.ts
 var import_node_path8 = __toESM(require("node:path"), 1), import_node_crypto12 = require("node:crypto"), import_promises9 = require("node:fs/promises");
-var VERSION = "3.0.3", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.4", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path8.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -55239,12 +55247,12 @@ var id = external_exports.string().regex(AC_ID), shortText = external_exports.st
   headers(extra = {}) {
     return { Authorization: `Bearer ${this.target.secret}`, ...this.pass ? { "X-AC-Pass": this.pass } : {}, Connection: "close", ...extra };
   }
-  call(method, path42, body, timeout = 1e4, signal, extra = {}) {
+  call(method, path43, body, timeout = 1e4, signal, extra = {}) {
     return new Promise((resolve, reject) => {
       let text4 = body === void 0 ? void 0 : JSON.stringify(body), request = import_node_https5.default.request({
         host: this.target.host,
         port: this.target.port,
-        path: path42,
+        path: path43,
         method,
         agent: this.agent(timeout),
         timeout,
@@ -61357,7 +61365,7 @@ var ZOMBOID_DIR = import_node_path36.default.join(DATA, "zomboid"), SERVER_DIR5 
 };
 
 // src/server/packs/minecraft.ts
-var import_node_os12 = __toESM(require("node:os"), 1), import_node_path40 = __toESM(require("node:path"), 1), import_node_crypto37 = require("node:crypto"), import_promises50 = require("node:fs/promises"), import_node_fs17 = require("node:fs"), import_node_child_process20 = require("node:child_process");
+var import_node_os12 = __toESM(require("node:os"), 1), import_node_path41 = __toESM(require("node:path"), 1), import_node_crypto39 = require("node:crypto"), import_promises51 = require("node:fs/promises"), import_node_fs17 = require("node:fs"), import_node_child_process20 = require("node:child_process");
 
 // src/main/minecraft/host.ts
 var import_node_https7 = __toESM(require("node:https"), 1), import_node_net19 = __toESM(require("node:net"), 1), import_node_os11 = require("node:os"), import_node_crypto34 = require("node:crypto");
@@ -62448,6 +62456,147 @@ var JavaPicker = class {
   }
 };
 
+// src/server/mc-teams.ts
+var import_node_http6 = __toESM(require("node:http"), 1), import_node_crypto37 = require("node:crypto"), import_promises50 = require("node:fs/promises"), import_node_path40 = __toESM(require("node:path"), 1);
+
+// src/server/smp-jar.ts
+var SMP_PLUGIN = {
+  version: "1.0.0",
+  sha256: "498e775c2b076d20e0db9ccd59fe7b5afca40c3f0f1b29c85699aa88b5726fe9",
+  size: 62383,
+  jar: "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"
+};
+
+// src/server/mc-teams.ts
+var import_node_crypto38 = require("node:crypto"), MAP_INNER_PORT = 8081, ID4 = /^[0-9a-f]{32}$/;
+function mapKey(secret, id3) {
+  return `${id3}.${(0, import_node_crypto37.createHmac)("sha256", secret).update(id3).digest("hex").slice(0, 24)}`;
+}
+function keyOwner(secret, key) {
+  let [id3, sum] = key.split(".");
+  if (!id3 || !sum || !ID4.test(id3) || !/^[0-9a-f]{24}$/.test(sum) || !secret) return;
+  let want = Buffer.from(mapKey(secret, id3).split(".")[1]), got = Buffer.from(sum);
+  return want.length === got.length && (0, import_node_crypto37.timingSafeEqual)(want, got) ? id3 : void 0;
+}
+function readClans(text4) {
+  let out = /* @__PURE__ */ new Map();
+  try {
+    let data = JSON.parse(text4);
+    for (let clan of Array.isArray(data.clans) ? data.clans.slice(0, 5e3) : [])
+      if (!(typeof clan?.name != "string" || !Array.isArray(clan.members)))
+        for (let member of clan.members.slice(0, 500)) typeof member == "string" && ID4.test(member) && out.set(member, clan.name);
+  } catch {
+  }
+  return out;
+}
+function onlyClan(json2, viewer, clans) {
+  try {
+    let data = JSON.parse(json2), clan = viewer ? clans.get(viewer) : void 0, players = (Array.isArray(data.players) ? data.players : []).filter((player) => typeof player?.uuid == "string" && viewer !== void 0 && (player.uuid === viewer || clan !== void 0 && clans.get(player.uuid) === clan));
+    return JSON.stringify({ ...data, players });
+  } catch {
+    return JSON.stringify({ players: [], max: 0 });
+  }
+}
+async function squaremapPort(folder, teams, publicPort) {
+  let file2 = import_node_path40.default.join(folder, "plugins", "squaremap", "config.yml"), text4 = await (0, import_promises50.readFile)(file2, "utf8").catch(() => ""), next = setYamlKeys(text4, [[["settings", "internal-webserver", "enabled"], "true"], [["settings", "internal-webserver", "bind"], teams ? "127.0.0.1" : "0.0.0.0"], [["settings", "internal-webserver", "port"], String(teams ? MAP_INNER_PORT : publicPort)]]);
+  next !== text4 && (await (0, import_promises50.mkdir)(import_node_path40.default.dirname(file2), { recursive: !0 }), await (0, import_promises50.writeFile)(file2, next));
+}
+async function placeSmp(folder, on, settings) {
+  let jar = import_node_path40.default.join(folder, "plugins", "tandem-smp.jar");
+  if (!on)
+    return await (0, import_promises50.rm)(jar, { force: !0 }), !1;
+  await (0, import_promises50.mkdir)(import_node_path40.default.join(folder, "plugins", "TandemSMP"), { recursive: !0 });
+  let have = await (0, import_promises50.readFile)(jar).catch(() => {
+  });
+  if (!have || (0, import_node_crypto38.createHash)("sha256").update(have).digest("hex") !== SMP_PLUGIN.sha256) {
+    let data = Buffer.from(SMP_PLUGIN.jar, "base64");
+    if ((0, import_node_crypto38.createHash)("sha256").update(data).digest("hex") !== SMP_PLUGIN.sha256) throw new Error("Tandem SMP inside this server program is damaged. Update the server program.");
+    await (0, import_promises50.writeFile)(`${jar}.part`, data), await (0, import_promises50.rm)(jar, { force: !0 }), await (0, import_promises50.writeFile)(jar, data), await (0, import_promises50.rm)(`${jar}.part`, { force: !0 });
+  }
+  let quote = (text4) => `'${text4.replace(/'/g, "''")}'`;
+  return await (0, import_promises50.writeFile)(import_node_path40.default.join(folder, "plugins", "TandemSMP", "tandem.yml"), `# Written by Tandem Server at every start (the map's address and secret).
+map-url: ${quote(settings.mapUrl)}
+map-secret: ${quote(settings.secret)}
+map-teams: ${settings.teams}
+`), !0;
+}
+var ClanMap = class {
+  constructor(options2) {
+    this.options = options2;
+  }
+  server;
+  clans = /* @__PURE__ */ new Map();
+  clansAt = 0;
+  clansRead = 0;
+  async start() {
+    if (this.server) return;
+    let server = import_node_http6.default.createServer((req, res) => void this.handle(req, res).catch(() => {
+      res.headersSent || res.writeHead(502), res.end();
+    }));
+    server.headersTimeout = 1e4, server.requestTimeout = 2e4, await new Promise((resolve, reject) => {
+      server.once("error", reject), server.listen(this.options.port, this.options.bind ?? "0.0.0.0", () => {
+        server.off("error", reject), resolve();
+      });
+    }), this.server = server;
+  }
+  async stop() {
+    let server = this.server;
+    this.server = void 0, server && (server.closeAllConnections?.(), await new Promise((resolve) => server.close(() => resolve())));
+  }
+  get running() {
+    return !!this.server;
+  }
+  async clanList() {
+    if (Date.now() - this.clansRead < 2e3) return this.clans;
+    this.clansRead = Date.now();
+    let info = await (0, import_promises50.stat)(this.options.clansFile).catch(() => {
+    });
+    return info ? (info.mtimeMs !== this.clansAt && (this.clans = readClans(await (0, import_promises50.readFile)(this.options.clansFile, "utf8").catch(() => "")), this.clansAt = info.mtimeMs), this.clans) : (this.clans = /* @__PURE__ */ new Map(), this.clansAt = 0, this.clans);
+  }
+  async handle(req, res) {
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      res.writeHead(405), res.end();
+      return;
+    }
+    let url2 = req.url ?? "/", viewer, own2 = /^\/t\/([0-9a-f]{32}\.[0-9a-f]{24})(\/.*)?$/.exec(url2.split("?")[0]);
+    if (own2) {
+      if (viewer = keyOwner(this.options.secret(), own2[1]), !viewer) {
+        res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }), res.end("This map link is not valid any more. Type /map in the game for your own link.");
+        return;
+      }
+      if (!own2[2]) {
+        res.writeHead(302, { location: `/t/${own2[1]}/` }), res.end();
+        return;
+      }
+      url2 = own2[2] + (url2.includes("?") ? url2.slice(url2.indexOf("?")) : "");
+    }
+    if (!url2.startsWith("/") || url2.length > 2048) {
+      res.writeHead(400), res.end();
+      return;
+    }
+    let inner = await new Promise((resolve, reject) => {
+      let request = import_node_http6.default.get({ host: "127.0.0.1", port: this.options.inner, path: url2, timeout: 1e4, headers: { accept: req.headers.accept ?? "*/*" } }, (response) => {
+        let parts = [], size = 0;
+        response.on("data", (chunk) => {
+          size += chunk.length, size > 33554432 ? request.destroy(new Error("too big")) : parts.push(chunk);
+        }), response.on("end", () => resolve({ status: response.statusCode ?? 502, headers: response.headers, body: Buffer.concat(parts) })), response.on("error", reject);
+      });
+      request.on("timeout", () => request.destroy(new Error("timeout"))), request.on("error", reject);
+    });
+    if (url2.split("?")[0] === "/tiles/players.json") {
+      let body = onlyClan(inner.body.toString("utf8"), viewer, await this.clanList());
+      res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" }), res.end(req.method === "HEAD" ? void 0 : body);
+      return;
+    }
+    let headers = {};
+    for (let name of ["content-type", "cache-control", "last-modified", "etag"]) {
+      let value2 = inner.headers[name];
+      typeof value2 == "string" && (headers[name] = value2);
+    }
+    res.writeHead(inner.status, headers), res.end(req.method === "HEAD" ? void 0 : inner.body);
+  }
+};
+
 // src/server/packs/minecraft.ts
 var MC_LOCAL_PORT = 25565, JAVAS = new JavaPicker({
   root: DATA,
@@ -62462,12 +62611,12 @@ function hideAddresses(row) {
 var MC_FLOOD = { perMinute: 30, quietMs: 10 * 6e4 };
 async function pardonInFolders(name, folders) {
   for (let dir of folders) {
-    let file2 = import_node_path40.default.join(dir, "banned-players.json");
+    let file2 = import_node_path41.default.join(dir, "banned-players.json");
     try {
-      let list2 = JSON.parse(await (0, import_promises50.readFile)(file2, "utf8"));
+      let list2 = JSON.parse(await (0, import_promises51.readFile)(file2, "utf8"));
       if (!Array.isArray(list2)) continue;
       let kept = list2.filter((entry) => String(entry?.name ?? "").toLowerCase() !== name.toLowerCase());
-      kept.length !== list2.length && await (0, import_promises50.writeFile)(file2, JSON.stringify(kept, null, 2));
+      kept.length !== list2.length && await (0, import_promises51.writeFile)(file2, JSON.stringify(kept, null, 2));
     } catch {
     }
   }
@@ -62499,7 +62648,7 @@ function jvmFlags(memoryMb) {
 function isLoopback2(address) {
   return /^127\./.test(address) || /^(?:0:){7}1$|^::1$|^localhost$/i.test(address) || /^::ffff:127\./i.test(address);
 }
-var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = import_node_path40.default.join(DATA, "minecraft-paper"), PAPER_SAVES = [...MC_WORLD_FOLDERS, "plugins"], MinecraftRunner = class _MinecraftRunner {
+var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = import_node_path41.default.join(DATA, "minecraft-paper"), PAPER_SAVES = [...MC_WORLD_FOLDERS, "plugins"], MinecraftRunner = class _MinecraftRunner {
   constructor(banned, packs, autopilot = () => {
   }, tools = {}) {
     this.banned = banned;
@@ -62518,6 +62667,9 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
   /** (3.0.0, H8) Who came in from Minecraft itself (the server open directly), and each Tandem friend's Minecraft name. Never an address. */
   protection;
   protectLater = !1;
+  /** (3.0.1) The live map with each player's clan only (mc-teams.ts), and the secret of players' own map links. */
+  clanMap;
+  mapSecret;
   direct = /* @__PURE__ */ new Set();
   mcNames = /* @__PURE__ */ new Map();
   pardons = /* @__PURE__ */ new Set();
@@ -62526,7 +62678,7 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
   purpur = !1;
   /** (2.4.2) The modpack running now (each pack has a folder, and so a world, of its own; plain Minecraft is in DATA/minecraft). */
   pack;
-  folder = import_node_path40.default.join(DATA, "minecraft");
+  folder = import_node_path41.default.join(DATA, "minecraft");
   paper = !1;
   /** (2.4.2) Minecraft's last lines (to find the mod a crash at start names), the mods taken off since the owner's start, and that start. */
   recent = [];
@@ -62555,13 +62707,13 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
   updatedTo;
   async versionMark() {
     try {
-      return JSON.parse(await (0, import_promises50.readFile)(import_node_path40.default.join(this.dir(), "tandem-version.json"), "utf8"));
+      return JSON.parse(await (0, import_promises51.readFile)(import_node_path41.default.join(this.dir(), "tandem-version.json"), "utf8"));
     } catch {
       return {};
     }
   }
   async saveMark(mark) {
-    await (0, import_promises50.writeFile)(import_node_path40.default.join(this.dir(), "tandem-version.json"), JSON.stringify(mark));
+    await (0, import_promises51.writeFile)(import_node_path41.default.join(this.dir(), "tandem-version.json"), JSON.stringify(mark));
   }
   async latestToRun(newest, label) {
     this.updatedTo = void 0, this.pending = void 0;
@@ -62616,7 +62768,7 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
       if (mc.pack)
         this.pack = await this.packs.install(mc.pack, { speedMods: config2.autopilot?.on !== !1 }), this.paper = !1, this.folder = this.pack.dir, jar = this.pack.jar, this.version = this.pack.mc;
       else if (pluginServer(mc.kind)) {
-        this.pack = void 0, this.paper = !0, this.purpur = mc.kind === "purpur", this.folder = PAPER_DIR, await (0, import_promises50.mkdir)(this.folder, { recursive: !0 }), jar = this.purpur ? await this.purpurJar(mc.version) : await this.paperJar(mc.version);
+        this.pack = void 0, this.paper = !0, this.purpur = mc.kind === "purpur", this.folder = PAPER_DIR, await (0, import_promises51.mkdir)(this.folder, { recursive: !0 }), jar = this.purpur ? await this.purpurJar(mc.version) : await this.paperJar(mc.version);
         try {
           mc.prebuild ? await this.plugins.ensure(this.folder, "chunky", this.version) : await this.plugins.remove(this.folder, "chunky");
         } catch (error62) {
@@ -62632,10 +62784,10 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
         } catch (error62) {
           log(`Bedrock players cannot join this time: ${error62.message} Minecraft starts without it.`);
         }
-        await this.protect(mc), await this.community(mc);
+        await this.protect(mc), await this.community(mc), await this.smpPack(mc, address);
       } else
-        this.pack = void 0, this.paper = !1, this.folder = import_node_path40.default.join(DATA, "minecraft"), await (0, import_promises50.mkdir)(this.folder, { recursive: !0 }), jar = await this.serverJar(mc.version);
-      await (0, import_promises50.writeFile)(import_node_path40.default.join(this.dir(), "eula.txt"), `# Accepted by the server's owner in Tandem (https://aka.ms/MinecraftEULA)
+        this.pack = void 0, this.paper = !1, this.folder = import_node_path41.default.join(DATA, "minecraft"), await (0, import_promises51.mkdir)(this.folder, { recursive: !0 }), jar = await this.serverJar(mc.version);
+      await (0, import_promises51.writeFile)(import_node_path41.default.join(this.dir(), "eula.txt"), `# Accepted by the server's owner in Tandem (https://aka.ms/MinecraftEULA)
 eula=true
 `), await this.placeIcon().catch(() => {
       });
@@ -62643,11 +62795,11 @@ eula=true
       (dials["view-distance"] !== (mc.viewDistance ?? 8) || dials["simulation-distance"] !== (mc.simulationDistance ?? 8)) && log(`Autopilot: Minecraft starts with view distance ${dials["view-distance"]} and simulation distance ${dials["simulation-distance"]} (your settings: ${mc.viewDistance ?? 8} and ${mc.simulationDistance ?? 8}).`);
       let setup = minecraftSetup(running, this.version, MC_LOCAL_PORT);
       this.rules = setup.commands;
-      let file2 = import_node_path40.default.join(this.dir(), "server.properties");
-      await (0, import_promises50.writeFile)(file2, mergeProperties(await (0, import_promises50.readFile)(file2, "utf8").catch(() => ""), setup.properties));
+      let file2 = import_node_path41.default.join(this.dir(), "server.properties");
+      await (0, import_promises51.writeFile)(file2, mergeProperties(await (0, import_promises51.readFile)(file2, "utf8").catch(() => ""), setup.properties));
       let memory2 = javaMemoryMb(import_node_os12.default.totalmem() / 1048576), need = Math.max(javaFor(this.version, this.mojangJava), this.javaFloor && this.javaFloor.version === this.version ? this.javaFloor.major : 0), picked = await JAVAS.pick(need, `Minecraft ${this.version ?? ""}`.trim());
       this.javaUsed = picked.major, picked.own && log(`Minecraft ${this.version} needs Java ${need}: it starts with Java ${picked.major} from Tandem Server\u2019s own folder (the server\u2019s own Java is older).`), this.ready = !1;
-      let java = (0, import_node_child_process20.spawn)(picked.bin, [...jvmFlags(memory2), ...this.pack ? this.pack.launch.map((part) => part === "-jar" ? part : part.startsWith("@") ? `@${import_node_path40.default.join(this.dir(), part.slice(1))}` : import_node_path40.default.join(this.dir(), part)) : ["-jar", jar], "nogui"], { cwd: this.dir(), stdio: ["pipe", "pipe", "pipe"] });
+      let java = (0, import_node_child_process20.spawn)(picked.bin, [...jvmFlags(memory2), ...this.pack ? this.pack.launch.map((part) => part === "-jar" ? part : part.startsWith("@") ? `@${import_node_path41.default.join(this.dir(), part.slice(1))}` : import_node_path41.default.join(this.dir(), part)) : ["-jar", jar], "nogui"], { cwd: this.dir(), stdio: ["pipe", "pipe", "pipe"] });
       this.java = java;
       let read = (chunk) => {
         for (let row of chunk.toString("utf8").split(/\r?\n/)) row.trim() && this.line(row);
@@ -62703,7 +62855,7 @@ eula=true
       }), java.on("error", (error62) => {
         this.state = "error", this.problem = error62.message.includes("ENOENT") ? "Java is not installed on the server. Run the install command again." : error62.message;
       });
-      let id3 = (0, import_node_crypto37.randomUUID)(), secret = (0, import_node_crypto37.randomBytes)(32).toString("hex");
+      let id3 = (0, import_node_crypto39.randomUUID)(), secret = (0, import_node_crypto39.randomBytes)(32).toString("hex");
       this.session = { id: id3, name: config2.name, port: GAME_PORT, secret, expiresAt: Date.now() + SESSION_MS, address, max: config2.maxPlayers };
       let host = new McHostServer({
         session: { id: id3, name: config2.name, port: GAME_PORT, secret },
@@ -62821,20 +62973,46 @@ eula=true
         log(`${what} could not be put on: ${error62.message} Minecraft starts without it.`);
       }
   }
+  /**
+   * (3.0.1, his SMP pack) Tandem SMP (clans, money, the Server Shop, /sell, the Player Market) put in when asked for and
+   * taken out when not (players' money and clans stay in its folder), and the live map with each player's clan only.
+   * Never a reason not to start.
+   */
+  async smpPack(mc, address) {
+    let teams = !!(mc.smp && mc.webmap && mc.mapTeams);
+    try {
+      if (!this.mapSecret) {
+        let file2 = import_node_path41.default.join(DATA, "mc-map-secret");
+        this.mapSecret = (await (0, import_promises51.readFile)(file2, "utf8").catch(() => "")).trim(), /^[0-9a-f]{48}$/.test(this.mapSecret) || (this.mapSecret = (0, import_node_crypto39.randomBytes)(24).toString("hex"), await (0, import_promises51.writeFile)(file2, this.mapSecret, { mode: 384 }));
+      }
+      let host = this.tools.hostName?.() ?? address;
+      await placeSmp(this.folder, !!mc.smp, { mapUrl: mc.webmap ? `http://${host}:${MC_MAP_PORT}` : "", secret: this.mapSecret, teams }) && log("Tandem SMP is on: clans (/clan), money (/bal, /pay), the Server Shop (/shop), /sell and the Player Market (/ah). Players type /smp for every command.");
+    } catch (error62) {
+      log(`Tandem SMP could not be put on: ${error62.message} Minecraft starts without it.`);
+    }
+    if (mc.webmap && await squaremapPort(this.folder, teams, MC_MAP_PORT).catch((error62) => log(`The web map's settings could not be written: ${error62.message}`)), teams) {
+      this.clanMap ??= new ClanMap({ port: MC_MAP_PORT, inner: MAP_INNER_PORT, secret: () => this.mapSecret ?? "", clansFile: import_node_path41.default.join(this.folder, "plugins", "TandemSMP", "clans.json"), ...LOOPBACK ? { bind: "127.0.0.1" } : {} });
+      try {
+        await this.clanMap.start(), log("The live web map shows each player only their own clan. Players get their own link with /map in the game.");
+      } catch (error62) {
+        log(`The clan map could not open port ${MC_MAP_PORT} (${error62.message}): the map shows nobody until it can.`);
+      }
+    } else await this.clanMap?.stop();
+  }
   /** Paper's world settings with the protections in; false when Paper has not written its file yet (a first start). */
   async writeProtection() {
     let protection = this.protection;
     if (!protection) return !0;
-    let file2 = import_node_path40.default.join(this.folder, "config", "paper-world-defaults.yml"), text4 = await (0, import_promises50.readFile)(file2, "utf8").catch(() => {
+    let file2 = import_node_path41.default.join(this.folder, "config", "paper-world-defaults.yml"), text4 = await (0, import_promises51.readFile)(file2, "utf8").catch(() => {
     });
     if (text4 === void 0) return !1;
     let next = setYamlKeys(text4, protectionKeys(protection));
-    next !== text4 && await (0, import_promises50.writeFile)(file2, next);
-    let nether = import_node_path40.default.join(this.folder, "world_nether", "paper-world.yml"), own2 = await (0, import_promises50.readFile)(nether, "utf8").catch(() => {
+    next !== text4 && await (0, import_promises51.writeFile)(file2, next);
+    let nether = import_node_path41.default.join(this.folder, "world_nether", "paper-world.yml"), own2 = await (0, import_promises51.readFile)(nether, "utf8").catch(() => {
     });
     if (own2 !== void 0) {
       let changed = setYamlKeys(own2, netherKeys(protection));
-      changed !== own2 && await (0, import_promises50.writeFile)(nether, changed);
+      changed !== own2 && await (0, import_promises51.writeFile)(nether, changed);
     }
     return log(`Protection: anti-X-ray ${protection.antiXray === "off" ? "off" : protection.antiXray === "bases" ? "on (ores and bases)" : "on (ores)"}, unpredictable ores ${protection.randomOres ? "on" : "off"}.`), !0;
   }
@@ -62845,7 +63023,7 @@ eula=true
     this.pardons.clear();
     let had = [];
     try {
-      had = JSON.parse(await (0, import_promises50.readFile)(import_node_path40.default.join(this.dir(), "ops.json"), "utf8")).map((op) => String(op.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
+      had = JSON.parse(await (0, import_promises51.readFile)(import_node_path41.default.join(this.dir(), "ops.json"), "utf8")).map((op) => String(op.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
     } catch {
     }
     let want = new Set((mc.ops ?? []).map((name) => name.toLowerCase()));
@@ -62856,7 +63034,7 @@ eula=true
       this.ready && this.command("tick query", !1) && (this.tickAsked = Date.now());
     }, 3e4), this.tickTimer.unref?.()), await this.letHomesGo(), this.online.size || (await this.keepHomesNow(), await this.prebuildGo());
     try {
-      let unknown2 = [...readProperties(await (0, import_promises50.readFile)(import_node_path40.default.join(this.dir(), "server.properties"), "utf8")).keys()].filter((key) => !mcProperty(key) && !MC_GONE_PROPERTIES.includes(key)), mark = `${this.version}|${unknown2.join(",")}`;
+      let unknown2 = [...readProperties(await (0, import_promises51.readFile)(import_node_path41.default.join(this.dir(), "server.properties"), "utf8")).keys()].filter((key) => !mcProperty(key) && !MC_GONE_PROPERTIES.includes(key)), mark = `${this.version}|${unknown2.join(",")}`;
       unknown2.length && _MinecraftRunner.told !== mark && (_MinecraftRunner.told = mark, log(`Minecraft ${this.version ?? ""} has settings Tandem does not list yet: ${unknown2.slice(0, 20).join(", ")}. They are kept as they are (change them under Files).`));
     } catch {
     }
@@ -62869,30 +63047,30 @@ eula=true
    */
   async prebuildMark() {
     try {
-      return JSON.parse(await (0, import_promises50.readFile)(import_node_path40.default.join(this.dir(), "tandem-prebuild.json"), "utf8"));
+      return JSON.parse(await (0, import_promises51.readFile)(import_node_path41.default.join(this.dir(), "tandem-prebuild.json"), "utf8"));
     } catch {
       return {};
     }
   }
   async prebuildGo() {
     let radius = this.last?.config.minecraft?.prebuild;
-    if (!this.paper || !radius || !this.ready || this.online.size || this.prebuilding || !(0, import_node_fs17.existsSync)(import_node_path40.default.join(this.dir(), "plugins", "tandem-chunky.jar"))) return;
+    if (!this.paper || !radius || !this.ready || this.online.size || this.prebuilding || !(0, import_node_fs17.existsSync)(import_node_path41.default.join(this.dir(), "plugins", "tandem-chunky.jar"))) return;
     let mark = await this.prebuildMark();
-    mark.done && (mark.radius ?? 0) >= radius || this.online.size || !this.ready || (mark.started && mark.radius === radius ? this.command("chunky continue", !1) : (this.command(`chunky radius ${radius}`, !1), this.command("chunky start", !1), await (0, import_promises50.writeFile)(import_node_path40.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ radius, started: !0 }))), this.prebuilding = !0, log(`Nobody is on: the world around spawn is being pre-built (${radius} blocks each way). It pauses when someone joins.`));
+    mark.done && (mark.radius ?? 0) >= radius || this.online.size || !this.ready || (mark.started && mark.radius === radius ? this.command("chunky continue", !1) : (this.command(`chunky radius ${radius}`, !1), this.command("chunky start", !1), await (0, import_promises51.writeFile)(import_node_path41.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ radius, started: !0 }))), this.prebuilding = !0, log(`Nobody is on: the world around spawn is being pre-built (${radius} blocks each way). It pauses when someone joins.`));
   }
   prebuildPause() {
     this.prebuilding && (this.prebuilding = !1, this.command("chunky pause", !1), log("A player joined: the pre-building pauses until nobody is on."));
   }
   async prebuildDone() {
     let radius = this.last?.config.minecraft?.prebuild;
-    this.prebuilding = !1, radius && (await (0, import_promises50.writeFile)(import_node_path40.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ radius, started: !0, done: !0 })).catch(() => {
+    this.prebuilding = !1, radius && (await (0, import_promises51.writeFile)(import_node_path41.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ radius, started: !0, done: !0 })).catch(() => {
     }), log(`The world is pre-built around spawn (${radius} blocks each way): exploring there does not make the server lag any more.`));
   }
   /** (3.0.0, his word of 3 Dec) While nobody is on: the areas around recent players' homes keep working (mc-homes.ts). */
   async keepHomesNow() {
     if (!(this.last?.config.minecraft?.keepGoing === !1 || !this.ready || this.online.size))
       try {
-        let homes = await mcHomes(import_node_path40.default.join(this.dir(), "world"));
+        let homes = await mcHomes(import_node_path41.default.join(this.dir(), "world"));
         if (!homes.length || this.online.size || !this.ready) return;
         await keepHomes(this.dir(), homes);
         for (let line6 of forceloadLines(homes, !0)) this.command(line6, !1);
@@ -62921,15 +63099,15 @@ eula=true
    * server-icon.png. When the photo is taken off, the picture Tandem put there goes too (never one the folder had of its own).
    */
   async placeIcon() {
-    let icon = await (0, import_promises50.readFile)(import_node_path40.default.join(DATA, "mc-icon.png")).catch(() => {
-    }), target = import_node_path40.default.join(this.dir(), "server-icon.png"), mark = import_node_path40.default.join(this.dir(), ".tandem-icon");
+    let icon = await (0, import_promises51.readFile)(import_node_path41.default.join(DATA, "mc-icon.png")).catch(() => {
+    }), target = import_node_path41.default.join(this.dir(), "server-icon.png"), mark = import_node_path41.default.join(this.dir(), ".tandem-icon");
     if (icon) {
-      await (0, import_promises50.writeFile)(target, icon), await (0, import_promises50.writeFile)(mark, (0, import_node_crypto37.createHash)("sha256").update(icon).digest("hex"));
+      await (0, import_promises51.writeFile)(target, icon), await (0, import_promises51.writeFile)(mark, (0, import_node_crypto39.createHash)("sha256").update(icon).digest("hex"));
       return;
     }
-    let was = await (0, import_promises50.readFile)(mark, "utf8").catch(() => ""), there = await (0, import_promises50.readFile)(target).catch(() => {
+    let was = await (0, import_promises51.readFile)(mark, "utf8").catch(() => ""), there = await (0, import_promises51.readFile)(target).catch(() => {
     });
-    was && there && (0, import_node_crypto37.createHash)("sha256").update(there).digest("hex") === was && await (0, import_promises50.rm)(target, { force: !0 }), await (0, import_promises50.rm)(mark, { force: !0 });
+    was && there && (0, import_node_crypto39.createHash)("sha256").update(there).digest("hex") === was && await (0, import_promises51.rm)(target, { force: !0 }), await (0, import_promises51.rm)(mark, { force: !0 });
   }
   /** (3.0.0, H3) A line for everyone in the game (Minecraft's own "say"). */
   announce(text4) {
@@ -62964,8 +63142,8 @@ eula=true
     let last = this.last;
     if (!last) throw new Error("Minecraft is not set up yet.");
     await this.stop();
-    for (let name of MC_WORLD_FOLDERS) await (0, import_promises50.rm)(import_node_path40.default.join(this.dir(), name), { recursive: !0, force: !0 });
-    await (0, import_promises50.rm)(import_node_path40.default.join(this.dir(), "tandem-prebuild.json"), { force: !0 }), log("The owner started a new world."), await this.start(last.config, last.address);
+    for (let name of MC_WORLD_FOLDERS) await (0, import_promises51.rm)(import_node_path41.default.join(this.dir(), name), { recursive: !0, force: !0 });
+    await (0, import_promises51.rm)(import_node_path41.default.join(this.dir(), "tandem-prebuild.json"), { force: !0 }), log("The owner started a new world."), await this.start(last.config, last.address);
   }
   /**
    * (3.0.0, Part I) Paper's server program from PaperMC's download service (src/shared/mc-paper.ts): the version asked,
@@ -62999,14 +63177,14 @@ eula=true
       }
     }
     this.version = version2;
-    let file2 = import_node_path40.default.join(this.dir(), `paper-${version2}-${build.id}.jar`);
-    if ((0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto37.createHash)("sha256").update(await (0, import_promises50.readFile)(file2)).digest("hex") === build.sha256) return file2;
+    let file2 = import_node_path41.default.join(this.dir(), `paper-${version2}-${build.id}.jar`);
+    if ((0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto39.createHash)("sha256").update(await (0, import_promises51.readFile)(file2)).digest("hex") === build.sha256) return file2;
     log(`Downloading Paper ${version2} (build ${build.id}${build.channel === "BETA" ? ", a beta: Paper has no stable build of this version yet" : ""}) from PaperMC\u2026`);
     let response = await fetch(build.url, { signal: AbortSignal.timeout(3e5), headers: { "user-agent": PAPER_AGENT } });
     if (!response.ok) throw new Error("Could not download Paper\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
-    if ((0, import_node_crypto37.createHash)("sha256").update(data).digest("hex") !== build.sha256) throw new Error("Paper\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises50.writeFile)(file2, data), file2;
+    if ((0, import_node_crypto39.createHash)("sha256").update(data).digest("hex") !== build.sha256) throw new Error("Paper\u2019s server program arrived damaged. Try again.");
+    return await (0, import_promises51.writeFile)(file2, data), file2;
   }
   /**
    * (3.0.0, Part I) Purpur's server program (src/shared/mc-purpur.ts): the version asked, or for "latest" the newest of
@@ -63040,14 +63218,14 @@ eula=true
       }
     }
     this.version = version2;
-    let file2 = import_node_path40.default.join(this.dir(), `purpur-${version2}-${build.build}.jar`);
-    if ((0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto37.createHash)("md5").update(await (0, import_promises50.readFile)(file2)).digest("hex") === build.md5) return file2;
+    let file2 = import_node_path41.default.join(this.dir(), `purpur-${version2}-${build.build}.jar`);
+    if ((0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto39.createHash)("md5").update(await (0, import_promises51.readFile)(file2)).digest("hex") === build.md5) return file2;
     log(`Downloading Purpur ${version2} (build ${build.build}) from PurpurMC\u2026`);
     let response = await fetch(`${api}/${encodeURIComponent(version2)}/${build.build}/download`, { signal: AbortSignal.timeout(3e5), headers: { "user-agent": PAPER_AGENT } });
     if (!response.ok) throw new Error("Could not download Purpur\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
-    if (data.length > 200 * 1024 * 1024 || (0, import_node_crypto37.createHash)("md5").update(data).digest("hex") !== build.md5) throw new Error("Purpur\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises50.writeFile)(file2, data), file2;
+    if (data.length > 200 * 1024 * 1024 || (0, import_node_crypto39.createHash)("md5").update(data).digest("hex") !== build.md5) throw new Error("Purpur\u2019s server program arrived damaged. Try again.");
+    return await (0, import_promises51.writeFile)(file2, data), file2;
   }
   /** Mojang's server program for that version: downloaded from Mojang once, checked by its checksum. */
   async serverJar(wanted) {
@@ -63055,18 +63233,19 @@ eula=true
     this.version = id3;
     let entry = manifest.versions.find((v) => v.id === id3);
     if (!entry) throw new Error(`Minecraft ${id3} was not found at Mojang.`);
-    let file2 = import_node_path40.default.join(this.dir(), `server-${id3}.jar`), meta3 = await (await fetch(entry.url, { signal: AbortSignal.timeout(3e4) })).json(), server = meta3.downloads?.server;
+    let file2 = import_node_path41.default.join(this.dir(), `server-${id3}.jar`), meta3 = await (await fetch(entry.url, { signal: AbortSignal.timeout(3e4) })).json(), server = meta3.downloads?.server;
     if (!server) throw new Error(`Minecraft ${id3} has no server program.`);
-    if (this.mojangJava = typeof meta3.javaVersion?.majorVersion == "number" ? meta3.javaVersion.majorVersion : void 0, (0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto37.createHash)("sha1").update(await (0, import_promises50.readFile)(file2)).digest("hex") === server.sha1) return file2;
+    if (this.mojangJava = typeof meta3.javaVersion?.majorVersion == "number" ? meta3.javaVersion.majorVersion : void 0, (0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto39.createHash)("sha1").update(await (0, import_promises51.readFile)(file2)).digest("hex") === server.sha1) return file2;
     log(`Downloading Minecraft ${id3}'s server program from Mojang\u2026`);
     let response = await fetch(server.url, { signal: AbortSignal.timeout(3e5) });
     if (!response.ok || !response.body) throw new Error("Could not download Minecraft\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
-    if ((0, import_node_crypto37.createHash)("sha1").update(data).digest("hex") !== server.sha1) throw new Error("Minecraft\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises50.writeFile)(file2, data), file2;
+    if ((0, import_node_crypto39.createHash)("sha1").update(data).digest("hex") !== server.sha1) throw new Error("Minecraft\u2019s server program arrived damaged. Try again.");
+    return await (0, import_promises51.writeFile)(file2, data), file2;
   }
   async stop() {
-    this.closed = !0, clearTimeout(this.wake), this.wake = void 0, clearInterval(this.tickTimer), this.tickTimer = void 0, this.tickMs = void 0;
+    await this.clanMap?.stop().catch(() => {
+    }), this.closed = !0, clearTimeout(this.wake), this.wake = void 0, clearInterval(this.tickTimer), this.tickTimer = void 0, this.tickMs = void 0;
     let java = this.java;
     this.java = void 0, await this.host?.stop?.().catch(() => {
     }), this.host = void 0, this.ready = !1, java && java.exitCode === null && (java.stdin?.write(`stop
@@ -63126,7 +63305,7 @@ eula=true
     if (!name || !/^\.?[A-Za-z0-9_]{1,16}$/.test(name)) return;
     let live = this.java && this.java.exitCode === null ? this.dir() : void 0;
     live && this.ready && this.java?.stdin ? this.java.stdin.write(`pardon ${name}
-`) : live && this.pardons.add(name), this.packs.serverFolders().then((packs) => pardonInFolders(name, [import_node_path40.default.join(DATA, "minecraft"), PAPER_DIR, ...packs].filter((dir) => dir !== live)));
+`) : live && this.pardons.add(name), this.packs.serverFolders().then((packs) => pardonInFolders(name, [import_node_path41.default.join(DATA, "minecraft"), PAPER_DIR, ...packs].filter((dir) => dir !== live)));
   }
   invite() {
     let s2 = this.session, host = this.host;
@@ -63148,7 +63327,7 @@ eula=true
   /** Plain Minecraft's folder, or the pack's (each pack has a world of its own). */
   world: (config2, tools) => {
     try {
-      return config2.minecraft?.pack ? { root: tools.mcPacks.dirOf(config2.minecraft.pack.project), folders: [...GAME_FACTS.minecraft.saves] } : pluginServer(config2.minecraft?.kind) ? { root: PAPER_DIR, folders: [...PAPER_SAVES] } : { root: import_node_path40.default.join(DATA, "minecraft"), folders: [...GAME_FACTS.minecraft.saves] };
+      return config2.minecraft?.pack ? { root: tools.mcPacks.dirOf(config2.minecraft.pack.project), folders: [...GAME_FACTS.minecraft.saves] } : pluginServer(config2.minecraft?.kind) ? { root: PAPER_DIR, folders: [...PAPER_SAVES] } : { root: import_node_path41.default.join(DATA, "minecraft"), folders: [...GAME_FACTS.minecraft.saves] };
     } catch {
       return;
     }
@@ -63159,7 +63338,7 @@ eula=true
     where: (name, config2, tools) => {
       if (name !== "server.properties") return;
       let world = MINECRAFT_PACK.world(config2, tools);
-      return world ? import_node_path40.default.join(world.root, name) : void 0;
+      return world ? import_node_path41.default.join(world.root, name) : void 0;
     },
     settings: (name, text4, config2, version2) => settingsFromFile(text4, config2, version2),
     fresh: (name, config2, version2) => mergeProperties("", minecraftSetup(config2, version2, MC_LOCAL_PORT).properties)
@@ -63172,25 +63351,25 @@ var PACKS = { beamng: BEAMNG_PACK, minecraft: MINECRAFT_PACK, assetto: ASSETTO_P
 // src/server/main.ts
 async function loadState() {
   try {
-    let saved = JSON.parse(await (0, import_promises51.readFile)(import_node_path41.default.join(DATA, "state.json"), "utf8"));
+    let saved = JSON.parse(await (0, import_promises52.readFile)(import_node_path42.default.join(DATA, "state.json"), "utf8"));
     if (saved.v === 1 && saved.config) return { ...ServerDesk.fresh(), ...saved };
   } catch {
   }
   return ServerDesk.fresh();
 }
 async function controlCert() {
-  let file2 = import_node_path41.default.join(DATA, "control.json");
+  let file2 = import_node_path42.default.join(DATA, "control.json");
   try {
-    let saved = JSON.parse(await (0, import_promises51.readFile)(file2, "utf8"));
-    return { ...saved, fingerprint: new import_node_crypto38.X509Certificate(saved.cert).fingerprint256.replaceAll(":", "").toLowerCase() };
+    let saved = JSON.parse(await (0, import_promises52.readFile)(file2, "utf8"));
+    return { ...saved, fingerprint: new import_node_crypto40.X509Certificate(saved.cert).fingerprint256.replaceAll(":", "").toLowerCase() };
   } catch {
   }
   let made = await (0, import_selfsigned5.generate)([{ name: "commonName", value: "Tandem server" }], { keyType: "ec", curve: "P-256", algorithm: "sha256", notAfterDate: new Date(Date.now() + 20 * 365 * 864e5) });
-  return await saveJson(file2, { key: made.private, cert: made.cert }), { key: made.private, cert: made.cert, fingerprint: new import_node_crypto38.X509Certificate(made.cert).fingerprint256.replaceAll(":", "").toLowerCase() };
+  return await saveJson(file2, { key: made.private, cert: made.cert }), { key: made.private, cert: made.cert, fingerprint: new import_node_crypto40.X509Certificate(made.cert).fingerprint256.replaceAll(":", "").toLowerCase() };
 }
 async function memAvailableMb() {
   try {
-    let m2 = /^MemAvailable:\s+(\d+)\s+kB$/m.exec(await (0, import_promises51.readFile)("/proc/meminfo", "utf8"));
+    let m2 = /^MemAvailable:\s+(\d+)\s+kB$/m.exec(await (0, import_promises52.readFile)("/proc/meminfo", "utf8"));
     return m2 ? Math.round(Number(m2[1]) / 1024) : void 0;
   } catch {
     return;
@@ -63202,14 +63381,14 @@ function machine() {
 var diskNow = { totalMb: 0, freeMb: 0 };
 async function readDisk() {
   try {
-    let s2 = await (0, import_promises51.statfs)(DATA);
+    let s2 = await (0, import_promises52.statfs)(DATA);
     diskNow = { totalMb: Math.round(s2.blocks * s2.bsize / 1048576), freeMb: Math.round(s2.bavail * s2.bsize / 1048576) };
   } catch {
   }
 }
 async function netBytes() {
   try {
-    let text4 = await (0, import_promises51.readFile)("/proc/net/dev", "utf8"), rx = 0, tx = 0;
+    let text4 = await (0, import_promises52.readFile)("/proc/net/dev", "utf8"), rx = 0, tx = 0;
     for (let row of text4.split(`
 `).slice(2)) {
       let [name, rest] = row.split(":");
@@ -63223,11 +63402,11 @@ async function netBytes() {
   }
 }
 async function main() {
-  await (0, import_promises51.mkdir)(DATA, { recursive: !0, mode: 448 });
-  let cert = await controlCert(), state = await loadState(), runner, cloud, address = "127.0.0.1", store = new ModStore(import_node_path41.default.join(DATA, "mods"), (line6) => log(line6));
+  await (0, import_promises52.mkdir)(DATA, { recursive: !0, mode: 448 });
+  let cert = await controlCert(), state = await loadState(), runner, cloud, address = "127.0.0.1", store = new ModStore(import_node_path42.default.join(DATA, "mods"), (line6) => log(line6));
   await store.load(), store.kinds().catch(() => {
   });
-  let cdn = LOOPBACK ? process.env.TANDEM_PACK_CDN : void 0, packs = new PackInstaller(import_node_path41.default.join(DATA, "minecraft"), {
+  let cdn = LOOPBACK ? process.env.TANDEM_PACK_CDN : void 0, packs = new PackInstaller(import_node_path42.default.join(DATA, "minecraft"), {
     fetch: (url2, init) => fetch(cdn ? url2.replace(/^https:\/\/cdn\.modrinth\.com\//, `${cdn}/`) : url2, init),
     log: (line6) => log(line6),
     ...process.env.TANDEM_MODRINTH_API ? { api: process.env.TANDEM_MODRINTH_API } : {},
@@ -63257,7 +63436,7 @@ async function main() {
     },
     // ((3.0.0, H8) Minecraft's own ban goes with Tandem's, also while another game runs on the server.)
     unban: (ban) => {
-      runner?.unban ? runner.unban(ban) : ban.mc && packs.serverFolders().then((folders) => pardonInFolders(ban.mc, [import_node_path41.default.join(DATA, "minecraft"), PAPER_DIR, ...folders]));
+      runner?.unban ? runner.unban(ban) : ban.mc && packs.serverFolders().then((folders) => pardonInFolders(ban.mc, [import_node_path42.default.join(DATA, "minecraft"), PAPER_DIR, ...folders]));
     },
     apply: async (config2, reason) => {
       log(reason), await applyConfig(config2);
@@ -63301,41 +63480,41 @@ async function main() {
     receivePiece: (at, data, sha256) => backups.receivePiece(at, data, sha256),
     modPieceOut: (sha256, at) => store.read(sha256, at),
     exportIdentity: async () => {
-      let control2 = JSON.parse(await (0, import_promises51.readFile)(import_node_path41.default.join(DATA, "control.json"), "utf8")), relay;
+      let control2 = JSON.parse(await (0, import_promises52.readFile)(import_node_path42.default.join(DATA, "control.json"), "utf8")), relay;
       try {
-        relay = JSON.parse(await (0, import_promises51.readFile)(import_node_path41.default.join(DATA, "relay.json"), "utf8"));
+        relay = JSON.parse(await (0, import_promises52.readFile)(import_node_path42.default.join(DATA, "relay.json"), "utf8"));
       } catch {
       }
       let push;
       try {
-        push = JSON.parse(await (0, import_promises51.readFile)(import_node_path41.default.join(DATA, "push.json"), "utf8"));
+        push = JSON.parse(await (0, import_promises52.readFile)(import_node_path42.default.join(DATA, "push.json"), "utf8"));
       } catch {
       }
       return { control: { key: control2.key, cert: control2.cert }, ...relay ? { relay } : {}, ...push ? { push } : {} };
     },
     importIdentity: async (identity) => {
-      if (await saveJson(import_node_path41.default.join(DATA, "control.json"), identity.control), control.setSecureContext({ key: identity.control.key, cert: identity.control.cert, minVersion: "TLSv1.2" }), identity.relay) {
-        let file2 = import_node_path41.default.join(DATA, "relay.json"), tmp = `${file2}.${process.pid}.tmp`;
-        await (0, import_promises51.writeFile)(tmp, JSON.stringify(identity.relay), { mode: 384 }), await (0, import_promises51.rename)(tmp, file2), relayKeysNow = await relayKeys(file2).catch(() => {
+      if (await saveJson(import_node_path42.default.join(DATA, "control.json"), identity.control), control.setSecureContext({ key: identity.control.key, cert: identity.control.cert, minVersion: "TLSv1.2" }), identity.relay) {
+        let file2 = import_node_path42.default.join(DATA, "relay.json"), tmp = `${file2}.${process.pid}.tmp`;
+        await (0, import_promises52.writeFile)(tmp, JSON.stringify(identity.relay), { mode: 384 }), await (0, import_promises52.rename)(tmp, file2), relayKeysNow = await relayKeys(file2).catch(() => {
         }), desk.relayId = relayKeysNow?.rid;
       }
       if (identity.push) {
-        let file2 = import_node_path41.default.join(DATA, "push.json"), tmp = `${file2}.${process.pid}.tmp`;
-        await (0, import_promises51.writeFile)(tmp, JSON.stringify(identity.push), { mode: 384 }), await (0, import_promises51.rename)(tmp, file2), pushNow = await pushKeys(file2).catch(() => {
+        let file2 = import_node_path42.default.join(DATA, "push.json"), tmp = `${file2}.${process.pid}.tmp`;
+        await (0, import_promises52.writeFile)(tmp, JSON.stringify(identity.push), { mode: 384 }), await (0, import_promises52.rename)(tmp, file2), pushNow = await pushKeys(file2).catch(() => {
         });
       }
       log("This machine took over the server\u2019s keys and devices: it waits until the move is finished.");
     },
     forgetIdentity: async () => {
-      await (0, import_promises51.rm)(import_node_path41.default.join(DATA, "control.json"), { force: !0 });
+      await (0, import_promises52.rm)(import_node_path42.default.join(DATA, "control.json"), { force: !0 });
       let made = await controlCert();
-      return control.setSecureContext({ key: made.key, cert: made.cert, minVersion: "TLSv1.2" }), await (0, import_promises51.rm)(import_node_path41.default.join(DATA, "relay.json"), { force: !0 }), relayKeysNow = await relayKeys(import_node_path41.default.join(DATA, "relay.json")).catch(() => {
-      }), desk.relayId = relayKeysNow?.rid, await (0, import_promises51.rm)(import_node_path41.default.join(DATA, "push.json"), { force: !0 }), pushNow = await pushKeys(import_node_path41.default.join(DATA, "push.json")).catch(() => {
+      return control.setSecureContext({ key: made.key, cert: made.cert, minVersion: "TLSv1.2" }), await (0, import_promises52.rm)(import_node_path42.default.join(DATA, "relay.json"), { force: !0 }), relayKeysNow = await relayKeys(import_node_path42.default.join(DATA, "relay.json")).catch(() => {
+      }), desk.relayId = relayKeysNow?.rid, await (0, import_promises52.rm)(import_node_path42.default.join(DATA, "push.json"), { force: !0 }), pushNow = await pushKeys(import_node_path42.default.join(DATA, "push.json")).catch(() => {
       }), await backups.clear(), log("The move was given up: this machine forgot the server\u2019s keys and what it received, and waits for an owner."), made.fingerprint;
     },
     // ((The listing and the phones' line follow the move's state; the game follows it through `apply`.))
     moving: (line6) => {
-      line6 && log(line6), !desk.state.owner && desk.claimCode && (0, import_promises51.writeFile)(import_node_path41.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
+      line6 && log(line6), !desk.state.owner && desk.claimCode && (0, import_promises52.writeFile)(import_node_path42.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
 `).catch(() => {
       }), downAlerts(), publish(), relayWanted();
     },
@@ -63360,7 +63539,7 @@ async function main() {
     fileGet: async (name) => {
       let where = fileOf(name);
       if (!where) throw new Error("This server has no such file.");
-      let pack = packFor(desk.state.config.game), text4 = await (0, import_promises51.readFile)(where, "utf8").catch(() => pack.files.fresh(name, desk.state.config, runner?.status().mc));
+      let pack = packFor(desk.state.config.game), text4 = await (0, import_promises52.readFile)(where, "utf8").catch(() => pack.files.fresh(name, desk.state.config, runner?.status().mc));
       return { name, text: text4, history: (await fileHistory(where)).map(({ at, by }) => ({ at, by })) };
     },
     fileSettings: async (name, text4, config2) => packFor(config2.game)?.files?.settings(name, text4, config2, runner?.status().mc) ?? { error: "This server has no such file." },
@@ -63368,16 +63547,16 @@ async function main() {
       let where = fileOf(name);
       if (!where) throw new Error("This server has no such file.");
       let dir = fileHistoryDir(where);
-      if (await (0, import_promises51.mkdir)(dir, { recursive: !0, mode: 448 }), undo) {
+      if (await (0, import_promises52.mkdir)(dir, { recursive: !0, mode: 448 }), undo) {
         let newest = (await fileHistory(where))[0];
-        newest && await (0, import_promises51.rm)(import_node_path41.default.join(dir, newest.file), { force: !0 });
+        newest && await (0, import_promises52.rm)(import_node_path42.default.join(dir, newest.file), { force: !0 });
       } else {
-        let before = await (0, import_promises51.readFile)(where, "utf8").catch(() => {
+        let before = await (0, import_promises52.readFile)(where, "utf8").catch(() => {
         });
-        before !== void 0 && await saveJson(import_node_path41.default.join(dir, `${Date.now()}-${(0, import_node_crypto38.randomBytes)(4).toString("hex")}.json`), { at: Date.now(), by: by.slice(0, 32), text: before });
-        for (let old of (await fileHistory(where)).slice(10)) await (0, import_promises51.rm)(import_node_path41.default.join(dir, old.file), { force: !0 });
+        before !== void 0 && await saveJson(import_node_path42.default.join(dir, `${Date.now()}-${(0, import_node_crypto40.randomBytes)(4).toString("hex")}.json`), { at: Date.now(), by: by.slice(0, 32), text: before });
+        for (let old of (await fileHistory(where)).slice(10)) await (0, import_promises52.rm)(import_node_path42.default.join(dir, old.file), { force: !0 });
       }
-      await (0, import_promises51.mkdir)(import_node_path41.default.dirname(where), { recursive: !0 }), await (0, import_promises51.writeFile)(where, text4), log(undo ? `${by} took back the last change of ${name}.` : `${by} changed ${name}.`);
+      await (0, import_promises52.mkdir)(import_node_path42.default.dirname(where), { recursive: !0 }), await (0, import_promises52.writeFile)(where, text4), log(undo ? `${by} took back the last change of ${name}.` : `${by} changed ${name}.`);
     },
     fileBefore: async (name) => {
       let where = fileOf(name);
@@ -63389,7 +63568,7 @@ async function main() {
     pushChanged: () => downAlerts(),
     // ((3.0.0, H8) Minecraft's server picture: kept here, put into the game's folder at its next start.)
     setIcon: async (icon) => {
-      icon ? await (0, import_promises51.writeFile)(import_node_path41.default.join(DATA, "mc-icon.png"), icon) : await (0, import_promises51.rm)(import_node_path41.default.join(DATA, "mc-icon.png"), { force: !0 }), iconNow = !!icon;
+      icon ? await (0, import_promises52.writeFile)(import_node_path42.default.join(DATA, "mc-icon.png"), icon) : await (0, import_promises52.rm)(import_node_path42.default.join(DATA, "mc-icon.png"), { force: !0 }), iconNow = !!icon;
     },
     hasIcon: () => iconNow,
     settingsSaved: () => {
@@ -63400,8 +63579,8 @@ async function main() {
       return want ? desk.state.named === want ? { host: nameHost(want) } : { problem: nameProblem ?? (relayLine?.online ? "dns" : "line") } : {};
     },
     setPhoto: async (photo) => {
-      photoNow = photo, photo ? await (0, import_promises51.writeFile)(import_node_path41.default.join(DATA, "photo.bin"), Buffer.concat([Buffer.from(`${photo.type}
-`), photo.data])) : await (0, import_promises51.rm)(import_node_path41.default.join(DATA, "photo.bin"), { force: !0 }), log(photo ? "The owner put a new photo on the server." : "The owner took the photo off."), cloud?.setPhoto(photo);
+      photoNow = photo, photo ? await (0, import_promises52.writeFile)(import_node_path42.default.join(DATA, "photo.bin"), Buffer.concat([Buffer.from(`${photo.type}
+`), photo.data])) : await (0, import_promises52.rm)(import_node_path42.default.join(DATA, "photo.bin"), { force: !0 }), log(photo ? "The owner put a new photo on the server." : "The owner took the photo off."), cloud?.setPhoto(photo);
     },
     update: async () => {
       let base = process.env.TANDEM_SERVER_BASE ?? SERVER_DOWNLOADS, sums = await (await fetch(`${base}/SHA256SUMS`, { signal: AbortSignal.timeout(15e3) })).text(), want = /^([a-f0-9]{64})\s+tandem-server\.cjs$/m.exec(sums)?.[1];
@@ -63409,22 +63588,22 @@ async function main() {
       let response = await fetch(`${base}/tandem-server.cjs`, { signal: AbortSignal.timeout(12e4) });
       if (!response.ok) throw new Error("The update could not be downloaded.");
       let data = Buffer.from(await response.arrayBuffer());
-      if ((0, import_node_crypto38.createHash)("sha256").update(data).digest("hex") !== want) throw new Error("The update arrived damaged. Try again.");
+      if ((0, import_node_crypto40.createHash)("sha256").update(data).digest("hex") !== want) throw new Error("The update arrived damaged. Try again.");
       let version2 = /Tandem Server (\d+\.\d+\.\d+)/.exec(data.subarray(0, 200).toString("utf8"))?.[1] ?? "new";
-      return await (0, import_promises51.mkdir)(import_node_path41.default.join(DATA, "app"), { recursive: !0 }), await (0, import_promises51.writeFile)(import_node_path41.default.join(DATA, "app", "tandem-server.cjs.new"), data), await (0, import_promises51.rename)(import_node_path41.default.join(DATA, "app", "tandem-server.cjs.new"), import_node_path41.default.join(DATA, "app", "tandem-server.cjs")), log(`Updating Tandem Server to ${version2}: restarting in a moment.`), setTimeout(() => void quitSoon(), 1500).unref(), version2;
+      return await (0, import_promises52.mkdir)(import_node_path42.default.join(DATA, "app"), { recursive: !0 }), await (0, import_promises52.writeFile)(import_node_path42.default.join(DATA, "app", "tandem-server.cjs.new"), data), await (0, import_promises52.rename)(import_node_path42.default.join(DATA, "app", "tandem-server.cjs.new"), import_node_path42.default.join(DATA, "app", "tandem-server.cjs")), log(`Updating Tandem Server to ${version2}: restarting in a moment.`), setTimeout(() => void quitSoon(), 1500).unref(), version2;
     }
-  }, latestVersion, photoNow, iconNow = !1, nameProblem, backups = new Backups(import_node_path41.default.join(DATA, "backups"), { freeMb: async () => (await readDisk(), diskNow.freeMb || Number.MAX_SAFE_INTEGER), log: (line6) => log(line6) });
+  }, latestVersion, photoNow, iconNow = !1, nameProblem, backups = new Backups(import_node_path42.default.join(DATA, "backups"), { freeMb: async () => (await readDisk(), diskNow.freeMb || Number.MAX_SAFE_INTEGER), log: (line6) => log(line6) });
   await backups.load(), store.keepAlso = () => backups.modsNeeded();
-  let modPics = new ModPics(import_node_path41.default.join(DATA, "mod-pics"));
+  let modPics = new ModPics(import_node_path42.default.join(DATA, "mod-pics"));
   await modPics.load();
   let fileOf = (name) => {
     let config2 = desk.state.config, pack = packFor(config2.game);
     return pack?.files?.list(config2).includes(name) ? pack.files.where(name, config2, tools) : void 0;
-  }, fileHistoryDir = (where) => import_node_path41.default.join(DATA, "file-history", (0, import_node_crypto38.createHash)("sha256").update(where).digest("hex").slice(0, 16)), fileHistory = async (where) => {
-    let dir = fileHistoryDir(where), names = (await (0, import_promises51.readdir)(dir).catch(() => [])).filter((item) => /^\d{13}-[0-9a-f]{8}\.json$/.test(item)).sort().reverse(), out = [];
+  }, fileHistoryDir = (where) => import_node_path42.default.join(DATA, "file-history", (0, import_node_crypto40.createHash)("sha256").update(where).digest("hex").slice(0, 16)), fileHistory = async (where) => {
+    let dir = fileHistoryDir(where), names = (await (0, import_promises52.readdir)(dir).catch(() => [])).filter((item) => /^\d{13}-[0-9a-f]{8}\.json$/.test(item)).sort().reverse(), out = [];
     for (let file2 of names)
       try {
-        let kept = JSON.parse(await (0, import_promises51.readFile)(import_node_path41.default.join(dir, file2), "utf8"));
+        let kept = JSON.parse(await (0, import_promises52.readFile)(import_node_path42.default.join(dir, file2), "utf8"));
         typeof kept.text == "string" && out.push({ file: file2, at: typeof kept.at == "number" ? kept.at : 0, by: typeof kept.by == "string" ? kept.by : "", text: kept.text });
       } catch {
       }
@@ -63440,9 +63619,9 @@ async function main() {
     }, world = worldFor(config2), live = runner?.worldPlace && runner.quiet ? runner : void 0;
     return backups.make(kind, why, content, world ? { ...world, ...live && live.worldPlace().root === world.root ? { quiet: (read) => live.quiet(read) } : {} } : void 0, by);
   }, relayKeysNow, relayLine, relayFor = "";
-  iconNow = await (0, import_promises51.stat)(import_node_path41.default.join(DATA, "mc-icon.png")).then(() => !0, () => !1);
+  iconNow = await (0, import_promises52.stat)(import_node_path42.default.join(DATA, "mc-icon.png")).then(() => !0, () => !1);
   try {
-    let saved = await (0, import_promises51.readFile)(import_node_path41.default.join(DATA, "photo.bin")), cut = saved.indexOf(10);
+    let saved = await (0, import_promises52.readFile)(import_node_path42.default.join(DATA, "photo.bin")), cut = saved.indexOf(10);
     cut > 0 && (photoNow = { type: saved.subarray(0, cut).toString(), data: saved.subarray(cut + 1) });
   } catch {
   }
@@ -63477,7 +63656,7 @@ async function main() {
     let last2 = warned.get(k) ?? 0;
     Date.now() - last2 < again || (warned.set(k, Date.now()), alert({ k, ...more }));
   }, quitSoon = async () => {
-  }, desk = new ServerDesk(state, cert.fingerprint, game, (value2) => saveJson(import_node_path41.default.join(DATA, "state.json"), value2), VERSION);
+  }, desk = new ServerDesk(state, cert.fingerprint, game, (value2) => saveJson(import_node_path42.default.join(DATA, "state.json"), value2), VERSION);
   if (COMMAND === "code") {
     process.stdout.write(desk.claimCode ? `${desk.claimCode}
 ` : `This server already has an owner. To give it to someone else: sudo tandem-server reset-owner
@@ -63490,9 +63669,9 @@ async function main() {
 `);
     return;
   }
-  await saveJson(import_node_path41.default.join(DATA, "state.json"), desk.state), relayKeysNow = await relayKeys(import_node_path41.default.join(DATA, "relay.json")).catch((error62) => {
+  await saveJson(import_node_path42.default.join(DATA, "state.json"), desk.state), relayKeysNow = await relayKeys(import_node_path42.default.join(DATA, "relay.json")).catch((error62) => {
     log(`The phones' line has no keys: ${error62.message}`);
-  }), pushNow = await pushKeys(import_node_path41.default.join(DATA, "push.json")).catch((error62) => {
+  }), pushNow = await pushKeys(import_node_path42.default.join(DATA, "push.json")).catch((error62) => {
     log(`Alerts for phones have no key: ${error62.message}`);
   }), relayKeysNow && (desk.relayId = relayKeysNow.rid);
   let relayWanted = () => {
@@ -63614,17 +63793,17 @@ async function main() {
   });
   control.headersTimeout = 1e4, control.requestTimeout = 6e4, await new Promise((resolve, reject) => {
     control.once("error", reject), control.listen(CONTROL_PORT, LOOPBACK ? "127.0.0.1" : "0.0.0.0", () => resolve());
-  }), log(`Tandem Server ${VERSION} is ready. Control port ${CONTROL_PORT}, game port ${GAME_PORT}.`), desk.claimCode ? (await (0, import_promises51.writeFile)(import_node_path41.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
-`), log(`Not owned yet. In Tandem: My servers > Add a server, then type this code: ${desk.claimCode}`)) : await (0, import_promises51.rm)(import_node_path41.default.join(DATA, "claim-code.txt"), { force: !0 }), await readDisk(), desk.state.owner && await applyConfig(desk.state.config), relayWanted();
+  }), log(`Tandem Server ${VERSION} is ready. Control port ${CONTROL_PORT}, game port ${GAME_PORT}.`), desk.claimCode ? (await (0, import_promises52.writeFile)(import_node_path42.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
+`), log(`Not owned yet. In Tandem: My servers > Add a server, then type this code: ${desk.claimCode}`)) : await (0, import_promises52.rm)(import_node_path42.default.join(DATA, "claim-code.txt"), { force: !0 }), await readDisk(), desk.state.owner && await applyConfig(desk.state.config), relayWanted();
   let autoBackup = !1, logsTrimmedAt = 0, trimGameLogs = async () => {
     let world = worldFor(desk.state.config);
     if (!world) return;
-    let dir = import_node_path41.default.join(world.root, "logs"), gone = 0;
-    for (let name of await (0, import_promises51.readdir)(dir).catch(() => [])) {
+    let dir = import_node_path42.default.join(world.root, "logs"), gone = 0;
+    for (let name of await (0, import_promises52.readdir)(dir).catch(() => [])) {
       if (!/^\d{4}-\d{2}-\d{2}-\d+\.log\.gz$/.test(name)) continue;
-      let file2 = import_node_path41.default.join(dir, name), info = await (0, import_promises51.stat)(file2).catch(() => {
+      let file2 = import_node_path42.default.join(dir, name), info = await (0, import_promises52.stat)(file2).catch(() => {
       });
-      info?.isFile() && Date.now() - info.mtimeMs > 14 * 864e5 && (await (0, import_promises51.rm)(file2, { force: !0 }), gone++);
+      info?.isFile() && Date.now() - info.mtimeMs > 14 * 864e5 && (await (0, import_promises52.rm)(file2, { force: !0 }), gone++);
     }
     if (gone) {
       let memory2 = { ...desk.state.autopilot ?? {} };
