@@ -76,7 +76,12 @@ esac
 WRAP
 chmod 755 /usr/local/bin/tandem-server
 
-cat > /etc/systemd/system/tandem-server.service <<'UNIT'
+# (3.0.0 fix, 4 Dec 2026) The service may run 32-bit x86 programs too: Valve's SteamCMD (it downloads Valheim, 7 Days to
+# Die, Palworld, Project Zomboid...) and Assetto Corsa's acServer are 32-bit. With only "native" (the first 3.0.0 unit)
+# the system killed them at their first system call ("Bad system call"), so no game from Steam could be downloaded.
+# Every other limit stays. Other machines (ARM) keep "native" only: those programs do not exist for them.
+case "$(uname -m)" in x86_64|amd64) ARCHS="native x86" ;; *) ARCHS="native" ;; esac
+cat > /etc/systemd/system/tandem-server.service <<UNIT
 [Unit]
 Description=Tandem Server
 After=network-online.target
@@ -86,7 +91,7 @@ Wants=network-online.target
 User=tandem
 Group=tandem
 # A newer program the owner installed from Tandem (Update button) is in the server's own folder; else the installed one.
-ExecStart=/bin/sh -c 'f=/var/lib/tandem-server/app/tandem-server.cjs; [ -f "$f" ] || f=/opt/tandem-server/tandem-server.cjs; exec node "$f" run --data /var/lib/tandem-server'
+ExecStart=/bin/sh -c 'f=/var/lib/tandem-server/app/tandem-server.cjs; [ -f "\$f" ] || f=/opt/tandem-server/tandem-server.cjs; exec node "\$f" run --data /var/lib/tandem-server'
 Restart=always
 RestartSec=5
 # The program runs as its own user with no special rights and can write only its own folder.
@@ -106,7 +111,7 @@ LockPersonality=true
 RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
 CapabilityBoundingSet=
 AmbientCapabilities=
-SystemCallArchitectures=native
+SystemCallArchitectures=$ARCHS
 UMask=0077
 ReadWritePaths=/var/lib/tandem-server
 LimitNOFILE=65536
@@ -154,7 +159,14 @@ tune_machine || true
 # (3.0.0, milestone 6) Games from Steam (Valheim and the next ones) are downloaded by Valve's SteamCMD, which needs the
 # 32-bit C library; Valheim's server also asks for libatomic and libpulse. Small packages; a failure here only means
 # those games cannot be downloaded (said by the server when one is chosen).
-apt-get install -y -qq lib32gcc-s1 libatomic1 libpulse0 >/dev/null 2>&1 || apt-get install -y -qq lib32gcc1 >/dev/null 2>&1 || echo "The 32-bit library for Steam games could not be installed: Valheim cannot run on this server."
+# ((3.0.0 fix, 4 Dec 2026) One package at a time, so one that a system does not have never stops the others; the 32-bit C
+# library (libc6-i386, /lib/ld-linux.so.2) is named on its own: without it SteamCMD stops with code 127 at once, as on
+# his first server, which was installed before these lines existed.)
+lib32=0
+for pkg in libc6-i386 lib32gcc-s1 lib32stdc++6 libatomic1 libpulse0; do apt-get install -y -qq "$pkg" >/dev/null 2>&1 || true; done
+[ -e /lib/ld-linux.so.2 ] || apt-get install -y -qq lib32gcc1 >/dev/null 2>&1 || true
+[ -e /lib/ld-linux.so.2 ] && lib32=1
+if [ "$lib32" = 1 ]; then echo "The 32-bit library for games from Steam is there."; else echo "The 32-bit library for Steam games could not be installed: games from Steam (Valheim, 7 Days to Die, Palworld, Project Zomboid) cannot be downloaded on this server."; fi
 
 say "Ports"
 if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
