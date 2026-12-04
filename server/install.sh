@@ -26,21 +26,28 @@ if [ "$v" -lt 20 ]; then echo "Node.js 20 or newer could not be installed. Reins
 node --version
 
 say "Java (for Minecraft servers)"
-# Minecraft 1.20.5 and newer need Java 21. Ubuntu 22.04 / 24.04 and Debian 13 have it; Debian 12 does not, so there the
-# Eclipse Temurin build comes from Adoptium's signed package list (taken away again if that does not work).
+# (3.0.0 fix, 4 Dec 2026) Minecraft 26.1 and newer need Java 25 (1.20.5 to 1.21.x need 21, and 25 runs those too). The
+# first 3.0.0 installer put Java 21 first, so the newest Minecraft stopped at once on his server: "UnsupportedClassVersionError
+# ... class file version 69.0 ... only recognizes class file versions up to 65.0". Now Java 25 comes first. Ubuntu 22.04 /
+# 24.04 have it in their updates; elsewhere (Debian 12 / 13) the Eclipse Temurin build comes from Adoptium's signed package
+# list (taken away again if that does not work). Running the install again on a server with Java 21 adds 25, and the
+# system's own choice (the newest) makes "java" Java 25.
 temurin() {
   . /etc/os-release
   curl -fsSL https://packages.adoptium.net/artifactory/api/gpg/key/public | gpg --batch --yes --dearmor -o /usr/share/keyrings/adoptium.gpg 2>/dev/null || return 1
   echo "deb [signed-by=/usr/share/keyrings/adoptium.gpg] https://packages.adoptium.net/artifactory/deb ${VERSION_CODENAME:-bookworm} main" > /etc/apt/sources.list.d/adoptium.list
-  if apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq temurin-21-jre >/dev/null 2>&1; then return 0; fi
+  if apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq "temurin-$1-jre" >/dev/null 2>&1; then return 0; fi
   rm -f /etc/apt/sources.list.d/adoptium.list /usr/share/keyrings/adoptium.gpg; apt-get update -qq >/dev/null 2>&1 || true; return 1
 }
-# ((2.4.2) Newer systems (Ubuntu 26.04) may carry only a newer Java: 25 runs every Minecraft that 21 runs.)
-if apt-get install -y -qq openjdk-21-jre-headless >/dev/null 2>&1; then :
-elif apt-get install -y -qq openjdk-25-jre-headless >/dev/null 2>&1; then :
-elif temurin; then :
+if apt-get install -y -qq openjdk-25-jre-headless >/dev/null 2>&1; then :
+elif temurin 25; then :
+elif apt-get install -y -qq openjdk-21-jre-headless >/dev/null 2>&1; then echo "Only Java 21 could be installed: Minecraft up to 1.21 works, Minecraft 26 and newer need Ubuntu 24.04."
+elif temurin 21; then echo "Only Java 21 could be installed: Minecraft up to 1.21 works, Minecraft 26 and newer need Ubuntu 24.04."
 elif apt-get install -y -qq openjdk-17-jre-headless >/dev/null 2>&1; then echo "Only Java 17 could be installed: Minecraft 1.20.4 and older work, newer versions need Ubuntu 24.04."
 else echo "Java could not be installed: Minecraft servers will not start (BeamNG servers work). Ubuntu 24.04 is the easiest system for Tandem Server."; fi
+# (Where an older Java was already there, make sure "java" is the newest one now: the owner may have picked one by hand.)
+newest=$(ls -d /usr/lib/jvm/*25*/bin/java 2>/dev/null | head -1 || true)
+if [ -n "$newest" ] && command -v update-alternatives >/dev/null 2>&1; then update-alternatives --set java "$newest" >/dev/null 2>&1 || true; fi
 java -version 2>&1 | head -1 || true
 
 say "Tandem Server"
