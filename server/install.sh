@@ -166,6 +166,10 @@ lib32=0
 for pkg in libc6-i386 lib32gcc-s1 lib32stdc++6 libatomic1 libpulse0; do apt-get install -y -qq "$pkg" >/dev/null 2>&1 || true; done
 [ -e /lib/ld-linux.so.2 ] || apt-get install -y -qq lib32gcc1 >/dev/null 2>&1 || true
 [ -e /lib/ld-linux.so.2 ] && lib32=1
+# ((3.0.1) tModLoader (modded Terraria) runs on .NET, which stops at once without the ICU library ("Couldn't find a valid
+# ICU package installed on the system"). The system's own ICU, whatever its number is on this system.)
+icu=$(apt-cache search --names-only '^libicu[0-9]+$' 2>/dev/null | awk '{print $1}' | sort -V | tail -1 || true)
+[ -n "$icu" ] && apt-get install -y -qq "$icu" >/dev/null 2>&1 || true
 if [ "$lib32" = 1 ]; then echo "The 32-bit library for games from Steam is there."; else echo "The 32-bit library for Steam games could not be installed: games from Steam (Valheim, 7 Days to Die, Palworld, Project Zomboid) cannot be downloaded on this server."; fi
 
 say "Ports"
