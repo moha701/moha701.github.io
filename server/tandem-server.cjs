@@ -1,4 +1,4 @@
-// Tandem Server 3.0.7. All rights reserved.
+// Tandem Server 3.0.8. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -48983,13 +48983,13 @@ var header = (req, name) => {
         let work = this.worldWork;
         return (async () => {
           try {
-            if (this.game.backupNow)
+            if (this.game.backupNow && !this.game.newWorldBacksUp)
               try {
                 await this.game.backupNow("before", "world", me.name);
               } catch (error62) {
                 throw new Error(`${error62.message} The world was not touched.`);
               }
-            work.text = "Making a new world.", await this.game.newWorld(), this.note(me, "world"), this.worldWork === work && (this.worldWork = void 0);
+            work.text = "Making a new world.", await this.game.newWorld(me.name), this.note(me, "world"), this.worldWork === work && (this.worldWork = void 0);
           } catch (error62) {
             let text5 = `The new world was not made: ${error62.message}`;
             this.worldWork === work && (this.worldWork = { busy: !1, text: text5, at: this.now() });
@@ -49596,7 +49596,37 @@ var Backups = class {
       this.list = [];
     }
     for (let name of await (0, import_promises6.readdir)(this.dir).catch(() => [])) name.endsWith(".tmp") && await (0, import_promises6.rm)(import_node_path4.default.join(this.dir, name), { force: !0 });
-    for (let name of await (0, import_promises6.readdir)(this.snapDir).catch(() => [])) (name.endsWith(".tmp") || !this.list.some((item) => item.id === name && item.store === "snap")) && await (0, import_promises6.rm)(this.snap(name), { recursive: !0, force: !0 });
+    for (let name of await (0, import_promises6.readdir)(this.snapDir).catch(() => [])) {
+      if (name.endsWith(".tmp")) {
+        let moving = await (0, import_promises6.readFile)(import_node_path4.default.join(this.snap(name), "moving.json"), "utf8").then((text5) => JSON.parse(text5), () => {
+        });
+        if (moving && typeof moving.root == "string" && Array.isArray(moving.folders)) {
+          let all = !0;
+          for (let folder of moving.folders) {
+            if (typeof folder != "string" || !/^[\w.-]+$/.test(folder)) continue;
+            let from = import_node_path4.default.join(this.snap(name), "world", folder), to = import_node_path4.default.join(moving.root, folder);
+            if (await (0, import_promises6.stat)(from).catch(() => {
+            })) {
+              if (await (0, import_promises6.stat)(to).catch(() => {
+              })) {
+                all = !1;
+                continue;
+              }
+              try {
+                await (0, import_promises6.rename)(from, to), this.options.log(`A world folder (${folder}) was put back after a New world that was cut off.`);
+              } catch {
+                all = !1;
+              }
+            }
+          }
+          if (!all) {
+            this.options.log("A cut-off New world left world folders in the backups that could not be put back: they are kept.");
+            continue;
+          }
+        }
+      }
+      (name.endsWith(".tmp") || !this.list.some((item) => item.id === name && item.store === "snap")) && await (0, import_promises6.rm)(this.snap(name), { recursive: !0, force: !0 });
+    }
     for (let name of await (0, import_promises6.readdir)(this.packDir).catch(() => [])) this.list.some((item) => `${item.id}.zip` === name) || await (0, import_promises6.rm)(import_node_path4.default.join(this.packDir, name), { force: !0 });
   }
   all() {
@@ -49657,9 +49687,29 @@ var Backups = class {
     }
   }
   async makeSnap(kind, why, content, world, by, progress) {
-    let id3 = `${new Date(this.now()).toISOString().slice(0, 10)}-${(0, import_node_crypto7.randomBytes)(6).toString("hex")}`, tmp = import_node_path4.default.join(this.snapDir, `${id3}.tmp`), meta3 = { v: 1, id: id3, at: this.now(), kind, why, ...content }, prev = await this.newestSnap(), index = {}, files = 0, total = 0, added = 0, work = async () => {
+    let id3 = `${new Date(this.now()).toISOString().slice(0, 10)}-${(0, import_node_crypto7.randomBytes)(6).toString("hex")}`, tmp = import_node_path4.default.join(this.snapDir, `${id3}.tmp`), meta3 = { v: 1, id: id3, at: this.now(), kind, why, ...content }, prev = await this.newestSnap(), index = {}, files = 0, total = 0, added = 0, moved = [], putBack = async () => {
+      for (let folder of [...moved].reverse())
+        await (0, import_promises6.rename)(import_node_path4.default.join(tmp, "world", folder), import_node_path4.default.join(world.root, folder)), moved.splice(moved.indexOf(folder), 1);
+    }, work = async () => {
+      if (world.move?.length) {
+        await (0, import_promises6.mkdir)(import_node_path4.default.join(tmp, "world"), { recursive: !0, mode: 448 }), await (0, import_promises6.writeFile)(import_node_path4.default.join(tmp, "moving.json"), JSON.stringify({ root: world.root, folders: world.move }), { mode: 384 });
+        for (let folder of world.move)
+          if (!(!world.folders.includes(folder) || !await (0, import_promises6.stat)(import_node_path4.default.join(world.root, folder)).catch(() => {
+          })))
+            try {
+              await (0, import_promises6.rename)(import_node_path4.default.join(world.root, folder), import_node_path4.default.join(tmp, "world", folder)), moved.push(folder);
+            } catch {
+              await putBack();
+              break;
+            }
+      }
+      for (let folder of moved) for (let rel of await filesIn(import_node_path4.default.join(tmp, "world", folder))) {
+        let info2 = await (0, import_promises6.stat)(import_node_path4.default.join(tmp, "world", folder, rel)).catch(() => {
+        });
+        info2?.isFile() && (index[`world/${folder}/${rel}`] = [info2.size, Math.floor(info2.mtimeMs), 0], files++, total += info2.size);
+      }
       let plan = [];
-      for (let folder of world.folders) for (let rel of await filesIn(import_node_path4.default.join(world.root, folder))) {
+      for (let folder of world.folders.filter((one) => !moved.includes(one))) for (let rel of await filesIn(import_node_path4.default.join(world.root, folder))) {
         if (remade(folder, rel)) continue;
         let src = import_node_path4.default.join(world.root, folder, rel), info2 = await (0, import_promises6.stat)(src).catch(() => {
         });
@@ -49693,11 +49743,16 @@ var Backups = class {
     try {
       world.quiet ? await world.quiet(work) : await work();
     } catch (error62) {
+      try {
+        await putBack();
+      } catch (back) {
+        throw this.options.log(`The world could not be put back from a backup that failed (${back.message}): it is kept and the next start puts it back.`), error62;
+      }
       throw await (0, import_promises6.rm)(tmp, { recursive: !0, force: !0 }), new Error(/disk has too little room/.test(error62.message) ? error62.message : `The backup could not be written: ${error62.message}`);
     }
-    await (0, import_promises6.rename)(tmp, this.snap(id3)), this.lastSnap = { id: id3, files: index };
+    await (0, import_promises6.rm)(import_node_path4.default.join(tmp, "moving.json"), { force: !0 }), await (0, import_promises6.rename)(tmp, this.snap(id3)), this.lastSnap = { id: id3, files: index };
     let info = { id: id3, at: meta3.at, kind, why, game: content.game, size: total, files, mods: content.mods.length, checked: !0, store: "snap", added, ...by ? { by: by.slice(0, 32) } : {} };
-    return this.list.push(info), await this.prune(), await this.save(), this.options.log(`Backup made (${why}): ${files} world file(s), ${mbText(added)} new (the rest shared with the backup before), read back and checked.`), info;
+    return this.list.push(info), await this.prune(), await this.save(), this.options.log(moved.length ? `Backup made (${why}): the old world (${files} file(s)) was moved into it, nothing copied.` : `Backup made (${why}): ${files} world file(s), ${mbText(added)} new (the rest shared with the backup before), read back and checked.`), info;
   }
   /** Old backups go (never the newest two) until `bytes` fit with the free room kept. */
   async makeRoom(bytes) {
@@ -51274,7 +51329,7 @@ function runJava(args2, cwd, bin = "java") {
 
 // src/server/runtime.ts
 var import_node_path10 = __toESM(require("node:path"), 1), import_node_crypto13 = require("node:crypto"), import_promises11 = require("node:fs/promises");
-var VERSION = "3.0.7", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.8", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path10.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -66326,10 +66381,15 @@ eula=true
     }
   }
   /** (2.4.2) A new world: Minecraft stops, its world folders (of this pack, or plain Minecraft's) are deleted, it starts again. */
-  async newWorld() {
+  async newWorld(keep) {
     let last = this.last;
     if (!last) throw new Error("Minecraft is not set up yet.");
-    await this.stop();
+    if (await this.stop(), keep)
+      try {
+        await keep(this.dir(), [...MC_WORLD_FOLDERS]);
+      } catch (error62) {
+        throw await this.start(last.config, last.address), error62;
+      }
     for (let name of MC_WORLD_FOLDERS) await (0, import_promises57.rm)(import_node_path46.default.join(this.dir(), name), { recursive: !0, force: !0 });
     await (0, import_promises57.rm)(import_node_path46.default.join(this.dir(), "tandem-prebuild.json"), { force: !0 }), log("The owner started a new world."), await this.start(last.config, last.address);
   }
@@ -66754,9 +66814,19 @@ async function main() {
       return problem || log("The owner started a map vote."), problem;
     },
     vote: () => runner?.voteInfo?.(),
-    newWorld: async () => {
+    // ((3.1, A3; his report "the reset world button is not working") The old world is MOVED into a backup while the game
+    // is stopped (src/server/backups.ts makeSnap `move`): no copy, no room needed, seconds. Before, a whole copy came first
+    // and New world waited for it, or refused when the disk had no room for it.)
+    newWorldBacksUp: !0,
+    newWorld: async (by) => {
       if (!runner?.newWorld) throw new Error("That is for Minecraft servers.");
-      await runner.newWorld(), publish();
+      await runner.newWorld(async (root, folders) => {
+        try {
+          await makeBackup("before", "world", by, void 0, { stopped: !0, move: worldFor(desk.state.config)?.root === root ? folders : void 0 });
+        } catch (error62) {
+          throw new Error(`${error62.message} The world was not touched.`);
+        }
+      }), publish();
     },
     // ((3.0.0, E7) The phones' line: its id for the owner's QR code, and a removed device's phone lines closed at once.)
     relay: () => relayKeysNow ? { rid: relayKeysNow.rid, online: relayLine?.online === !0 } : void 0,
@@ -66906,7 +66976,7 @@ async function main() {
       } catch {
       }
     return out;
-  }, worldFor = (config2) => config2 ? packFor(config2.game)?.world(config2, tools) : void 0, makeBackup = (kind, why, by, progress) => {
+  }, worldFor = (config2) => config2 ? packFor(config2.game)?.world(config2, tools) : void 0, makeBackup = (kind, why, by, progress, game2) => {
     let config2 = desk.state.config, content = {
       game: config2.game,
       config: config2,
@@ -66914,8 +66984,8 @@ async function main() {
       plan: desk.state.plan,
       mods: store.mods().map(({ sha256, name, size, lua }) => ({ sha256, name, size, ...lua ? { lua: !0 } : {} })),
       ...photoNow ? { photo: { type: photoNow.type, data: photoNow.data.toString("base64") } } : {}
-    }, world = worldFor(config2), live = runner?.worldPlace && runner.quiet ? runner : void 0;
-    return backups.make(kind, why, content, world ? { ...world, ...live && live.worldPlace().root === world.root ? { quiet: (read) => live.quiet(read) } : {} } : void 0, by, progress);
+    }, world = worldFor(config2), live = !game2?.stopped && runner?.worldPlace && runner.quiet ? runner : void 0;
+    return backups.make(kind, why, content, world ? { ...world, ...live && live.worldPlace().root === world.root ? { quiet: (read) => live.quiet(read) } : {}, ...game2?.move ? { move: game2.move } : {} } : void 0, by, progress);
   }, relayKeysNow, relayLine, relayFor = "";
   iconNow = await (0, import_promises58.stat)(import_node_path47.default.join(DATA, "mc-icon.png")).then(() => !0, () => !1);
   try {
