@@ -1,4 +1,4 @@
-// Tandem Server 3.0.10. All rights reserved.
+// Tandem Server 3.0.11. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -894,12 +894,12 @@ function __extends(d, b) {
   }
   d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 }
-function __rest(s2, e2) {
+function __rest(s3, e2) {
   var t2 = {};
-  for (var p in s2) Object.prototype.hasOwnProperty.call(s2, p) && e2.indexOf(p) < 0 && (t2[p] = s2[p]);
-  if (s2 != null && typeof Object.getOwnPropertySymbols == "function")
-    for (var i2 = 0, p = Object.getOwnPropertySymbols(s2); i2 < p.length; i2++)
-      e2.indexOf(p[i2]) < 0 && Object.prototype.propertyIsEnumerable.call(s2, p[i2]) && (t2[p[i2]] = s2[p[i2]]);
+  for (var p in s3) Object.prototype.hasOwnProperty.call(s3, p) && e2.indexOf(p) < 0 && (t2[p] = s3[p]);
+  if (s3 != null && typeof Object.getOwnPropertySymbols == "function")
+    for (var i2 = 0, p = Object.getOwnPropertySymbols(s3); i2 < p.length; i2++)
+      e2.indexOf(p[i2]) < 0 && Object.prototype.propertyIsEnumerable.call(s3, p[i2]) && (t2[p[i2]] = s3[p[i2]]);
   return t2;
 }
 function __decorate(decorators, target, key, desc) {
@@ -1040,14 +1040,14 @@ function __exportStar(m2, o) {
   for (var p in m2) p !== "default" && !Object.prototype.hasOwnProperty.call(o, p) && __createBinding(o, m2, p);
 }
 function __values(o) {
-  var s2 = typeof Symbol == "function" && Symbol.iterator, m2 = s2 && o[s2], i2 = 0;
+  var s3 = typeof Symbol == "function" && Symbol.iterator, m2 = s3 && o[s3], i2 = 0;
   if (m2) return m2.call(o);
   if (o && typeof o.length == "number") return {
     next: function() {
       return o && i2 >= o.length && (o = void 0), { value: o && o[i2++], done: !o };
     }
   };
-  throw new TypeError(s2 ? "Object is not iterable." : "Symbol.iterator is not defined.");
+  throw new TypeError(s3 ? "Object is not iterable." : "Symbol.iterator is not defined.");
 }
 function __read(o, n) {
   var m2 = typeof Symbol == "function" && o[Symbol.iterator];
@@ -1072,8 +1072,8 @@ function __spread() {
   return ar;
 }
 function __spreadArrays() {
-  for (var s2 = 0, i2 = 0, il = arguments.length; i2 < il; i2++) s2 += arguments[i2].length;
-  for (var r2 = Array(s2), k = 0, i2 = 0; i2 < il; i2++)
+  for (var s3 = 0, i2 = 0, il = arguments.length; i2 < il; i2++) s3 += arguments[i2].length;
+  for (var r2 = Array(s3), k = 0, i2 = 0; i2 < il; i2++)
     for (var a = arguments[i2], j = 0, jl = a.length; j < jl; j++, k++)
       r2[k] = a[j];
   return r2;
@@ -1210,21 +1210,21 @@ function __disposeResources(env) {
   function fail(e2) {
     env.error = env.hasError ? new _SuppressedError(e2, env.error, "An error was suppressed during disposal.") : e2, env.hasError = !0;
   }
-  var r2, s2 = 0;
+  var r2, s3 = 0;
   function next() {
     for (; r2 = env.stack.pop(); )
       try {
-        if (!r2.async && s2 === 1) return s2 = 0, env.stack.push(r2), Promise.resolve().then(next);
+        if (!r2.async && s3 === 1) return s3 = 0, env.stack.push(r2), Promise.resolve().then(next);
         if (r2.dispose) {
           var result = r2.dispose.call(r2.value);
-          if (r2.async) return s2 |= 2, Promise.resolve(result).then(next, function(e2) {
+          if (r2.async) return s3 |= 2, Promise.resolve(result).then(next, function(e2) {
             return fail(e2), next();
           });
-        } else s2 |= 1;
+        } else s3 |= 1;
       } catch (e2) {
         fail(e2);
       }
-    if (s2 === 1) return env.hasError ? Promise.reject(env.error) : Promise.resolve();
+    if (s3 === 1) return env.hasError ? Promise.reject(env.error) : Promise.resolve();
     if (env.hasError) throw env.error;
   }
   return next();
@@ -1245,9 +1245,9 @@ var extendStatics, __assign, __createBinding, __setModuleDefault, ownKeys, _Supp
     };
     __assign = function() {
       return __assign = Object.assign || function(t2) {
-        for (var s2, i2 = 1, n = arguments.length; i2 < n; i2++) {
-          s2 = arguments[i2];
-          for (var p in s2) Object.prototype.hasOwnProperty.call(s2, p) && (t2[p] = s2[p]);
+        for (var s3, i2 = 1, n = arguments.length; i2 < n; i2++) {
+          s3 = arguments[i2];
+          for (var p in s3) Object.prototype.hasOwnProperty.call(s3, p) && (t2[p] = s3[p]);
         }
         return t2;
       }, __assign.apply(this, arguments);
@@ -1366,9 +1366,9 @@ var require_build = __commonJS({
       }
     }, STRING_TYPE = "string", HEX_REGEX = /^[0-9a-f\s]+$/i, BASE64_REGEX = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/, BASE64URL_REGEX = /^[a-zA-Z0-9-_]+$/, Utf8Converter = class {
       static fromString(text5) {
-        let s2 = unescape(encodeURIComponent(text5)), uintArray = new Uint8Array(s2.length);
-        for (let i2 = 0; i2 < s2.length; i2++)
-          uintArray[i2] = s2.charCodeAt(i2);
+        let s3 = unescape(encodeURIComponent(text5)), uintArray = new Uint8Array(s3.length);
+        for (let i2 = 0; i2 < s3.length; i2++)
+          uintArray[i2] = s3.charCodeAt(i2);
         return uintArray.buffer;
       }
       static toString(buffer) {
@@ -10917,12 +10917,12 @@ function __extends2(d, b) {
   }
   d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 }
-function __rest2(s2, e2) {
+function __rest2(s3, e2) {
   var t2 = {};
-  for (var p in s2) Object.prototype.hasOwnProperty.call(s2, p) && e2.indexOf(p) < 0 && (t2[p] = s2[p]);
-  if (s2 != null && typeof Object.getOwnPropertySymbols == "function")
-    for (var i2 = 0, p = Object.getOwnPropertySymbols(s2); i2 < p.length; i2++)
-      e2.indexOf(p[i2]) < 0 && Object.prototype.propertyIsEnumerable.call(s2, p[i2]) && (t2[p[i2]] = s2[p[i2]]);
+  for (var p in s3) Object.prototype.hasOwnProperty.call(s3, p) && e2.indexOf(p) < 0 && (t2[p] = s3[p]);
+  if (s3 != null && typeof Object.getOwnPropertySymbols == "function")
+    for (var i2 = 0, p = Object.getOwnPropertySymbols(s3); i2 < p.length; i2++)
+      e2.indexOf(p[i2]) < 0 && Object.prototype.propertyIsEnumerable.call(s3, p[i2]) && (t2[p[i2]] = s3[p[i2]]);
   return t2;
 }
 function __decorate2(decorators, target, key, desc) {
@@ -11033,14 +11033,14 @@ function __exportStar2(m2, exports2) {
   for (var p in m2) p !== "default" && !exports2.hasOwnProperty(p) && (exports2[p] = m2[p]);
 }
 function __values2(o) {
-  var s2 = typeof Symbol == "function" && Symbol.iterator, m2 = s2 && o[s2], i2 = 0;
+  var s3 = typeof Symbol == "function" && Symbol.iterator, m2 = s3 && o[s3], i2 = 0;
   if (m2) return m2.call(o);
   if (o && typeof o.length == "number") return {
     next: function() {
       return o && i2 >= o.length && (o = void 0), { value: o && o[i2++], done: !o };
     }
   };
-  throw new TypeError(s2 ? "Object is not iterable." : "Symbol.iterator is not defined.");
+  throw new TypeError(s3 ? "Object is not iterable." : "Symbol.iterator is not defined.");
 }
 function __read2(o, n) {
   var m2 = typeof Symbol == "function" && o[Symbol.iterator];
@@ -11065,8 +11065,8 @@ function __spread2() {
   return ar;
 }
 function __spreadArrays2() {
-  for (var s2 = 0, i2 = 0, il = arguments.length; i2 < il; i2++) s2 += arguments[i2].length;
-  for (var r2 = Array(s2), k = 0, i2 = 0; i2 < il; i2++)
+  for (var s3 = 0, i2 = 0, il = arguments.length; i2 < il; i2++) s3 += arguments[i2].length;
+  for (var r2 = Array(s3), k = 0, i2 = 0; i2 < il; i2++)
     for (var a = arguments[i2], j = 0, jl = a.length; j < jl; j++, k++)
       r2[k] = a[j];
   return r2;
@@ -11172,9 +11172,9 @@ var extendStatics2, __assign2, init_tslib_es62 = __esm({
     };
     __assign2 = function() {
       return __assign2 = Object.assign || function(t2) {
-        for (var s2, i2 = 1, n = arguments.length; i2 < n; i2++) {
-          s2 = arguments[i2];
-          for (var p in s2) Object.prototype.hasOwnProperty.call(s2, p) && (t2[p] = s2[p]);
+        for (var s3, i2 = 1, n = arguments.length; i2 < n; i2++) {
+          s3 = arguments[i2];
+          for (var p in s3) Object.prototype.hasOwnProperty.call(s3, p) && (t2[p] = s3[p]);
         }
         return t2;
       }, __assign2.apply(this, arguments);
@@ -14399,8 +14399,8 @@ var require_x509_cjs = __commonJS({
       }
       toWebSignature(algorithm, signature) {
         if (algorithm.name === "ECDSA") {
-          let ecSigValue = asn1Schema.AsnConvert.parse(signature, asn1Ecc.ECDSASigValue), namedCurve = algorithm.namedCurve, pointSize = _AsnEcSignatureFormatter.namedCurveSize.get(namedCurve) || _AsnEcSignatureFormatter.defaultNamedCurveSize, r2 = this.addPadding(pointSize, this.removePadding(ecSigValue.r)), s2 = this.addPadding(pointSize, this.removePadding(ecSigValue.s));
-          return pvtsutils.combine(r2, s2);
+          let ecSigValue = asn1Schema.AsnConvert.parse(signature, asn1Ecc.ECDSASigValue), namedCurve = algorithm.namedCurve, pointSize = _AsnEcSignatureFormatter.namedCurveSize.get(namedCurve) || _AsnEcSignatureFormatter.defaultNamedCurveSize, r2 = this.addPadding(pointSize, this.removePadding(ecSigValue.r)), s3 = this.addPadding(pointSize, this.removePadding(ecSigValue.s));
+          return pvtsutils.combine(r2, s3);
         }
         return null;
       }
@@ -21440,7 +21440,7 @@ var import_node_net4, import_node_os4, plat, dests, promise2, sync, gateway4sync
 // ../t/node_modules/ms/index.js
 var require_ms = __commonJS({
   "../t/node_modules/ms/index.js"(exports2, module2) {
-    var s2 = 1e3, m2 = s2 * 60, h2 = m2 * 60, d = h2 * 24, w = d * 7, y = d * 365.25;
+    var s3 = 1e3, m2 = s3 * 60, h2 = m2 * 60, d = h2 * 24, w = d * 7, y = d * 365.25;
     module2.exports = function(val, options2) {
       options2 = options2 || {};
       var type2 = typeof val;
@@ -21491,7 +21491,7 @@ var require_ms = __commonJS({
             case "secs":
             case "sec":
             case "s":
-              return n * s2;
+              return n * s3;
             case "milliseconds":
             case "millisecond":
             case "msecs":
@@ -21506,11 +21506,11 @@ var require_ms = __commonJS({
     }
     function fmtShort(ms2) {
       var msAbs = Math.abs(ms2);
-      return msAbs >= d ? Math.round(ms2 / d) + "d" : msAbs >= h2 ? Math.round(ms2 / h2) + "h" : msAbs >= m2 ? Math.round(ms2 / m2) + "m" : msAbs >= s2 ? Math.round(ms2 / s2) + "s" : ms2 + "ms";
+      return msAbs >= d ? Math.round(ms2 / d) + "d" : msAbs >= h2 ? Math.round(ms2 / h2) + "h" : msAbs >= m2 ? Math.round(ms2 / m2) + "m" : msAbs >= s3 ? Math.round(ms2 / s3) + "s" : ms2 + "ms";
     }
     function fmtLong(ms2) {
       var msAbs = Math.abs(ms2);
-      return msAbs >= d ? plural2(ms2, msAbs, d, "day") : msAbs >= h2 ? plural2(ms2, msAbs, h2, "hour") : msAbs >= m2 ? plural2(ms2, msAbs, m2, "minute") : msAbs >= s2 ? plural2(ms2, msAbs, s2, "second") : ms2 + " ms";
+      return msAbs >= d ? plural2(ms2, msAbs, d, "day") : msAbs >= h2 ? plural2(ms2, msAbs, h2, "hour") : msAbs >= m2 ? plural2(ms2, msAbs, m2, "minute") : msAbs >= s3 ? plural2(ms2, msAbs, s3, "second") : ms2 + " ms";
     }
     function plural2(ms2, msAbs, n, name) {
       var isPlural = msAbs >= n * 1.5;
@@ -25070,21 +25070,21 @@ async function toFormData(Body2, ct) {
     parser.write(chunk);
   return parser.end(), formData;
 }
-var s, S, f2, F, LF, CR, SPACE, HYPHEN, COLON, A, Z, lower, noop, MultipartParser, init_multipart_parser = __esm({
+var s2, S, f2, F, LF, CR, SPACE, HYPHEN, COLON, A, Z, lower, noop, MultipartParser, init_multipart_parser = __esm({
   "../t/node_modules/node-fetch/src/utils/multipart-parser.js"() {
     init_from();
     init_esm_min();
-    s = 0, S = {
-      START_BOUNDARY: s++,
-      HEADER_FIELD_START: s++,
-      HEADER_FIELD: s++,
-      HEADER_VALUE_START: s++,
-      HEADER_VALUE: s++,
-      HEADER_VALUE_ALMOST_DONE: s++,
-      HEADERS_ALMOST_DONE: s++,
-      PART_DATA_START: s++,
-      PART_DATA: s++,
-      END: s++
+    s2 = 0, S = {
+      START_BOUNDARY: s2++,
+      HEADER_FIELD_START: s2++,
+      HEADER_FIELD: s2++,
+      HEADER_VALUE_START: s2++,
+      HEADER_VALUE: s2++,
+      HEADER_VALUE_ALMOST_DONE: s2++,
+      HEADERS_ALMOST_DONE: s2++,
+      PART_DATA_START: s2++,
+      PART_DATA: s2++,
+      END: s2++
     }, f2 = 1, F = {
       PART_BOUNDARY: f2,
       LAST_BOUNDARY: f2 *= 2
@@ -25893,12 +25893,12 @@ async function fetch2(url2, options_) {
       reject(new FetchError(`request to ${request.url} failed, reason: ${error62.message}`, "system", error62)), finalize2();
     }), fixResponseChunkedTransferBadEnding(request_, (error62) => {
       response && response.body && response.body.destroy(error62);
-    }), process.version < "v14" && request_.on("socket", (s2) => {
+    }), process.version < "v14" && request_.on("socket", (s3) => {
       let endedWithEventsCount;
-      s2.prependListener("end", () => {
-        endedWithEventsCount = s2._eventsCount;
-      }), s2.prependListener("close", (hadError) => {
-        if (response && endedWithEventsCount < s2._eventsCount && !hadError) {
+      s3.prependListener("end", () => {
+        endedWithEventsCount = s3._eventsCount;
+      }), s3.prependListener("close", (hadError) => {
+        if (response && endedWithEventsCount < s3._eventsCount && !hadError) {
           let error62 = new Error("Premature close");
           error62.code = "ERR_STREAM_PREMATURE_CLOSE", response.body.emit("error", error62);
         }
@@ -28722,11 +28722,11 @@ var require_sax = __commonJS({
         hearts: 9829,
         diams: 9830
       }), Object.keys(sax.ENTITIES).forEach(function(key) {
-        var e2 = sax.ENTITIES[key], s3 = typeof e2 == "number" ? String.fromCharCode(e2) : e2;
-        sax.ENTITIES[key] = s3;
+        var e2 = sax.ENTITIES[key], s4 = typeof e2 == "number" ? String.fromCharCode(e2) : e2;
+        sax.ENTITIES[key] = s4;
       });
-      for (var s2 in sax.STATE)
-        sax.STATE[sax.STATE[s2]] = s2;
+      for (var s3 in sax.STATE)
+        sax.STATE[sax.STATE[s3]] = s3;
       S2 = sax.STATE;
       function emit(parser, event, data) {
         parser[event] && parser[event](data);
@@ -28872,7 +28872,7 @@ Actual: ` + parser.attribValue
           return;
         }
         parser.tagName = tagName2;
-        for (var s3 = parser.tags.length; s3-- > t2; ) {
+        for (var s4 = parser.tags.length; s4-- > t2; ) {
           var tag = parser.tag = parser.tags.pop();
           parser.tagName = parser.tag.name, emitNode(parser, "onclosetag", parser.tagName);
           var x2 = {};
@@ -29257,8 +29257,8 @@ var require_parser2 = __commonJS({
             };
           })(this), this.saxParser.onclosetag = /* @__PURE__ */ (function(_this) {
             return function() {
-              var cdata, emptyStr, key, node2, nodeName, obj, objClone, old, s2, xpath;
-              if (obj = stack.pop(), nodeName = obj["#name"], (!_this.options.explicitChildren || !_this.options.preserveChildrenOrder) && delete obj["#name"], obj.cdata === !0 && (cdata = obj.cdata, delete obj.cdata), s2 = stack[stack.length - 1], obj[charkey].match(/^\s*$/) && !cdata ? (emptyStr = obj[charkey], delete obj[charkey]) : (_this.options.trim && (obj[charkey] = obj[charkey].trim()), _this.options.normalize && (obj[charkey] = obj[charkey].replace(/\s{2,}/g, " ").trim()), obj[charkey] = _this.options.valueProcessors ? processItem(_this.options.valueProcessors, obj[charkey], nodeName) : obj[charkey], Object.keys(obj).length === 1 && charkey in obj && !_this.EXPLICIT_CHARKEY && (obj = obj[charkey])), isEmpty(obj) && (typeof _this.options.emptyTag == "function" ? obj = _this.options.emptyTag() : obj = _this.options.emptyTag !== "" ? _this.options.emptyTag : emptyStr), _this.options.validator != null && (xpath = "/" + (function() {
+              var cdata, emptyStr, key, node2, nodeName, obj, objClone, old, s3, xpath;
+              if (obj = stack.pop(), nodeName = obj["#name"], (!_this.options.explicitChildren || !_this.options.preserveChildrenOrder) && delete obj["#name"], obj.cdata === !0 && (cdata = obj.cdata, delete obj.cdata), s3 = stack[stack.length - 1], obj[charkey].match(/^\s*$/) && !cdata ? (emptyStr = obj[charkey], delete obj[charkey]) : (_this.options.trim && (obj[charkey] = obj[charkey].trim()), _this.options.normalize && (obj[charkey] = obj[charkey].replace(/\s{2,}/g, " ").trim()), obj[charkey] = _this.options.valueProcessors ? processItem(_this.options.valueProcessors, obj[charkey], nodeName) : obj[charkey], Object.keys(obj).length === 1 && charkey in obj && !_this.EXPLICIT_CHARKEY && (obj = obj[charkey])), isEmpty(obj) && (typeof _this.options.emptyTag == "function" ? obj = _this.options.emptyTag() : obj = _this.options.emptyTag !== "" ? _this.options.emptyTag : emptyStr), _this.options.validator != null && (xpath = "/" + (function() {
                 var i2, len, results;
                 for (results = [], i2 = 0, len = stack.length; i2 < len; i2++)
                   node2 = stack[i2], results.push(node2["#name"]);
@@ -29266,35 +29266,35 @@ var require_parser2 = __commonJS({
               })().concat(nodeName).join("/"), (function() {
                 var err;
                 try {
-                  return obj = _this.options.validator(xpath, s2 && s2[nodeName], obj);
+                  return obj = _this.options.validator(xpath, s3 && s3[nodeName], obj);
                 } catch (error1) {
                   return err = error1, _this.emit("error", err);
                 }
               })()), _this.options.explicitChildren && !_this.options.mergeAttrs && typeof obj == "object") {
                 if (!_this.options.preserveChildrenOrder)
                   node2 = {}, _this.options.attrkey in obj && (node2[_this.options.attrkey] = obj[_this.options.attrkey], delete obj[_this.options.attrkey]), !_this.options.charsAsChildren && _this.options.charkey in obj && (node2[_this.options.charkey] = obj[_this.options.charkey], delete obj[_this.options.charkey]), Object.getOwnPropertyNames(obj).length > 0 && (node2[_this.options.childkey] = obj), obj = node2;
-                else if (s2) {
-                  s2[_this.options.childkey] = s2[_this.options.childkey] || [], objClone = {};
+                else if (s3) {
+                  s3[_this.options.childkey] = s3[_this.options.childkey] || [], objClone = {};
                   for (key in obj)
                     hasProp.call(obj, key) && defineProperty(objClone, key, obj[key]);
-                  s2[_this.options.childkey].push(objClone), delete obj["#name"], Object.keys(obj).length === 1 && charkey in obj && !_this.EXPLICIT_CHARKEY && (obj = obj[charkey]);
+                  s3[_this.options.childkey].push(objClone), delete obj["#name"], Object.keys(obj).length === 1 && charkey in obj && !_this.EXPLICIT_CHARKEY && (obj = obj[charkey]);
                 }
               }
-              return stack.length > 0 ? _this.assignOrPush(s2, nodeName, obj) : (_this.options.explicitRoot && (old = obj, obj = {}, defineProperty(obj, nodeName, old)), _this.resultObject = obj, _this.saxParser.ended = !0, _this.emit("end", _this.resultObject));
+              return stack.length > 0 ? _this.assignOrPush(s3, nodeName, obj) : (_this.options.explicitRoot && (old = obj, obj = {}, defineProperty(obj, nodeName, old)), _this.resultObject = obj, _this.saxParser.ended = !0, _this.emit("end", _this.resultObject));
             };
           })(this), ontext = /* @__PURE__ */ (function(_this) {
             return function(text5) {
-              var charChild, s2;
-              if (s2 = stack[stack.length - 1], s2)
-                return s2[charkey] += text5, _this.options.explicitChildren && _this.options.preserveChildrenOrder && _this.options.charsAsChildren && (_this.options.includeWhiteChars || text5.replace(/\\n/g, "").trim() !== "") && (s2[_this.options.childkey] = s2[_this.options.childkey] || [], charChild = {
+              var charChild, s3;
+              if (s3 = stack[stack.length - 1], s3)
+                return s3[charkey] += text5, _this.options.explicitChildren && _this.options.preserveChildrenOrder && _this.options.charsAsChildren && (_this.options.includeWhiteChars || text5.replace(/\\n/g, "").trim() !== "") && (s3[_this.options.childkey] = s3[_this.options.childkey] || [], charChild = {
                   "#name": "__text__"
-                }, charChild[charkey] = text5, _this.options.normalize && (charChild[charkey] = charChild[charkey].replace(/\s{2,}/g, " ").trim()), s2[_this.options.childkey].push(charChild)), s2;
+                }, charChild[charkey] = text5, _this.options.normalize && (charChild[charkey] = charChild[charkey].replace(/\s{2,}/g, " ").trim()), s3[_this.options.childkey].push(charChild)), s3;
             };
           })(this), this.saxParser.ontext = ontext, this.saxParser.oncdata = /* @__PURE__ */ (function(_this) {
             return function(text5) {
-              var s2;
-              if (s2 = ontext(text5), s2)
-                return s2.cdata = !0;
+              var s3;
+              if (s3 = ontext(text5), s3)
+                return s3.cdata = !0;
             };
           })(this);
         }, Parser.prototype.parseString = function(str, cb) {
@@ -29409,8 +29409,8 @@ var import_xml2js, ERROR_MESSAGES, Device, init_device = __esm({
         return body[soapns + "Body"];
       }
       async _getService(types3) {
-        let info = await this._getXml(this.url), s2 = this._parseDescription(info).services.filter((service) => types3.indexOf(service.serviceType) !== -1);
-        if (s2.length === 0 || !s2[0].controlURL || !s2[0].SCPDURL)
+        let info = await this._getXml(this.url), s3 = this._parseDescription(info).services.filter((service) => types3.indexOf(service.serviceType) !== -1);
+        if (s3.length === 0 || !s3[0].controlURL || !s3[0].SCPDURL)
           throw new Error("Service not found");
         let base = new URL(info.baseURL || this.url), addPrefix = (u) => {
           let uri;
@@ -29422,9 +29422,9 @@ var import_xml2js, ERROR_MESSAGES, Device, init_device = __esm({
           return uri.host = uri.host || base.host, uri.protocol = uri.protocol || base.protocol, uri.toString();
         };
         return {
-          service: s2[0].serviceType,
-          SCPDURL: addPrefix(s2[0].SCPDURL),
-          controlURL: addPrefix(s2[0].controlURL)
+          service: s3[0].serviceType,
+          SCPDURL: addPrefix(s3[0].SCPDURL),
+          controlURL: addPrefix(s3[0].controlURL)
         };
       }
       async _getXml(url2) {
@@ -31215,6 +31215,7 @@ var SERVER_ROLES = ["owner", "helper"], SERVER_DEVICE_KINDS = ["pc", "phone", "c
   "/v1/devices/card",
   "/v1/update",
   "/v1/newworld",
+  "/v1/newnether",
   "/v1/backups/restore",
   "/v1/backups/piece",
   "/v1/backups/receive",
@@ -31246,6 +31247,95 @@ function helperMayNot(before, after, planBefore, planAfter) {
   if (before.game !== after.game) return "Only an owner can change the game this server runs.";
   if (planAfter !== void 0 && planAfter !== planBefore) return "Only an owner can change the server\u2019s plan.";
   if ((before.hostName ?? "") !== (after.hostName ?? "")) return "Only an owner can change the server\u2019s name under Tandem\u2019s domain.";
+}
+
+// src/shared/paper-catalog.ts
+var PAPER_FILES = { global: "config/paper-global.yml", world: "config/paper-world-defaults.yml", spigot: "spigot.yml", bukkit: "bukkit.yml" };
+var s = (file2, key, type2, def, group, label, help, more = {}) => ({ id: `${file2}:${key}`, file: file2, path: key.split("."), type: type2, def, group, label, help, ...more }), PAPER_SETTINGS = [
+  // Mobs and spawning.
+  s("world", "entities.spawning.per-player-mob-spawns", "bool", "true", "mobs", "Count mobs per player", "Each player gets their own share of mobs, so mobs spread evenly instead of crowding around one player\u2019s farm."),
+  s("bukkit", "spawn-limits.monsters", "int", "70", "mobs", "Monsters at most", 'How many monsters may be in the world near players (per player when "Count mobs per player" is on). Lower is calmer and faster.', { min: 0, max: 400 }),
+  s("bukkit", "spawn-limits.animals", "int", "10", "mobs", "Animals at most", "How many animals spawn by themselves near players. Animals players breed are not counted against this.", { min: 0, max: 200 }),
+  s("bukkit", "spawn-limits.water-animals", "int", "5", "mobs", "Squid and dolphins at most", "Water animals near players.", { min: 0, max: 100 }),
+  s("bukkit", "spawn-limits.ambient", "int", "15", "mobs", "Bats at most", "Bats near players.", { min: 0, max: 100 }),
+  s("spigot", "world-settings.default.mob-spawn-range", "int", "8", "mobs", "Mob spawn range (chunks)", "How far from a player mobs may spawn, in chunks of 16 blocks. Keep it at or below the view distance.", { min: 3, max: 32 }),
+  s("bukkit", "ticks-per.monster-spawns", "int", "1", "mobs", "Monster spawning every (ticks)", "How often the server tries to spawn monsters. 1 is every tick (Minecraft\u2019s own); a higher number spawns them more slowly.", { min: 1, max: 400 }),
+  s("bukkit", "ticks-per.animal-spawns", "int", "400", "mobs", "Animal spawning every (ticks)", "How often the server tries to spawn animals. 20 ticks are one second.", { min: 1, max: 6e3 }),
+  s("world", "entities.behavior.phantoms-only-attack-insomniacs", "bool", "true", "mobs", "Phantoms only for players who skip sleep", "Phantoms leave players alone who have slept lately, as in Minecraft."),
+  s("world", "entities.behavior.disable-creeper-lingering-effect", "bool", "false", "mobs", "Creepers leave no potion clouds", "Creepers that carry potion effects do not leave a lingering cloud when they explode."),
+  s("world", "entities.behavior.pillager-patrols.disable", "bool", "false", "mobs", "No pillager patrols", "Pillager patrols do not spawn."),
+  s("spigot", "world-settings.default.zombie-aggressive-towards-villager", "bool", "true", "mobs", "Zombies hunt villagers", "Zombies look for villagers and attack them."),
+  s("spigot", "world-settings.default.nerf-spawner-mobs", "bool", "false", "mobs", "Spawner mobs stand still", "Mobs from spawners have almost no AI: lighter for the server, and mob farms behave differently."),
+  // World and weather.
+  s("world", "environment.disable-thunder", "bool", "false", "world", "No thunderstorms", "Thunderstorms never happen (no lightning fires, no charged creepers from storms)."),
+  s("world", "environment.disable-ice-and-snow", "bool", "false", "world", "No new ice and snow", "Ice and snow stop forming by themselves; cauldrons stop filling from rain and snow."),
+  s("world", "environment.fire-tick-delay", "int", "30", "world", "Fire spreads every (ticks)", "How often fire burns and spreads. Higher is slower fire.", { min: 1, max: 600 }),
+  s("world", "environment.treasure-maps.enabled", "bool", "true", "world", "Treasure maps", "Villagers trade explorer maps and chest maps lead somewhere. Off saves the server a long search."),
+  s("world", "lootables.auto-replenish", "bool", "false", "world", "Loot chests refill", "Chests of villages, dungeons and other structures fill again after a while, so late players find loot too."),
+  s("global", "misc.enable-nether", "bool", "true", "world", "The Nether", "Off: the Nether is not loaded and its portals do not work."),
+  // Crops and farms.
+  s("spigot", "world-settings.default.growth.wheat-modifier", "int", "100", "farms", "Wheat grows (%)", "100 is Minecraft\u2019s own speed; 200 is twice as fast.", { min: 10, max: 1e3 }),
+  s("spigot", "world-settings.default.growth.carrot-modifier", "int", "100", "farms", "Carrots grow (%)", "100 is Minecraft\u2019s own speed.", { min: 10, max: 1e3 }),
+  s("spigot", "world-settings.default.growth.potato-modifier", "int", "100", "farms", "Potatoes grow (%)", "100 is Minecraft\u2019s own speed.", { min: 10, max: 1e3 }),
+  s("spigot", "world-settings.default.growth.sapling-modifier", "int", "100", "farms", "Saplings grow (%)", "100 is Minecraft\u2019s own speed.", { min: 10, max: 1e3 }),
+  s("spigot", "world-settings.default.growth.cane-modifier", "int", "100", "farms", "Sugar cane grows (%)", "100 is Minecraft\u2019s own speed.", { min: 10, max: 1e3 }),
+  s("spigot", "world-settings.default.growth.melon-modifier", "int", "100", "farms", "Melons and pumpkins grow (%)", "100 is Minecraft\u2019s own speed. Pumpkins follow their own line in spigot.yml.", { min: 10, max: 1e3 }),
+  s("spigot", "world-settings.default.item-despawn-rate", "int", "6000", "farms", "Dropped items vanish after (ticks)", "How long an item lies on the ground before it is gone. 6000 ticks are 5 minutes.", { min: 600, max: 72e3 }),
+  s("spigot", "world-settings.default.merge-radius.item", "number", "0.5", "farms", "Items join within (blocks)", "Items on the ground this close together become one stack: fewer things for the server to move.", { min: 0, max: 8 }),
+  // Redstone, hoppers and TNT.
+  s("world", "misc.redstone-implementation", "choice", "VANILLA", "redstone", "Redstone engine", "VANILLA is Minecraft\u2019s own. EIGENCRAFT and ALTERNATE_CURRENT are much faster but some contraptions behave differently.", { choices: ["VANILLA", "EIGENCRAFT", "ALTERNATE_CURRENT"] }),
+  s("spigot", "world-settings.default.ticks-per.hopper-transfer", "int", "8", "redstone", "Hoppers move every (ticks)", "Minecraft\u2019s own is 8. Higher is lighter for the server and slower for item sorters.", { min: 1, max: 80 }),
+  s("spigot", "world-settings.default.hopper-amount", "int", "1", "redstone", "Items a hopper moves at once", "With a slower hopper, move more items at a time to keep sorters as fast.", { min: 1, max: 64 }),
+  s("world", "hopper.cooldown-when-full", "bool", "true", "redstone", "Full hoppers wait", "A full hopper waits a moment instead of trying again every tick."),
+  s("world", "hopper.disable-move-event", "bool", "false", "redstone", "Hoppers skip plugin checks", "Faster hoppers, but protection plugins can no longer stop hoppers from taking items out of protected chests. Keep it off with land claims."),
+  s("spigot", "world-settings.default.max-tnt-per-tick", "int", "100", "redstone", "TNT at most per tick", "How much lit TNT the server moves each tick; the rest waits. 0 is no limit.", { min: 0, max: 1e3 }),
+  s("world", "environment.optimize-explosions", "bool", "false", "redstone", "Faster explosions", "Explosions are worked out faster; the result is the same in almost every case."),
+  s("world", "fixes.prevent-tnt-from-moving-in-water", "bool", "false", "redstone", "TNT stays put in water", "Lit TNT is not pushed by flowing water (TNT cannons work differently)."),
+  // Speed and limits.
+  s("spigot", "world-settings.default.entity-activation-range.animals", "int", "32", "speed", "Animals act within (blocks)", "Animals farther from every player than this move and think less often: a big saving with many animals.", { min: 8, max: 128 }),
+  s("spigot", "world-settings.default.entity-activation-range.monsters", "int", "32", "speed", "Monsters act within (blocks)", "Monsters farther from every player act less often.", { min: 8, max: 128 }),
+  s("spigot", "world-settings.default.entity-activation-range.villagers", "int", "32", "speed", "Villagers act within (blocks)", "Villagers farther from every player act less often (trading halls far away work more slowly).", { min: 8, max: 128 }),
+  s("spigot", "world-settings.default.entity-activation-range.misc", "int", "16", "speed", "Other things act within (blocks)", "Items, minecarts and the like farther away are updated less often.", { min: 4, max: 128 }),
+  s("spigot", "world-settings.default.entity-tracking-range.players", "int", "128", "speed", "See other players from (blocks)", "How far away players see each other. It is also limited by the view distance.", { min: 32, max: 512 }),
+  s("spigot", "world-settings.default.entity-tracking-range.animals", "int", "96", "speed", "See animals from (blocks)", "How far away players see animals.", { min: 16, max: 256 }),
+  s("spigot", "world-settings.default.entity-tracking-range.monsters", "int", "96", "speed", "See monsters from (blocks)", "How far away players see monsters.", { min: 16, max: 256 }),
+  s("world", "collisions.max-entity-collisions", "int", "8", "speed", "Pushes worked out per mob", "How many other mobs one mob is pushed by in a tick. Lower helps crowded farms.", { min: 1, max: 64 }),
+  s("world", "tick-rates.grass-spread", "int", "1", "speed", "Grass spreads every (ticks)", "Higher spreads grass more slowly and saves the server some work.", { min: 1, max: 200 }),
+  s("world", "tick-rates.mob-spawner", "int", "1", "speed", "Spawners work every (ticks)", "Higher makes mob spawners slower. -1 turns every spawner off.", { min: -1, max: 200 }),
+  s("world", "entities.armor-stands.tick", "bool", "true", "speed", "Armor stands are updated", "Off is lighter for builds with many armor stands; they then stop falling or being pushed."),
+  s("world", "chunks.max-auto-save-chunks-per-tick", "int", "24", "speed", "Chunks saved per tick", "How much of the world the auto-save writes each tick. Lower spreads the saving out.", { min: 1, max: 200 }),
+  s("bukkit", "ticks-per.autosave", "int", "6000", "speed", "Auto-save every (ticks)", "How often the world is saved. 6000 ticks are 5 minutes.", { min: 1200, max: 72e3 }),
+  s("global", "chunk-loading-basic.player-max-chunk-load-rate", "number", "100.0", "speed", "Chunks loaded per second for a player", "How fast the world loads around a moving player. -1 is no limit.", { min: -1, max: 1e3 }),
+  s("global", "chunk-loading-basic.player-max-chunk-send-rate", "number", "75.0", "speed", "Chunks sent per second to a player", "Lower is easier on slow connections; players then see far land a little later. -1 is no limit.", { min: -1, max: 1e3 }),
+  s("global", "chunk-loading-basic.player-max-chunk-generate-rate", "number", "-1.0", "speed", "New chunks made per second for a player", "Limits how fast new land is made for players who fly far. -1 is no limit.", { min: -1, max: 1e3 }),
+  // Players and joining.
+  s("global", "collisions.enable-player-collisions", "bool", "true", "players", "Players push each other", "Off: players walk through each other."),
+  s("global", "misc.max-joins-per-tick", "int", "5", "players", "Players joining at once", "How many players may join in one tick; the rest wait a moment instead of being turned away.", { min: 1, max: 50 }),
+  s("bukkit", "settings.connection-throttle", "int", "4000", "players", "Wait between joins from one address (ms)", "A player joining again from the same address must wait this long.", { min: 0, max: 6e4 }),
+  s("world", "spawn.allow-using-signs-inside-spawn-protection", "bool", "false", "players", "Signs work at spawn", "Players may click signs inside the spawn protection."),
+  // Old tricks.
+  s("global", "unsupported-settings.allow-piston-duplication", "bool", "false", "exploits", "Piston duplication", "Allows the old trick of copying TNT, carpets and rails with pistons (TNT duplicators)."),
+  s("global", "unsupported-settings.allow-headless-pistons", "bool", "false", "exploits", "Headless pistons", "Allows headless pistons, which are used to break bedrock."),
+  s("global", "unsupported-settings.allow-permanent-block-break-exploits", "bool", "false", "exploits", "Breaking bedrock", "Allows the old tricks that break bedrock and end portal frames.")
+], PAPER_BY_ID = new Map(PAPER_SETTINGS.map((setting) => [setting.id, setting]));
+function paperValue(setting, raw) {
+  let text5 = raw.trim();
+  if (setting.type === "bool") return text5 === "true" || text5 === "false" ? { value: text5 } : { error: "Pick on or off." };
+  if (setting.type === "choice") return setting.choices.includes(text5) ? { value: text5 } : { error: "Pick one of the choices." };
+  if (!/^-?\d+(\.\d+)?$/.test(text5) || setting.type === "int" && text5.includes(".")) return { error: setting.type === "int" ? "Type a whole number." : "Type a number." };
+  let number5 = Number(text5);
+  return setting.min !== void 0 && number5 < setting.min || setting.max !== void 0 && number5 > setting.max ? { error: `From ${setting.min} to ${setting.max}.` } : { value: setting.type === "number" && !text5.includes(".") ? `${text5}.0` : text5 };
+}
+function cleanPaperSettings(input2) {
+  if (!input2 || typeof input2 != "object" || Array.isArray(input2)) return {};
+  let out = {};
+  for (let [id3, raw] of Object.entries(input2).slice(0, 200)) {
+    let setting = PAPER_BY_ID.get(id3);
+    if (!setting || typeof raw != "string" || raw.length > 40) continue;
+    let got = paperValue(setting, raw);
+    "value" in got && got.value !== setting.def && (out[id3] = got.value);
+  }
+  return out;
 }
 
 // src/shared/autopilot.ts
@@ -35369,7 +35459,7 @@ function partPattern(schema) {
   if (def.options) {
     let sources = def.options.map(partPattern);
     if (sources.every(Boolean))
-      return `^(${sources.map((s2) => cleanRegex(s2)).join("|")})$`;
+      return `^(${sources.map((s3) => cleanRegex(s3)).join("|")})$`;
   }
   return leafPattern(schema);
 }
@@ -46786,11 +46876,11 @@ function convertSchema(schema, ctx) {
     return schema ? z.any() : z.never();
   let baseSchema = convertBaseSchema(schema, ctx), hasExplicitType = schema.type || schema.enum !== void 0 || schema.const !== void 0;
   if (schema.anyOf && Array.isArray(schema.anyOf)) {
-    let options2 = schema.anyOf.map((s2) => convertSchema(s2, ctx)), anyOfUnion = z.union(options2);
+    let options2 = schema.anyOf.map((s3) => convertSchema(s3, ctx)), anyOfUnion = z.union(options2);
     baseSchema = hasExplicitType ? z.intersection(baseSchema, anyOfUnion) : anyOfUnion;
   }
   if (schema.oneOf && Array.isArray(schema.oneOf)) {
-    let options2 = schema.oneOf.map((s2) => convertSchema(s2, ctx)), oneOfUnion = z.xor(options2);
+    let options2 = schema.oneOf.map((s3) => convertSchema(s3, ctx)), oneOfUnion = z.xor(options2);
     baseSchema = hasExplicitType ? z.intersection(baseSchema, oneOfUnion) : oneOfUnion;
   }
   if (schema.allOf && Array.isArray(schema.allOf))
@@ -46850,21 +46940,21 @@ function visit(schema, fnOrHandlers) {
     let h2 = fnOrHandlers[node2._zod.def.type];
     return h2 ? h2(node2, rewritten) : node2;
   }, cache = /* @__PURE__ */ new Map();
-  function run5(s2) {
-    let cached2 = cache.get(s2);
+  function run5(s3) {
+    let cached2 = cache.get(s3);
     if (cached2 === RESOLVING)
       return new $ZodLazy({
         type: "lazy",
-        getter: () => cache.get(s2)
+        getter: () => cache.get(s3)
       });
     if (cached2 !== void 0)
       return cached2;
-    cache.set(s2, RESOLVING);
-    let inner = mapInner(s2), mapped = fn(inner, inner !== s2);
-    return cache.set(s2, mapped), mapped;
+    cache.set(s3, RESOLVING);
+    let inner = mapInner(s3), mapped = fn(inner, inner !== s3);
+    return cache.set(s3, mapped), mapped;
   }
-  function mapInner(s2) {
-    let def = s2._zod.def, kind = def.type;
+  function mapInner(s3) {
+    let def = s3._zod.def, kind = def.type;
     switch (kind) {
       case "object": {
         let oldShape = def.shape, keys = Object.keys(oldShape), changed = !1, newShape = {};
@@ -46873,11 +46963,11 @@ function visit(schema, fnOrHandlers) {
           mapped !== oldShape[k] && (changed = !0), newShape[k] = mapped;
         }
         let newCatchall = def.catchall;
-        return def.catchall && (newCatchall = run5(def.catchall), newCatchall !== def.catchall && (changed = !0)), changed ? clone(s2, { ...def, shape: newShape, catchall: newCatchall }) : s2;
+        return def.catchall && (newCatchall = run5(def.catchall), newCatchall !== def.catchall && (changed = !0)), changed ? clone(s3, { ...def, shape: newShape, catchall: newCatchall }) : s3;
       }
       case "array": {
         let mapped = run5(def.element);
-        return mapped === def.element ? s2 : clone(s2, { ...def, element: mapped });
+        return mapped === def.element ? s3 : clone(s3, { ...def, element: mapped });
       }
       case "tuple": {
         let oldItems = def.items, changed = !1, newItems = [];
@@ -46886,16 +46976,16 @@ function visit(schema, fnOrHandlers) {
           mapped !== item && (changed = !0), newItems.push(mapped);
         }
         let newRest = def.rest;
-        return def.rest && (newRest = run5(def.rest), newRest !== def.rest && (changed = !0)), changed ? clone(s2, { ...def, items: newItems, rest: newRest }) : s2;
+        return def.rest && (newRest = run5(def.rest), newRest !== def.rest && (changed = !0)), changed ? clone(s3, { ...def, items: newItems, rest: newRest }) : s3;
       }
       case "record":
       case "map": {
         let newKey = run5(def.keyType), newVal = run5(def.valueType);
-        return newKey === def.keyType && newVal === def.valueType ? s2 : clone(s2, { ...def, keyType: newKey, valueType: newVal });
+        return newKey === def.keyType && newVal === def.valueType ? s3 : clone(s3, { ...def, keyType: newKey, valueType: newVal });
       }
       case "set": {
         let newVal = run5(def.valueType);
-        return newVal === def.valueType ? s2 : clone(s2, { ...def, valueType: newVal });
+        return newVal === def.valueType ? s3 : clone(s3, { ...def, valueType: newVal });
       }
       case "union": {
         let oldOptions = def.options, changed = !1, newOptions = [];
@@ -46903,11 +46993,11 @@ function visit(schema, fnOrHandlers) {
           let mapped = run5(opt);
           mapped !== opt && (changed = !0), newOptions.push(mapped);
         }
-        return changed ? clone(s2, { ...def, options: newOptions }) : s2;
+        return changed ? clone(s3, { ...def, options: newOptions }) : s3;
       }
       case "intersection": {
         let newLeft = run5(def.left), newRight = run5(def.right);
-        return newLeft === def.left && newRight === def.right ? s2 : clone(s2, { ...def, left: newLeft, right: newRight });
+        return newLeft === def.left && newRight === def.right ? s3 : clone(s3, { ...def, left: newLeft, right: newRight });
       }
       case "optional":
       case "nullable":
@@ -46919,19 +47009,19 @@ function visit(schema, fnOrHandlers) {
       case "promise":
       case "success": {
         let newInner = run5(def.innerType);
-        return newInner === def.innerType ? s2 : clone(s2, { ...def, innerType: newInner });
+        return newInner === def.innerType ? s3 : clone(s3, { ...def, innerType: newInner });
       }
       case "pipe": {
         let newIn = run5(def.in), newOut = run5(def.out);
-        return newIn === def.in && newOut === def.out ? s2 : clone(s2, { ...def, in: newIn, out: newOut });
+        return newIn === def.in && newOut === def.out ? s3 : clone(s3, { ...def, in: newIn, out: newOut });
       }
       case "function": {
         let newInput = run5(def.input), newOutput = run5(def.output);
-        return newInput === def.input && newOutput === def.output ? s2 : clone(s2, { ...def, input: newInput, output: newOutput });
+        return newInput === def.input && newOutput === def.output ? s3 : clone(s3, { ...def, input: newInput, output: newOutput });
       }
       case "lazy": {
         let original = def.getter, { _cachedInner, ...rest } = def;
-        return clone(s2, { ...rest, getter: () => run5(original()) });
+        return clone(s3, { ...rest, getter: () => run5(original()) });
       }
       // A leaf by choice: `parts` are regex fragments, not data positions.
       case "template_literal":
@@ -46955,9 +47045,9 @@ function visit(schema, fnOrHandlers) {
       case "file":
       case "transform":
       case "custom":
-        return s2;
+        return s3;
       default:
-        return s2;
+        return s3;
     }
   }
   return run5(schema);
@@ -46966,11 +47056,11 @@ function visit(schema, fnOrHandlers) {
 // ../t/node_modules/zod/v4/classic/deep-partial.js
 function deepPartial(schema) {
   return visit(schema, {
-    object: (s2) => s2.partial(),
+    object: (s3) => s3.partial(),
     // Every partialed option now admits `undefined`, which the constructor rejects as a duplicate.
-    union: (s2) => {
-      let def = s2._zod.def;
-      return def.discriminator === void 0 ? s2 : union(def.options);
+    union: (s3) => {
+      let def = s3._zod.def;
+      return def.discriminator === void 0 ? s3 : union(def.options);
     }
   });
 }
@@ -46990,18 +47080,18 @@ function inSide(def) {
 }
 function input(schema) {
   return visit(schema, {
-    pipe: (s2) => inSide(s2._zod.def),
+    pipe: (s3) => inSide(s3._zod.def),
     // A default value belongs to the output side, so a rewritten inner type leaves it stranded. `.default()` widens the declared input type with `undefined`, and `optional` is what carries that across.
-    default: (s2, rewritten) => rewritten ? optional(s2._zod.def.innerType) : s2,
+    default: (s3, rewritten) => rewritten ? optional(s3._zod.def.innerType) : s3,
     // A catch value is output-side too, but `.catch()` leaves the declared input type alone, so the inner schema stands on its own.
-    catch: (s2, rewritten) => rewritten ? s2._zod.def.innerType : s2
+    catch: (s3, rewritten) => rewritten ? s3._zod.def.innerType : s3
   });
 }
 function output(schema) {
   return visit(schema, {
-    pipe: (s2) => outSide(s2._zod.def),
+    pipe: (s3) => outSide(s3._zod.def),
     // A prefault value is fed through the schema, which makes it input-side, so a rewritten inner type leaves it stranded.
-    prefault: (s2, rewritten) => rewritten ? s2._zod.def.innerType : s2
+    prefault: (s3, rewritten) => rewritten ? s3._zod.def.innerType : s3
   });
 }
 
@@ -47040,15 +47130,15 @@ function readAiLine(data) {
   if (data.byteLength < extraAt + 4 + count2 * 72 || view.getInt32(extraAt, !0) !== count2) return;
   let points = [], before = -1;
   for (let i2 = 0; i2 < count2; i2++) {
-    let a = 16 + i2 * 20, e2 = extraAt + 4 + i2 * 72, x2 = view.getFloat32(a, !0), y = view.getFloat32(a + 4, !0), z2 = view.getFloat32(a + 8, !0), s2 = view.getFloat32(a + 12, !0);
-    if (![x2, y, z2, s2].every(Number.isFinite) || Math.abs(x2) > 1e6 || Math.abs(y) > 1e5 || Math.abs(z2) > 1e6 || s2 < 0 || s2 <= before && i2 > 0) return;
-    before = s2;
+    let a = 16 + i2 * 20, e2 = extraAt + 4 + i2 * 72, x2 = view.getFloat32(a, !0), y = view.getFloat32(a + 4, !0), z2 = view.getFloat32(a + 8, !0), s3 = view.getFloat32(a + 12, !0);
+    if (![x2, y, z2, s3].every(Number.isFinite) || Math.abs(x2) > 1e6 || Math.abs(y) > 1e5 || Math.abs(z2) > 1e6 || s3 < 0 || s3 <= before && i2 > 0) return;
+    before = s3;
     let radius = Math.abs(view.getFloat32(e2 + 16, !0)), left = view.getFloat32(e2 + 20, !0), right = view.getFloat32(e2 + 24, !0);
     points.push({
       x: x2,
       y,
       z: z2,
-      s: s2,
+      s: s3,
       radius: Number.isFinite(radius) && radius > 1 ? Math.min(radius, 1e6) : 1e6,
       left: Number.isFinite(left) && left > 0 ? Math.min(left, 40) : 0,
       right: Number.isFinite(right) && right > 0 ? Math.min(right, 40) : 0
@@ -47060,17 +47150,17 @@ function readAiLine(data) {
   if (!(length < LINE_LIMITS.minLength || length > LINE_LIMITS.maxLength))
     return { points, length };
 }
-var lapS = (line6, s2) => (s2 % line6.length + line6.length) % line6.length;
-function pointAt(line6, s2) {
+var lapS = (line6, s3) => (s3 % line6.length + line6.length) % line6.length;
+function pointAt(line6, s3) {
   let points = line6.points, low = 0, high = points.length - 1;
   for (; low < high; ) {
     let mid = low + high + 1 >> 1;
-    points[mid].s <= s2 ? low = mid : high = mid - 1;
+    points[mid].s <= s3 ? low = mid : high = mid - 1;
   }
   return low;
 }
-function lineAt(line6, s2, offset = 0) {
-  let at = lapS(line6, s2), points = line6.points, i2 = pointAt(line6, at), a = points[i2], last = i2 === points.length - 1, b = last ? points[0] : points[i2 + 1], span = (last ? line6.length : b.s) - a.s || 1, k = Math.min(1, Math.max(0, (at - a.s) / span)), fx = b.x - a.x, fy = b.y - a.y, fz = b.z - a.z, long = Math.hypot(fx, fy, fz) || 1;
+function lineAt(line6, s3, offset = 0) {
+  let at = lapS(line6, s3), points = line6.points, i2 = pointAt(line6, at), a = points[i2], last = i2 === points.length - 1, b = last ? points[0] : points[i2 + 1], span = (last ? line6.length : b.s) - a.s || 1, k = Math.min(1, Math.max(0, (at - a.s) / span)), fx = b.x - a.x, fy = b.y - a.y, fz = b.z - a.z, long = Math.hypot(fx, fy, fz) || 1;
   fx /= long, fy /= long, fz /= long;
   let rx = -fz, rz = fx, flat = Math.hypot(rx, rz) || 1;
   rx /= flat, rz /= flat;
@@ -47105,8 +47195,8 @@ function speedProfile(line6, car) {
   }
   return speed;
 }
-function speedAt(line6, profile, s2) {
-  let at = lapS(line6, s2), i2 = pointAt(line6, at), points = line6.points, last = i2 === points.length - 1, span = (last ? line6.length : points[i2 + 1].s) - points[i2].s || 1, k = Math.min(1, Math.max(0, (at - points[i2].s) / span));
+function speedAt(line6, profile, s3) {
+  let at = lapS(line6, s3), i2 = pointAt(line6, at), points = line6.points, last = i2 === points.length - 1, span = (last ? line6.length : points[i2 + 1].s) - points[i2].s || 1, k = Math.min(1, Math.max(0, (at - points[i2].s) / span));
   return profile[i2] + (profile[last ? 0 : i2 + 1] - profile[i2]) * k;
 }
 function projectOnLine(line6, x2, z2, hint) {
@@ -47162,12 +47252,12 @@ var CAR_LONG = 4.7, LANE = 2.7, EDGE = 1.25, BotBrain = class {
     this.held = on;
   }
   /** Put somewhere else (a new part of the session): the lap being driven is forgotten. */
-  place(s2, offset = 0) {
-    this.s = lapS(this.line, s2), this.offset = offset, this.want = offset, this.v = 0, this.lapClock = 0;
+  place(s3, offset = 0) {
+    this.s = lapS(this.line, s3), this.offset = offset, this.want = offset, this.v = 0, this.lapClock = 0;
   }
   /** The room the bot may use at `s`: from so far left of the line to so far right (metres, with a margin to the edge). */
-  room(s2) {
-    let at = lineAt(this.line, s2);
+  room(s3) {
+    let at = lineAt(this.line, s3);
     return [-Math.max(0, at.left - EDGE), Math.max(0, at.right - EDGE)];
   }
   step(dt, others) {
@@ -48062,8 +48152,15 @@ var text = (max, message) => external_exports.string().transform((value2) => val
      */
     props: external_exports.record(external_exports.string().max(64), external_exports.string().max(400)).optional(),
     rules: external_exports.record(external_exports.string().max(64), external_exports.string().max(12)).optional(),
+    /** (3.1, C5) Paper's own settings the owner changed (src/shared/paper-catalog.ts: "<file>:<path>" -> value); Paper and Purpur only. */
+    paper: external_exports.record(external_exports.string().max(120), external_exports.string().max(40)).refine((map2) => Object.keys(map2).length <= 100 && Object.entries(map2).every(([id3, value2]) => {
+      let setting = PAPER_BY_ID.get(id3);
+      return !!setting && "value" in paperValue(setting, value2);
+    }), "One of Paper\u2019s settings has a value it does not take.").optional(),
     /** Players who are operators (admins in the game: commands, /gamemode …), by their Minecraft names. */
     ops: external_exports.array(external_exports.string().regex(MC_NAME, "Operators are Minecraft names: 3 to 16 letters, digits or _.")).max(20, "A server can have 20 operators at most.").optional(),
+    /** (3.1, C5) The allow list, by Minecraft names (kept in step with Minecraft's own list at every start); undefined: Tandem leaves Minecraft's list alone. */
+    allow: external_exports.array(external_exports.string().regex(MC_NAME, "The allow list holds Minecraft names: 3 to 16 letters, digits or _.")).max(500, "The allow list can have 500 names at most.").optional(),
     /**
      * (2.4.2) A Modrinth modpack (Fabric) the server runs instead of plain Minecraft: that exact version, downloaded
      * by the server from Modrinth. Its Minecraft version is the pack's (then `version` is not used).
@@ -48205,11 +48302,11 @@ var MoveKey = class {
   async take(sealed) {
     let made = this.made;
     if (!made || this.now() > made.until) return;
-    let s2 = sealed;
-    if (!s2 || typeof s2.e != "string" || typeof s2.iv != "string" || typeof s2.ct != "string" || s2.ct.length > 2e5 || !/^[A-Za-z0-9_-]{80,100}$/.test(s2.e)) return;
+    let s3 = sealed;
+    if (!s3 || typeof s3.e != "string" || typeof s3.iv != "string" || typeof s3.ct != "string" || s3.ct.length > 2e5 || !/^[A-Za-z0-9_-]{80,100}$/.test(s3.e)) return;
     let plain4;
     try {
-      plain4 = await unseal(await lineSecret(made.key, s2.e, place(made.e), s2.e), place(made.e), s2.iv, s2.ct);
+      plain4 = await unseal(await lineSecret(made.key, s3.e, place(made.e), s3.e), place(made.e), s3.iv, s3.ct);
     } catch {
       return;
     }
@@ -48758,7 +48855,7 @@ async function sizeOf(dir) {
 }
 
 // src/server/core.ts
-var import_promises5 = require("node:fs/promises"), import_node_path2 = __toESM(require("node:path"), 1), NOT_A_DEVICE = "This device is not one of the server\u2019s devices any more (it was removed, or the server was given to someone else). Add the server again with a code from one of its owners.", NEWER_MC = ["antiXrayHeight", "map3d", "mapEveryone", "newerPlayers", "smpEffects", "smpName", "smpParts", "mods"];
+var import_promises5 = require("node:fs/promises"), import_node_path2 = __toESM(require("node:path"), 1), NOT_A_DEVICE = "This device is not one of the server\u2019s devices any more (it was removed, or the server was given to someone else). Add the server again with a code from one of its owners.", NEWER_MC = ["antiXrayHeight", "map3d", "mapEveryone", "newerPlayers", "smpEffects", "smpName", "smpParts", "mods", "paper", "allow"];
 function keepNewer(now, asked) {
   let out = { ...asked };
   if (now.minecraft && asked.minecraft && now.game === asked.game) {
@@ -49090,8 +49187,22 @@ var header = (req, name) => {
       }
       return { status: 404, json: { error: "Not found." } };
     }
-    if (req.method === "POST" && (path50 === "/v1/command" || path50 === "/v1/newworld")) {
+    if (req.method === "POST" && (path50 === "/v1/command" || path50 === "/v1/newworld" || path50 === "/v1/newnether")) {
       if (this.state.config.game !== "minecraft") return { status: 400, json: { error: "That is for Minecraft servers." } };
+      if (path50 === "/v1/newnether") {
+        if (!this.game.resetNether) return { status: 404, json: { error: "Update the server first: this server cannot make a new Nether yet." } };
+        if (this.worldWork?.busy) return { status: 409, json: { error: "A new world is being made already." } };
+        this.worldWork = { busy: !0, text: "Making a new Nether: the world is backed up first.", at: this.now() };
+        let work = this.worldWork;
+        return (async () => {
+          try {
+            await this.game.resetNether(me.name), this.note(me, "world", { about: "nether" }), this.worldWork === work && (this.worldWork = void 0);
+          } catch (error62) {
+            let text5 = `The new Nether was not made: ${error62.message}`;
+            this.worldWork === work && (this.worldWork = { busy: !1, text: text5, at: this.now() });
+          }
+        })(), { status: 200, json: admin() };
+      }
       if (path50 === "/v1/newworld") {
         if (this.worldWork?.busy) return { status: 409, json: { error: "A new world is being made already." } };
         this.worldWork = { busy: !0, text: "Making a new world: the old one is backed up first.", at: this.now() };
@@ -50719,8 +50830,8 @@ async function readModKind(file2) {
 var SHA2 = /^[a-f0-9]{64}$/, ModStore = class {
   constructor(dir, log2 = () => {
   }, freeMb = async () => {
-    let s2 = await (0, import_promises9.statfs)(dir);
-    return Math.round(s2.bavail * s2.bsize / 1048576);
+    let s3 = await (0, import_promises9.statfs)(dir);
+    return Math.round(s3.bavail * s3.bsize / 1048576);
   }) {
     this.dir = dir;
     this.log = log2;
@@ -51289,7 +51400,7 @@ var PackInstaller = class {
       wanted.push({ path: where, urls, ...sha512 ? { sha512 } : {}, ...sha1 ? { sha1 } : {}, size: typeof raw?.fileSize == "number" ? raw.fileSize : 0, client: raw?.env?.client !== "unsupported" });
     }
     if (wanted.length > 2e3) throw new Error("This pack has too many files for a server.");
-    let need = Math.ceil(wanted.reduce((sum, file2) => sum + file2.size, 0) / 1048576) + 400, free = await (this.env.freeMb?.() ?? (0, import_promises11.statfs)(dir).then((s2) => Math.round(s2.bavail * s2.bsize / 1048576))).catch(() => Number.POSITIVE_INFINITY);
+    let need = Math.ceil(wanted.reduce((sum, file2) => sum + file2.size, 0) / 1048576) + 400, free = await (this.env.freeMb?.() ?? (0, import_promises11.statfs)(dir).then((s3) => Math.round(s3.bavail * s3.bsize / 1048576))).catch(() => Number.POSITIVE_INFINITY);
     if (free - need < SERVER_MODS.KEEP_FREE_MB) throw new Error(`The server\u2019s disk has no room for this pack (${free} MB free, it needs about ${need} MB). Take a plan with a bigger disk.`);
     await (0, import_promises11.rm)(import_node_path9.default.join(dir, "mods"), { recursive: !0, force: !0 }), this.log(`Installing ${wanted.length} files of the pack${skipped ? ` (${skipped} left out: not for a server, or not from an allowed place)` : ""}\u2026`);
     let done = 0, next = 0, work = async () => {
@@ -51501,7 +51612,7 @@ function runJava(args2, cwd, bin = "java") {
 
 // src/server/runtime.ts
 var import_node_path10 = __toESM(require("node:path"), 1), import_node_crypto13 = require("node:crypto"), import_promises12 = require("node:fs/promises");
-var VERSION = "3.0.10", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.11", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path10.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -58860,7 +58971,7 @@ var paintSchema = external_exports.object({ baseColor: external_exports.array(ex
   vars: external_exports.record(text3(100), external_exports.number().finite().min(-1e8).max(1e8)).refine((v) => Object.keys(v).length <= 128).transform(plainNames).optional(),
   paints: external_exports.array(paintSchema).max(3).optional()
 }).refine((v) => Buffer.byteLength(JSON.stringify(v)) <= 16384), quaternion = external_exports.tuple([external_exports.number().finite(), external_exports.number().finite(), external_exports.number().finite(), external_exports.number().finite()]).refine((v) => {
-  let n = v.reduce((s2, x2) => s2 + x2 * x2, 0);
+  let n = v.reduce((s3, x2) => s3 + x2 * x2, 0);
   return n >= 0.8 && n <= 1.2;
 }), trailerSetupSchema = external_exports.object({ model: external_exports.string().refine(isSafeMapId), vehicleId: external_exports.number().int().min(0).max(2147483647), config: setupSchema }), trailerPoseSchema = external_exports.object({ pos: vector(1e7), vel: vector(1e4), rot: quaternion, dir: vector(1.5), up: vector(1.5), yr: external_exports.number().finite().min(-50).max(50), at: external_exports.number().int().min(0).max(1) }), vehicleFrameSchema = external_exports.object({
   model: external_exports.string().refine(isSafeMapId),
@@ -63079,8 +63190,8 @@ function readNbt(data) {
     need(2);
     let n = data.readUInt16BE(at);
     at += 2, need(n);
-    let s2 = data.toString("utf8", at, at + n);
-    return at += n, s2;
+    let s3 = data.toString("utf8", at, at + n);
+    return at += n, s3;
   }, payload = (type3, depth) => {
     if (depth > 64) throw new Error("level.dat is nested too deep");
     switch (type3) {
@@ -64779,7 +64890,7 @@ var ClaimsReader = class {
   }
 };
 function clanColor(name) {
-  let h2 = (0, import_node_crypto41.createHash)("sha1").update(name).digest().readUInt16BE(0) / 65536 * 6, s2 = 0.7, l = 0.55, c = (1 - Math.abs(2 * l - 1)) * s2, x2 = c * (1 - Math.abs(h2 % 2 - 1)), m2 = l - c / 2, [r2, g, b] = h2 < 1 ? [c, x2, 0] : h2 < 2 ? [x2, c, 0] : h2 < 3 ? [0, c, x2] : h2 < 4 ? [0, x2, c] : h2 < 5 ? [x2, 0, c] : [c, 0, x2];
+  let h2 = (0, import_node_crypto41.createHash)("sha1").update(name).digest().readUInt16BE(0) / 65536 * 6, s3 = 0.7, l = 0.55, c = (1 - Math.abs(2 * l - 1)) * s3, x2 = c * (1 - Math.abs(h2 % 2 - 1)), m2 = l - c / 2, [r2, g, b] = h2 < 1 ? [c, x2, 0] : h2 < 2 ? [x2, c, 0] : h2 < 3 ? [0, c, x2] : h2 < 4 ? [0, x2, c] : h2 < 5 ? [x2, 0, c] : [c, 0, x2];
   return { r: Math.round((r2 + m2) * 255), g: Math.round((g + m2) * 255), b: Math.round((b + m2) * 255) };
 }
 function clanFileId(clan) {
@@ -66973,7 +67084,7 @@ eula=true
     } catch (error62) {
       log(`The anti-cheat could not be put on: ${error62.message} Minecraft starts without it.`);
     }
-    this.protection = { antiXray, randomOres: mc.randomOres === !0, ...mc.antiXrayHeight ? { height: mc.antiXrayHeight } : {} }, await this.writeProtection() || (this.protectLater = !0);
+    this.protection = { antiXray, randomOres: mc.randomOres === !0, ...mc.antiXrayHeight ? { height: mc.antiXrayHeight } : {} }, this.paperWanted = cleanPaperSettings(mc.paper), await this.writeProtection() || (this.protectLater = !0);
   }
   /**
    * (3.0.1, the official Tandem SMP) The community plugins: each put in when asked for and taken out when not. Never a
@@ -67043,10 +67154,38 @@ eula=true
       }
     } else await this.clanMap?.stop();
   }
+  paperWanted = {};
+  /**
+   * (3.1, C5) Paper's own settings the owner changed (src/shared/paper-catalog.ts), written into Paper's files: only those
+   * lines, everything else as Paper wrote it; one the owner put back to its default is written back as the default (the
+   * note `.tandem-paper.json` remembers what Tandem wrote). False when Paper has not written its files yet (a first start).
+   */
+  async writePaper() {
+    let note = import_node_path49.default.join(this.folder, ".tandem-paper.json"), before = await (0, import_promises62.readFile)(note, "utf8").then((text5) => cleanPaperSettings(JSON.parse(text5)), () => ({})), want = this.paperWanted, ids2 = [.../* @__PURE__ */ new Set([...Object.keys(before), ...Object.keys(want)])];
+    if (!ids2.length) return !0;
+    let missing = !1;
+    for (let [file2, rel] of Object.entries(PAPER_FILES)) {
+      let settings = ids2.map((id3) => PAPER_BY_ID.get(id3)).filter((setting) => !!setting && setting.file === file2);
+      if (!settings.length) continue;
+      let abs = import_node_path49.default.join(this.folder, rel), text5 = await (0, import_promises62.readFile)(abs, "utf8").catch(() => {
+      });
+      if (text5 === void 0) {
+        missing = !0;
+        continue;
+      }
+      let next = setYamlKeys(text5, settings.map((setting) => [[...setting.path], want[setting.id] ?? setting.def]));
+      next !== text5 && await (0, import_promises62.writeFile)(abs, next);
+    }
+    if (missing) return !1;
+    await (0, import_promises62.writeFile)(note, JSON.stringify(want));
+    let count2 = Object.keys(want).length;
+    return log(count2 ? `Paper\u2019s own settings: ${count2} changed from Paper\u2019s default (${Object.keys(want).slice(0, 6).map((id3) => PAPER_BY_ID.get(id3).label).join(", ")}${count2 > 6 ? ", \u2026" : ""}).` : "Paper\u2019s own settings: all back to Paper\u2019s default."), !0;
+  }
   /** Paper's world settings with the protections in; false when Paper has not written its file yet (a first start). */
   async writeProtection() {
     let protection = this.protection;
     if (!protection) return !0;
+    if (!await this.writePaper().catch((error62) => (log(`Paper\u2019s own settings could not be written: ${error62.message}`), !0))) return !1;
     let file2 = import_node_path49.default.join(this.folder, "config", "paper-world-defaults.yml"), text5 = await (0, import_promises62.readFile)(file2, "utf8").catch(() => {
     });
     if (text5 === void 0) return !1;
@@ -67083,6 +67222,16 @@ eula=true
     let want = new Set((mc.ops ?? []).map((name) => name.toLowerCase()));
     for (let name of mc.ops ?? []) had.some((old) => old.toLowerCase() === name.toLowerCase()) || this.command(`op ${name}`, !1);
     for (let name of had) want.has(name.toLowerCase()) || this.command(`deop ${name}`, !1);
+    if (mc.allow) {
+      let listed = [];
+      try {
+        listed = JSON.parse(await (0, import_promises62.readFile)(import_node_path49.default.join(this.dir(), "whitelist.json"), "utf8")).map((one) => String(one.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
+      } catch {
+      }
+      let allow = new Set(mc.allow.map((name) => name.toLowerCase()));
+      for (let name of mc.allow) listed.some((old) => old.toLowerCase() === name.toLowerCase()) || this.command(`whitelist add ${name}`, !1);
+      for (let name of listed) allow.has(name.toLowerCase()) || this.command(`whitelist remove ${name}`, !1);
+    }
     for (let line6 of this.rules) this.command(line6, !1);
     this.protectLater && (this.protectLater = !1, await this.writeProtection().catch(() => !1) && log("The protections are ready: they work from the next restart.")), clearInterval(this.tickTimer), this.version && mcAtLeast(this.version, "1.20.3") && (this.tickTimer = setInterval(() => {
       this.ready && this.command("tick query", !1) && (this.tickAsked = Date.now());
@@ -67218,6 +67367,23 @@ eula=true
     } finally {
       this.command("save-on", !1);
     }
+  }
+  /**
+   * (3.1, C5) A new Nether: Minecraft stops, the world is backed up (`keep`), the Nether's folders go (Paper's
+   * world_nether, Minecraft's own world/DIM-1, and since Minecraft 26 world/dimensions/minecraft/the_nether), it starts
+   * again and makes a new Nether when someone goes there. The Overworld and the End stay as they are.
+   */
+  async resetNether(keep) {
+    let last = this.last;
+    if (!last) throw new Error("Minecraft is not set up yet.");
+    if (await this.stop(), keep)
+      try {
+        await keep();
+      } catch (error62) {
+        throw await this.start(last.config, last.address), error62;
+      }
+    for (let rel of [["world_nether"], ["world", "DIM-1"], ["world", "dimensions", "minecraft", "the_nether"]]) await (0, import_promises62.rm)(import_node_path49.default.join(this.dir(), ...rel), { recursive: !0, force: !0 });
+    log("The owner made a new Nether: the Overworld and the End stay as they were."), await this.start(last.config, last.address);
   }
   /** (2.4.2) A new world: Minecraft stops, its world folders (of this pack, or plain Minecraft's) are deleted, it starts again. */
   async newWorld(keep) {
@@ -67488,9 +67654,9 @@ eula=true
 `) : live && this.pardons.add(name), this.packs.serverFolders().then((packs) => pardonInFolders(name, [import_node_path49.default.join(DATA, "minecraft"), PAPER_DIR, ...packs].filter((dir) => dir !== live)));
   }
   invite() {
-    let s2 = this.session, host = this.host;
-    if (!(!s2 || !host || !/^\d+\.\d+\.\d+\.\d+$/.test(s2.address)))
-      return encodeMcInvite({ id: s2.id, name: s2.name, host: s2.address, port: s2.port, secret: s2.secret, fingerprint: host.fingerprint, expiresAt: s2.expiresAt, pack: `Vanilla ${this.version ?? ""}`.trim(), maxPlayers: Math.min(s2.max, MC_INVITE_PLAYERS) }, Date.now());
+    let s3 = this.session, host = this.host;
+    if (!(!s3 || !host || !/^\d+\.\d+\.\d+\.\d+$/.test(s3.address)))
+      return encodeMcInvite({ id: s3.id, name: s3.name, host: s3.address, port: s3.port, secret: s3.secret, fingerprint: host.fingerprint, expiresAt: s3.expiresAt, pack: `Vanilla ${this.version ?? ""}`.trim(), maxPlayers: Math.min(s3.max, MC_INVITE_PLAYERS) }, Date.now());
   }
   listing() {
     return this.host ? { map: this.pack ? this.pack.name : `Minecraft ${this.version ?? ""}`.trim(), players: this.host.peers.size } : void 0;
@@ -67572,8 +67738,8 @@ function machine() {
 var diskNow = { totalMb: 0, freeMb: 0 };
 async function readDisk() {
   try {
-    let s2 = await (0, import_promises63.statfs)(DATA);
-    diskNow = { totalMb: Math.round(s2.blocks * s2.bsize / 1048576), freeMb: Math.round(s2.bavail * s2.bsize / 1048576) };
+    let s3 = await (0, import_promises63.statfs)(DATA);
+    diskNow = { totalMb: Math.round(s3.blocks * s3.bsize / 1048576), freeMb: Math.round(s3.bavail * s3.bsize / 1048576) };
   } catch {
   }
 }
@@ -67676,6 +67842,17 @@ async function main() {
           await makeBackup("before", "world", by, void 0, { stopped: !0, move: worldFor(desk.state.config)?.root === root ? folders : void 0 });
         } catch (error62) {
           throw new Error(`${error62.message} The world was not touched.`);
+        }
+      }), publish();
+    },
+    // ((3.1, C5) A new Nether: the whole world backed up while Minecraft is stopped (unchanged files are linked, not copied).)
+    resetNether: async (by) => {
+      if (!runner?.resetNether) throw new Error("That is for Minecraft servers.");
+      await runner.resetNether(async () => {
+        try {
+          await makeBackup("before", "world", by, void 0, { stopped: !0 });
+        } catch (error62) {
+          throw new Error(`${error62.message} The Nether was not touched.`);
         }
       }), publish();
     },
