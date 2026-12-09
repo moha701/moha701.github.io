@@ -1,4 +1,4 @@
-// Tandem Server 3.0.8. All rights reserved.
+// Tandem Server 3.0.9. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -1229,10 +1229,10 @@ function __disposeResources(env) {
   }
   return next();
 }
-function __rewriteRelativeImportExtension(path47, preserveJsx) {
-  return typeof path47 == "string" && /^\.\.?\//.test(path47) ? path47.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m2, tsx, d, ext, cm) {
+function __rewriteRelativeImportExtension(path48, preserveJsx) {
+  return typeof path48 == "string" && /^\.\.?\//.test(path48) ? path48.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m2, tsx, d, ext, cm) {
     return tsx ? preserveJsx ? ".jsx" : ".js" : d && (!ext || !cm) ? m2 : d + ext + "." + cm.toLowerCase() + "js";
-  }) : path47;
+  }) : path48;
 }
 var extendStatics, __assign, __createBinding, __setModuleDefault, ownKeys, _SuppressedError, tslib_es6_default, init_tslib_es6 = __esm({
   "../t/node_modules/tslib/tslib.es6.mjs"() {
@@ -11539,12 +11539,12 @@ var require_dependency_container = __commonJS({
         this.ensureNotDisposed();
         let provider;
         if (provider_1.isProvider(providerOrConstructor) ? provider = providerOrConstructor : provider = { useClass: providerOrConstructor }, providers_1.isTokenProvider(provider)) {
-          let path47 = [token], tokenProvider = provider;
+          let path48 = [token], tokenProvider = provider;
           for (; tokenProvider != null; ) {
             let currentToken = tokenProvider.useToken;
-            if (path47.includes(currentToken))
-              throw new Error(`Token registration cycle detected! ${[...path47, currentToken].join(" -> ")}`);
-            path47.push(currentToken);
+            if (path48.includes(currentToken))
+              throw new Error(`Token registration cycle detected! ${[...path48, currentToken].join(" -> ")}`);
+            path48.push(currentToken);
             let registration = this._registry.get(currentToken);
             registration && providers_1.isTokenProvider(registration.provider) ? tokenProvider = registration.provider : tokenProvider = null;
           }
@@ -19254,9 +19254,9 @@ var require_yauzl = __commonJS({
     exports2.Entry = Entry;
     exports2.LocalFileHeader = LocalFileHeader;
     exports2.RandomAccessReader = RandomAccessReader;
-    function openPromise(path47, options2) {
+    function openPromise(path48, options2) {
       return new Promise((resolve, reject) => {
-        open12(path47, { ...options2, lazyEntries: !0 }, function(err, zipfile) {
+        open12(path48, { ...options2, lazyEntries: !0 }, function(err, zipfile) {
           if (err) return reject(err);
           resolve(zipfile);
         });
@@ -19286,8 +19286,8 @@ var require_yauzl = __commonJS({
         });
       });
     }
-    function open12(path47, options2, callback) {
-      typeof options2 == "function" && (callback = options2, options2 = null), options2 == null && (options2 = {}), options2.autoClose == null && (options2.autoClose = !0), options2.lazyEntries == null && (options2.lazyEntries = !1), options2.decodeStrings == null && (options2.decodeStrings = !0), options2.validateEntrySizes == null && (options2.validateEntrySizes = !0), options2.strictFileNames == null && (options2.strictFileNames = !1), callback == null && (callback = defaultCallback), fs2.open(path47, "r", function(err, fd) {
+    function open12(path48, options2, callback) {
+      typeof options2 == "function" && (callback = options2, options2 = null), options2 == null && (options2 = {}), options2.autoClose == null && (options2.autoClose = !0), options2.lazyEntries == null && (options2.lazyEntries = !1), options2.decodeStrings == null && (options2.decodeStrings = !0), options2.validateEntrySizes == null && (options2.validateEntrySizes = !0), options2.strictFileNames == null && (options2.strictFileNames = !1), callback == null && (callback = defaultCallback), fs2.open(path48, "r", function(err, fd) {
         if (err) return callback(err);
         fromFd(fd, options2, function(err2, zipfile) {
           err2 && fs2.close(fd, defaultCallback), callback(err2, zipfile);
@@ -19829,27 +19829,27 @@ var require_windows = __commonJS({
     module2.exports = isexe;
     isexe.sync = sync2;
     var fs2 = require("fs");
-    function checkPathExt(path47, options2) {
+    function checkPathExt(path48, options2) {
       var pathext = options2.pathExt !== void 0 ? options2.pathExt : process.env.PATHEXT;
       if (!pathext || (pathext = pathext.split(";"), pathext.indexOf("") !== -1))
         return !0;
       for (var i2 = 0; i2 < pathext.length; i2++) {
         var p = pathext[i2].toLowerCase();
-        if (p && path47.substr(-p.length).toLowerCase() === p)
+        if (p && path48.substr(-p.length).toLowerCase() === p)
           return !0;
       }
       return !1;
     }
-    function checkStat(stat31, path47, options2) {
-      return !stat31.isSymbolicLink() && !stat31.isFile() ? !1 : checkPathExt(path47, options2);
+    function checkStat(stat32, path48, options2) {
+      return !stat32.isSymbolicLink() && !stat32.isFile() ? !1 : checkPathExt(path48, options2);
     }
-    function isexe(path47, options2, cb) {
-      fs2.stat(path47, function(er, stat31) {
-        cb(er, er ? !1 : checkStat(stat31, path47, options2));
+    function isexe(path48, options2, cb) {
+      fs2.stat(path48, function(er, stat32) {
+        cb(er, er ? !1 : checkStat(stat32, path48, options2));
       });
     }
-    function sync2(path47, options2) {
-      return checkStat(fs2.statSync(path47), path47, options2);
+    function sync2(path48, options2) {
+      return checkStat(fs2.statSync(path48), path48, options2);
     }
   }
 });
@@ -19860,19 +19860,19 @@ var require_mode = __commonJS({
     module2.exports = isexe;
     isexe.sync = sync2;
     var fs2 = require("fs");
-    function isexe(path47, options2, cb) {
-      fs2.stat(path47, function(er, stat31) {
-        cb(er, er ? !1 : checkStat(stat31, options2));
+    function isexe(path48, options2, cb) {
+      fs2.stat(path48, function(er, stat32) {
+        cb(er, er ? !1 : checkStat(stat32, options2));
       });
     }
-    function sync2(path47, options2) {
-      return checkStat(fs2.statSync(path47), options2);
+    function sync2(path48, options2) {
+      return checkStat(fs2.statSync(path48), options2);
     }
-    function checkStat(stat31, options2) {
-      return stat31.isFile() && checkMode(stat31, options2);
+    function checkStat(stat32, options2) {
+      return stat32.isFile() && checkMode(stat32, options2);
     }
-    function checkMode(stat31, options2) {
-      var mod = stat31.mode, uid = stat31.uid, gid = stat31.gid, myUid = options2.uid !== void 0 ? options2.uid : process.getuid && process.getuid(), myGid = options2.gid !== void 0 ? options2.gid : process.getgid && process.getgid(), u = parseInt("100", 8), g = parseInt("010", 8), o = parseInt("001", 8), ug = u | g, ret = mod & o || mod & g && gid === myGid || mod & u && uid === myUid || mod & ug && myUid === 0;
+    function checkMode(stat32, options2) {
+      var mod = stat32.mode, uid = stat32.uid, gid = stat32.gid, myUid = options2.uid !== void 0 ? options2.uid : process.getuid && process.getuid(), myGid = options2.gid !== void 0 ? options2.gid : process.getgid && process.getgid(), u = parseInt("100", 8), g = parseInt("010", 8), o = parseInt("001", 8), ug = u | g, ret = mod & o || mod & g && gid === myGid || mod & u && uid === myUid || mod & ug && myUid === 0;
       return ret;
     }
   }
@@ -19885,23 +19885,23 @@ var require_isexe = __commonJS({
     process.platform === "win32" || global.TESTING_WINDOWS ? core = require_windows() : core = require_mode();
     module2.exports = isexe;
     isexe.sync = sync2;
-    function isexe(path47, options2, cb) {
+    function isexe(path48, options2, cb) {
       if (typeof options2 == "function" && (cb = options2, options2 = {}), !cb) {
         if (typeof Promise != "function")
           throw new TypeError("callback not provided");
         return new Promise(function(resolve, reject) {
-          isexe(path47, options2 || {}, function(er, is) {
+          isexe(path48, options2 || {}, function(er, is) {
             er ? reject(er) : resolve(is);
           });
         });
       }
-      core(path47, options2 || {}, function(er, is) {
+      core(path48, options2 || {}, function(er, is) {
         er && (er.code === "EACCES" || options2 && options2.ignoreErrors) && (er = null, is = !1), cb(er, is);
       });
     }
-    function sync2(path47, options2) {
+    function sync2(path48, options2) {
       try {
-        return core.sync(path47, options2 || {});
+        return core.sync(path48, options2 || {});
       } catch (er) {
         if (options2 && options2.ignoreErrors || er.code === "EACCES")
           return !1;
@@ -19914,7 +19914,7 @@ var require_isexe = __commonJS({
 // ../t/node_modules/which/which.js
 var require_which = __commonJS({
   "../t/node_modules/which/which.js"(exports2, module2) {
-    var isWindows = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys", path47 = require("path"), COLON2 = isWindows ? ";" : ":", isexe = require_isexe(), getNotFoundError = (cmd) => Object.assign(new Error(`not found: ${cmd}`), { code: "ENOENT" }), getPathInfo = (cmd, opt) => {
+    var isWindows = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys", path48 = require("path"), COLON2 = isWindows ? ";" : ":", isexe = require_isexe(), getNotFoundError = (cmd) => Object.assign(new Error(`not found: ${cmd}`), { code: "ENOENT" }), getPathInfo = (cmd, opt) => {
       let colon = opt.colon || COLON2, pathEnv = cmd.match(/\//) || isWindows && cmd.match(/\\/) ? [""] : [
         // windows always checks the cwd first
         ...isWindows ? [process.cwd()] : [],
@@ -19931,7 +19931,7 @@ var require_which = __commonJS({
       let { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt), found = [], step = (i2) => new Promise((resolve, reject) => {
         if (i2 === pathEnv.length)
           return opt.all && found.length ? resolve(found) : reject(getNotFoundError(cmd));
-        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path47.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
+        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path48.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
         resolve(subStep(p, i2, 0));
       }), subStep = (p, i2, ii) => new Promise((resolve, reject) => {
         if (ii === pathExt.length)
@@ -19951,7 +19951,7 @@ var require_which = __commonJS({
       opt = opt || {};
       let { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt), found = [];
       for (let i2 = 0; i2 < pathEnv.length; i2++) {
-        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path47.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
+        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path48.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
         for (let j = 0; j < pathExt.length; j++) {
           let cur = p + pathExt[j];
           try {
@@ -19992,7 +19992,7 @@ var require_path_key = __commonJS({
 var require_resolveCommand = __commonJS({
   "../t/node_modules/cross-spawn/lib/util/resolveCommand.js"(exports2, module2) {
     "use strict";
-    var path47 = require("path"), which = require_which(), getPathKey = require_path_key();
+    var path48 = require("path"), which = require_which(), getPathKey = require_path_key();
     function resolveCommandAttempt(parsed, withoutPathExt) {
       let env = parsed.options.env || process.env, cwd = process.cwd(), hasCustomCwd = parsed.options.cwd != null, shouldSwitchCwd = hasCustomCwd && process.chdir !== void 0 && !process.chdir.disabled;
       if (shouldSwitchCwd)
@@ -20004,13 +20004,13 @@ var require_resolveCommand = __commonJS({
       try {
         resolved = which.sync(parsed.command, {
           path: env[getPathKey({ env })],
-          pathExt: withoutPathExt ? path47.delimiter : void 0
+          pathExt: withoutPathExt ? path48.delimiter : void 0
         });
       } catch {
       } finally {
         shouldSwitchCwd && process.chdir(cwd);
       }
-      return resolved && (resolved = path47.resolve(hasCustomCwd ? parsed.options.cwd : "", resolved)), resolved;
+      return resolved && (resolved = path48.resolve(hasCustomCwd ? parsed.options.cwd : "", resolved)), resolved;
     }
     function resolveCommand(parsed) {
       return resolveCommandAttempt(parsed) || resolveCommandAttempt(parsed, !0);
@@ -20052,7 +20052,7 @@ var require_shebang_command = __commonJS({
       let match = string4.match(shebangRegex);
       if (!match)
         return null;
-      let [path47, argument] = match[0].replace(/#! ?/, "").split(" "), binary = path47.split("/").pop();
+      let [path48, argument] = match[0].replace(/#! ?/, "").split(" "), binary = path48.split("/").pop();
       return binary === "env" ? argument : argument ? `${binary} ${argument}` : binary;
     };
   }
@@ -20079,7 +20079,7 @@ var require_readShebang = __commonJS({
 var require_parse = __commonJS({
   "../t/node_modules/cross-spawn/lib/parse.js"(exports2, module2) {
     "use strict";
-    var path47 = require("path"), resolveCommand = require_resolveCommand(), escape3 = require_escape(), readShebang = require_readShebang(), isWin = process.platform === "win32", isExecutableRegExp = /\.(?:com|exe)$/i, isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
+    var path48 = require("path"), resolveCommand = require_resolveCommand(), escape3 = require_escape(), readShebang = require_readShebang(), isWin = process.platform === "win32", isExecutableRegExp = /\.(?:com|exe)$/i, isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
     function detectShebang(parsed) {
       parsed.file = resolveCommand(parsed);
       let shebang = parsed.file && readShebang(parsed.file);
@@ -20091,7 +20091,7 @@ var require_parse = __commonJS({
       let commandFile = detectShebang(parsed), needsShell = !isExecutableRegExp.test(commandFile);
       if (parsed.options.forceShell || needsShell) {
         let needsDoubleEscapeMetaChars = isCmdShimRegExp.test(commandFile);
-        parsed.command = path47.normalize(parsed.command), parsed.command = escape3.command(parsed.command), parsed.args = parsed.args.map((arg) => escape3.argument(arg, needsDoubleEscapeMetaChars));
+        parsed.command = path48.normalize(parsed.command), parsed.command = escape3.command(parsed.command), parsed.args = parsed.args.map((arg) => escape3.argument(arg, needsDoubleEscapeMetaChars));
         let shellCommand = [parsed.command].concat(parsed.args).join(" ");
         parsed.args = ["/d", "/s", "/c", `"${shellCommand}"`], parsed.command = process.env.comspec || "cmd.exe", parsed.options.windowsVerbatimArguments = !0;
       }
@@ -30154,7 +30154,7 @@ function withoutFolders(text5) {
 }
 
 // src/server/main.ts
-var import_node_https8 = __toESM(require("node:https"), 1), import_node_os13 = __toESM(require("node:os"), 1), import_node_path47 = __toESM(require("node:path"), 1), import_node_crypto45 = require("node:crypto"), import_promises58 = require("node:fs/promises"), import_selfsigned5 = __toESM(require_selfsigned(), 1);
+var import_node_https8 = __toESM(require("node:https"), 1), import_node_os13 = __toESM(require("node:os"), 1), import_node_path48 = __toESM(require("node:path"), 1), import_node_crypto45 = require("node:crypto"), import_promises59 = require("node:fs/promises"), import_selfsigned5 = __toESM(require_selfsigned(), 1);
 
 // src/main/cloud.ts
 var import_node_crypto = require("node:crypto"), import_node_events = require("node:events");
@@ -31114,10 +31114,10 @@ function cleanClaimCode(input2) {
     return `${plain3.slice(0, 4)}-${plain3.slice(4, 8)}-${plain3.slice(8, 12)}`;
 }
 var codeMatches = (code, fingerprint) => code.slice(-4) === fingerprintPart(fingerprint), bodyHash = (body) => (0, import_node_crypto3.createHash)("sha256").update(body, "utf8").digest("hex");
-function requestText(method, path47, time3, nonce2, body) {
+function requestText(method, path48, time3, nonce2, body) {
   return `tandem-server-v1
 ${method.toUpperCase()}
-${path47}
+${path48}
 ${time3}
 ${nonce2}
 ${bodyHash(body)}`;
@@ -32631,8 +32631,8 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path47) {
-  return path47 ? path47.reduce((acc, key) => acc?.[key], obj) : obj;
+function getElementAtPath(obj, path48) {
+  return path48 ? path48.reduce((acc, key) => acc?.[key], obj) : obj;
 }
 function promiseAllObject(promisesObj) {
   let keys = Object.keys(promisesObj), promises = keys.map((key) => promisesObj[key]);
@@ -32870,10 +32870,10 @@ function explicitlyAborted(x2, startIndex = 0) {
       return !0;
   return !1;
 }
-function prefixIssues(path47, issues) {
+function prefixIssues(path48, issues) {
   return issues.map((iss) => {
     var _a3;
-    return (_a3 = iss).path ?? (_a3.path = []), iss.path.unshift(path47), iss;
+    return (_a3 = iss).path ?? (_a3.path = []), iss.path.unshift(path48), iss;
   });
 }
 function unwrapMessage(message) {
@@ -33206,16 +33206,16 @@ function flattenError(error62, mapper = (issue2) => issue2.message) {
   return { formErrors, fieldErrors };
 }
 function formatError(error62, mapper = (issue2) => issue2.message) {
-  let fieldErrors = { _errors: [] }, processError = (error63, path47 = []) => {
+  let fieldErrors = { _errors: [] }, processError = (error63, path48 = []) => {
     for (let issue2 of error63.issues)
       if (issue2.code === "invalid_union" && issue2.errors.length)
-        issue2.errors.map((issues) => processError({ issues }, [...path47, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path48, ...issue2.path]));
       else if (issue2.code === "invalid_key")
-        processError({ issues: issue2.issues }, [...path47, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path48, ...issue2.path]);
       else if (issue2.code === "invalid_element")
-        processError({ issues: issue2.issues }, [...path47, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path48, ...issue2.path]);
       else {
-        let fullpath = [...path47, ...issue2.path];
+        let fullpath = [...path48, ...issue2.path];
         if (fullpath.length === 0)
           fieldErrors._errors.push(mapper(issue2));
         else {
@@ -33241,17 +33241,17 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
   return processError(error62), fieldErrors;
 }
 function treeifyError(error62, mapper = (issue2) => issue2.message) {
-  let result = { errors: [] }, processError = (error63, path47 = []) => {
+  let result = { errors: [] }, processError = (error63, path48 = []) => {
     var _a3;
     for (let issue2 of error63.issues)
       if (issue2.code === "invalid_union" && issue2.errors.length)
-        issue2.errors.map((issues) => processError({ issues }, [...path47, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path48, ...issue2.path]));
       else if (issue2.code === "invalid_key")
-        processError({ issues: issue2.issues }, [...path47, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path48, ...issue2.path]);
       else if (issue2.code === "invalid_element")
-        processError({ issues: issue2.issues }, [...path47, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path48, ...issue2.path]);
       else {
-        let fullpath = [...path47, ...issue2.path];
+        let fullpath = [...path48, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -33271,8 +33271,8 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
   return processError(error62), result;
 }
 function toDotPath(_path) {
-  let segs = [], path47 = _path.map((seg) => typeof seg == "object" ? seg.key : seg);
-  for (let seg of path47)
+  let segs = [], path48 = _path.map((seg) => typeof seg == "object" ? seg.key : seg);
+  for (let seg of path48)
     typeof seg == "number" ? segs.push(`[${seg}]`) : typeof seg == "symbol" ? segs.push(`[${JSON.stringify(String(seg))}]`) : /[^\w$]/.test(seg) ? segs.push(`[${JSON.stringify(seg)}]`) : (segs.length && segs.push("."), segs.push(seg));
   return segs.join("");
 }
@@ -46456,12 +46456,12 @@ function decodeJSONPointerSegment(segment) {
 function resolveRef(ref, ctx) {
   if (!ref.startsWith("#"))
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
-  let path47 = ref.slice(1).split("/").filter(Boolean);
-  if (path47.length === 0)
+  let path48 = ref.slice(1).split("/").filter(Boolean);
+  if (path48.length === 0)
     return ctx.rootSchema;
   let defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path47[0] === defsKey) {
-    let key = path47[1] === void 0 ? void 0 : decodeJSONPointerSegment(path47[1]);
+  if (path48[0] === defsKey) {
+    let key = path48[1] === void 0 ? void 0 : decodeJSONPointerSegment(path48[1]);
     if (!key || !ctx.defs[key])
       throw new Error(`Reference not found: ${ref}`);
     return ctx.defs[key];
@@ -48835,28 +48835,28 @@ var header = (req, name) => {
     };
   }
   async handle(req) {
-    let path47 = req.path.split("?")[0];
-    if (req.method === "GET" && path47 === "/v1/info") return { status: 200, json: this.info() };
-    if (req.method === "POST" && path47 === "/v1/claim") return this.claim(req);
-    if (req.method === "GET" && path47 === "/v1/photo") {
+    let path48 = req.path.split("?")[0];
+    if (req.method === "GET" && path48 === "/v1/info") return { status: 200, json: this.info() };
+    if (req.method === "POST" && path48 === "/v1/claim") return this.claim(req);
+    if (req.method === "GET" && path48 === "/v1/photo") {
       let photo = this.game.photo();
       return photo ? { status: 200, json: null, raw: photo } : { status: 404, json: { error: "No photo." } };
     }
-    let who = this.signedBy(req, path47);
+    let who = this.signedBy(req, path48);
     if (!who.ok) return { status: who.status, json: { error: who.error } };
     let me = who.device;
     if (!me) return { status: 403, json: { error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } };
-    let reply = await this.signed(req, path47, me);
+    let reply = await this.signed(req, path48, me);
     return me.role === "owner" && reply.status === 200 ? { ...reply, byOwner: !0 } : reply;
   }
   /** A request signed by one of the server's devices. */
-  async signed(req, path47, me) {
+  async signed(req, path48, me) {
     let moved = this.state.move?.moved;
     if (moved) return { status: 410, json: { error: "This server moved to another machine. Tandem follows it by itself.", moved: { host: moved.host, port: moved.port } } };
-    if (me.used = this.now(), me.kind === "card" && path47 !== "/v1/devices/add") return { status: 403, json: { error: "A recovery card can only add a device. Use it in Tandem: My servers > Add a server > Use a recovery card." } };
-    if (OWNER_ONLY.includes(path47) && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } };
+    if (me.used = this.now(), me.kind === "card" && path48 !== "/v1/devices/add") return { status: 403, json: { error: "A recovery card can only add a device. Use it in Tandem: My servers > Add a server > Use a recovery card." } };
+    if (OWNER_ONLY.includes(path48) && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } };
     let admin = () => this.admin(me);
-    if (req.method === "GET" && path47 === "/v1/admin") return { status: 200, json: admin() };
+    if (req.method === "GET" && path48 === "/v1/admin") return { status: 200, json: admin() };
     let body;
     try {
       body = req.body ? JSON.parse(req.body) : {};
@@ -48864,7 +48864,7 @@ var header = (req, name) => {
       return { status: 400, json: { error: "That request could not be read." } };
     }
     if (!body || typeof body != "object" || Array.isArray(body)) return { status: 400, json: { error: "That request could not be read." } };
-    if (req.method === "POST" && path47 === "/v1/config") {
+    if (req.method === "POST" && path48 === "/v1/config") {
       let parsed = serverConfigSchema.safeParse(body.config);
       if (!parsed.success) return { status: 400, json: { error: settingsProblem(parsed.error.issues) } };
       let config2 = body.full === !0 ? parsed.data : keepNewer(this.state.config, parsed.data);
@@ -48891,7 +48891,7 @@ var header = (req, name) => {
         }
       return parts.length && (this.note(me, "settings", { parts }), this.state.undo = [...this.state.undo ?? [], { at: this.now(), by: me.name, config: this.state.config, plan: this.state.plan }].slice(-10)), this.state.config = config2, this.state.plan = plan, await this.save(this.state), parts.length && parts.every((part) => LIGHT_PARTS.includes(part)) && this.game.settingsSaved ? this.game.settingsSaved() : await this.game.apply(config2, me.role === "owner" ? "The owner changed the settings." : `${me.name} (a helper) changed the settings.`), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path47 === "/v1/versions") {
+    if (req.method === "POST" && path48 === "/v1/versions") {
       if (!this.game.versions) return { status: 404, json: { error: "This game has no version list." } };
       try {
         return { status: 200, json: { versions: await this.game.versions(this.state.config, body.fresh === !0) } };
@@ -48899,36 +48899,36 @@ var header = (req, name) => {
         return { status: 409, json: { error: error62.message } };
       }
     }
-    if (req.method === "POST" && path47 === "/v1/update-game") {
+    if (req.method === "POST" && path48 === "/v1/update-game") {
       let when = body.when === "empty" ? "empty" : "now";
       if (!this.updateGame) return { status: 404, json: { error: "This server cannot take a game update from here." } };
       let said = await this.updateGame(when, me.name);
       return "error" in said ? { status: 409, json: { error: said.error } } : (this.note(me, "settings", { parts: ["version"] }), { status: 200, json: { ...admin(), said: said.text } });
     }
-    if (req.method === "POST" && path47 === "/v1/check-update") {
+    if (req.method === "POST" && path48 === "/v1/check-update") {
       if (!this.checkUpdateNow) return { status: 404, json: { error: "This server cannot look for a game update." } };
       let waiting = await this.checkUpdateNow();
       return { status: 200, json: { ...admin(), waiting: waiting ?? null } };
     }
-    if (req.method === "POST" && path47 === "/v1/clan-picture/remove") {
+    if (req.method === "POST" && path48 === "/v1/clan-picture/remove") {
       let clan = typeof body.clan == "string" ? body.clan.slice(0, 64) : "";
       return !this.game.removeClanPicture || !await this.game.removeClanPicture(clan) ? { status: 404, json: { error: "That clan has no picture on the map any more." } } : { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path47 === "/v1/kick") {
+    if (req.method === "POST" && path48 === "/v1/kick") {
       let id3 = typeof body.playerId == "string" ? body.playerId : "", out = this.game.kick(id3, body.ban === !0);
       return out ? (this.note(me, body.ban === !0 ? "ban" : "kick", { about: out.name }), body.ban === !0 && out.key && !this.state.bans.some((ban) => ban.key === out.key) && (this.state.bans = [...this.state.bans, { key: out.key, name: out.name.slice(0, 32), at: this.now(), ...out.mc ? { mc: out.mc } : {} }].slice(-500)), await this.save(this.state), { status: 200, json: admin() }) : { status: 404, json: { error: "That player is not on the server any more." } };
     }
-    if (req.method === "POST" && path47 === "/v1/unban") {
+    if (req.method === "POST" && path48 === "/v1/unban") {
       let key = typeof body.key == "string" ? body.key : "", was = this.state.bans.find((ban) => ban.key === key);
       return was && (this.note(me, "unban", { about: was.name }), this.game.unban?.(was)), this.state.bans = this.state.bans.filter((ban) => ban.key !== key), await this.save(this.state), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path47 === "/v1/mapvote") {
+    if (req.method === "POST" && path48 === "/v1/mapvote") {
       let problem = this.game.voteNow ? this.game.voteNow() : "This server cannot hold a map vote.";
       return problem ? { status: 409, json: { error: problem } } : (this.note(me, "vote"), { status: 200, json: admin() });
     }
-    if (req.method === "POST" && path47 === "/v1/restart")
+    if (req.method === "POST" && path48 === "/v1/restart")
       return this.note(me, "restart"), await this.save(this.state), await this.game.apply(this.state.config, me.role === "owner" ? "The owner restarted the server." : `${me.name} (a helper) restarted the server.`), { status: 200, json: admin() };
-    if (req.method === "POST" && path47 === "/v1/photo") {
+    if (req.method === "POST" && path48 === "/v1/photo") {
       if (body.data === void 0 && typeof body.icon == "string") {
         let icon = body.icon.length < 9e4 ? Buffer.from(body.icon, "base64") : void 0;
         return !this.game.photo() || !icon || !isMcIcon(icon) || !this.game.setIcon ? { status: 400, json: { error: "That picture is not a 64 x 64 PNG." } } : (await this.game.setIcon(icon), { status: 200, json: admin() });
@@ -48943,28 +48943,28 @@ var header = (req, name) => {
       }
       return this.note(me, "photo"), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path47.startsWith("/v1/mods/")) {
+    if (req.method === "POST" && path48.startsWith("/v1/mods/")) {
       let sha256 = typeof body.sha256 == "string" && /^[a-f0-9]{64}$/.test(body.sha256) ? body.sha256 : void 0;
       if (!sha256) return { status: 400, json: { error: "That mod cannot be read." } };
       try {
-        if (path47 === "/v1/mods/begin") {
+        if (path48 === "/v1/mods/begin") {
           let size = typeof body.size == "number" && Number.isSafeInteger(body.size) ? body.size : -1;
           if (size <= 0 || size > SERVER_MODS.MAX_BYTES) return { status: 400, json: { error: "A mod can be at most 8 GB." } };
           let name = typeof body.name == "string" ? body.name : "", begun = await this.game.modBegin({ sha256, size, name, lua: body.lua === !0 });
           return begun.have < size && (this.sending.set(sha256, name.slice(0, 120)), this.sending.size > 300 && this.sending.delete(this.sending.keys().next().value)), { status: 200, json: begun };
         }
-        if (path47 === "/v1/mods/get") {
+        if (path48 === "/v1/mods/get") {
           if (me.role !== "owner" || me.kind !== "pc" || !this.game.modPieceOut) return { status: 403, json: { error: "Mods are read from the server by an owner\u2019s PC." } };
           let at = typeof body.at == "number" && Number.isSafeInteger(body.at) && body.at >= 0 ? body.at : -1, piece = await this.game.modPieceOut(sha256, at);
           return { status: 200, json: { size: piece.size, data: piece.data.toString("base64") } };
         }
-        if (path47 === "/v1/mods/piece") {
+        if (path48 === "/v1/mods/piece") {
           let at = typeof body.at == "number" && Number.isSafeInteger(body.at) && body.at >= 0 ? body.at : -1, data = typeof body.data == "string" && body.data.length <= Math.ceil(SERVER_MODS.PIECE / 3) * 4 + 4 ? Buffer.from(body.data, "base64") : void 0;
           if (at < 0 || !data || !data.length) return { status: 400, json: { error: "That piece cannot be read." } };
           let result = await this.game.modPiece(sha256, at, data);
           return result.done && (this.note(me, "mod-add", { about: (this.sending.get(sha256) || this.game.mods().list.find((mod) => mod.sha256 === sha256)?.name || sha256.slice(0, 12)).replace(/\.zip$/i, "") }), this.sending.delete(sha256)), { status: 200, json: { ...result, ...result.done ? { admin: admin() } : {} } };
         }
-        if (path47 === "/v1/mods/remove") {
+        if (path48 === "/v1/mods/remove") {
           if (this.state.config.beamng?.map.mod === sha256) return { status: 409, json: { error: "This mod holds the server\u2019s map. Pick another map and save first." } };
           let name = this.game.mods().list.find((mod) => mod.sha256 === sha256)?.name;
           return this.game.backupNow && await this.game.backupNow("before", "mods", me.name).catch(() => {
@@ -48975,9 +48975,9 @@ var header = (req, name) => {
       }
       return { status: 404, json: { error: "Not found." } };
     }
-    if (req.method === "POST" && (path47 === "/v1/command" || path47 === "/v1/newworld")) {
+    if (req.method === "POST" && (path48 === "/v1/command" || path48 === "/v1/newworld")) {
       if (this.state.config.game !== "minecraft") return { status: 400, json: { error: "That is for Minecraft servers." } };
-      if (path47 === "/v1/newworld") {
+      if (path48 === "/v1/newworld") {
         if (this.worldWork?.busy) return { status: 409, json: { error: "A new world is being made already." } };
         this.worldWork = { busy: !0, text: "Making a new world: the old one is backed up first.", at: this.now() };
         let work = this.worldWork;
@@ -49009,12 +49009,12 @@ var header = (req, name) => {
       }
       return !line6.trim() || line6.length > 200 || /[\u0000-\u001f]/.test(line6) ? { status: 400, json: { error: "Type one command (at most 200 letters)." } } : this.game.command(line6) ? (this.note(me, "command", { about: line6 }), { status: 200, json: admin() }) : { status: 409, json: { error: "Minecraft is not running right now. Try again when it is." } };
     }
-    if (req.method === "POST" && path47.startsWith("/v1/fs/")) {
+    if (req.method === "POST" && path48.startsWith("/v1/fs/")) {
       let fs2 = this.game.fsDesk?.();
       if (!fs2) return { status: 404, json: { error: "This server has no files to show." } };
       let { desk, place: place3, running } = fs2, who = { by: me.name, device: me.id };
       try {
-        switch (path47) {
+        switch (path48) {
           case "/v1/fs/list":
             return { status: 200, json: await desk.list(place3, body.path ?? "", typeof body.page == "number" ? body.page : 0) };
           case "/v1/fs/read":
@@ -49083,20 +49083,20 @@ var header = (req, name) => {
         return { status: 409, json: { error: code === "ENOSPC" ? "The server\u2019s disk is full." : code === "EACCES" || code === "EPERM" ? "The server may not change that file (it belongs to the system)." : code === "ENOTEMPTY" || code === "EEXIST" ? "Something with that name is already there." : `That did not work: ${error62.message.replace(/\/[^\s]*\//g, "")}` } };
       }
     }
-    if (req.method === "POST" && (path47 === "/v1/files/get" || path47 === "/v1/files/put" || path47 === "/v1/files/undo")) {
+    if (req.method === "POST" && (path48 === "/v1/files/get" || path48 === "/v1/files/put" || path48 === "/v1/files/undo")) {
       let name = typeof body.name == "string" ? body.name : "";
       if (!this.game.files || !this.game.files().includes(name)) return { status: 404, json: { error: "This server has no such file." } };
       try {
-        if (path47 === "/v1/files/get") return { status: 200, json: { file: await this.game.fileGet(name) } };
-        let text5 = path47 === "/v1/files/undo" ? await this.game.fileBefore(name) : typeof body.text == "string" ? body.text : void 0;
-        if (text5 === void 0) return { status: 400, json: { error: path47 === "/v1/files/undo" ? "There is no earlier version of this file." : "That request could not be read." } };
-        let saved = await this.saveSettingsFile(me, name, text5, path47 === "/v1/files/undo");
+        if (path48 === "/v1/files/get") return { status: 200, json: { file: await this.game.fileGet(name) } };
+        let text5 = path48 === "/v1/files/undo" ? await this.game.fileBefore(name) : typeof body.text == "string" ? body.text : void 0;
+        if (text5 === void 0) return { status: 400, json: { error: path48 === "/v1/files/undo" ? "There is no earlier version of this file." : "That request could not be read." } };
+        let saved = await this.saveSettingsFile(me, name, text5, path48 === "/v1/files/undo");
         return saved || { status: 200, json: { ...admin(), file: await this.game.fileGet(name) } };
       } catch (error62) {
         return { status: 409, json: { error: error62.message } };
       }
     }
-    if (req.method === "POST" && path47 === "/v1/update") {
+    if (req.method === "POST" && path48 === "/v1/update") {
       let latest = this.game.latest();
       if (this.updateWork?.busy) return { status: 200, json: { updating: this.updateWork.version } };
       if (!latest) {
@@ -49117,16 +49117,16 @@ var header = (req, name) => {
         }
       })(), { status: 200, json: { updating: latest } };
     }
-    if (req.method === "POST" && path47 === "/v1/release")
+    if (req.method === "POST" && path48 === "/v1/release")
       return this.ownersLeft(me.id) === 0 ? (await this.resetOwner(), { status: 200, json: { released: !0 } }) : (this.state.devices = this.devices.filter((device) => device.id !== me.id), this.note(me, "leave"), this.keepOwner(), await this.save(this.state), this.game.dropped?.(me.id), { status: 200, json: { released: !0 } });
-    if (path47.startsWith("/v1/devices/") && req.method === "POST") return this.deviceRequest(path47, body, me);
-    if (path47.startsWith("/v1/pc/") && req.method === "POST") return this.pcRequest(path47, body, me);
-    if (path47.startsWith("/v1/backups/") && req.method === "POST") return this.backupRequest(path47, body, me);
-    if (path47.startsWith("/v1/move/") && req.method === "POST") return this.moveRequest(path47, body, me);
-    if (req.method === "POST" && (path47 === "/v1/push/on" || path47 === "/v1/push/off")) {
+    if (path48.startsWith("/v1/devices/") && req.method === "POST") return this.deviceRequest(path48, body, me);
+    if (path48.startsWith("/v1/pc/") && req.method === "POST") return this.pcRequest(path48, body, me);
+    if (path48.startsWith("/v1/backups/") && req.method === "POST") return this.backupRequest(path48, body, me);
+    if (path48.startsWith("/v1/move/") && req.method === "POST") return this.moveRequest(path48, body, me);
+    if (req.method === "POST" && (path48 === "/v1/push/on" || path48 === "/v1/push/off")) {
       if (me.kind !== "phone") return { status: 403, json: { error: "Alerts are for phones." } };
       let others = (this.state.push ?? []).filter((sub) => sub.device !== me.id);
-      if (path47 === "/v1/push/on") {
+      if (path48 === "/v1/push/on") {
         let sub = cleanSub(body, me.id, this.now(), this.game.pushHostOk?.bind(this.game));
         if (!sub) return { status: 400, json: { error: "This browser\u2019s alerts cannot be used here." } };
         this.state.push = [...others, sub].slice(-DEVICES.MAX);
@@ -49140,10 +49140,10 @@ var header = (req, name) => {
    * backup's settings, bans, world and mods come back), undo the last change of the settings, and a piece of one to
    * download. Read docs/SERVERS.md "Backups".
    */
-  async backupRequest(path47, body, me) {
+  async backupRequest(path48, body, me) {
     let id3 = typeof body.id == "string" && /^[a-z0-9-]{8,40}$/.test(body.id) ? body.id : void 0;
     try {
-      if (path47 === "/v1/backups/make") {
+      if (path48 === "/v1/backups/make") {
         if (!this.game.backupNow) return { status: 404, json: { error: "Not found." } };
         if (this.backupWork?.busy) return { status: 200, json: { ...this.admin(me), backingUp: !0 } };
         let work = this.backupWork = { busy: !0, text: "Making a backup.", at: this.now() }, made = this.game.backupNow("manual", "asked", me.name, (done2, total) => {
@@ -49157,9 +49157,9 @@ var header = (req, name) => {
         return (body.wait === !0 ? await made : await Promise.race([made, new Promise((resolve) => setTimeout(() => resolve(!1), BACKUP_ANSWER.ms))])) ? { status: 200, json: this.admin(me) } : (made.catch(() => {
         }), { status: 200, json: { ...this.admin(me), backingUp: !0 } });
       }
-      if (path47 === "/v1/backups/restore")
+      if (path48 === "/v1/backups/restore")
         return me.role !== "owner" ? { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } } : !this.game.restoreBackup || !id3 ? { status: 400, json: { error: "Choose a backup." } } : await this.putBack(id3, me, "put a backup back");
-      if (path47 === "/v1/backups/undo") {
+      if (path48 === "/v1/backups/undo") {
         let last = this.state.undo?.at(-1);
         if (!last) return { status: 409, json: { error: "There is no change to undo." } };
         if (me.role !== "owner") {
@@ -49170,10 +49170,10 @@ var header = (req, name) => {
         let parts = changedParts(this.state.config, last.config);
         return last.plan !== this.state.plan && parts.push("plan"), this.state.config = last.config, this.state.plan = last.plan, this.note(me, "undo", { parts }), await this.save(this.state), await this.game.apply(this.state.config, `${me.name} undid the last change.`), { status: 200, json: this.admin(me) };
       }
-      if (path47 === "/v1/backups/receive" || path47 === "/v1/backups/receive-piece") {
+      if (path48 === "/v1/backups/receive" || path48 === "/v1/backups/receive-piece") {
         if (me.role !== "owner" || me.kind !== "pc") return { status: 403, json: { error: "Backups are sent from an owner\u2019s PC." } };
         if (!this.game.receiveBegin || !this.game.receivePiece) return { status: 404, json: { error: "Not found." } };
-        if (path47 === "/v1/backups/receive") {
+        if (path48 === "/v1/backups/receive") {
           let size = typeof body.size == "number" ? body.size : -1, token = typeof body.token == "string" ? body.token : "";
           return { status: 200, json: await this.game.receiveBegin(size, token, me.name) };
         }
@@ -49182,7 +49182,7 @@ var header = (req, name) => {
         let got = await this.game.receivePiece(at, data, typeof body.sha256 == "string" ? body.sha256 : void 0);
         return { status: 200, json: { have: got.have, ...got.done ? { done: got.done, admin: this.admin(me) } : {} } };
       }
-      if (path47 === "/v1/backups/piece") {
+      if (path48 === "/v1/backups/piece") {
         if (me.role !== "owner" || me.kind === "phone") return { status: 403, json: { error: "Backups are downloaded to an owner\u2019s PC." } };
         let at = typeof body.at == "number" ? body.at : -1;
         if (!this.game.backupPiece || !id3) return { status: 400, json: { error: "Choose a backup." } };
@@ -49231,20 +49231,20 @@ var header = (req, name) => {
    *   `resume` (the move was given up: the game runs again).
    * Backups travel with `/v1/backups/receive*` and `/v1/backups/piece`; the PC can read nothing of the identity.
    */
-  async moveRequest(path47, body, me) {
+  async moveRequest(path48, body, me) {
     if (me.role !== "owner" || me.kind !== "pc") return { status: 403, json: { error: "A server is moved from an owner\u2019s PC." } };
     if (!this.game.exportIdentity || !this.game.importIdentity || !this.game.backupNow || !this.game.restoreBackup) return { status: 404, json: { error: "Not found." } };
     let move = this.state.move ?? {};
     try {
-      if (path47 === "/v1/move/key")
+      if (path48 === "/v1/move/key")
         return this.devices.length !== 1 || move.leaving ? { status: 409, json: { error: "That machine already runs a server with other devices. Move onto a new machine (install Tandem Server on it first)." } } : { status: 200, json: { key: await this.moveKey.open() } };
-      if (path47 === "/v1/move/out") {
+      if (path48 === "/v1/move/out") {
         let to = typeof body.to == "string" && /^[A-Za-z0-9_-]{80,100}$/.test(body.to) ? body.to : void 0;
         if (!to) return { status: 400, json: { error: "The new machine\u2019s key cannot be read." } };
         let backup = await this.game.backupNow("before", "move", me.name), sealed = await sealIdentity({ v: 1, ...await this.game.exportIdentity(), devices: this.devices.map((device) => ({ ...device })), changes: [...this.state.changes ?? []], subs: [...this.state.push ?? []] }, to);
         return this.note(me, "move"), await this.save(this.state), { status: 200, json: { backup, sealed } };
       }
-      if (path47 === "/v1/move/in") {
+      if (path48 === "/v1/move/in") {
         let id3 = typeof body.backup == "string" && /^[a-z0-9-]{8,40}$/.test(body.backup) ? body.backup : void 0;
         if (!id3) return { status: 400, json: { error: "Choose a backup." } };
         if (body.sealed !== void 0) {
@@ -49255,15 +49255,15 @@ var header = (req, name) => {
         } else if (!move.standby) return { status: 409, json: { error: "This machine is not waiting for a move." } };
         return await this.putBack(id3, me, "moved the server here");
       }
-      if (path47 === "/v1/move/forget")
+      if (path48 === "/v1/move/forget")
         return !move.standby || !this.game.forgetIdentity ? { status: 409, json: { error: "This machine is not waiting for a move." } } : (this.fingerprint = await this.game.forgetIdentity(), delete this.state.move, await this.resetOwner(), this.game.moving?.(), { status: 200, json: { forgotten: !0 } });
-      if (path47 === "/v1/move/live")
+      if (path48 === "/v1/move/live")
         return move.standby ? (delete this.state.move, this.note(me, "move", { about: "live" }), await this.save(this.state), this.game.moving?.("The move is finished: this machine is the server now."), { status: 200, json: this.admin(me) }) : { status: 409, json: { error: "This machine is not waiting for a move." } };
-      if (path47 === "/v1/move/stop")
+      if (path48 === "/v1/move/stop")
         return move.standby ? { status: 409, json: { error: "This is the new machine." } } : (this.state.move = { leaving: { at: this.now() } }, await this.save(this.state), await this.game.apply(this.state.config, "The server stopped for the last copy of a move."), this.game.moving?.(), { status: 200, json: { backup: await this.game.backupNow("before", "move", me.name) } });
-      if (path47 === "/v1/move/resume")
+      if (path48 === "/v1/move/resume")
         return move.leaving ? (delete this.state.move, await this.save(this.state), this.game.moving?.(), await this.game.apply(this.state.config, "The move was given up: the server runs here again."), { status: 200, json: this.admin(me) }) : { status: 200, json: this.admin(me) };
-      if (path47 === "/v1/move/done") {
+      if (path48 === "/v1/move/done") {
         let host = typeof body.host == "string" && body.host.length <= 64 && /^[0-9a-fA-F.:]+$/.test(body.host) ? body.host : void 0, port = typeof body.port == "number" && Number.isInteger(body.port) && body.port > 0 && body.port < 65536 ? body.port : void 0;
         return !move.leaving || !host || !port ? { status: 409, json: { error: "Stop the server for its last copy first." } } : (this.note(me, "move", { about: "done" }), this.state.move = { moved: { host, port, at: this.now() } }, await this.save(this.state), this.game.moving?.(), await this.game.apply(this.state.config, "The server moved to another machine. This machine runs nothing now; its backups stay here."), { status: 200, json: { moved: { host, port } } });
       }
@@ -49277,11 +49277,11 @@ var header = (req, name) => {
    * name and size: only what its owner's Tandem lists as shareable); a phone (or any device) asks that PC for some
    * (`/v1/pc/ask`); the PC reads what it was asked (`/v1/pc/inbox`) and sends them the usual way. The phone sends no file.
    */
-  async pcRequest(path47, body, me) {
-    if (path47 === "/v1/pc/pic" || path47 === "/v1/pc/pic-get") {
+  async pcRequest(path48, body, me) {
+    if (path48 === "/v1/pc/pic" || path48 === "/v1/pc/pic-get") {
       let pics = this.game.modPics?.(), sha256 = typeof body.sha256 == "string" && /^[a-f0-9]{64}$/.test(body.sha256) ? body.sha256 : void 0;
       if (!pics || !sha256) return { status: 400, json: { error: "That picture cannot be read." } };
-      if (path47 === "/v1/pc/pic-get") {
+      if (path48 === "/v1/pc/pic-get") {
         let pic = await pics.get(sha256);
         return pic ? { status: 200, json: null, raw: pic } : { status: 404, json: { error: "No picture." } };
       }
@@ -49289,7 +49289,7 @@ var header = (req, name) => {
       let known = this.pcLists.get(me.id)?.mods.some((mod) => mod.sha256 === sha256) || this.game.mods().list.some((mod) => mod.sha256 === sha256), data = typeof body.data == "string" && body.data.length <= 9e4 ? Buffer.from(body.data, "base64") : void 0;
       return !known || !data || !await pics.put(sha256, data) ? { status: 400, json: { error: "That picture is not kept here (a JPEG, PNG or WebP of a mod this server knows, 64 KB at most)." } } : { status: 200, json: { kept: !0 } };
     }
-    if (path47 === "/v1/pc/mods") {
+    if (path48 === "/v1/pc/mods") {
       if (me.kind !== "pc") return { status: 403, json: { error: "Only a PC can offer its mods." } };
       let mods = (Array.isArray(body.mods) ? body.mods : []).slice(0, SERVER_MODS.MAX_MODS).flatMap((item) => {
         let mod = item;
@@ -49297,7 +49297,7 @@ var header = (req, name) => {
       });
       return this.pcLists.set(me.id, { at: this.now(), mods }), { status: 200, json: { ok: !0 } };
     }
-    if (path47 === "/v1/pc/ask") {
+    if (path48 === "/v1/pc/ask") {
       let pc = typeof body.pc == "string" ? body.pc : "", list2 = this.pcLists.get(pc);
       if (!list2 || !this.devices.some((device) => device.id === pc && device.kind === "pc")) return { status: 404, json: { error: "That PC has not told the server its mods. Open Tandem on it." } };
       let known = new Set(list2.mods.map((mod) => mod.sha256)), mods = [...new Set((Array.isArray(body.mods) ? body.mods : []).filter((sha) => typeof sha == "string" && known.has(sha)))].slice(0, 64);
@@ -49305,7 +49305,7 @@ var header = (req, name) => {
       let waiting = [...this.pcAsks.get(pc) ?? [], { at: this.now(), by: me.name, mods }].slice(-10);
       return this.pcAsks.set(pc, waiting), { status: 200, json: { ok: !0, waiting: waiting.length } };
     }
-    if (path47 === "/v1/pc/inbox") {
+    if (path48 === "/v1/pc/inbox") {
       if (me.kind !== "pc") return { status: 403, json: { error: "Only a PC has an inbox." } };
       let asks = this.pcAsks.get(me.id) ?? [];
       return this.pcAsks.delete(me.id), { status: 200, json: { asks } };
@@ -49313,9 +49313,9 @@ var header = (req, name) => {
     return { status: 404, json: { error: "Not found." } };
   }
   /** (3.0.0) The device list: codes that add a device, removing one, its role, its name, the recovery card. */
-  async deviceRequest(path47, body, me) {
+  async deviceRequest(path48, body, me) {
     let name = (value2, fallback) => typeof value2 == "string" && value2.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 32) || fallback, target = typeof body.id == "string" ? this.devices.find((device) => device.id === body.id) : void 0;
-    if (path47 === "/v1/devices/add") {
+    if (path48 === "/v1/devices/add") {
       let role = body.role === "helper" ? "helper" : body.role === "owner" ? "owner" : void 0;
       if (!role) return { status: 400, json: { error: "Choose owner or helper." } };
       if (this.devices.length >= DEVICES.MAX) return { status: 409, json: { error: `A server keeps ${DEVICES.MAX} devices at most. Remove one first.` } };
@@ -49325,19 +49325,19 @@ var header = (req, name) => {
       let code = makeClaimCode((0, import_node_crypto6.randomBytes)(16), this.fingerprint), until = now + DEVICE_CODE.LIFE_MS;
       return this.adding.set(code, { role, name: name(body.name, role === "owner" ? "Owner" : "Helper"), by: me.name, until }), me.kind === "card" && this.note(me, "card-used"), await this.save(this.state), { status: 200, json: { code, until, role } };
     }
-    if (path47 === "/v1/devices/name") {
+    if (path48 === "/v1/devices/name") {
       if (!target) return { status: 404, json: { error: "That device is not on the server\u2019s list." } };
       if (target.id !== me.id && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that." } };
       let was = target.name;
       return target.name = name(body.name, target.name), was !== target.name && this.note(me, "device-name", { about: `${was} \u2192 ${target.name}` }), this.keepOwner(), await this.save(this.state), { status: 200, json: this.admin(me) };
     }
-    if (path47 === "/v1/devices/remove")
+    if (path48 === "/v1/devices/remove")
       return target ? target.role === "owner" && target.kind !== "card" && this.ownersLeft(target.id) === 0 ? { status: 409, json: { error: "This is the server\u2019s last owner. Make another device an owner first." } } : (this.state.devices = this.devices.filter((device) => device.id !== target.id), this.state.push = (this.state.push ?? []).filter((sub) => sub.device !== target.id), this.note(me, "device-remove", { about: target.name }), this.keepOwner(), await this.save(this.state), this.game.dropped?.(target.id), this.game.pushChanged?.(), { status: 200, json: this.devices.some((device) => device.id === me.id) ? this.admin(me) : { removed: !0 } }) : { status: 404, json: { error: "That device is not on the server\u2019s list." } };
-    if (path47 === "/v1/devices/role") {
+    if (path48 === "/v1/devices/role") {
       let role = body.role === "helper" ? "helper" : body.role === "owner" ? "owner" : void 0;
       return !target || !role ? { status: 400, json: { error: "Choose a device and owner or helper." } } : target.kind === "card" ? { status: 400, json: { error: "A recovery card is always an owner\u2019s." } } : target.role === "owner" && role === "helper" && this.ownersLeft(target.id) === 0 ? { status: 409, json: { error: "This is the server\u2019s last owner. Make another device an owner first." } } : (target.role !== role && (target.role = role, this.note(me, "device-role", { about: target.name }), this.keepOwner(), await this.save(this.state)), { status: 200, json: this.admin(me) });
     }
-    if (path47 === "/v1/devices/card") {
+    if (path48 === "/v1/devices/card") {
       let card = typeof body.card == "string" && DEVICE_KEY.test(body.card) && body.card.length === 43 ? body.card : void 0;
       if (!card || !verifyDevice(card, body.proof, cardProofText(this.fingerprint, card))) return { status: 400, json: { error: "That recovery card could not be read. Make a new one." } };
       let others = this.devices.filter((device) => device.kind !== "card" && device.id !== card);
@@ -49403,7 +49403,7 @@ var header = (req, name) => {
     return device.used = now, this.note({ ...device, name: waiting.by, role: "owner" }, "device-add", { about: device.name }), this.keepOwner(), await this.save(this.state), { status: 200, json: this.admin(device), ...device.role === "owner" ? { byOwner: !0 } : {} };
   }
   /** The request is signed by one of the server's devices (or, for a claim, by any key: it becomes a device). */
-  signedBy(req, path47) {
+  signedBy(req, path48) {
     let id3 = header(req, "x-tandem-id"), sig = header(req, "x-tandem-sig"), nonce2 = header(req, "x-tandem-nonce"), time3 = Number(header(req, "x-tandem-time"));
     if (!id3 || !DEVICE_KEY.test(id3) || !sig || !nonce2 || !NONCE.test(nonce2) || !Number.isFinite(time3)) return { ok: !1, status: 401, error: "Only the owner\u2019s Tandem can do that." };
     let now = this.now();
@@ -49412,10 +49412,10 @@ var header = (req, name) => {
     if (this.seen.has(nonce2)) return { ok: !1, status: 401, error: "That request was already used." };
     let bound = header(req, "x-tandem-for");
     if ((req.via === "relay" || bound !== void 0) && (!this.relayId || bound !== this.relayId)) return { ok: !1, status: 401, error: "That request is not for this server." };
-    if (!verifyDevice(id3, sig, `${requestText(req.method, path47, time3, nonce2, req.body ?? "")}${bound !== void 0 ? `
+    if (!verifyDevice(id3, sig, `${requestText(req.method, path48, time3, nonce2, req.body ?? "")}${bound !== void 0 ? `
 for:${bound}` : ""}`)) return { ok: !1, status: 401, error: "Only the owner\u2019s Tandem can do that." };
     let device = this.devices.find((item) => item.id === id3);
-    return path47 !== "/v1/claim" && !device ? { ok: !1, status: 403, error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } : (this.seen.set(nonce2, now), { ok: !0, id: id3, ...device ? { device } : {} });
+    return path48 !== "/v1/claim" && !device ? { ok: !1, status: 403, error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } : (this.seen.set(nonce2, now), { ok: !0, id: id3, ...device ? { device } : {} });
   }
 };
 function settingsProblem(issues) {
@@ -51329,7 +51329,7 @@ function runJava(args2, cwd, bin = "java") {
 
 // src/server/runtime.ts
 var import_node_path10 = __toESM(require("node:path"), 1), import_node_crypto13 = require("node:crypto"), import_promises11 = require("node:fs/promises");
-var VERSION = "3.0.8", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.9", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path10.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -56200,12 +56200,12 @@ var id = external_exports.string().regex(AC_ID), shortText = external_exports.st
   headers(extra = {}) {
     return { Authorization: `Bearer ${this.target.secret}`, ...this.pass ? { "X-AC-Pass": this.pass } : {}, Connection: "close", ...extra };
   }
-  call(method, path47, body, timeout = 1e4, signal, extra = {}) {
+  call(method, path48, body, timeout = 1e4, signal, extra = {}) {
     return new Promise((resolve, reject) => {
       let text5 = body === void 0 ? void 0 : JSON.stringify(body), request = import_node_https5.default.request({
         host: this.target.host,
         port: this.target.port,
-        path: path47,
+        path: path48,
         method,
         agent: this.agent(timeout),
         timeout,
@@ -60845,8 +60845,8 @@ var steamFailed = (output2, appId) => !new RegExp(`Success! App '${appId}' (?:fu
   }
 };
 async function unzipOne(archive, name, to) {
-  let yauzl10 = (await Promise.resolve().then(() => __toESM(require_yauzl(), 1))).default;
-  await new Promise((resolve, reject) => yauzl10.open(archive, { lazyEntries: !0 }, (error62, zip) => {
+  let yauzl11 = (await Promise.resolve().then(() => __toESM(require_yauzl(), 1))).default;
+  await new Promise((resolve, reject) => yauzl11.open(archive, { lazyEntries: !0 }, (error62, zip) => {
     if (error62 || !zip) {
       reject(error62 ?? new Error("Valve\u2019s download is not a ZIP."));
       return;
@@ -61494,8 +61494,8 @@ async function ensureServer(version2) {
 `);
 }
 async function unzipFolder(archive, prefix, to) {
-  let yauzl10 = (await Promise.resolve().then(() => __toESM(require_yauzl(), 1))).default;
-  await new Promise((resolve, reject) => yauzl10.open(archive, { lazyEntries: !0 }, (error62, zip) => {
+  let yauzl11 = (await Promise.resolve().then(() => __toESM(require_yauzl(), 1))).default;
+  await new Promise((resolve, reject) => yauzl11.open(archive, { lazyEntries: !0 }, (error62, zip) => {
     if (error62 || !zip) {
       reject(error62 ?? new Error("The download is not a ZIP."));
       return;
@@ -62401,7 +62401,7 @@ var ZOMBOID_DIR = import_node_path38.default.join(DATA, "zomboid"), SERVER_DIR5 
 };
 
 // src/server/packs/minecraft.ts
-var import_node_os12 = __toESM(require("node:os"), 1), import_node_path46 = __toESM(require("node:path"), 1), import_node_crypto44 = require("node:crypto"), import_promises57 = require("node:fs/promises"), import_node_fs17 = require("node:fs"), import_node_child_process20 = require("node:child_process");
+var import_node_os12 = __toESM(require("node:os"), 1), import_node_path47 = __toESM(require("node:path"), 1), import_node_crypto44 = require("node:crypto"), import_promises58 = require("node:fs/promises"), import_node_fs17 = require("node:fs"), import_node_child_process20 = require("node:child_process");
 
 // src/main/minecraft/host.ts
 var import_node_https7 = __toESM(require("node:https"), 1), import_node_net19 = __toESM(require("node:net"), 1), import_node_os11 = require("node:os"), import_node_crypto35 = require("node:crypto");
@@ -64409,14 +64409,14 @@ var ClanMap = class {
 };
 
 // src/server/mc-map3d.ts
-var import_node_http7 = __toESM(require("node:http"), 1), import_node_crypto42 = require("node:crypto"), import_promises55 = require("node:fs/promises"), import_node_path45 = __toESM(require("node:path"), 1), import_node_crypto43 = require("node:crypto"), import_promises56 = require("node:fs/promises");
+var import_node_http7 = __toESM(require("node:http"), 1), import_node_crypto42 = require("node:crypto"), import_promises56 = require("node:fs/promises"), import_node_path46 = __toESM(require("node:path"), 1), import_node_crypto43 = require("node:crypto"), import_promises57 = require("node:fs/promises");
 
 // src/server/map-jar.ts
 var MAP_PLUGIN = {
-  version: "1.0.0",
-  sha256: "696d35e2fa6ee3f775cefd2246aa74b3287438e81f9c2267157e860f94bb44e9",
-  size: 26691,
-  jar: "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"
+  version: "1.1.0",
+  sha256: "49a7c916d3852b9e7f8a40a609f4dc7ef52899f63af0adf0ee022dddc3e6f976",
+  size: 27444,
+  jar: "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"
 };
 
 // src/server/mc-claims.ts
@@ -64623,7 +64623,7 @@ function markersFor(world, claims, clans, pictures) {
 
 // src/server/mc-live.ts
 var import_node_net20 = __toESM(require("node:net"), 1), import_node_crypto41 = require("node:crypto"), import_promises54 = require("node:fs/promises"), import_node_path44 = __toESM(require("node:path"), 1);
-var LIVE = { MAX_VIEWERS: 60, MAX_PER_ADDRESS: 4, SLOW_BYTES: 192 * 1024, LINE_MAX: 8 * 1024 * 1024, VIEWER_MAX: 4096, ASKS_PER_SECOND: 20, MOB_RADIUS: 48, BLOCK_RADIUS: 24, BLOCK_REACH: 36 }, FLAG = { SNEAK: 1, SPRINT: 2, SWIM: 4, GLIDE: 8, SLEEP: 16, FIRE: 32, RIDE: 64, FLY: 128, HURT: 256, UNDER: 512 }, ID5 = /^[0-9a-f]{32}$/, NAME3 = /^[a-z0-9_.:-]{1,64}$/, int2 = (value2, limit = 2 ** 40) => typeof value2 == "number" && Number.isInteger(value2) && Math.abs(value2) <= limit ? value2 : void 0, whole7 = (value2, most) => typeof value2 == "number" && Number.isInteger(value2) && value2 >= 0 && value2 <= most ? value2 : void 0, text4 = (value2, most = 64) => typeof value2 == "string" && value2.length <= most ? value2 : void 0;
+var LIVE = { MAX_VIEWERS: 60, MAX_PER_ADDRESS: 4, SLOW_BYTES: 192 * 1024, LINE_MAX: 8 * 1024 * 1024, VIEWER_MAX: 4096, ASKS_PER_SECOND: 20, MOB_RADIUS: 64, BLOCK_RADIUS: 32, BLOCK_REACH: 44 }, FLAG = { SNEAK: 1, SPRINT: 2, SWIM: 4, GLIDE: 8, SLEEP: 16, FIRE: 32, RIDE: 64, FLY: 128, HURT: 256, UNDER: 512 }, ID5 = /^[0-9a-f]{32}$/, NAME3 = /^[a-z0-9_.:-]{1,64}(?:\[[a-z0-9_=,]{1,240}\])?$/, int2 = (value2, limit = 2 ** 40) => typeof value2 == "number" && Number.isInteger(value2) && Math.abs(value2) <= limit ? value2 : void 0, whole7 = (value2, most) => typeof value2 == "number" && Number.isInteger(value2) && value2 >= 0 && value2 <= most ? value2 : void 0, text4 = (value2, most = 64) => typeof value2 == "string" && value2.length <= most ? value2 : void 0;
 function cleanMover(value2) {
   if (!value2 || typeof value2 != "object") return;
   let v = value2, id3 = text4(v.id), n = text4(v.n), w = text4(v.w), x2 = int2(v.x), y = int2(v.y), z2 = int2(v.z), yaw = whole7(v.yaw, 359), pi = int2(v.pi, 90), f3 = whole7(v.f, 65535), h2 = whole7(v.h, 40);
@@ -64653,8 +64653,9 @@ function mayWatchBlocks(viewer, id3, rules) {
   let clan = rules.clans.get(viewer.id);
   return clan !== void 0 && rules.clans.get(id3) === clan;
 }
-function hideOre(name) {
-  return name === "ancient_debris" || name === "nether_gold_ore" || name === "nether_quartz_ore" ? "netherrack" : name.startsWith("deepslate_") && name.endsWith("_ore") ? "deepslate" : name.endsWith("_ore") ? "stone" : name;
+function hideOre(state) {
+  let name = state.split("[")[0];
+  return name === "ancient_debris" || name === "nether_gold_ore" || name === "nether_quartz_ore" ? "netherrack" : name.startsWith("deepslate_") && name.endsWith("_ore") ? "deepslate" : name.endsWith("_ore") ? "stone" : state;
 }
 function wantFrom(viewers, players, rules) {
   let mobs = /* @__PURE__ */ new Map(), blocks = /* @__PURE__ */ new Map();
@@ -64678,7 +64679,8 @@ function cleanAsk(raw) {
   } catch {
     return;
   }
-  if (v.t === "follow" || v.t === "watch") return v.id === null ? { t: v.t, id: null } : typeof v.id == "string" && ID5.test(v.id) ? { t: v.t, id: v.id } : void 0;
+  let r2 = v.t === "watch" && typeof v.r == "number" && Number.isInteger(v.r) ? Math.max(8, Math.min(LIVE.BLOCK_RADIUS, v.r)) : void 0;
+  if (v.t === "follow" || v.t === "watch") return v.id === null ? { t: v.t, id: null } : typeof v.id == "string" && ID5.test(v.id) ? { t: v.t, id: v.id, ...r2 ? { r: r2 } : {} } : void 0;
   if (v.t === "look" && typeof v.w == "string" && v.w.length <= 64 && typeof v.x == "number" && typeof v.z == "number" && Number.isFinite(v.x) && Number.isFinite(v.z) && Math.abs(v.x) < 3e7 && Math.abs(v.z) < 3e7) return { t: "look", w: v.w, x: v.x, z: v.z };
 }
 var LiveMap = class {
@@ -64803,7 +64805,7 @@ var LiveMap = class {
       let req = int2(frame.req), waiting = req !== void 0 ? this.snaps.get(req) : void 0;
       if (!waiting) return;
       this.snaps.delete(req);
-      let pal = Array.isArray(frame.pal) ? frame.pal.filter((name) => typeof name == "string" && (NAME3.test(name) || name === "unknown")) : [], rle = Array.isArray(frame.rle) ? frame.rle.filter((n) => Number.isInteger(n) && n >= 0) : [], base = { t: "snap", w: text4(frame.w), x: int2(frame.x), y: int2(frame.y), z: int2(frame.z), s: int2(frame.s, 64), rle };
+      let pal = Array.isArray(frame.pal) ? frame.pal.filter((name) => typeof name == "string" && (NAME3.test(name) || name === "unknown")) : [], rle = Array.isArray(frame.rle) ? frame.rle.filter((n) => Number.isInteger(n) && n >= 0) : [], lrle = Array.isArray(frame.lrle) ? frame.lrle.filter((n) => Number.isInteger(n) && n >= 0) : void 0, base = { t: "snap", w: text4(frame.w), x: int2(frame.x), y: int2(frame.y), z: int2(frame.z), s: int2(frame.s, 64), rle, ...lrle ? { lrle } : {} };
       for (let line6 of waiting) this.lines.has(line6) && this.send(line6, { ...base, pal: line6.viewer.role === "owner" ? pal : pal.map(hideOre) }, !1);
     } else if (frame.t === "ev" && Array.isArray(frame.l))
       for (let line6 of this.lines) {
@@ -64906,7 +64908,7 @@ var LiveMap = class {
               let mover = this.players.get(ask.id);
               if (line6.viewer.watch = ask.id, mover && mayWatchBlocks(line6.viewer, mover.id, this.options.rules()) && this.plugin) {
                 let req2 = ++this.snapReq;
-                this.snaps.set(req2, /* @__PURE__ */ new Set([line6])), setTimeout(() => this.snaps.delete(req2), 15e3).unref(), this.plugin.write(`${JSON.stringify({ t: "snap", req: req2, w: mover.w, x: Math.floor(mover.x / 32), y: Math.floor(mover.y / 32), z: Math.floor(mover.z / 32), r: LIVE.BLOCK_RADIUS })}
+                this.snaps.set(req2, /* @__PURE__ */ new Set([line6])), setTimeout(() => this.snaps.delete(req2), 15e3).unref(), this.plugin.write(`${JSON.stringify({ t: "snap", req: req2, w: mover.w, x: Math.floor(mover.x / 32), y: Math.floor(mover.y / 32), z: Math.floor(mover.z / 32), r: ask.r ?? LIVE.BLOCK_RADIUS })}
 `);
               }
             } else delete line6.viewer.watch;
@@ -64971,7 +64973,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     panel.querySelector('[data-m=follow]').textContent = say('follow'); panel.querySelector('[data-m=eyes]').textContent = say('eyes'); panel.querySelector('[data-m=free]').textContent = say('free');
     panel.querySelector('.tl-q span').textContent = say('quality');
     var select = panel.querySelector('.tl-q select'); select.options[0].textContent = say('high'); select.options[1].textContent = say('low'); select.value = quality;
-    select.onchange = function () { quality = select.value; try { localStorage.setItem('tandem.quality', quality); } catch (e) { /* none */ } if (quality === 'low') clearMobs(); cubeAll(); };
+    select.onchange = function () { quality = select.value; try { localStorage.setItem('tandem.quality', quality); } catch (e) { /* none */ } if (quality === 'low') clearMobs(); rebuildAll(); };
     var fold = panel.querySelector('.tl-fold'); fold.textContent = panel.classList.contains('folded') ? '+' : '\u2013'; fold.title = say('hide');
     fold.onclick = function () { panel.classList.toggle('folded'); fold.textContent = panel.classList.contains('folded') ? '+' : '\u2013'; };
     Array.prototype.forEach.call(panel.querySelectorAll('.tl-cams button'), function (b) { b.onclick = function () { setMode(b.getAttribute('data-m')); }; });
@@ -65044,10 +65046,24 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
         known.done = true; known.waiting.forEach(function (f) { f(t); }); known.waiting = []; viewer.redraw();
       });
     }
-    // What a player holds: a tool is a thin stick with a head, a block a small cube.
+    // What a player holds: the game's own picture of the item (a flat picture in the hand, as in the game), or the block
+    // as a small cube with its texture; without either, a stick or a box in its colour as before.
+    var itemTex = {};
+    function picture(key) {
+      if (itemTex[key]) return itemTex[key]; if (!tex.map[key]) return null;
+      var img = new Image(), t = new THREE.Texture(img); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace;
+      img.onload = function () { if (img.height > img.width) { t.repeat.set(1, img.width / img.height); t.offset.set(0, 1 - img.width / img.height); } t.needsUpdate = true; viewer.redraw(); }; img.src = tex.map[key];
+      return (itemTex[key] = t);
+    }
     function heldShape(p, name) {
       if (p.heldName === name) return; p.heldName = name; while (p.held.children.length) p.held.remove(p.held.children[0]);
-      if (!name) return;
+      if (!name) return; if (!tex.ready) { loadTextures(); p.heldName = ''; return; }
+      var item = picture('item/' + name), blockTex = !item && picture('block/' + name);
+      if (item) {
+        var sprite = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.55), new THREE.MeshBasicMaterial({ map: item, alphaTest: 0.2, side: THREE.DoubleSide }));
+        sprite.position.set(0, 0.05, 0.3); sprite.rotation.set(0, Math.PI / 2, -Math.PI / 4); p.held.add(sprite); return;
+      }
+      if (blockTex) { var c = new THREE.Mesh(box(0.25, 0.25, 0.25), new THREE.MeshBasicMaterial({ map: blockTex, alphaTest: 0.2 })); c.position.z = 0.14; p.held.add(c); return; }
       if (/_(pickaxe|axe|shovel|hoe|sword)$/.test(name) || name === 'trident' || name === 'mace' || name === 'stick' || name === 'fishing_rod') {
         var metal = /^netherite/.test(name) ? 0x4a4146 : /^diamond/.test(name) ? 0x5ee0d4 : /^gold/.test(name) ? 0xf2d14a : /^iron/.test(name) ? 0xd8d8d8 : /^stone/.test(name) ? 0x8a8a8a : 0x9a6a3a;
         var sword = /sword/.test(name);
@@ -65065,11 +65081,96 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       squid: [0.8, 0.8, 0x2f4f6f, 0], glow_squid: [0.8, 0.8, 0x2fb8b0, 0], phantom: [0.9, 0.5, 0x3b4f8a, 0], piglin: [0.6, 1.95, 0xd99a7a, 1], blaze: [0.6, 1.8, 0xf2a020, 0],
       ghast: [4, 4, 0xf0f0f0, 0], wither_skeleton: [0.7, 2.4, 0x2a2a2a, 1], pillager: [0.6, 1.95, 0x5a5a5a, 1], warden: [0.9, 2.9, 0x0e3a45, 1], axolotl: [0.75, 0.42, 0xf2a2c8, 0]
     };
+    // Mobs (3.1.1): the game's own models (boxes as Minecraft's code has them, in its units: 16 to a block, y down from
+    // 24 at the feet, facing -z) with the game's own pictures (tandem/mc/entity/...). Anything without a model here is a
+    // box of its size and colour, as before.
+    // A part: [texture u, v, width, height, depth, pivot x, y, z, box x, y, z, x-rotation, y-rotation, z-rotation, grow, name]
+    var Q = Math.PI / 2;
+    var HUMAN = function (tex, w, h, thin, arms) { return { tex: tex, w: w, h: h, parts: [
+      [0, 0, 8, 8, 8, 0, 0, 0, -4, -8, -4, 0, 0, 0, 0, 'head'], [16, 16, 8, 12, 4, 0, 0, 0, -4, 0, -2, 0, 0, 0, 0, 'body'],
+      thin ? [40, 16, 2, 12, 2, -5, 2, 0, -1, -2, -1, arms, 0, 0, 0, 'armR'] : [40, 16, 4, 12, 4, -5, 2, 0, -3, -2, -2, arms, 0, 0, 0, 'armR'],
+      thin ? [40, 16, 2, 12, 2, 5, 2, 0, -1, -2, -1, arms, 0, 0, 0, 'armL'] : [h === 64 ? 32 : 40, h === 64 ? 48 : 16, 4, 12, 4, 5, 2, 0, -1, -2, -2, arms, 0, 0, 0, 'armL'],
+      thin ? [0, 16, 2, 12, 2, -2, 12, 0, -1, 0, -1, 0, 0, 0, 0, 'legR'] : [0, 16, 4, 12, 4, -1.9, 12, 0, -2, 0, -2, 0, 0, 0, 0, 'legR'],
+      thin ? [0, 16, 2, 12, 2, 2, 12, 0, -1, 0, -1, 0, 0, 0, 0, 'legL'] : [h === 64 ? 16 : 0, h === 64 ? 48 : 16, 4, 12, 4, 1.9, 12, 0, -2, 0, -2, 0, 0, 0, 0, 'legL']
+    ].concat(h === 64 && !thin ? [[32, 0, 8, 8, 8, 0, 0, 0, -4, -8, -4, 0, 0, 0, 0.5, 'head']] : []) }; };
+    var FOUR = function (tex, w, h, head, body, legs, legH, extra) { return { tex: tex, w: w, h: h, parts: [head, body].concat(extra || [], [
+      [legs[0], legs[1], 4, legH, 4, -legs[2], 24 - legH, legs[3], -2, 0, -2, 0, 0, 0, 0, 'legRB'], [legs[0], legs[1], 4, legH, 4, legs[2], 24 - legH, legs[3], -2, 0, -2, 0, 0, 0, 0, 'legLB'],
+      [legs[0], legs[1], 4, legH, 4, -legs[2], 24 - legH, legs[4], -2, 0, -2, 0, 0, 0, 0, 'legRF'], [legs[0], legs[1], 4, legH, 4, legs[2], 24 - legH, legs[4], -2, 0, -2, 0, 0, 0, 0, 'legLF']]) }; };
+    var MODELS = {
+      zombie: HUMAN('zombie/zombie', 64, 64, false, -Q), husk: HUMAN('zombie/husk', 64, 64, false, -Q), drowned: HUMAN('zombie/drowned', 64, 64, false, -Q),
+      skeleton: HUMAN('skeleton/skeleton', 64, 32, true, 0), stray: HUMAN('skeleton/stray', 64, 32, true, 0), wither_skeleton: HUMAN('skeleton/wither_skeleton', 64, 32, true, 0), bogged: HUMAN('skeleton/bogged', 64, 32, true, 0),
+      creeper: { tex: 'creeper/creeper', w: 64, h: 32, parts: [[0, 0, 8, 8, 8, 0, 6, 0, -4, -8, -4, 0, 0, 0, 0, 'head'], [16, 16, 8, 12, 4, 0, 6, 0, -4, 0, -2, 0, 0, 0, 0, 'body'],
+        [0, 16, 4, 6, 4, -2, 18, 4, -2, 0, -2, 0, 0, 0, 0, 'legRB'], [0, 16, 4, 6, 4, 2, 18, 4, -2, 0, -2, 0, 0, 0, 0, 'legLB'], [0, 16, 4, 6, 4, -2, 18, -4, -2, 0, -2, 0, 0, 0, 0, 'legRF'], [0, 16, 4, 6, 4, 2, 18, -4, -2, 0, -2, 0, 0, 0, 0, 'legLF']] },
+      pig: FOUR('pig/pig_temperate', 64, 64, [0, 0, 8, 8, 8, 0, 12, -6, -4, -4, -8, 0, 0, 0, 0, 'head'], [28, 8, 10, 16, 8, 0, 11, 2, -5, -10, -7, Q, 0, 0, 0, 'body'], [0, 16, 3, 7, -5], 6,
+        [[16, 16, 4, 3, 1, 0, 12, -6, -2, 0, -9, 0, 0, 0, 0, 'head']]),
+      cow: FOUR('cow/cow_temperate', 64, 64, [0, 0, 8, 8, 6, 0, 4, -8, -4, -4, -6, 0, 0, 0, 0, 'head'], [18, 4, 12, 18, 10, 0, 5, 2, -6, -10, -7, Q, 0, 0, 0, 'body'], [0, 16, 4, 7, -6], 12,
+        [[22, 0, 1, 3, 1, 0, 4, -8, -5, -5, -4, 0, 0, 0, 0, 'head'], [22, 0, 1, 3, 1, 0, 4, -8, 4, -5, -4, 0, 0, 0, 0, 'head'], [52, 0, 4, 6, 1, 0, 5, 2, -2, 2, -8, Q, 0, 0, 0, 'body']]),
+      sheep: FOUR('sheep/sheep', 64, 32, [0, 0, 6, 6, 8, 0, 6, -8, -3, -4, -6, 0, 0, 0, 0, 'head'], [28, 8, 8, 16, 6, 0, 5, 2, -4, -10, -7, Q, 0, 0, 0, 'body'], [0, 16, 3, 7, -5], 12,
+        // (its wool, a little bigger, from the wool picture)
+        [[0, 0, 6, 6, 6, 0, 6, -8, -3, -4, -4, 0, 0, 0, 0.6, 'head', 'sheep/sheep_wool'], [28, 8, 8, 16, 6, 0, 5, 2, -4, -10, -7, Q, 0, 0, 1.75, 'body', 'sheep/sheep_wool'],
+         [0, 16, 4, 6, 4, -3, 12, 7, -2, 0, -2, 0, 0, 0, 0.5, 'legRB', 'sheep/sheep_wool'], [0, 16, 4, 6, 4, 3, 12, 7, -2, 0, -2, 0, 0, 0, 0.5, 'legLB', 'sheep/sheep_wool'],
+         [0, 16, 4, 6, 4, -3, 12, -5, -2, 0, -2, 0, 0, 0, 0.5, 'legRF', 'sheep/sheep_wool'], [0, 16, 4, 6, 4, 3, 12, -5, -2, 0, -2, 0, 0, 0, 0.5, 'legLF', 'sheep/sheep_wool']]),
+      chicken: { tex: 'chicken/chicken_temperate', w: 64, h: 32, parts: [[0, 0, 4, 6, 3, 0, 15, -4, -2, -6, -2, 0, 0, 0, 0, 'head'], [14, 0, 4, 2, 2, 0, 15, -4, -2, -4, -4, 0, 0, 0, 0, 'head'], [14, 4, 2, 2, 2, 0, 15, -4, -1, -2, -3, 0, 0, 0, 0, 'head'],
+        [0, 9, 6, 8, 6, 0, 16, 0, -3, -4, -3, Q, 0, 0, 0, 'body'], [26, 0, 3, 5, 3, -2, 19, 1, -1, 0, -3, 0, 0, 0, 0, 'legRB'], [26, 0, 3, 5, 3, 1, 19, 1, -1, 0, -3, 0, 0, 0, 0, 'legLB'],
+        [24, 13, 1, 4, 6, -4, 13, 0, 0, 0, -3, 0, 0, 0, 0, 'body'], [24, 13, 1, 4, 6, 4, 13, 0, -1, 0, -3, 0, 0, 0, 0, 'body']] },
+      spider: { tex: 'spider/spider', w: 64, h: 32, scale: 1, parts: [[32, 4, 8, 8, 8, 0, 15, -3, -4, -4, -8, 0, 0, 0, 0, 'head'], [0, 0, 6, 6, 6, 0, 15, 0, -3, -3, -3, 0, 0, 0, 0, 'body'], [0, 12, 10, 8, 12, 0, 15, 9, -5, -4, -6, 0, 0, 0, 0, 'body']].concat(
+        [[2, 0.785], [1, 0.393], [0, -0.393], [-1, -0.785]].reduce(function (all, l) { return all.concat([[18, 0, 16, 2, 2, -4, 15, l[0], -15, -1, -1, 0, l[1], -0.785, 0, 'legR'], [18, 0, 16, 2, 2, 4, 15, l[0], -1, -1, -1, 0, -l[1], 0.785, 0, 'legL']]); }, [])) },
+      enderman: { tex: 'enderman/enderman', w: 64, h: 32, parts: [[0, 0, 8, 8, 8, 0, -14, 0, -4, -8, -4, 0, 0, 0, 0, 'head'], [32, 16, 8, 12, 4, 0, -14, 0, -4, 0, -2, 0, 0, 0, 0, 'body'],
+        [56, 0, 2, 30, 2, -5, -12, 0, -1, -2, -1, 0, 0, 0, 0, 'armR'], [56, 0, 2, 30, 2, 5, -12, 0, -1, -2, -1, 0, 0, 0, 0, 'armL'], [56, 0, 2, 30, 2, -2, -5, 0, -1, 0, -1, 0, 0, 0, 0, 'legR'], [56, 0, 2, 30, 2, 2, -5, 0, -1, 0, -1, 0, 0, 0, 0, 'legL']] },
+      villager: { tex: 'villager/villager', w: 64, h: 64, parts: [[0, 0, 8, 10, 8, 0, 0, 0, -4, -10, -4, 0, 0, 0, 0, 'head'], [24, 0, 2, 4, 2, 0, -2, 0, -1, -1, -6, 0, 0, 0, 0, 'head'], [16, 20, 8, 12, 6, 0, 0, 0, -4, 0, -3, 0, 0, 0, 0, 'body'],
+        [44, 22, 4, 8, 4, 0, 3, -1, -8, -2, -2, -0.75, 0, 0, 0, 'body'], [44, 22, 4, 8, 4, 0, 3, -1, 4, -2, -2, -0.75, 0, 0, 0, 'body'], [40, 38, 8, 4, 4, 0, 3, -1, -4, 2, -2, -0.75, 0, 0, 0, 'body'],
+        [0, 22, 4, 12, 4, -2, 12, 0, -2, 0, -2, 0, 0, 0, 0, 'legR'], [0, 22, 4, 12, 4, 2, 12, 0, -2, 0, -2, 0, 0, 0, 0, 'legL']] },
+      wolf: { tex: 'wolf/wolf', w: 64, h: 32, parts: [[0, 0, 6, 6, 4, -1, 13.5, -7, -2, -3, -2, 0, 0, 0, 0, 'head'], [16, 14, 2, 2, 1, -1, 13.5, -7, -2, -5, 0, 0, 0, 0, 0, 'head'], [16, 14, 2, 2, 1, -1, 13.5, -7, 2, -5, 0, 0, 0, 0, 0, 'head'],
+        [0, 10, 3, 3, 4, -1, 13.5, -7, -0.5, -0.001, -5, 0, 0, 0, 0, 'head'], [18, 14, 6, 9, 6, 0, 14, 2, -3, -2, -3, Q, 0, 0, 0, 'body'], [21, 0, 8, 6, 7, -1, 14, -3, -3, -3, -3, Q, 0, 0, 0, 'body'],
+        [0, 18, 2, 8, 2, -2.5, 16, 7, 0, 0, -1, 0, 0, 0, 0, 'legRB'], [0, 18, 2, 8, 2, 0.5, 16, 7, 0, 0, -1, 0, 0, 0, 0, 'legLB'], [0, 18, 2, 8, 2, -2.5, 16, -4, 0, 0, -1, 0, 0, 0, 0, 'legRF'], [0, 18, 2, 8, 2, 0.5, 16, -4, 0, 0, -1, 0, 0, 0, 0, 'legLF'],
+        [9, 18, 2, 8, 2, -1, 12, 8, 0, 0, -1, 0.6, 0, 0, 0, 'body']] }
+    };
+    MODELS.cave_spider = { tex: 'spider/cave_spider', w: 64, h: 32, scale: 0.7, parts: MODELS.spider.parts };
+    MODELS.mooshroom = { tex: 'cow/mooshroom_red', w: 64, h: 64, parts: MODELS.cow.parts };
+    MODELS.zombie_villager = { tex: 'zombie_villager/zombie_villager', w: 64, h: 64, parts: MODELS.villager.parts };
+    var mobTextures = {};
+    function mobTexture(name) {
+      if (mobTextures[name]) return mobTextures[name];
+      var t = loader.load('tandem/mc/entity/' + name + '.png', function () { viewer.redraw(); });
+      t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace;
+      return (mobTextures[name] = t);
+    }
+    function boxUV(w, h, d, u, v, tw, th, grow) {
+      var g = new THREE.BoxGeometry((w + grow * 2) / 16, (h + grow * 2) / 16, (d + grow * 2) / 16), uv = g.attributes.uv;
+      // px (their left), nx (their right), py (top), ny (bottom), pz (front), nz (back): Minecraft's layout of a box.
+      var faces = [[u + d + w, v + d, d, h], [u, v + d, d, h], [u + d, v, w, d], [u + d + w, v, w, d], [u + d, v + d, w, h], [u + 2 * d + w, v + d, w, h]];
+      for (var f = 0; f < 6; f++) {
+        var x0 = faces[f][0] / tw, x1 = (faces[f][0] + faces[f][2]) / tw, y0 = 1 - faces[f][1] / th, y1 = 1 - (faces[f][1] + faces[f][3]) / th;
+        uv.setXY(f * 4, x0, y0); uv.setXY(f * 4 + 1, x1, y0); uv.setXY(f * 4 + 2, x0, y1); uv.setXY(f * 4 + 3, x1, y1);
+      }
+      uv.needsUpdate = true; return g;
+    }
     function makeMob(m) {
-      var s = MOBS[m.k] || [0.8, 0.9, 0x8a8a8a, 0]; var g = new THREE.Group();
-      var mesh = new THREE.Mesh(box(s[0], s[3] ? s[1] * 0.72 : s[1], s[0] * (s[3] ? 0.5 : 1.3)), new THREE.MeshBasicMaterial({ color: s[2] })); mesh.position.y = (s[3] ? s[1] * 0.72 : s[1]) / 2; g.add(mesh);
-      if (s[3]) { var head = new THREE.Mesh(box(s[0] * 0.85, s[1] * 0.26, s[0] * 0.85), new THREE.MeshBasicMaterial({ color: new THREE.Color(s[2]).offsetHSL(0, 0, 0.08) })); head.position.y = s[1] * 0.85; g.add(head); }
-      root.add(g); return { g: g, states: [] };
+      var def = MODELS[m.k], g = new THREE.Group();
+      if (!def) {
+        var s = MOBS[m.k] || [0.8, 0.9, 0x8a8a8a, 0];
+        var mesh = new THREE.Mesh(box(s[0], s[3] ? s[1] * 0.72 : s[1], s[0] * (s[3] ? 0.5 : 1.3)), new THREE.MeshBasicMaterial({ color: s[2] })); mesh.position.y = (s[3] ? s[1] * 0.72 : s[1]) / 2; g.add(mesh);
+        if (s[3]) { var head = new THREE.Mesh(box(s[0] * 0.85, s[1] * 0.26, s[0] * 0.85), new THREE.MeshBasicMaterial({ color: new THREE.Color(s[2]).offsetHSL(0, 0, 0.08) })); head.position.y = s[1] * 0.85; g.add(head); }
+        root.add(g); return { g: g, states: [], parts: {}, walk: 0 };
+      }
+      // Minecraft's model space turned to ours: half a turn around x (y up, facing +z, the right side stays at -x).
+      var model = new THREE.Group(); model.rotation.x = Math.PI; model.position.y = 1.5 * (def.scale || 1); model.scale.setScalar(def.scale || 1); g.add(model);
+      var mats = {}, parts = {}; var matOf = function (t) { return mats[t] || (mats[t] = new THREE.MeshBasicMaterial({ map: mobTexture(t), alphaTest: 0.1 })); };
+      def.parts.forEach(function (p) {
+        var pivot = new THREE.Group(); pivot.position.set(p[5] / 16, p[6] / 16, p[7] / 16); pivot.rotation.set(p[11], p[12], p[13], 'ZYX');
+        // (in Minecraft's space: our half turn makes its y down and its -z our front)
+        var mesh = new THREE.Mesh(boxUV(p[2], p[3], p[4], p[0], p[1], def.w, def.h, p[14] || 0), matOf(p[16] || def.tex));
+        mesh.position.set((p[8] + p[2] / 2) / 16, (p[9] + p[3] / 2) / 16, (p[10] + p[4] / 2) / 16); mesh.rotation.x = Math.PI;
+        pivot.add(mesh); model.add(pivot); (parts[p[15]] = parts[p[15]] || []).push(pivot); pivot.userData.base = pivot.rotation.x;
+      });
+      root.add(g); return { g: g, states: [], parts: parts, walk: 0 };
+    }
+    // Legs swing as they walk; a head turns a little with them.
+    function poseMob(mob, s, dt) {
+      var speed = Math.sqrt((s.vx || 0) * (s.vx || 0) + (s.vz || 0) * (s.vz || 0)); mob.walk += dt * Math.min(speed, 6) * 3;
+      var swing = Math.sin(mob.walk) * Math.min(1, speed / 2) * 0.8;
+      ['legRB', 'legLF', 'legR'].forEach(function (k) { (mob.parts[k] || []).forEach(function (p) { p.rotation.x = p.userData.base + swing; }); });
+      ['legLB', 'legRF', 'legL'].forEach(function (k) { (mob.parts[k] || []).forEach(function (p) { p.rotation.x = p.userData.base - swing; }); });
     }
     function clearMobs() { for (var e in mobs) root.remove(mobs[e].g); mobs = {}; }
 
@@ -65115,139 +65216,341 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       if (p.deadAt) { var d = Math.min(1, (now - p.deadAt) / 600); g.rotation.z = d * Math.PI / 2; if (now - p.deadAt > 1500) p.deadAt = 0; } else g.rotation.z = 0;
     }
 
-    // ------------------------------------------------------------------ the watch view: the real blocks around a player
-    var COLORS = { stone: 0x7d7d7d, deepslate: 0x4d4d52, dirt: 0x866043, grass_block: 0x5d9b3a, sand: 0xdbcf8e, gravel: 0x857f7c, water: 0x3a5ee0, lava: 0xe05a10,
-      bedrock: 0x333333, netherrack: 0x6f3633, cobblestone: 0x6f6f6f, oak_log: 0x6b5430, oak_leaves: 0x3f7a22, snow_block: 0xf2f6f6, ice: 0x8ab4f8, glass: 0xc8e8f0,
-      chest: 0xa4782e, crafting_table: 0x9a6a3a, furnace: 0x6a6a6a, tuff: 0x6c6d66, andesite: 0x888888, diorite: 0xbcbcbc, granite: 0x9a6a5a, clay: 0xa0a6b4 };
+    // ------------------------------------------------------------------ the blocks around a watched player (3.1.1)
+    // Drawn with the GAME'S OWN block models (tandem/mc/blocks.json: Minecraft's blockstates and block models, read by
+    // Tandem Server from the client file BlueMap downloaded) and textures (BlueMap's texture list), lit by each block's
+    // own light (sun and torches, as the game sends it), shaded per side as Minecraft shades them, in one texture sheet
+    // and a few merged meshes per 16 x 16 x 16 piece. Underground the land above is put away and the cave is drawn lit.
+    var COLORS = { stone: 0x7d7d7d, deepslate: 0x4d4d52, dirt: 0x866043, grass_block: 0x5d9b3a, sand: 0xdbcf8e, gravel: 0x857f7c, water: 0x3a5ee0, lava: 0xe05a10, oak_log: 0x6b5430, oak_leaves: 0x3f7a22, cobblestone: 0x6f6f6f };
     function blockColor(name) {
+      name = String(name).split('[')[0];
       if (COLORS[name] !== undefined) return COLORS[name];
       if (/deepslate/.test(name)) return 0x4d4d52; if (/_log|_wood|stem/.test(name)) return 0x6b5430; if (/leaves/.test(name)) return 0x3f7a22; if (/planks|slab|stairs|fence|door/.test(name)) return 0xa2834f;
       if (/glass/.test(name)) return 0xc8e8f0; if (/wool|carpet|concrete|terracotta/.test(name)) return 0xb0a090; if (/ore/.test(name)) return 0x9a8a7a; if (/grass|fern|flower|sapling/.test(name)) return 0x4f8a2e;
       return 0x8a8a8a;
     }
-    var SEE_THROUGH = /^(air|cave_air|void_air|unknown|light|barrier|structure_void)$/;
-    var THIN = /(^short_grass$|^grass$|tall_grass|fern|flower|poppy|dandelion|torch|sapling|button|lever|rail|carpet|^snow$|vine|_sign|pressure_plate|redstone_wire|bush|mushroom$|kelp|seagrass|cobweb|ladder)/;
-    var TINT = /^(grass_block|.*leaves|vine|short_grass|tall_grass|fern|large_fern)$/;
-    // Minecraft's own block textures, from BlueMap's texture list for this map (it took them from Mojang's client file).
-    var tex = { ready: false, loading: false, map: {}, made: {}, mats: {} };
+    var AIR = /^(air|cave_air|void_air|unknown|light|barrier|structure_void|moving_piston)$/;
+    // Not a full opaque cube even when its model is one box (they never hide the side of the block next to them).
+    var SEE = /(leaves|glass|ice$|^ice|slime_block|honey_block|spawner|mangrove_roots|^beacon|^barrier|copper_grate|trial_spawner|vault|^scaffolding|^tinted_glass|^frosted_ice|_pane$|^bars|^iron_bars|chorus|^cobweb|^conduit|^heavy_core)/;
+    var TRANSLUCENT = /(^water$|^bubble_column$|ice$|stained_glass|^slime_block$|^honey_block$|^nether_portal$|^tinted_glass$)/;
+    // Colours the game puts on grey textures (its own defaults for a temperate land: plains and forest).
+    var GRASS = 0x91bd59, FOLIAGE = 0x77ab2f, DRY = 0xa2804a, WATER = 0x3f76e4;
+    function tintOf(name) {
+      if (/^(grass_block|short_grass|tall_grass|fern|large_fern|potted_fern|sugar_cane|bush|pink_petals|wildflowers)$/.test(name)) return GRASS;
+      if (name === 'birch_leaves') return 0x80a755; if (name === 'spruce_leaves') return 0x619961; if (name === 'leaf_litter') return DRY;
+      if (/leaves$|^vine$|attached_.*stem|^melon_stem$|^pumpkin_stem$/.test(name)) return FOLIAGE;
+      if (/water|bubble_column|water_cauldron/.test(name)) return WATER; if (name === 'lily_pad') return 0x208030; if (name === 'redstone_wire') return 0xc81e1e;
+      return 0xffffff;
+    }
+    var MC = { states: null, models: null, ready: false, loading: false };
+    function loadModels() {
+      if (MC.loading) return; MC.loading = true;
+      fetch('tandem/mc/blocks.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.states && j.models) { MC.states = j.states; MC.models = j.models; } MC.ready = true; blockCache = {}; modelCache = {}; rebuildAll(); })
+        .catch(function () { MC.ready = true; blockCache = {}; rebuildAll(); });
+    }
+    // ---- one texture sheet for every block texture in sight (16 x 16 each; a moving texture shows its first frame)
+    var SHEET = { cells: 128, cell: 16, canvas: null, ctx: null, tex: null, at: {}, next: 0, waiting: {} };
+    (function () {
+      var c = document.createElement('canvas'); c.width = c.height = SHEET.cells * SHEET.cell; SHEET.canvas = c; SHEET.ctx = c.getContext('2d');
+      var t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.flipY = false; if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; SHEET.tex = t;
+    })();
+    var tex = { ready: false, loading: false, map: {} };
     function loadTextures() {
       if (tex.loading) return; tex.loading = true;
       fetch('maps/' + mapId() + '/textures.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (all) {
-        for (var i = 0; i < all.length; i++) { var t = all[i]; if (t && typeof t.resourcePath === 'string' && /^minecraft:block\\//.test(t.resourcePath) && typeof t.texture === 'string' && t.texture.indexOf('data:image/png;base64,') === 0) tex.map[t.resourcePath.slice(16)] = t.texture; }
-        tex.ready = true; tex.mats = {}; cubeAll();
+        for (var i = 0; i < all.length; i++) { var t = all[i]; if (t && typeof t.resourcePath === 'string' && typeof t.texture === 'string' && t.texture.indexOf('data:image/png;base64,') === 0) tex.map[t.resourcePath.replace(/^minecraft:/, '')] = t.texture; }
+        tex.ready = true; rebuildAll();
       }).catch(function () { tex.ready = true; });
     }
-    function texture(name) {
-      if (!tex.map[name]) return null; if (tex.made[name]) return tex.made[name];
-      var img = new Image(), t = new THREE.Texture(img);
-      t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace;
-      // (A moving texture, such as water, is a strip of frames: only the first is shown.)
-      img.onload = function () { if (img.height > img.width) { t.repeat.set(1, img.width / img.height); t.offset.set(0, 1 - img.width / img.height); } t.needsUpdate = true; viewer.redraw(); };
-      img.src = tex.map[name];
-      return (tex.made[name] = t);
-    }
-    function materials(name) {
-      if (tex.mats[name]) return tex.mats[name];
-      var base = name.replace(/^waxed_/, ''), side = texture(base) || texture(base + '_side') || texture(base.replace(/_block$/, '')) || texture(base + '_still') || texture(base + '_front');
-      var top = texture(base + '_top') || texture(base + '_end') || side, bottom = texture(base + '_bottom') || (base === 'grass_block' ? texture('dirt') : top);
-      var tint = TINT.test(name) ? 0x79c05a : name === 'water' ? 0x3f76e4 : 0xffffff, see = /glass|leaves|water|ice$/.test(name);
-      var make = function (t, tinted) {
-        if (!t) return new THREE.MeshBasicMaterial({ color: blockColor(name) });
-        return new THREE.MeshBasicMaterial({ map: t, color: tinted ? tint : 0xffffff, transparent: see, opacity: name === 'water' ? 0.75 : 1, alphaTest: /leaves|glass/.test(name) ? 0.3 : 0 });
+    // The place of a texture in the sheet (u0, v0, u1, v1 with v down), or null while it loads (a piece waiting for it is built again).
+    function cellOf(name, piece) {
+      var have = SHEET.at[name]; if (have) return have.ready ? have : (piece !== undefined && have.waiting.push(piece), null);
+      if (!tex.map[name] || SHEET.next >= SHEET.cells * SHEET.cells) return (SHEET.at[name] = { ready: true, missing: true, u0: 0, v0: 0, u1: 0, v1: 0 });
+      var n = SHEET.next++, cx = n % SHEET.cells, cy = Math.floor(n / SHEET.cells), S = SHEET.cells * SHEET.cell;
+      var cell = SHEET.at[name] = { ready: false, waiting: piece !== undefined ? [piece] : [], u0: cx * SHEET.cell / S, v0: cy * SHEET.cell / S, u1: (cx + 1) * SHEET.cell / S, v1: (cy + 1) * SHEET.cell / S };
+      var img = new Image();
+      img.onload = function () {
+        var w = img.width; SHEET.ctx.clearRect(cx * SHEET.cell, cy * SHEET.cell, SHEET.cell, SHEET.cell);
+        SHEET.ctx.drawImage(img, 0, 0, w, w, cx * SHEET.cell, cy * SHEET.cell, SHEET.cell, SHEET.cell);
+        SHEET.tex.needsUpdate = true; cell.ready = true; var again = cell.waiting; cell.waiting = []; for (var i = 0; i < again.length; i++) dirty[again[i]] = 1; viewer.redraw();
       };
-      var s = make(side, name !== 'grass_block'), tp = make(top, true), bt = make(bottom, name !== 'grass_block');
-      return (tex.mats[name] = [s, s, tp, bt, s, s]);
+      img.onerror = function () { cell.ready = true; cell.missing = true; };
+      img.src = tex.map[name];
+      return null;
     }
-    // The cube: names of 48 x 48 x 48 blocks (y, then z, then x), drawn as one instanced mesh per kind of block, only the
-    // blocks with a side that can be seen; a change touches that block and its six neighbours, nothing else.
-    var cube = { w: null, x: 0, y: 0, z: 0, s: 0, names: null, cut: 0, playerId: null, kinds: {}, inst: null, cutAt: 0 };
-    var UNIT = new THREE.BoxGeometry(1, 1, 1), M4 = new THREE.Matrix4(), HIDE = new THREE.Matrix4().makeScale(0, 0, 0);
+    // ---- a block's quads, from its blockstate and model (cached per state)
+    function parseState(s) { var i = s.indexOf('['), props = {}; if (i >= 0) s.slice(i + 1, s.length - 1).split(',').forEach(function (kv) { var p = kv.split('='); props[p[0]] = p[1]; }); return { name: i < 0 ? s : s.slice(0, i), props: props }; }
+    function keyOk(key, props) { if (!key) return true; return key.split(',').every(function (kv) { var p = kv.split('='); return props[p[0]] === undefined || props[p[0]] === p[1]; }); }
+    function whenOk(when, props) {
+      if (!when) return true; if (when.OR) return when.OR.some(function (w) { return whenOk(w, props); }); if (when.AND) return when.AND.every(function (w) { return whenOk(w, props); });
+      return Object.keys(when).every(function (k) { return props[k] !== undefined && String(when[k]).split('|').indexOf(props[k]) >= 0; });
+    }
+    function variants(st) {
+      var bs = MC.states && MC.states[st.name]; if (!bs) return null;
+      if (bs.variants) { var keys = Object.keys(bs.variants); for (var i = 0; i < keys.length; i++) if (keyOk(keys[i], st.props)) { var v = bs.variants[keys[i]]; return [Array.isArray(v) ? v[0] : v]; } return keys.length ? [Array.isArray(bs.variants[keys[0]]) ? bs.variants[keys[0]][0] : bs.variants[keys[0]]] : []; }
+      if (bs.multipart) return bs.multipart.filter(function (p) { return whenOk(p.when, st.props); }).map(function (p) { return Array.isArray(p.apply) ? p.apply[0] : p.apply; });
+      return [];
+    }
+    var modelCache = {};
+    function model(ref) {
+      var key = String(ref || '').replace(/^minecraft:/, ''); if (modelCache[key]) return modelCache[key];
+      var chain = [], m = MC.models[key], depth = 0;
+      while (m && depth++ < 16) { chain.push(m); if (!m.parent) break; m = MC.models[String(m.parent).replace(/^minecraft:/, '')]; }
+      var textures = {}, elements = null;
+      for (var i = chain.length - 1; i >= 0; i--) if (chain[i].textures) for (var t in chain[i].textures) textures[t] = chain[i].textures[t];
+      for (var j = 0; j < chain.length; j++) if (chain[j].elements) { elements = chain[j].elements; break; }
+      var resolve = function (r) { var n = 0; while (r && r.charAt(0) === '#' && n++ < 12) r = textures[r.slice(1)]; return r ? String(r).replace(/^minecraft:/, '') : null; };
+      return (modelCache[key] = { elements: elements || [], tex: resolve });
+    }
+    // The four corners of a side (top-left, top-right, bottom-right, bottom-left as seen from outside) and its usual uv.
+    function corners(dir, f, t) {
+      switch (dir) {
+        case 'north': return [[t[0], t[1], f[2]], [f[0], t[1], f[2]], [f[0], f[1], f[2]], [t[0], f[1], f[2]]];
+        case 'south': return [[f[0], t[1], t[2]], [t[0], t[1], t[2]], [t[0], f[1], t[2]], [f[0], f[1], t[2]]];
+        case 'west': return [[f[0], t[1], f[2]], [f[0], t[1], t[2]], [f[0], f[1], t[2]], [f[0], f[1], f[2]]];
+        case 'east': return [[t[0], t[1], t[2]], [t[0], t[1], f[2]], [t[0], f[1], f[2]], [t[0], f[1], t[2]]];
+        case 'up': return [[f[0], t[1], f[2]], [t[0], t[1], f[2]], [t[0], t[1], t[2]], [f[0], t[1], t[2]]];
+        default: return [[f[0], f[1], t[2]], [t[0], f[1], t[2]], [t[0], f[1], f[2]], [f[0], f[1], f[2]]];
+      }
+    }
+    function uvOf(dir, f, t) {
+      switch (dir) {
+        case 'north': return [16 - t[0], 16 - t[1], 16 - f[0], 16 - f[1]]; case 'south': return [f[0], 16 - t[1], t[0], 16 - f[1]];
+        case 'west': return [f[2], 16 - t[1], t[2], 16 - f[1]]; case 'east': return [16 - t[2], 16 - t[1], 16 - f[2], 16 - f[1]];
+        case 'up': return [f[0], f[2], t[0], t[2]]; default: return [f[0], 16 - t[2], t[0], 16 - f[2]];
+      }
+    }
+    var DIRS = { north: [0, 0, -1], south: [0, 0, 1], west: [-1, 0, 0], east: [1, 0, 0], up: [0, 1, 0], down: [0, -1, 0] };
+    function turn(v, x, y) {
+      // The game's model rotation: x first, then y, around the block's middle (steps of 90 degrees).
+      var p = [v[0] - 8, v[1] - 8, v[2] - 8], k;
+      for (k = 0; k < ((x || 0) / 90 & 3); k++) { var yy = p[1]; p[1] = p[2]; p[2] = -yy; }
+      for (k = 0; k < ((y || 0) / 90 & 3); k++) { var xx = p[0]; p[0] = -p[2]; p[2] = xx; }
+      return [p[0] + 8, p[1] + 8, p[2] + 8];
+    }
+    function turnDir(d, x, y) { var v = turn([d[0] * 8 + 8, d[1] * 8 + 8, d[2] * 8 + 8], x, y); return [Math.round((v[0] - 8) / 8), Math.round((v[1] - 8) / 8), Math.round((v[2] - 8) / 8)]; }
+    function spin(v, r) {
+      // An element's own rotation (an angle around one axis, at its origin), with "rescale" as the game does it.
+      if (!r || !r.angle) return v; var a = r.angle * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), o = r.origin || [8, 8, 8];
+      var p = [v[0] - o[0], v[1] - o[1], v[2] - o[2]], q;
+      if (r.axis === 'x') q = [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c]; else if (r.axis === 'y') q = [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c]; else q = [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]];
+      if (r.rescale) { var f = 1 / Math.cos(Math.abs(a) > Math.PI / 4 ? Math.PI / 4 : a); if (r.axis !== 'x') q[0] *= f; if (r.axis !== 'y') q[1] *= f; if (r.axis !== 'z') q[2] *= f; }
+      return [q[0] + o[0], q[1] + o[1], q[2] + o[2]];
+    }
+    var blockCache = {};
+    // A block: { quads: [{ p: 12 numbers (0..1 in the block), uv: [u0, v0, u1, v1, rotation], tex, tint, cull: [dx,dy,dz] | null, n: [nx,ny,nz], shade }], full, see, glass }
+    function block(state) {
+      var b = blockCache[state]; if (b) return b;
+      if (!MC.ready) return { quads: null, full: !SEE.test(String(state).split('[')[0]), see: true, glass: false, fluid: /^(water|lava|bubble_column)/.test(state) }; // (not kept: the models are on their way)
+      var st = parseState(state), name = st.name, out = { quads: [], full: false, see: SEE.test(name), glass: TRANSLUCENT.test(name), fluid: /^(water|lava|bubble_column)$/.test(name) };
+      if (out.fluid) { out.full = false; return (blockCache[state] = out); }
+      var list = MC.states ? variants(st) : null;
+      if (!list) { // no models yet (or none for it): a plain box in its colour
+        out.quads = null; out.full = !out.see; return (blockCache[state] = out);
+      }
+      var tint = tintOf(name), boxes = 0;
+      list.forEach(function (v) {
+        if (!v || !v.model) return; var m = model(v.model);
+        m.elements.forEach(function (el) {
+          if (!el.from || !el.to || !el.faces) return; boxes++;
+          var full = el.from[0] === 0 && el.from[1] === 0 && el.from[2] === 0 && el.to[0] === 16 && el.to[1] === 16 && el.to[2] === 16;
+          if (full && !el.rotation && list.length === 1 && m.elements.length === 1) out.full = !out.see;
+          Object.keys(el.faces).forEach(function (dir) {
+            var face = el.faces[dir], texName = m.tex(face.texture); if (!texName || !DIRS[dir]) return;
+            var cs = corners(dir, el.from, el.to).map(function (c) { return turn(spin(c, el.rotation), v.x, v.y); });
+            var a = cs[0], b2 = cs[1], c2 = cs[3], n = [(b2[1] - a[1]) * (c2[2] - a[2]) - (b2[2] - a[2]) * (c2[1] - a[1]), (b2[2] - a[2]) * (c2[0] - a[0]) - (b2[0] - a[0]) * (c2[2] - a[2]), (b2[0] - a[0]) * (c2[1] - a[1]) - (b2[1] - a[1]) * (c2[0] - a[0])];
+            var len = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]) || 1; n = [-n[0] / len, -n[1] / len, -n[2] / len];
+            var p = []; for (var i = 0; i < 4; i++) p.push(cs[i][0] / 16, cs[i][1] / 16, cs[i][2] / 16);
+            var uv = face.uv || uvOf(dir, el.from, el.to);
+            out.quads.push({ p: p, uv: [uv[0], uv[1], uv[2], uv[3], (face.rotation || 0) / 90 & 3], tex: texName, tint: face.tintindex !== undefined ? tint : 0xffffff,
+              cull: face.cullface && DIRS[face.cullface] ? turnDir(DIRS[face.cullface], v.x, v.y) : null, n: n, shade: el.shade !== false });
+          });
+        });
+      });
+      if (!boxes && !out.quads.length) out.empty = true;
+      return (blockCache[state] = out);
+    }
+    // ---- the cube: names and light of S x S x S blocks (y, then z, then x), drawn in pieces of 16 x 16 x 16
+    var cube = { w: null, x: 0, y: 0, z: 0, s: 0, names: null, light: null, cut: 9999, playerId: null, cutAt: 0 };
+    var PIECE = 16, pieces = {}, dirty = {}, built = {};
+    var matSolid = new THREE.MeshBasicMaterial({ map: SHEET.tex, vertexColors: true, alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
+    var matGlass = new THREE.MeshBasicMaterial({ map: SHEET.tex, vertexColors: true, transparent: true, depthWrite: false, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
     function idx(x, y, z) { return (y * cube.s + z) * cube.s + x; }
-    function open(x, y, z) { if (x < 0 || y < 0 || z < 0 || x >= cube.s || z >= cube.s) return true; if (y >= cube.cut || y >= cube.s) return true; var n = cube.names[idx(x, y, z)]; return SEE_THROUGH.test(n) || THIN.test(n) || n === 'water' || /glass|leaves/.test(n); }
-    function wanted(c) {
-      var n = cube.names[c]; if (SEE_THROUGH.test(n) || THIN.test(n)) return false;
-      var s = cube.s, x = c % s, z = Math.floor(c / s) % s, y = Math.floor(c / (s * s)); if (y >= cube.cut) return false;
-      var r = quality === 'low' ? 12 : 24, h = s / 2; if (Math.abs(x + 0.5 - h) > r || Math.abs(z + 0.5 - h) > r) return false;
-      return open(x + 1, y, z) || open(x - 1, y, z) || open(x, y + 1, z) || open(x, y - 1, z) || open(x, y, z + 1) || open(x, y, z - 1);
+    function nameAt(x, y, z) { if (x < 0 || y < 0 || z < 0 || x >= cube.s || y >= cube.s || z >= cube.s) return null; return cube.names[idx(x, y, z)]; }
+    var daylight = 1;
+    function lightAt(x, y, z) {
+      if (!cube.light || x < 0 || y < 0 || z < 0 || x >= cube.s || y >= cube.s || z >= cube.s) return 15 * daylight;
+      var l = cube.light[idx(x, y, z)]; return Math.max((l >> 4) * daylight, l & 15);
     }
-    function kind(name) {
-      var k = cube.kinds[name]; if (k) return k;
-      var mesh = new THREE.InstancedMesh(UNIT, materials(name), 256); mesh.count = 0; mesh.frustumCulled = false; root.add(mesh);
-      return (cube.kinds[name] = { mesh: mesh, cells: [], dirty: false });
+    // The game's light curve, with its brightness slider a little above the middle (caves dark, never black).
+    var LEVEL = []; for (var li = 0; li <= 15; li++) { var f = li / 15, v = f / (4 - 3 * f); LEVEL.push(Math.max(0.09, v * 0.45 + (1 - Math.pow(1 - v, 4)) * 0.55)); }
+    function bright(l) { var a = Math.floor(l), b = Math.min(15, a + 1), k = l - a; return LEVEL[a] * (1 - k) + LEVEL[b] * k; }
+    function occludes(x, y, z) {
+      if (y >= cube.cut) return false; // (cut away above a player underground: the sides under the cut are drawn)
+      var n = nameAt(x, y, z); if (n === null) return true; // (the cube's own edge: never a wall of sides out there)
+      if (AIR.test(n)) return false; var b = block(n); return !!b.full;
     }
-    function grow(k) {
-      var old = k.mesh, next = new THREE.InstancedMesh(UNIT, old.material, old.instanceMatrix.count * 2); next.count = old.count; next.frustumCulled = false;
-      next.instanceMatrix.array.set(old.instanceMatrix.array); root.remove(old); old.dispose(); root.add(next); k.mesh = next;
+    var TMP = new THREE.Color();
+    function buildPiece(key) {
+      var old = pieces[key]; if (old) { if (old.solid) { root.remove(old.solid); old.solid.geometry.dispose(); } if (old.glass) { root.remove(old.glass); old.glass.geometry.dispose(); } }
+      delete pieces[key]; if (!cube.names) return;
+      var part = key.split(','), px = +part[0], py = +part[1], pz = +part[2], S = cube.s, out = { solid: [[], [], [], []], glass: [[], [], [], []] };
+      for (var y = py; y < Math.min(S, py + PIECE); y++) {
+        if (y >= cube.cut) break;
+        for (var z = pz; z < Math.min(S, pz + PIECE); z++) for (var x = px; x < Math.min(S, px + PIECE); x++) {
+          var n = cube.names[idx(x, y, z)]; if (AIR.test(n)) continue;
+          var b = block(n); if (b.empty) continue;
+          var wx = cube.x + x, wy = cube.y + y, wz = cube.z + z;
+          if (b.fluid) { fluid(out, n, x, y, z, wx, wy, wz, key); continue; }
+          if (!b.quads) { boxIn(out.solid, x, y, z, wx, wy, wz, blockColor(n)); continue; }
+          for (var q = 0; q < b.quads.length; q++) {
+            var Q = b.quads[q];
+            if (Q.cull && occludes(x + Q.cull[0], y + Q.cull[1], z + Q.cull[2])) continue;
+            if (Q.cull && b.see && nameAt(x + Q.cull[0], y + Q.cull[1], z + Q.cull[2]) === n && /glass|ice/.test(n)) continue;
+            var cell = cellOf(Q.tex, key); if (!cell || cell.missing) continue;
+            var l = Q.cull ? lightAt(x + Q.cull[0], y + Q.cull[1], z + Q.cull[2]) : Math.max(lightAt(x, y, z), lightAt(x, y + 1, z));
+            var shade = !Q.shade ? 1 : Q.n[1] > 0.5 ? 1 : Q.n[1] < -0.5 ? 0.5 : Math.abs(Q.n[2]) > Math.abs(Q.n[0]) ? 0.8 : 0.6;
+            TMP.setHex(Q.tint); var k = shade * bright(l);
+            quad(b.glass ? out.glass : out.solid, Q, cell, wx, wy, wz, TMP.r * k, TMP.g * k, TMP.b * k);
+          }
+        }
+      }
+      var made = pieces[key] = {};
+      if (out.solid[0].length) { made.solid = meshOf(out.solid, matSolid); root.add(made.solid); }
+      if (out.glass[0].length) { made.glass = meshOf(out.glass, matGlass); made.glass.renderOrder = 2; root.add(made.glass); }
     }
-    function remove(c) {
-      var have = cube.inst[c]; if (!have) return; var k = cube.kinds[have.name], last = k.mesh.count - 1;
-      if (have.i !== last) { var moved = k.cells[last]; k.mesh.getMatrixAt(last, M4); k.mesh.setMatrixAt(have.i, M4); k.cells[have.i] = moved; cube.inst[moved].i = have.i; }
-      k.mesh.setMatrixAt(last, HIDE); k.cells.length = last; k.mesh.count = last; cube.inst[c] = null; k.dirty = true;
+    function quad(o, Q, cell, wx, wy, wz, r, g, b) {
+      var base = o[0].length / 3, P = Q.p, du = cell.u1 - cell.u0, dv = cell.v1 - cell.v0;
+      var u0 = cell.u0 + Q.uv[0] / 16 * du, v0 = cell.v0 + Q.uv[1] / 16 * dv, u1 = cell.u0 + Q.uv[2] / 16 * du, v1 = cell.v0 + Q.uv[3] / 16 * dv;
+      var uvs = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
+      for (var i = 0; i < 4; i++) { var t = uvs[(i + Q.uv[4]) & 3]; o[0].push(wx + P[i * 3], wy + P[i * 3 + 1], wz + P[i * 3 + 2]); o[1].push(t[0], t[1]); o[2].push(r, g, b); }
+      o[3].push(base, base + 3, base + 2, base, base + 2, base + 1);
     }
-    function place(c) {
-      var name = cube.names[c], have = cube.inst[c], want = wanted(c);
-      if (have) { if (want && have.name === name) return; remove(c); }
-      if (!want) return;
-      var k = kind(name); if (k.mesh.count >= k.mesh.instanceMatrix.count) grow(k);
-      var s = cube.s, x = c % s, z = Math.floor(c / s) % s, y = Math.floor(c / (s * s)), i = k.mesh.count++;
-      M4.makeTranslation(cube.x + x + 0.5, cube.y + y + 0.5, cube.z + z + 0.5); k.mesh.setMatrixAt(i, M4); k.cells[i] = c; cube.inst[c] = { name: name, i: i }; k.dirty = true;
+    function boxIn(o, x, y, z, wx, wy, wz, color) {
+      // (no model known: a box in the block's colour, its open sides only)
+      var cell = cellOf('block/white_concrete'); if (!cell || cell.missing) return; TMP.setHex(color);
+      ['north', 'south', 'west', 'east', 'up', 'down'].forEach(function (dir) {
+        var d = DIRS[dir]; if (occludes(x + d[0], y + d[1], z + d[2])) return;
+        var cs = corners(dir, [0, 0, 0], [16, 16, 16]), p = []; for (var i = 0; i < 4; i++) p.push(cs[i][0] / 16, cs[i][1] / 16, cs[i][2] / 16);
+        var k = (dir === 'up' ? 1 : dir === 'down' ? 0.5 : d[2] ? 0.8 : 0.6) * bright(lightAt(x + d[0], y + d[1], z + d[2]));
+        quad(o, { p: p, uv: [0, 0, 16, 16, 0] }, cell, wx, wy, wz, TMP.r * k, TMP.g * k, TMP.b * k);
+      });
     }
-    function flush() { for (var n in cube.kinds) { var k = cube.kinds[n]; if (k.dirty) { k.mesh.instanceMatrix.needsUpdate = true; k.dirty = false; } } }
-    function clearCube() { for (var n in cube.kinds) { root.remove(cube.kinds[n].mesh); cube.kinds[n].mesh.dispose(); } cube.kinds = {}; cube.inst = null; }
-    function cubeAll() {
-      clearCube(); if (!cube.names || mode === 'free') { caveView(false); viewer.redraw(); return; }
-      cube.inst = new Array(cube.names.length);
-      for (var c = 0; c < cube.names.length; c++) place(c);
-      flush(); viewer.redraw();
+    function fluid(out, n, x, y, z, wx, wy, wz, key) {
+      var lava = /^lava/.test(n), name = lava ? 'block/lava_still' : 'block/water_still', cell = cellOf(name, key); if (!cell || cell.missing) return;
+      var same = function (dx, dy, dz) { var m = nameAt(x + dx, y + dy, z + dz); return m !== null && (lava ? /^lava/.test(m) : /^(water|bubble_column)/.test(m) || /waterlogged=true/.test(m)); };
+      var top = same(0, 1, 0) ? 16 : 14; TMP.setHex(lava ? 0xffffff : WATER);
+      ['north', 'south', 'west', 'east', 'up', 'down'].forEach(function (dir) {
+        var d = DIRS[dir]; if (same(d[0], d[1], d[2]) || occludes(x + d[0], y + d[1], z + d[2])) return;
+        var cs = corners(dir, [0, 0, 0], [16, top, 16]), p = []; for (var i = 0; i < 4; i++) p.push(cs[i][0] / 16, cs[i][1] / 16, cs[i][2] / 16);
+        var k = (dir === 'up' ? 1 : dir === 'down' ? 0.5 : d[2] ? 0.8 : 0.6) * (lava ? 1 : bright(lightAt(x + d[0], y + d[1], z + d[2])));
+        quad(lava ? out.solid : out.glass, { p: p, uv: uvOf(dir, [0, 0, 0], [16, top, 16]).concat([0]) }, cell, wx, wy, wz, TMP.r * k, TMP.g * k, TMP.b * k);
+      });
     }
-    function cutFor(p) { var y = p && p.states.length ? p.states[p.states.length - 1].y : cube.y + cube.s; return Math.max(1, Math.min(cube.s, Math.floor(y) - cube.y + 3)); }
+    function meshOf(o, mat) {
+      var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(o[0], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(o[1], 2));
+      g.setAttribute('color', new THREE.Float32BufferAttribute(o[2], 3)); g.setIndex(o[0].length / 3 > 65535 ? new THREE.Uint32BufferAttribute(o[3], 1) : new THREE.Uint16BufferAttribute(o[3], 1));
+      g.computeBoundingSphere(); var m = new THREE.Mesh(g, mat); m.matrixAutoUpdate = false; return m;
+    }
+    function clearPieces() { for (var k in pieces) { var p = pieces[k]; if (p.solid) { root.remove(p.solid); p.solid.geometry.dispose(); } if (p.glass) { root.remove(p.glass); p.glass.geometry.dispose(); } } pieces = {}; dirty = {}; }
+    function rebuildAll() {
+      clearPieces(); if (!cube.names || mode === 'free' || !tex.ready || !MC.ready) { caveView(false); viewer.redraw(); return; }
+      for (var y = 0; y < cube.s; y += PIECE) for (var z = 0; z < cube.s; z += PIECE) for (var x = 0; x < cube.s; x += PIECE) dirty[x + ',' + y + ',' + z] = 1;
+    }
+    // A few pieces each frame, nearest to the watched player first (the frame never stalls).
+    function buildSome(budgetMs) {
+      var keys = Object.keys(dirty); if (!keys.length) return false;
+      var p = target && players[target] && players[target].states.length ? players[target].states[players[target].states.length - 1] : null;
+      if (p) keys.sort(function (a, b) { var A = a.split(','), B = b.split(','); var da = Math.abs(+A[0] + 8 + cube.x - p.x) + Math.abs(+A[1] + 8 + cube.y - p.y) + Math.abs(+A[2] + 8 + cube.z - p.z), db = Math.abs(+B[0] + 8 + cube.x - p.x) + Math.abs(+B[1] + 8 + cube.y - p.y) + Math.abs(+B[2] + 8 + cube.z - p.z); return da - db; });
+      var start = performance.now();
+      for (var i = 0; i < keys.length; i++) { delete dirty[keys[i]]; buildPiece(keys[i]); if (performance.now() - start > budgetMs) break; }
+      return true;
+    }
+    function pieceOf(x, y, z) { return (Math.floor(x / PIECE) * PIECE) + ',' + (Math.floor(y / PIECE) * PIECE) + ',' + (Math.floor(z / PIECE) * PIECE); }
+    function cutFor(p) { if (!caveOn || mode === 'eyes') return 9999; var y = p && p.states.length ? p.states[p.states.length - 1].y : cube.y + cube.s; return Math.max(1, Math.min(cube.s, Math.floor(y) - cube.y + 3)); }
     function readSnap(s) {
       var names = new Array(s.s * s.s * s.s), at = 0;
       for (var i = 0; i + 1 < s.rle.length; i += 2) { var n = s.pal[s.rle[i + 1]] || 'unknown'; for (var k = 0; k < s.rle[i] && at < names.length; k++) names[at++] = n; }
       while (at < names.length) names[at++] = 'unknown';
-      cube.w = s.w; cube.x = s.x; cube.y = s.y; cube.z = s.z; cube.s = s.s; cube.names = names; cube.cut = cutFor(players[cube.playerId]);
-      if (!tex.ready) loadTextures(); cubeAll();
+      var light = null;
+      if (s.lrle) { light = new Uint8Array(names.length); var lat = 0; for (var j = 0; j + 1 < s.lrle.length; j += 2) { for (var m = 0; m < s.lrle[j] && lat < light.length; m++) light[lat++] = s.lrle[j + 1]; } }
+      cube.w = s.w; cube.x = s.x; cube.y = s.y; cube.z = s.z; cube.s = s.s; cube.names = names; cube.light = light; cube.cut = cutFor(players[cube.playerId]);
+      if (!tex.ready) loadTextures(); if (!MC.ready) loadModels(); rebuildAll();
     }
     var NEAR = [[0, 0, 0], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
     function changeBlock(c) {
-      if (!cube.names || !cube.inst || c[0] !== cube.w) return; var x = c[1] - cube.x, y = c[2] - cube.y, z = c[3] - cube.z, s = cube.s;
+      if (!cube.names || c[0] !== cube.w) return; var x = c[1] - cube.x, y = c[2] - cube.y, z = c[3] - cube.z, s = cube.s;
       if (x < 0 || y < 0 || z < 0 || x >= s || y >= s || z >= s) return; cube.names[idx(x, y, z)] = c[4];
-      for (var i = 0; i < NEAR.length; i++) { var nx = x + NEAR[i][0], ny = y + NEAR[i][1], nz = z + NEAR[i][2]; if (nx >= 0 && ny >= 0 && nz >= 0 && nx < s && ny < s && nz < s) place(idx(nx, ny, nz)); }
-      flush();
+      for (var i = 0; i < NEAR.length; i++) { var nx = x + NEAR[i][0], ny = y + NEAR[i][1], nz = z + NEAR[i][2]; if (nx >= 0 && ny >= 0 && nz >= 0 && nx < s && ny < s && nz < s) dirty[pieceOf(nx, ny, nz)] = 1; }
     }
-    // Underground: BlueMap's land and sky are put away while a watched player is below the surface, so the cave around
-    // them is what is seen; they come back the moment the player is out.
-    var caveOn = false, caveAngle = null;
+    // Underground: BlueMap's land and sky are put away (they have no caves), and the cave is what is drawn.
+    var caveOn = false;
     function caveView(on) {
       if (on === caveOn) return; caveOn = on; var m = viewer.map;
       try {
         if (m && m.hiresTileManager && m.hiresTileManager.sceneParent) m.hiresTileManager.sceneParent.visible = !on;
         if (m && m.lowresTileManager) for (var i = 0; i < m.lowresTileManager.length; i++) if (m.lowresTileManager[i] && m.lowresTileManager[i].sceneParent) m.lowresTileManager[i].sceneParent.visible = !on;
         if (viewer.skyboxScene) viewer.skyboxScene.visible = !on;
-        if (on && viewer.renderer) viewer.renderer.setClearColor(0x0d0f14, 1);
-        // Looking down into the cave from straight above (BlueMap keeps its camera at the surface): the player is in the middle.
-        var cm = viewer.controlsManager; if (cm && mode === 'follow') { if (on) { caveAngle = cm.angle; cm.angle = 0.12; cm.distance = 30; } else if (caveAngle !== null) { cm.angle = caveAngle; caveAngle = null; } }
+        if (viewer.renderer) viewer.renderer.setClearColor(on ? 0x07080a : 0x000000, 1);
       } catch (e) { /* an older BlueMap: the land stays */ }
-      note.textContent = on ? say('cave') : baseNote; viewer.redraw();
+      note.textContent = on ? say('cave') : baseNote;
+      var cut = cutFor(players[cube.playerId]); if (cut !== cube.cut) { cube.cut = cut; rebuildAll(); }
+      viewer.redraw();
     }
 
-    // ------------------------------------------------------------------ cameras
+    // ------------------------------------------------------------------ cameras (3.1.1)
+    // "Follow": behind the player, as the game's own third-person view (drag to look around them, the wheel to come
+    // closer or go further); "Their eyes": exactly where they look from; "Free": BlueMap's own way of moving. Our own
+    // controls drive BlueMap's camera, so it follows the player up and down, into caves too.
+    var cm = viewer.controlsManager, bmControls = null, cam = { yawOff: 0, angleOff: 0, dist: 5.5, r: null, a: null, d: null, p: null };
+    var ours = {
+      data: { followingPlayer: null }, start: function () {}, stop: function () {},
+      update: function (dt) {
+        var p = target && players[target]; if (!p || !p.shown || mode === 'free') return;
+        var s = p.shown, eyes = mode === 'eyes', k = 1 - Math.exp(-dt / (eyes ? 60 : 140));
+        var wantR = (s.yaw - 180) * Math.PI / 180 + (eyes ? 0 : cam.yawOff), pitch = (s.pi || 0) * Math.PI / 180;
+        var wantA = eyes ? Math.PI / 2 - pitch : Math.max(0.15, Math.min(1.55, Math.PI / 2 - 0.32 - pitch * 0.35 + cam.angleOff));
+        var wantD = eyes ? 0.05 : cam.dist, head = s.y + ((s.f & FLAG.SNEAK) ? 1.27 : 1.62);
+        if (cam.r === null) { cam.r = wantR; cam.a = wantA; cam.d = wantD; cam.p = new THREE.Vector3(s.x, head, s.z); }
+        var dr = ((wantR - cam.r + Math.PI * 3) % (Math.PI * 2)) - Math.PI; cam.r += dr * k; cam.a += (wantA - cam.a) * k; cam.d += (wantD - cam.d) * k;
+        cam.p.x += (s.x - cam.p.x) * (eyes ? 1 : k * 1.6 > 1 ? 1 : k * 1.6); cam.p.y += (head - cam.p.y) * (eyes ? 1 : Math.min(1, k * 1.6)); cam.p.z += (s.z - cam.p.z) * (eyes ? 1 : Math.min(1, k * 1.6));
+        // (As the game's own third-person view: a wall or a tree between them and the camera brings the camera closer.)
+        var d = Math.max(0.05, cam.d); if (!eyes) d = Math.min(d, clear(cam.p, cam.r, cam.a, d));
+        cm.position.copy(cam.p); cm.rotation = cam.r; cm.angle = cam.a; cm.distance = d; cm.ortho = 0; cm.tilt = 0;
+      }
+    };
+    function solidAt(x, y, z) {
+      if (!cube.names) return false; var cx = Math.floor(x) - cube.x, cy = Math.floor(y) - cube.y, cz = Math.floor(z) - cube.z;
+      if (cy >= cube.cut) return false; var n = nameAt(cx, cy, cz); if (n === null || AIR.test(n)) return false;
+      var b = block(n); return !b.fluid && !b.empty && (b.full || /leaves|glass/.test(n));
+    }
+    // How far the camera may go back from a point (in BlueMap's terms: rotation, angle) before a block is in the way.
+    function clear(p, r, a, d) {
+      var dir = new THREE.Vector3(Math.sin(r), 0, -Math.cos(r)); dir.applyAxisAngle(new THREE.Vector3(0, 1, 0).cross(dir).normalize(), Math.PI / 2 - a);
+      for (var t = 0.4; t <= d; t += 0.2) if (solidAt(p.x - dir.x * t, p.y - dir.y * t, p.z - dir.z * t)) return Math.max(0.3, t - 0.3);
+      return d;
+    }
+    // Dragging around a followed player (and the wheel): only while following.
+    (function () {
+      var el = viewer.renderer && viewer.renderer.domElement, down = null;
+      if (!el) return;
+      el.addEventListener('pointerdown', function (e) { if (mode === 'follow' && target) { down = { x: e.clientX, y: e.clientY }; } }, true);
+      window.addEventListener('pointermove', function (e) { if (!down) return; cam.yawOff -= (e.clientX - down.x) * 0.008; cam.angleOff += (e.clientY - down.y) * 0.006; cam.angleOff = Math.max(-1.2, Math.min(1.0, cam.angleOff)); down = { x: e.clientX, y: e.clientY }; viewer.redraw(); }, true);
+      window.addEventListener('pointerup', function () { down = null; }, true);
+      el.addEventListener('wheel', function (e) { if (mode !== 'follow' || !target) return; e.preventDefault(); e.stopPropagation(); cam.dist = Math.max(2, Math.min(40, cam.dist * (e.deltaY > 0 ? 1.15 : 0.87))); viewer.redraw(); }, { capture: true, passive: false });
+      el.addEventListener('dblclick', function (e) { if (mode === 'follow' && target) { e.stopPropagation(); cam.yawOff = 0; cam.angleOff = 0; cam.dist = 5.5; } }, true);
+    })();
     function setMode(next) {
       mode = next; Array.prototype.forEach.call(panel.querySelectorAll('.tl-cams button'), function (b) { b.classList.toggle('on', b.getAttribute('data-m') === mode); });
-      var controls = viewer.controlsManager && viewer.controlsManager.controls;
       if (mode === 'free' || !target) {
-        if (controls && controls.stopFollowingPlayerMarker) controls.stopFollowingPlayerMarker();
-        send({ t: 'follow', id: null }); send({ t: 'watch', id: null }); cube.names = null; cubeAll(); return;
+        if (cm.controls === ours) { cm.controls = bmControls; try { app.setPerspectiveView && app.setPerspectiveView(); } catch (e) { /* older BlueMap */ } }
+        send({ t: 'follow', id: null }); send({ t: 'watch', id: null }); cube.names = null; rebuildAll(); caveView(false); drawList(); return;
       }
       var p = players[target]; if (!p) return;
-      if (mode === 'eyes') { try { app.setFreeFlight && app.setFreeFlight(); } catch (e) { /* older BlueMap */ } }
-      else { try { app.setPerspectiveView && app.setPerspectiveView(); } catch (e) { /* older BlueMap */ } }
-      followBox = { id: 'tandem-' + target, position: new THREE.Vector3(), rotation: { yaw: 0, pitch: 0 } };
-      controls = viewer.controlsManager && viewer.controlsManager.controls;
-      if (controls && controls.followPlayerMarker) controls.followPlayerMarker(followBox);
-      if (mode === 'follow' && viewer.controlsManager) viewer.controlsManager.distance = 24;
+      if (cm.controls !== ours) { bmControls = cm.controls; cm.controls = ours; }
+      cam.r = null; if (mode === 'follow') { cam.yawOff = 0; cam.angleOff = 0; }
       if (cube.playerId !== target) cube.names = null;
-      send({ t: 'follow', id: target }); send({ t: 'watch', id: target }); cube.playerId = target; lastWatch = performance.now(); cubeAll();
+      send({ t: 'follow', id: target }); send({ t: 'watch', id: target, r: quality === 'low' ? 20 : 32 }); cube.playerId = target; lastWatch = performance.now(); cube.cut = cutFor(p); rebuildAll(); viewer.redraw();
     }
     function pick(id) { target = id; if (mode === 'free') setMode('follow'); else setMode(mode); drawList(); }
 
@@ -65307,7 +65610,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
         for (var k = 0; k < m.l.length; k++) { var who = players[m.l[k].id]; if (!who) continue; if (m.l[k].k === 'swing') who.swingAt = now; else if (m.l[k].k === 'hurt') who.hurtAt = now; else if (m.l[k].k === 'death') who.deadAt = now; }
       } else if (m.t === 'snap') readSnap(m);
       else if (m.t === 'b') { for (var c = 0; c < m.l.length; c++) changeBlock(m.l[c]); window.__tandemLive.changedAt = Date.now(); viewer.redraw(); }
-      else if (m.t === 'area') { if (target && cube.names) { send({ t: 'watch', id: target }); lastWatch = now; } }
+      else if (m.t === 'area') { if (target && cube.names) { send({ t: 'watch', id: target, r: quality === 'low' ? 20 : 32 }); lastWatch = now; } }
     }
 
     // ------------------------------------------------------------------ the frame loop: 30 a second at most (15 on Low)
@@ -65320,16 +65623,27 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       for (var id in players) {
         var p = players[id], s = sample(p, now); if (!s) continue; pose(p, s, now, dt); moved = true;
         if (id === target && mode === 'eyes') p.g.visible = false; // (through their eyes: their own head would fill the screen)
-        if (id === target && followBox) { followBox.position.set(s.x, s.y + (mode === 'eyes' ? 1.62 : 1), s.z); followBox.rotation.yaw = s.yaw; followBox.rotation.pitch = s.pi || 0; }
+        p.shown = s;
       }
-      for (var e in mobs) { var mob = mobs[e], t = sample(mob, now); if (!t) continue; mob.g.position.set(t.x, t.y, t.z); mob.g.rotation.y = -t.yaw * Math.PI / 180; mob.g.visible = t.w === world(); moved = true; }
+      var watchY = target && players[target] && players[target].shown ? players[target].shown.y : null;
+      for (var e in mobs) {
+        var mob = mobs[e], t = sample(mob, now); if (!t) continue; mob.g.position.set(t.x, t.y, t.z); mob.g.rotation.y = -t.yaw * Math.PI / 180; poseMob(mob, t, dt);
+        // (Underground only the mobs near the player's own height: the ones up on the land would float in the dark.)
+        mob.g.visible = t.w === world() && !(caveOn && watchY !== null && (Math.abs(t.y - watchY) > 20 || t.y > cube.y + cube.cut)); moved = true;
+      }
       var watched = target && players[target];
       if (watched && cube.names && mode !== 'free') {
         var lastS = watched.states[watched.states.length - 1];
-        // Underground: the cave view. Moved up or down: the cut-away follows (at most twice a second). Walked away: new blocks.
+        // Underground: the cave view. Moved up or down: the cut-away follows (only the pieces around it are drawn again).
+        // Walked away from the middle: the blocks around them are asked for again (the old ones stay until they come).
         caveView(!!(lastS && (lastS.f & FLAG.UNDER)));
-        var cut = cutFor(watched); if (cut !== cube.cut && now - cube.cutAt > 500) { cube.cut = cut; cube.cutAt = now; cubeAll(); }
-        if (lastS && now - lastWatch > 3000 && (Math.abs(lastS.x - (cube.x + cube.s / 2)) > 12 || Math.abs(lastS.z - (cube.z + cube.s / 2)) > 12 || Math.abs(lastS.y - (cube.y + cube.s / 2)) > 12 || lastS.w !== cube.w)) { send({ t: 'watch', id: target }); lastWatch = now; }
+        var cut = cutFor(watched);
+        if (cut !== cube.cut && now - cube.cutAt > 400) { var lo = Math.min(cut, cube.cut), hi = Math.max(cut, cube.cut); cube.cut = cut; cube.cutAt = now;
+          for (var yy = 0; yy < cube.s; yy += PIECE) if (yy + PIECE > lo - 1 && yy <= hi) for (var zz = 0; zz < cube.s; zz += PIECE) for (var xx = 0; xx < cube.s; xx += PIECE) dirty[xx + ',' + yy + ',' + zz] = 1; }
+        if (lastS && now - lastWatch > 2500 && (Math.abs(lastS.x - (cube.x + cube.s / 2)) > 14 || Math.abs(lastS.z - (cube.z + cube.s / 2)) > 14 || Math.abs(lastS.y - (cube.y + cube.s / 2)) > 14 || lastS.w !== cube.w)) { send({ t: 'watch', id: target, r: quality === 'low' ? 20 : 32 }); lastWatch = now; }
+        if (buildSome(quality === 'low' ? 5 : 9)) moved = true;
+        // (BlueMap's own buttons took the camera: that is "Free" now.)
+        if (cm.controls !== ours) setMode('free');
       } else caveView(false);
       if (listDirty) drawList();
       if (moved) viewer.redraw();
@@ -65481,6 +65795,116 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
 })();
 ` } } };
 
+// src/server/mc-blockmodels.ts
+var import_node_zlib6 = require("node:zlib"), import_promises55 = require("node:fs/promises"), import_node_path45 = __toESM(require("node:path"), 1), import_yauzl10 = __toESM(require_yauzl(), 1), WANTED2 = /^assets\/minecraft\/(blockstates|models\/block)\/([a-z0-9_/]{1,80})\.json$/, ENTITY = /^assets\/minecraft\/textures\/entity\/([a-z0-9_/]{1,80})\.png$/, MAX_TOTAL = 24 * 1024 * 1024;
+async function clientJarIn(folder) {
+  let dir = import_node_path45.default.join(folder, "bluemap"), jars = (await (0, import_promises55.readdir)(dir).catch(() => [])).filter((name) => /^minecraft-client-[\w.-]{1,40}\.jar$/.test(name)), best;
+  for (let name of jars) {
+    let info = await (0, import_promises55.stat)(import_node_path45.default.join(dir, name)).catch(() => {
+    });
+    info?.isFile() && (!best || info.mtimeMs > best.at) && (best = { file: import_node_path45.default.join(dir, name), at: info.mtimeMs });
+  }
+  return best?.file;
+}
+async function readBlockModels(jar) {
+  let states = {}, models = {}, total = 0;
+  return await new Promise((resolve, reject) => {
+    import_yauzl10.default.open(jar, { lazyEntries: !0, autoClose: !0 }, (error62, zip) => {
+      if (error62 || !zip) {
+        reject(error62 ?? new Error("The client file could not be opened."));
+        return;
+      }
+      zip.on("error", reject), zip.on("end", () => resolve()), zip.on("entry", (entry) => {
+        let match = WANTED2.exec(entry.fileName);
+        if (!match || entry.uncompressedSize > 256 * 1024 || total + entry.uncompressedSize > MAX_TOTAL) {
+          zip.readEntry();
+          return;
+        }
+        zip.openReadStream(entry, (failed, stream2) => {
+          if (failed || !stream2) {
+            zip.readEntry();
+            return;
+          }
+          let parts = [];
+          stream2.on("data", (chunk) => parts.push(chunk)), stream2.on("error", () => zip.readEntry()), stream2.on("end", () => {
+            let text5 = Buffer.concat(parts).toString("utf8");
+            total += text5.length;
+            try {
+              let json2 = JSON.parse(text5);
+              match[1] === "blockstates" ? states[match[2]] = json2 : models[`block/${match[2]}`] = json2;
+            } catch {
+            }
+            zip.readEntry();
+          });
+        });
+      }), zip.readEntry();
+    });
+  }), { v: 1, states, models };
+}
+async function readEntityTextures(jar) {
+  let out = /* @__PURE__ */ new Map(), total = 0;
+  return await new Promise((resolve, reject) => {
+    import_yauzl10.default.open(jar, { lazyEntries: !0, autoClose: !0 }, (error62, zip) => {
+      if (error62 || !zip) {
+        reject(error62 ?? new Error("The client file could not be opened."));
+        return;
+      }
+      zip.on("error", reject), zip.on("end", () => resolve()), zip.on("entry", (entry) => {
+        let match = ENTITY.exec(entry.fileName);
+        if (!match || entry.uncompressedSize > 512 * 1024 || total + entry.uncompressedSize > MAX_TOTAL) {
+          zip.readEntry();
+          return;
+        }
+        zip.openReadStream(entry, (failed, stream2) => {
+          if (failed || !stream2) {
+            zip.readEntry();
+            return;
+          }
+          let parts = [];
+          stream2.on("data", (chunk) => parts.push(chunk)), stream2.on("error", () => zip.readEntry()), stream2.on("end", () => {
+            let data = Buffer.concat(parts);
+            total += data.length, data.subarray(0, 4).toString("latin1") === "\x89PNG" && out.set(match[1], data), zip.readEntry();
+          });
+        });
+      }), zip.readEntry();
+    });
+  }), out;
+}
+var BlockModels = class {
+  constructor(folder) {
+    this.folder = folder;
+  }
+  made;
+  making;
+  pictures;
+  picturing;
+  /** An animal's or monster's picture (path under textures/entity, without .png). */
+  async entity(name) {
+    if (!/^[a-z0-9_]{1,40}(?:\/[a-z0-9_]{1,40}){0,3}$/.test(name)) return;
+    let jar = await clientJarIn(this.folder);
+    if (!jar) return;
+    let at = (await (0, import_promises55.stat)(jar).catch(() => {
+    }))?.mtimeMs ?? 0;
+    return (!this.pictures || this.pictures.jar !== jar || this.pictures.at !== at) && (this.picturing ??= readEntityTextures(jar).then((all) => (this.pictures = { jar, at, all }, all), () => {
+    }).finally(() => {
+      this.picturing = void 0;
+    }), await this.picturing), this.pictures?.all.get(name);
+  }
+  async gz() {
+    let jar = await clientJarIn(this.folder);
+    if (!jar) return;
+    let at = (await (0, import_promises55.stat)(jar).catch(() => {
+    }))?.mtimeMs ?? 0;
+    return this.made && this.made.jar === jar && this.made.at === at ? this.made.body : (this.making ??= readBlockModels(jar).then((all) => {
+      let body = (0, import_node_zlib6.gzipSync)(JSON.stringify(all), { level: 6 });
+      return this.made = { jar, at, body }, body;
+    }, () => {
+    }).finally(() => {
+      this.making = void 0;
+    }), this.making);
+  }
+};
+
 // src/server/mc-map3d.ts
 var BLUEMAP_INNER_PORT = 8100, LIVE_PLUGIN_PORT = 8082;
 function ownerMapKey(secret) {
@@ -65498,25 +65922,25 @@ function setConf(text5, keys) {
   return out;
 }
 async function bluemapConfig(folder, options2) {
-  let dir = import_node_path45.default.join(folder, "plugins", "BlueMap");
-  await (0, import_promises55.mkdir)(dir, { recursive: !0 });
+  let dir = import_node_path46.default.join(folder, "plugins", "BlueMap");
+  await (0, import_promises56.mkdir)(dir, { recursive: !0 });
   let edit = async (name, keys) => {
-    let file2 = import_node_path45.default.join(dir, name), before = await (0, import_promises55.readFile)(file2, "utf8").catch(() => ""), after = setConf(before, keys);
-    after !== before && await (0, import_promises55.writeFile)(file2, after);
+    let file2 = import_node_path46.default.join(dir, name), before = await (0, import_promises56.readFile)(file2, "utf8").catch(() => ""), after = setConf(before, keys);
+    after !== before && await (0, import_promises56.writeFile)(file2, after);
   };
-  await edit("core.conf", { "accept-download": options2.agreed ? "true" : "false", metrics: "false", "render-thread-count": String(Math.max(1, Math.min(4, options2.threads))) }), await edit("webserver.conf", { ip: '"127.0.0.1"', port: String(BLUEMAP_INNER_PORT) }), await edit("plugin.conf", { "live-player-markers": "false" });
+  await edit("core.conf", { "accept-download": options2.agreed ? "true" : "false", metrics: "false", "render-thread-count": String(Math.max(1, Math.min(8, options2.threads))) }), await edit("webserver.conf", { ip: '"127.0.0.1"', port: String(BLUEMAP_INNER_PORT) }), await edit("plugin.conf", { "live-player-markers": "false" });
 }
 async function placeMapPlugin(folder, on) {
-  let jar = import_node_path45.default.join(folder, "plugins", "tandem-map.jar");
+  let jar = import_node_path46.default.join(folder, "plugins", "tandem-map.jar");
   if (!on)
-    return await (0, import_promises56.rm)(jar, { force: !0 }), !1;
-  await (0, import_promises55.mkdir)(import_node_path45.default.join(folder, "plugins", "TandemMap"), { recursive: !0 });
-  let have = await (0, import_promises55.readFile)(jar).catch(() => {
+    return await (0, import_promises57.rm)(jar, { force: !0 }), !1;
+  await (0, import_promises56.mkdir)(import_node_path46.default.join(folder, "plugins", "TandemMap"), { recursive: !0 });
+  let have = await (0, import_promises56.readFile)(jar).catch(() => {
   });
   if (!have || (0, import_node_crypto43.createHash)("sha256").update(have).digest("hex") !== MAP_PLUGIN.sha256) {
     let data = Buffer.from(MAP_PLUGIN.jar, "base64");
     if ((0, import_node_crypto43.createHash)("sha256").update(data).digest("hex") !== MAP_PLUGIN.sha256) throw new Error("The live map plugin inside this server program is damaged. Update the server program.");
-    await (0, import_promises55.writeFile)(`${jar}.part`, data), await (0, import_promises56.rm)(jar, { force: !0 }), await (0, import_promises55.writeFile)(jar, data), await (0, import_promises56.rm)(`${jar}.part`, { force: !0 });
+    await (0, import_promises56.writeFile)(`${jar}.part`, data), await (0, import_promises57.rm)(jar, { force: !0 }), await (0, import_promises56.writeFile)(jar, data), await (0, import_promises57.rm)(`${jar}.part`, { force: !0 });
   }
   return !0;
 }
@@ -65548,11 +65972,12 @@ function whoIs(pathname, secret) {
 var PASS = ["content-type", "content-encoding", "cache-control", "last-modified", "etag", "content-length"], Map3D = class {
   constructor(options2) {
     this.options = options2;
-    options2.picturesFile && (this.pictures = new ClanPictures(options2.picturesFile)), options2.claimsDir && (this.claims = new ClaimsReader(options2.claimsDir)), this.live = new LiveMap({ rules: () => this.rules(), roleOf: (pathname) => {
+    options2.serverFolder && (this.blockModels = new BlockModels(options2.serverFolder)), options2.picturesFile && (this.pictures = new ClanPictures(options2.picturesFile)), options2.claimsDir && (this.claims = new ClaimsReader(options2.claimsDir)), this.live = new LiveMap({ rules: () => this.rules(), roleOf: (pathname) => {
       let who = whoIs(pathname, this.options.secret());
       return who && who.rest === "/live" ? { role: who.role, ...who.id ? { id: who.id } : {} } : void 0;
     }, ...options2.log ? { log: options2.log } : {} });
   }
+  blockModels;
   server;
   live;
   pictures;
@@ -65565,13 +65990,13 @@ var PASS = ["content-type", "content-encoding", "cache-control", "last-modified"
     return { clans: this.clans, everyone: this.options.everyone() };
   }
   async readClans() {
-    let info = await (0, import_promises56.stat)(this.options.clansFile).catch(() => {
+    let info = await (0, import_promises57.stat)(this.options.clansFile).catch(() => {
     });
     if (!info) {
       this.clans = /* @__PURE__ */ new Map(), this.clansAt = 0;
       return;
     }
-    info.mtimeMs !== this.clansAt && (this.clans = readClans(await (0, import_promises55.readFile)(this.options.clansFile, "utf8").catch(() => "")), this.clansAt = info.mtimeMs);
+    info.mtimeMs !== this.clansAt && (this.clans = readClans(await (0, import_promises56.readFile)(this.options.clansFile, "utf8").catch(() => "")), this.clansAt = info.mtimeMs);
   }
   async start(pluginFolder) {
     if (await this.pictures?.list(), await this.readClans(), this.clansTimer ??= setInterval(() => void this.readClans().catch(() => {
@@ -65605,14 +66030,14 @@ var PASS = ["content-type", "content-encoding", "cache-control", "last-modified"
   async skin(h2) {
     let dir = this.options.skinDir;
     if (!dir) return;
-    let file2 = import_node_path45.default.join(dir, `${h2}.png`), kept = await (0, import_promises55.readFile)(file2).catch(() => {
+    let file2 = import_node_path46.default.join(dir, `${h2}.png`), kept = await (0, import_promises56.readFile)(file2).catch(() => {
     });
     if (kept && skinPng(kept)) return kept;
     if (!this.live.knownSkin(h2)) return;
     let fetched = await (this.options.fetchSkin ?? fetchMojangSkin)(h2).catch(() => {
     });
     if (!(!fetched || !skinPng(fetched)))
-      return await (0, import_promises55.mkdir)(dir, { recursive: !0 }), await (0, import_promises55.writeFile)(file2, fetched), fetched;
+      return await (0, import_promises56.mkdir)(dir, { recursive: !0 }), await (0, import_promises56.writeFile)(file2, fetched), fetched;
   }
   async handle(req, res) {
     let raw = req.url ?? "/";
@@ -65685,6 +66110,27 @@ var PASS = ["content-type", "content-encoding", "cache-control", "last-modified"
       res.writeHead(200, { "content-type": "image/png", "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff" }), res.end(req.method === "HEAD" ? void 0 : data);
       return;
     }
+    if (rest === "/tandem/mc/blocks.json") {
+      let body = await this.blockModels?.gz().catch(() => {
+      });
+      if (!body) {
+        res.writeHead(404, { "cache-control": "no-store" }), res.end();
+        return;
+      }
+      res.writeHead(200, { "content-type": "application/json", "content-encoding": "gzip", "cache-control": "public, max-age=3600", "x-content-type-options": "nosniff" }), res.end(req.method === "HEAD" ? void 0 : body);
+      return;
+    }
+    let mob = /^\/tandem\/mc\/entity\/([a-z0-9_/]{1,120})\.png$/.exec(rest);
+    if (mob) {
+      let data = await this.blockModels?.entity(mob[1]).catch(() => {
+      });
+      if (!data) {
+        res.writeHead(404, { "cache-control": "no-store" }), res.end();
+        return;
+      }
+      res.writeHead(200, { "content-type": "image/png", "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff" }), res.end(req.method === "HEAD" ? void 0 : data);
+      return;
+    }
     let own2 = MAP_WEB.files[rest];
     if (own2) {
       res.writeHead(200, { "content-type": own2.type, "cache-control": "no-cache" }), res.end(req.method === "HEAD" ? void 0 : own2.text);
@@ -65721,7 +66167,7 @@ var PASS = ["content-type", "content-encoding", "cache-control", "last-modified"
         parsed && typeof parsed == "object" && !Array.isArray(parsed) && (theirs = parsed);
       } catch {
       }
-      let mapToWorld = markersFile[1] === "world_the_nether" ? "world_nether" : markersFile[1], smpFolder = import_node_path45.default.dirname(this.options.clansFile), land = clanLand(await (0, import_promises55.readFile)(import_node_path45.default.join(smpFolder, "land.json"), "utf8").catch(() => "")), ours = { ...markersFor(mapToWorld, [...await this.claims?.list() ?? [], ...land], this.clans, await this.pictures?.list() ?? []), ...eventMarkers(mapToWorld, await (0, import_promises55.readFile)(import_node_path45.default.join(smpFolder, "events.json"), "utf8").catch(() => "")) };
+      let mapToWorld = markersFile[1] === "world_the_nether" ? "world_nether" : markersFile[1], smpFolder = import_node_path46.default.dirname(this.options.clansFile), land = clanLand(await (0, import_promises56.readFile)(import_node_path46.default.join(smpFolder, "land.json"), "utf8").catch(() => "")), ours = { ...markersFor(mapToWorld, [...await this.claims?.list() ?? [], ...land], this.clans, await this.pictures?.list() ?? []), ...eventMarkers(mapToWorld, await (0, import_promises56.readFile)(import_node_path46.default.join(smpFolder, "events.json"), "utf8").catch(() => "")) };
       res.writeHead(200, { "content-type": "application/json", "cache-control": "no-cache" }), res.end(req.method === "HEAD" ? void 0 : JSON.stringify({ ...theirs, ...ours }));
       return;
     }
@@ -65740,7 +66186,7 @@ var PASS = ["content-type", "content-encoding", "cache-control", "last-modified"
         settings = JSON.parse(text5);
       } catch {
       }
-      rest === "/settings.json" ? (settings.scripts = [...Array.isArray(settings.scripts) ? settings.scripts.filter((one) => typeof one == "string" && !one.startsWith("tandem/")) : [], "tandem/live.js"], settings.styles = [...Array.isArray(settings.styles) ? settings.styles.filter((one) => typeof one == "string" && !one.startsWith("tandem/")) : [], "tandem/live.css"]) : Array.isArray(settings.skyColor) && !/nether|end/i.test(rest) && (settings.voidColor = settings.skyColor);
+      rest === "/settings.json" ? (settings.scripts = [...Array.isArray(settings.scripts) ? settings.scripts.filter((one) => typeof one == "string" && !one.startsWith("tandem/")) : [], "tandem/live.js"], settings.styles = [...Array.isArray(settings.styles) ? settings.styles.filter((one) => typeof one == "string" && !one.startsWith("tandem/")) : [], "tandem/live.css"], settings.hiresSliderMax = 600, settings.hiresSliderDefault = 300, settings.lowresSliderMax = 12e3, settings.lowresSliderDefault = 4e3) : Array.isArray(settings.skyColor) && !/nether|end/i.test(rest) && (settings.voidColor = settings.skyColor);
       let body = JSON.stringify(settings);
       res.writeHead(200, { "content-type": "application/json", "cache-control": "no-cache" }), res.end(req.method === "HEAD" ? void 0 : body);
       return;
@@ -65772,12 +66218,12 @@ function hideAddresses(row) {
 var MC_FLOOD = { perMinute: 30, quietMs: 10 * 6e4 };
 async function pardonInFolders(name, folders) {
   for (let dir of folders) {
-    let file2 = import_node_path46.default.join(dir, "banned-players.json");
+    let file2 = import_node_path47.default.join(dir, "banned-players.json");
     try {
-      let list2 = JSON.parse(await (0, import_promises57.readFile)(file2, "utf8"));
+      let list2 = JSON.parse(await (0, import_promises58.readFile)(file2, "utf8"));
       if (!Array.isArray(list2)) continue;
       let kept = list2.filter((entry) => String(entry?.name ?? "").toLowerCase() !== name.toLowerCase());
-      kept.length !== list2.length && await (0, import_promises57.writeFile)(file2, JSON.stringify(kept, null, 2));
+      kept.length !== list2.length && await (0, import_promises58.writeFile)(file2, JSON.stringify(kept, null, 2));
     } catch {
     }
   }
@@ -65809,7 +66255,11 @@ function jvmFlags(memoryMb) {
 function isLoopback2(address) {
   return /^127\./.test(address) || /^(?:0:){7}1$|^::1$|^localhost$/i.test(address) || /^::ffff:127\./i.test(address);
 }
-var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = import_node_path46.default.join(DATA, "minecraft-paper"), PAPER_SAVES = [...MC_WORLD_FOLDERS, "plugins"], MinecraftRunner = class _MinecraftRunner {
+var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"];
+function mapThreads(empty, cores = import_node_os12.default.cpus().length) {
+  return empty ? Math.max(1, Math.min(8, cores - 1)) : cores > 4 ? 2 : 1;
+}
+var PAPER_DIR = import_node_path47.default.join(DATA, "minecraft-paper"), PAPER_SAVES = [...MC_WORLD_FOLDERS, "plugins"], MinecraftRunner = class _MinecraftRunner {
   constructor(banned, packs, autopilot = () => {
   }, tools = {}) {
     this.banned = banned;
@@ -65834,6 +66284,16 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
   map3dServer;
   map3d = !1;
   mapEveryone = !0;
+  mapThreads = 1;
+  mapEmptySince = 0;
+  mapPace;
+  async paceMap() {
+    if (!this.map3d || this.state !== "running") return;
+    let players = this.status().players, now = Date.now();
+    players > 0 ? this.mapEmptySince = 0 : this.mapEmptySince || (this.mapEmptySince = now);
+    let want = mapThreads(players === 0 && this.mapEmptySince > 0 && now - this.mapEmptySince >= 3 * 6e4);
+    want !== this.mapThreads && (await bluemapConfig(this.folder, { agreed: !0, threads: want }), this.mapThreads = want, this.command("bluemap reload light", !1), log(want > mapThreads(!1) ? `Nobody is on: the 3D map is drawn with ${want} threads until someone joins.` : "Someone joined: the 3D map is drawn gently again (the game comes first)."));
+  }
   direct = /* @__PURE__ */ new Set();
   mcNames = /* @__PURE__ */ new Map();
   pardons = /* @__PURE__ */ new Set();
@@ -65842,7 +66302,7 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
   purpur = !1;
   /** (2.4.2) The modpack running now (each pack has a folder, and so a world, of its own; plain Minecraft is in DATA/minecraft). */
   pack;
-  folder = import_node_path46.default.join(DATA, "minecraft");
+  folder = import_node_path47.default.join(DATA, "minecraft");
   paper = !1;
   /** (2.4.2) Minecraft's last lines (to find the mod a crash at start names), the mods taken off since the owner's start, and that start. */
   recent = [];
@@ -65871,13 +66331,13 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
   updatedTo;
   async versionMark() {
     try {
-      return JSON.parse(await (0, import_promises57.readFile)(import_node_path46.default.join(this.dir(), "tandem-version.json"), "utf8"));
+      return JSON.parse(await (0, import_promises58.readFile)(import_node_path47.default.join(this.dir(), "tandem-version.json"), "utf8"));
     } catch {
       return {};
     }
   }
   async saveMark(mark) {
-    await (0, import_promises57.writeFile)(import_node_path46.default.join(this.dir(), "tandem-version.json"), JSON.stringify(mark));
+    await (0, import_promises58.writeFile)(import_node_path47.default.join(this.dir(), "tandem-version.json"), JSON.stringify(mark));
   }
   async latestToRun(newest, label) {
     this.updatedTo = void 0, this.pending = void 0;
@@ -65950,7 +66410,7 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
       if (mc.pack)
         this.pack = await this.packs.install(mc.pack, { speedMods: config2.autopilot?.on !== !1 }), this.paper = !1, this.folder = this.pack.dir, jar = this.pack.jar, this.version = this.pack.mc;
       else if (pluginServer(mc.kind)) {
-        this.pack = void 0, this.paper = !0, this.purpur = mc.kind === "purpur", this.folder = PAPER_DIR, await (0, import_promises57.mkdir)(this.folder, { recursive: !0 }), jar = this.purpur ? await this.purpurJar(mc.version) : await this.paperJar(mc.version);
+        this.pack = void 0, this.paper = !0, this.purpur = mc.kind === "purpur", this.folder = PAPER_DIR, await (0, import_promises58.mkdir)(this.folder, { recursive: !0 }), jar = this.purpur ? await this.purpurJar(mc.version) : await this.paperJar(mc.version);
         try {
           mc.prebuild || mc.webmap && mc.map3d ? await this.plugins.ensure(this.folder, "chunky", this.version) : await this.plugins.remove(this.folder, "chunky");
         } catch (error62) {
@@ -65968,8 +66428,8 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"], PAPER_DIR = i
         }
         await this.protect(mc), await this.community(mc), await this.smpPack(mc, address);
       } else
-        this.pack = void 0, this.paper = !1, this.folder = import_node_path46.default.join(DATA, "minecraft"), await (0, import_promises57.mkdir)(this.folder, { recursive: !0 }), jar = await this.serverJar(mc.version);
-      await (0, import_promises57.writeFile)(import_node_path46.default.join(this.dir(), "eula.txt"), `# Accepted by the server's owner in Tandem (https://aka.ms/MinecraftEULA)
+        this.pack = void 0, this.paper = !1, this.folder = import_node_path47.default.join(DATA, "minecraft"), await (0, import_promises58.mkdir)(this.folder, { recursive: !0 }), jar = await this.serverJar(mc.version);
+      await (0, import_promises58.writeFile)(import_node_path47.default.join(this.dir(), "eula.txt"), `# Accepted by the server's owner in Tandem (https://aka.ms/MinecraftEULA)
 eula=true
 `), await this.placeIcon().catch(() => {
       });
@@ -65977,11 +66437,11 @@ eula=true
       (dials["view-distance"] !== (mc.viewDistance ?? 8) || dials["simulation-distance"] !== (mc.simulationDistance ?? 8)) && log(`Autopilot: Minecraft starts with view distance ${dials["view-distance"]} and simulation distance ${dials["simulation-distance"]} (your settings: ${mc.viewDistance ?? 8} and ${mc.simulationDistance ?? 8}).`);
       let setup = minecraftSetup(running, this.version, MC_LOCAL_PORT);
       this.rules = setup.commands;
-      let file2 = import_node_path46.default.join(this.dir(), "server.properties");
-      await (0, import_promises57.writeFile)(file2, mergeProperties(await (0, import_promises57.readFile)(file2, "utf8").catch(() => ""), setup.properties));
+      let file2 = import_node_path47.default.join(this.dir(), "server.properties");
+      await (0, import_promises58.writeFile)(file2, mergeProperties(await (0, import_promises58.readFile)(file2, "utf8").catch(() => ""), setup.properties));
       let memory2 = javaMemoryMb(import_node_os12.default.totalmem() / 1048576), need = Math.max(javaFor(this.version, this.mojangJava), this.javaFloor && this.javaFloor.version === this.version ? this.javaFloor.major : 0), picked = await JAVAS.pick(need, `Minecraft ${this.version ?? ""}`.trim());
       this.javaUsed = picked.major, picked.own && log(`Minecraft ${this.version} needs Java ${need}: it starts with Java ${picked.major} from Tandem Server\u2019s own folder (the server\u2019s own Java is older).`), this.ready = !1;
-      let java = (0, import_node_child_process20.spawn)(picked.bin, [...jvmFlags(memory2), ...this.pack ? this.pack.launch.map((part) => part === "-jar" ? part : part.startsWith("@") ? `@${import_node_path46.default.join(this.dir(), part.slice(1))}` : import_node_path46.default.join(this.dir(), part)) : ["-jar", jar], "nogui"], { cwd: this.dir(), stdio: ["pipe", "pipe", "pipe"] });
+      let java = (0, import_node_child_process20.spawn)(picked.bin, [...jvmFlags(memory2), ...this.pack ? this.pack.launch.map((part) => part === "-jar" ? part : part.startsWith("@") ? `@${import_node_path47.default.join(this.dir(), part.slice(1))}` : import_node_path47.default.join(this.dir(), part)) : ["-jar", jar], "nogui"], { cwd: this.dir(), stdio: ["pipe", "pipe", "pipe"] });
       this.java = java;
       let read = (chunk) => {
         for (let row of chunk.toString("utf8").split(/\r?\n/)) row.trim() && this.line(row);
@@ -66167,8 +66627,8 @@ eula=true
     let teams = !!(mc.smp && mc.webmap && mc.mapTeams);
     try {
       if (!this.mapSecret) {
-        let file2 = import_node_path46.default.join(DATA, "mc-map-secret");
-        this.mapSecret = (await (0, import_promises57.readFile)(file2, "utf8").catch(() => "")).trim(), /^[0-9a-f]{48}$/.test(this.mapSecret) || (this.mapSecret = (0, import_node_crypto44.randomBytes)(24).toString("hex"), await (0, import_promises57.writeFile)(file2, this.mapSecret, { mode: 384 }));
+        let file2 = import_node_path47.default.join(DATA, "mc-map-secret");
+        this.mapSecret = (await (0, import_promises58.readFile)(file2, "utf8").catch(() => "")).trim(), /^[0-9a-f]{48}$/.test(this.mapSecret) || (this.mapSecret = (0, import_node_crypto44.randomBytes)(24).toString("hex"), await (0, import_promises58.writeFile)(file2, this.mapSecret, { mode: 384 }));
       }
       let host = this.tools.hostName?.() ?? address;
       await placeSmp(this.folder, !!mc.smp, {
@@ -66188,15 +66648,16 @@ eula=true
       await this.clanMap?.stop().catch(() => {
       });
       try {
-        await bluemapConfig(this.folder, { agreed: !0, threads: import_node_os12.default.cpus().length > 4 ? 2 : 1 }), this.map3dServer ??= new Map3D({ port: MC_MAP_PORT, inner: BLUEMAP_INNER_PORT, secret: () => this.mapSecret ?? "", clansFile: import_node_path46.default.join(this.folder, "plugins", "TandemSMP", "clans.json"), everyone: () => this.mapEveryone, log, skinDir: import_node_path46.default.join(DATA, "mc-skins"), claimsDir: import_node_path46.default.join(this.folder, "plugins", "GriefPreventionData", "ClaimData"), picturesFile: import_node_path46.default.join(DATA, "mc-clan-pictures.json"), ...LOOPBACK ? { bind: "127.0.0.1" } : {} }), await this.map3dServer.start(import_node_path46.default.join(this.folder, "plugins", "TandemMap")), log(this.mapEveryone ? "The 3D map shows everyone on the surface; clans always see each other." : "The 3D map shows each player their own clan. Players get their own link with /map in the game.");
+        this.mapThreads = mapThreads(!1), await bluemapConfig(this.folder, { agreed: !0, threads: this.mapThreads }), this.mapPace ??= setInterval(() => void this.paceMap().catch(() => {
+        }), 6e4), this.mapPace.unref?.(), this.map3dServer ??= new Map3D({ port: MC_MAP_PORT, inner: BLUEMAP_INNER_PORT, serverFolder: this.folder, secret: () => this.mapSecret ?? "", clansFile: import_node_path47.default.join(this.folder, "plugins", "TandemSMP", "clans.json"), everyone: () => this.mapEveryone, log, skinDir: import_node_path47.default.join(DATA, "mc-skins"), claimsDir: import_node_path47.default.join(this.folder, "plugins", "GriefPreventionData", "ClaimData"), picturesFile: import_node_path47.default.join(DATA, "mc-clan-pictures.json"), ...LOOPBACK ? { bind: "127.0.0.1" } : {} }), await this.map3dServer.start(import_node_path47.default.join(this.folder, "plugins", "TandemMap")), log(this.mapEveryone ? "The 3D map shows everyone on the surface; clans always see each other." : "The 3D map shows each player their own clan. Players get their own link with /map in the game.");
       } catch (error62) {
         log(`The 3D map could not open port ${MC_MAP_PORT} (${error62.message}): the map is off until it can.`);
       }
       return;
     }
     if (await this.map3dServer?.stop().catch(() => {
-    }), this.map3dServer = void 0, teams) {
-      this.clanMap ??= new ClanMap({ port: MC_MAP_PORT, inner: MAP_INNER_PORT, secret: () => this.mapSecret ?? "", clansFile: import_node_path46.default.join(this.folder, "plugins", "TandemSMP", "clans.json"), ...LOOPBACK ? { bind: "127.0.0.1" } : {} });
+    }), this.map3dServer = void 0, this.mapPace && (clearInterval(this.mapPace), this.mapPace = void 0), teams) {
+      this.clanMap ??= new ClanMap({ port: MC_MAP_PORT, inner: MAP_INNER_PORT, secret: () => this.mapSecret ?? "", clansFile: import_node_path47.default.join(this.folder, "plugins", "TandemSMP", "clans.json"), ...LOOPBACK ? { bind: "127.0.0.1" } : {} });
       try {
         await this.clanMap.start(), log("The live web map shows each player only their own clan. Players get their own link with /map in the game.");
       } catch (error62) {
@@ -66208,25 +66669,25 @@ eula=true
   async writeProtection() {
     let protection = this.protection;
     if (!protection) return !0;
-    let file2 = import_node_path46.default.join(this.folder, "config", "paper-world-defaults.yml"), text5 = await (0, import_promises57.readFile)(file2, "utf8").catch(() => {
+    let file2 = import_node_path47.default.join(this.folder, "config", "paper-world-defaults.yml"), text5 = await (0, import_promises58.readFile)(file2, "utf8").catch(() => {
     });
     if (text5 === void 0) return !1;
     let next = setYamlKeys(text5, protectionKeys(protection));
-    next !== text5 && await (0, import_promises57.writeFile)(file2, next);
+    next !== text5 && await (0, import_promises58.writeFile)(file2, next);
     for (let [dim, old, keys] of [["the_nether", "world_nether", netherKeys(protection)], ["the_end", "world_the_end", endKeys(protection)]])
-      for (let own2 of [import_node_path46.default.join(this.folder, "world", "dimensions", "minecraft", dim, "paper-world.yml"), import_node_path46.default.join(this.folder, old, "paper-world.yml")]) {
-        let was = await (0, import_promises57.readFile)(own2, "utf8").catch(() => {
+      for (let own2 of [import_node_path47.default.join(this.folder, "world", "dimensions", "minecraft", dim, "paper-world.yml"), import_node_path47.default.join(this.folder, old, "paper-world.yml")]) {
+        let was = await (0, import_promises58.readFile)(own2, "utf8").catch(() => {
         });
         if (was !== void 0) {
           let changed = setYamlKeys(was, keys);
-          changed !== was && await (0, import_promises57.writeFile)(own2, changed);
+          changed !== was && await (0, import_promises58.writeFile)(own2, changed);
         }
       }
-    let raytrace = import_node_path46.default.join(this.folder, "plugins", "RayTraceAntiXray", "config.yml"), rayWas = await (0, import_promises57.readFile)(raytrace, "utf8").catch(() => {
+    let raytrace = import_node_path47.default.join(this.folder, "plugins", "RayTraceAntiXray", "config.yml"), rayWas = await (0, import_promises58.readFile)(raytrace, "utf8").catch(() => {
     });
     if (rayWas !== void 0 && protection.antiXray === "bases") {
       let changed = setYamlKeys(rayWas, raytraceKeys(protection));
-      changed !== rayWas && await (0, import_promises57.writeFile)(raytrace, changed);
+      changed !== rayWas && await (0, import_promises58.writeFile)(raytrace, changed);
     }
     let said = { off: "off", light: "on (light: ores inside rock look like stone)", ores: "on (ores: fake ores inside rock)", bases: "on (ores and bases)" }[protection.antiXray];
     return log(`Protection: anti-X-ray ${said}${protection.antiXray === "off" ? "" : `, up to height ${protection.height ?? XRAY_HEIGHT}`}, unpredictable ores ${protection.randomOres ? "on" : "off"}.`), !0;
@@ -66238,7 +66699,7 @@ eula=true
     this.pardons.clear();
     let had = [];
     try {
-      had = JSON.parse(await (0, import_promises57.readFile)(import_node_path46.default.join(this.dir(), "ops.json"), "utf8")).map((op) => String(op.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
+      had = JSON.parse(await (0, import_promises58.readFile)(import_node_path47.default.join(this.dir(), "ops.json"), "utf8")).map((op) => String(op.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
     } catch {
     }
     let want = new Set((mc.ops ?? []).map((name) => name.toLowerCase()));
@@ -66249,7 +66710,7 @@ eula=true
       this.ready && this.command("tick query", !1) && (this.tickAsked = Date.now());
     }, 3e4), this.tickTimer.unref?.()), await this.letHomesGo(), this.online.size || (await this.keepHomesNow(), await this.prebuildGo());
     try {
-      let unknown2 = [...readProperties(await (0, import_promises57.readFile)(import_node_path46.default.join(this.dir(), "server.properties"), "utf8")).keys()].filter((key) => !mcProperty(key) && !MC_GONE_PROPERTIES.includes(key)), mark = `${this.version}|${unknown2.join(",")}`;
+      let unknown2 = [...readProperties(await (0, import_promises58.readFile)(import_node_path47.default.join(this.dir(), "server.properties"), "utf8")).keys()].filter((key) => !mcProperty(key) && !MC_GONE_PROPERTIES.includes(key)), mark = `${this.version}|${unknown2.join(",")}`;
       unknown2.length && _MinecraftRunner.told !== mark && (_MinecraftRunner.told = mark, log(`Minecraft ${this.version ?? ""} has settings Tandem does not list yet: ${unknown2.slice(0, 20).join(", ")}. They are kept as they are (change them under Files).`));
     } catch {
     }
@@ -66262,7 +66723,7 @@ eula=true
    */
   async prebuildMark() {
     try {
-      return JSON.parse(await (0, import_promises57.readFile)(import_node_path46.default.join(this.dir(), "tandem-prebuild.json"), "utf8"));
+      return JSON.parse(await (0, import_promises58.readFile)(import_node_path47.default.join(this.dir(), "tandem-prebuild.json"), "utf8"));
     } catch {
       return {};
     }
@@ -66277,7 +66738,7 @@ eula=true
   async nextArea(mark) {
     if (this.map3d)
       try {
-        let data = JSON.parse(await (0, import_promises57.readFile)(import_node_path46.default.join(this.dir(), "plugins", "TandemMap", "areas.json"), "utf8"));
+        let data = JSON.parse(await (0, import_promises58.readFile)(import_node_path47.default.join(this.dir(), "plugins", "TandemMap", "areas.json"), "utf8"));
         for (let item of (Array.isArray(data.areas) ? data.areas : []).slice(-64).reverse()) {
           if (!Array.isArray(item) || typeof item[0] != "string" || !/^[A-Za-z0-9_.-]{1,64}$/.test(item[0]) || !Number.isInteger(item[1]) || !Number.isInteger(item[2]) || Math.abs(item[1]) > 3e7 || Math.abs(item[2]) > 3e7) continue;
           let key = `${item[0]}:${item[1]}:${item[2]}`;
@@ -66288,8 +66749,8 @@ eula=true
   }
   async prebuildGo() {
     let radius = this.prebuildRadius();
-    if (!this.paper || !radius || !this.ready || this.online.size || this.prebuilding || !(0, import_node_fs17.existsSync)(import_node_path46.default.join(this.dir(), "plugins", "tandem-chunky.jar"))) return;
-    let mark = await this.prebuildMark(), save = (next) => (0, import_promises57.writeFile)(import_node_path46.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify(next));
+    if (!this.paper || !radius || !this.ready || this.online.size || this.prebuilding || !(0, import_node_fs17.existsSync)(import_node_path47.default.join(this.dir(), "plugins", "tandem-chunky.jar"))) return;
+    let mark = await this.prebuildMark(), save = (next) => (0, import_promises58.writeFile)(import_node_path47.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify(next));
     if (this.online.size || !this.ready) return;
     if (!(mark.done && (mark.radius ?? 0) >= radius)) {
       mark.started && mark.radius === radius && !mark.area ? this.command("chunky continue", !1) : (this.command("chunky world world", !1), this.command("chunky spawn", !1), this.command(`chunky radius ${radius}`, !1), this.command("chunky start", !1), await save({ ...mark, radius, started: !0, done: !1, area: void 0 })), this.prebuilding = !0, log(`Nobody is on: the world around spawn is being pre-built (${radius} blocks each way). It pauses when someone joins.`);
@@ -66305,15 +66766,15 @@ eula=true
     let radius = this.prebuildRadius();
     if (this.prebuilding = !1, !radius) return;
     let mark = await this.prebuildMark();
-    mark.area ? (await (0, import_promises57.writeFile)(import_node_path46.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, area: void 0, areas: [...mark.areas ?? [], mark.area].slice(-200) })).catch(() => {
-    }), log("The land around a player\u2019s last place is built: the map has no edge there.")) : (await (0, import_promises57.writeFile)(import_node_path46.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, radius, started: !0, done: !0 })).catch(() => {
+    mark.area ? (await (0, import_promises58.writeFile)(import_node_path47.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, area: void 0, areas: [...mark.areas ?? [], mark.area].slice(-200) })).catch(() => {
+    }), log("The land around a player\u2019s last place is built: the map has no edge there.")) : (await (0, import_promises58.writeFile)(import_node_path47.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, radius, started: !0, done: !0 })).catch(() => {
     }), log(`The world is pre-built around spawn (${radius} blocks each way): exploring there does not make the server lag any more.`)), this.online.size || this.prebuildGo();
   }
   /** (3.0.0, his word of 3 Dec) While nobody is on: the areas around recent players' homes keep working (mc-homes.ts). */
   async keepHomesNow() {
     if (!(this.last?.config.minecraft?.keepGoing === !1 || !this.ready || this.online.size))
       try {
-        let homes = await mcHomes(import_node_path46.default.join(this.dir(), "world"));
+        let homes = await mcHomes(import_node_path47.default.join(this.dir(), "world"));
         if (!homes.length || this.online.size || !this.ready) return;
         await keepHomes(this.dir(), homes);
         for (let line6 of forceloadLines(homes, !0)) this.command(line6, !1);
@@ -66342,15 +66803,15 @@ eula=true
    * server-icon.png. When the photo is taken off, the picture Tandem put there goes too (never one the folder had of its own).
    */
   async placeIcon() {
-    let icon = await (0, import_promises57.readFile)(import_node_path46.default.join(DATA, "mc-icon.png")).catch(() => {
-    }), target = import_node_path46.default.join(this.dir(), "server-icon.png"), mark = import_node_path46.default.join(this.dir(), ".tandem-icon");
+    let icon = await (0, import_promises58.readFile)(import_node_path47.default.join(DATA, "mc-icon.png")).catch(() => {
+    }), target = import_node_path47.default.join(this.dir(), "server-icon.png"), mark = import_node_path47.default.join(this.dir(), ".tandem-icon");
     if (icon) {
-      await (0, import_promises57.writeFile)(target, icon), await (0, import_promises57.writeFile)(mark, (0, import_node_crypto44.createHash)("sha256").update(icon).digest("hex"));
+      await (0, import_promises58.writeFile)(target, icon), await (0, import_promises58.writeFile)(mark, (0, import_node_crypto44.createHash)("sha256").update(icon).digest("hex"));
       return;
     }
-    let was = await (0, import_promises57.readFile)(mark, "utf8").catch(() => ""), there = await (0, import_promises57.readFile)(target).catch(() => {
+    let was = await (0, import_promises58.readFile)(mark, "utf8").catch(() => ""), there = await (0, import_promises58.readFile)(target).catch(() => {
     });
-    was && there && (0, import_node_crypto44.createHash)("sha256").update(there).digest("hex") === was && await (0, import_promises57.rm)(target, { force: !0 }), await (0, import_promises57.rm)(mark, { force: !0 });
+    was && there && (0, import_node_crypto44.createHash)("sha256").update(there).digest("hex") === was && await (0, import_promises58.rm)(target, { force: !0 }), await (0, import_promises58.rm)(mark, { force: !0 });
   }
   /** (3.0.0, H3) A line for everyone in the game (Minecraft's own "say"). */
   announce(text5) {
@@ -66390,8 +66851,8 @@ eula=true
       } catch (error62) {
         throw await this.start(last.config, last.address), error62;
       }
-    for (let name of MC_WORLD_FOLDERS) await (0, import_promises57.rm)(import_node_path46.default.join(this.dir(), name), { recursive: !0, force: !0 });
-    await (0, import_promises57.rm)(import_node_path46.default.join(this.dir(), "tandem-prebuild.json"), { force: !0 }), log("The owner started a new world."), await this.start(last.config, last.address);
+    for (let name of MC_WORLD_FOLDERS) await (0, import_promises58.rm)(import_node_path47.default.join(this.dir(), name), { recursive: !0, force: !0 });
+    await (0, import_promises58.rm)(import_node_path47.default.join(this.dir(), "tandem-prebuild.json"), { force: !0 }), log("The owner started a new world."), await this.start(last.config, last.address);
   }
   /**
    * (3.0.0, Part I) Paper's server program from PaperMC's download service (src/shared/mc-paper.ts): the version asked,
@@ -66425,14 +66886,14 @@ eula=true
       }
     }
     this.version = version2;
-    let file2 = import_node_path46.default.join(this.dir(), `paper-${version2}-${build.id}.jar`);
-    if ((0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto44.createHash)("sha256").update(await (0, import_promises57.readFile)(file2)).digest("hex") === build.sha256) return file2;
+    let file2 = import_node_path47.default.join(this.dir(), `paper-${version2}-${build.id}.jar`);
+    if ((0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto44.createHash)("sha256").update(await (0, import_promises58.readFile)(file2)).digest("hex") === build.sha256) return file2;
     log(`Downloading Paper ${version2} (build ${build.id}${build.channel === "BETA" ? ", a beta: Paper has no stable build of this version yet" : ""}) from PaperMC\u2026`);
     let response = await fetch(build.url, { signal: AbortSignal.timeout(3e5), headers: { "user-agent": PAPER_AGENT } });
     if (!response.ok) throw new Error("Could not download Paper\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
     if ((0, import_node_crypto44.createHash)("sha256").update(data).digest("hex") !== build.sha256) throw new Error("Paper\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises57.writeFile)(file2, data), file2;
+    return await (0, import_promises58.writeFile)(file2, data), file2;
   }
   /**
    * (3.0.0, Part I) Purpur's server program (src/shared/mc-purpur.ts): the version asked, or for "latest" the newest of
@@ -66466,14 +66927,14 @@ eula=true
       }
     }
     this.version = version2;
-    let file2 = import_node_path46.default.join(this.dir(), `purpur-${version2}-${build.build}.jar`);
-    if ((0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto44.createHash)("md5").update(await (0, import_promises57.readFile)(file2)).digest("hex") === build.md5) return file2;
+    let file2 = import_node_path47.default.join(this.dir(), `purpur-${version2}-${build.build}.jar`);
+    if ((0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto44.createHash)("md5").update(await (0, import_promises58.readFile)(file2)).digest("hex") === build.md5) return file2;
     log(`Downloading Purpur ${version2} (build ${build.build}) from PurpurMC\u2026`);
     let response = await fetch(`${api}/${encodeURIComponent(version2)}/${build.build}/download`, { signal: AbortSignal.timeout(3e5), headers: { "user-agent": PAPER_AGENT } });
     if (!response.ok) throw new Error("Could not download Purpur\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
     if (data.length > 200 * 1024 * 1024 || (0, import_node_crypto44.createHash)("md5").update(data).digest("hex") !== build.md5) throw new Error("Purpur\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises57.writeFile)(file2, data), file2;
+    return await (0, import_promises58.writeFile)(file2, data), file2;
   }
   /**
    * (3.1, his "I can't even change the version") The versions this kind of server can run, read from Mojang and from
@@ -66536,15 +66997,15 @@ eula=true
     this.version = id3;
     let entry = manifest.versions.find((v) => v.id === id3);
     if (!entry) throw new Error(`Minecraft ${id3} was not found at Mojang.`);
-    let file2 = import_node_path46.default.join(this.dir(), `server-${id3}.jar`), meta3 = await (await fetch(entry.url, { signal: AbortSignal.timeout(3e4) })).json(), server = meta3.downloads?.server;
+    let file2 = import_node_path47.default.join(this.dir(), `server-${id3}.jar`), meta3 = await (await fetch(entry.url, { signal: AbortSignal.timeout(3e4) })).json(), server = meta3.downloads?.server;
     if (!server) throw new Error(`Minecraft ${id3} has no server program.`);
-    if (this.mojangJava = typeof meta3.javaVersion?.majorVersion == "number" ? meta3.javaVersion.majorVersion : void 0, (0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto44.createHash)("sha1").update(await (0, import_promises57.readFile)(file2)).digest("hex") === server.sha1) return file2;
+    if (this.mojangJava = typeof meta3.javaVersion?.majorVersion == "number" ? meta3.javaVersion.majorVersion : void 0, (0, import_node_fs17.existsSync)(file2) && (0, import_node_crypto44.createHash)("sha1").update(await (0, import_promises58.readFile)(file2)).digest("hex") === server.sha1) return file2;
     log(`Downloading Minecraft ${id3}'s server program from Mojang\u2026`);
     let response = await fetch(server.url, { signal: AbortSignal.timeout(3e5) });
     if (!response.ok || !response.body) throw new Error("Could not download Minecraft\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
     if ((0, import_node_crypto44.createHash)("sha1").update(data).digest("hex") !== server.sha1) throw new Error("Minecraft\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises57.writeFile)(file2, data), file2;
+    return await (0, import_promises58.writeFile)(file2, data), file2;
   }
   /** (3.1, L6) The clans' pictures on the 3D map (only while it runs), and removing one. */
   /** (3.1, task S8) Tandem SMP's numbers (its stats.json, written every minute), read at most every 30 seconds. */
@@ -66552,8 +67013,8 @@ eula=true
   smpStats() {
     if (!this.last?.config.minecraft?.smp) return;
     let now = Date.now();
-    return this.smpStatsCache && now - this.smpStatsCache.at < 3e4 ? this.smpStatsCache.stats : (this.smpStatsCache = { at: now, stats: this.smpStatsCache?.stats }, (0, import_promises57.readFile)(import_node_path46.default.join(this.folder, "plugins", "TandemSMP", "stats.json"), "utf8").then(async (text5) => {
-      let parsed = JSON.parse(text5), at = (await (0, import_promises57.stat)(import_node_path46.default.join(this.folder, "plugins", "TandemSMP", "stats.json"))).mtimeMs, richest = Array.isArray(parsed.richest) ? parsed.richest.slice(0, 5).flatMap((item) => {
+    return this.smpStatsCache && now - this.smpStatsCache.at < 3e4 ? this.smpStatsCache.stats : (this.smpStatsCache = { at: now, stats: this.smpStatsCache?.stats }, (0, import_promises58.readFile)(import_node_path47.default.join(this.folder, "plugins", "TandemSMP", "stats.json"), "utf8").then(async (text5) => {
+      let parsed = JSON.parse(text5), at = (await (0, import_promises58.stat)(import_node_path47.default.join(this.folder, "plugins", "TandemSMP", "stats.json"))).mtimeMs, richest = Array.isArray(parsed.richest) ? parsed.richest.slice(0, 5).flatMap((item) => {
         let one = item;
         return typeof one.name == "string" && typeof one.cents == "number" ? [{ name: one.name.slice(0, 20), cents: Math.max(0, Math.floor(one.cents)) }] : [];
       }) : [], n = (v) => typeof v == "number" && Number.isFinite(v) ? Math.max(0, Math.floor(v)) : 0;
@@ -66574,7 +67035,7 @@ eula=true
   async stop() {
     await this.clanMap?.stop().catch(() => {
     }), await this.map3dServer?.stop().catch(() => {
-    }), this.map3dServer = void 0, this.closed = !0, clearTimeout(this.wake), this.wake = void 0, clearInterval(this.tickTimer), this.tickTimer = void 0, this.tickMs = void 0;
+    }), this.map3dServer = void 0, this.mapPace && (clearInterval(this.mapPace), this.mapPace = void 0), this.closed = !0, clearTimeout(this.wake), this.wake = void 0, clearInterval(this.tickTimer), this.tickTimer = void 0, this.tickMs = void 0;
     let java = this.java;
     this.java = void 0, await this.host?.stop?.().catch(() => {
     }), this.host = void 0, this.ready = !1, java && java.exitCode === null && (java.stdin?.write(`stop
@@ -66634,7 +67095,7 @@ eula=true
     if (!name || !/^\.?[A-Za-z0-9_]{1,16}$/.test(name)) return;
     let live = this.java && this.java.exitCode === null ? this.dir() : void 0;
     live && this.ready && this.java?.stdin ? this.java.stdin.write(`pardon ${name}
-`) : live && this.pardons.add(name), this.packs.serverFolders().then((packs) => pardonInFolders(name, [import_node_path46.default.join(DATA, "minecraft"), PAPER_DIR, ...packs].filter((dir) => dir !== live)));
+`) : live && this.pardons.add(name), this.packs.serverFolders().then((packs) => pardonInFolders(name, [import_node_path47.default.join(DATA, "minecraft"), PAPER_DIR, ...packs].filter((dir) => dir !== live)));
   }
   invite() {
     let s2 = this.session, host = this.host;
@@ -66667,7 +67128,7 @@ eula=true
   },
   world: (config2, tools) => {
     try {
-      return config2.minecraft?.pack ? { root: tools.mcPacks.dirOf(config2.minecraft.pack.project), folders: [...GAME_FACTS.minecraft.saves] } : pluginServer(config2.minecraft?.kind) ? { root: PAPER_DIR, folders: [...PAPER_SAVES] } : { root: import_node_path46.default.join(DATA, "minecraft"), folders: [...GAME_FACTS.minecraft.saves] };
+      return config2.minecraft?.pack ? { root: tools.mcPacks.dirOf(config2.minecraft.pack.project), folders: [...GAME_FACTS.minecraft.saves] } : pluginServer(config2.minecraft?.kind) ? { root: PAPER_DIR, folders: [...PAPER_SAVES] } : { root: import_node_path47.default.join(DATA, "minecraft"), folders: [...GAME_FACTS.minecraft.saves] };
     } catch {
       return;
     }
@@ -66678,7 +67139,7 @@ eula=true
     where: (name, config2, tools) => {
       if (name !== "server.properties") return;
       let world = MINECRAFT_PACK.world(config2, tools);
-      return world ? import_node_path46.default.join(world.root, name) : void 0;
+      return world ? import_node_path47.default.join(world.root, name) : void 0;
     },
     settings: (name, text5, config2, version2) => settingsFromFile(text5, config2, version2),
     fresh: (name, config2, version2) => mergeProperties("", minecraftSetup(config2, version2, MC_LOCAL_PORT).properties)
@@ -66691,16 +67152,16 @@ var PACKS = { beamng: BEAMNG_PACK, minecraft: MINECRAFT_PACK, assetto: ASSETTO_P
 // src/server/main.ts
 async function loadState() {
   try {
-    let saved = JSON.parse(await (0, import_promises58.readFile)(import_node_path47.default.join(DATA, "state.json"), "utf8"));
+    let saved = JSON.parse(await (0, import_promises59.readFile)(import_node_path48.default.join(DATA, "state.json"), "utf8"));
     if (saved.v === 1 && saved.config) return { ...ServerDesk.fresh(), ...saved };
   } catch {
   }
   return ServerDesk.fresh();
 }
 async function controlCert() {
-  let file2 = import_node_path47.default.join(DATA, "control.json");
+  let file2 = import_node_path48.default.join(DATA, "control.json");
   try {
-    let saved = JSON.parse(await (0, import_promises58.readFile)(file2, "utf8"));
+    let saved = JSON.parse(await (0, import_promises59.readFile)(file2, "utf8"));
     return { ...saved, fingerprint: new import_node_crypto45.X509Certificate(saved.cert).fingerprint256.replaceAll(":", "").toLowerCase() };
   } catch {
   }
@@ -66709,7 +67170,7 @@ async function controlCert() {
 }
 async function memAvailableMb() {
   try {
-    let m2 = /^MemAvailable:\s+(\d+)\s+kB$/m.exec(await (0, import_promises58.readFile)("/proc/meminfo", "utf8"));
+    let m2 = /^MemAvailable:\s+(\d+)\s+kB$/m.exec(await (0, import_promises59.readFile)("/proc/meminfo", "utf8"));
     return m2 ? Math.round(Number(m2[1]) / 1024) : void 0;
   } catch {
     return;
@@ -66721,14 +67182,14 @@ function machine() {
 var diskNow = { totalMb: 0, freeMb: 0 };
 async function readDisk() {
   try {
-    let s2 = await (0, import_promises58.statfs)(DATA);
+    let s2 = await (0, import_promises59.statfs)(DATA);
     diskNow = { totalMb: Math.round(s2.blocks * s2.bsize / 1048576), freeMb: Math.round(s2.bavail * s2.bsize / 1048576) };
   } catch {
   }
 }
 async function netBytes() {
   try {
-    let text5 = await (0, import_promises58.readFile)("/proc/net/dev", "utf8"), rx = 0, tx = 0;
+    let text5 = await (0, import_promises59.readFile)("/proc/net/dev", "utf8"), rx = 0, tx = 0;
     for (let row of text5.split(`
 `).slice(2)) {
       let [name, rest] = row.split(":");
@@ -66742,11 +67203,11 @@ async function netBytes() {
   }
 }
 async function main() {
-  await (0, import_promises58.mkdir)(DATA, { recursive: !0, mode: 448 });
-  let cert = await controlCert(), state = await loadState(), runner, cloud, address = "127.0.0.1", store = new ModStore(import_node_path47.default.join(DATA, "mods"), (line6) => log(line6));
+  await (0, import_promises59.mkdir)(DATA, { recursive: !0, mode: 448 });
+  let cert = await controlCert(), state = await loadState(), runner, cloud, address = "127.0.0.1", store = new ModStore(import_node_path48.default.join(DATA, "mods"), (line6) => log(line6));
   await store.load(), store.kinds().catch(() => {
   });
-  let filesDesk = new FilesDesk({ work: import_node_path47.default.join(DATA, "files-desk") }), cdn = LOOPBACK ? process.env.TANDEM_PACK_CDN : void 0, packs = new PackInstaller(import_node_path47.default.join(DATA, "minecraft"), {
+  let filesDesk = new FilesDesk({ work: import_node_path48.default.join(DATA, "files-desk") }), cdn = LOOPBACK ? process.env.TANDEM_PACK_CDN : void 0, packs = new PackInstaller(import_node_path48.default.join(DATA, "minecraft"), {
     fetch: (url2, init) => fetch(cdn ? url2.replace(/^https:\/\/cdn\.modrinth\.com\//, `${cdn}/`) : url2, init),
     log: (line6) => log(line6),
     ...process.env.TANDEM_MODRINTH_API ? { api: process.env.TANDEM_MODRINTH_API } : {},
@@ -66776,7 +67237,7 @@ async function main() {
     },
     // ((3.0.0, H8) Minecraft's own ban goes with Tandem's, also while another game runs on the server.)
     unban: (ban) => {
-      runner?.unban ? runner.unban(ban) : ban.mc && packs.serverFolders().then((folders) => pardonInFolders(ban.mc, [import_node_path47.default.join(DATA, "minecraft"), PAPER_DIR, ...folders]));
+      runner?.unban ? runner.unban(ban) : ban.mc && packs.serverFolders().then((folders) => pardonInFolders(ban.mc, [import_node_path48.default.join(DATA, "minecraft"), PAPER_DIR, ...folders]));
     },
     apply: async (config2, reason) => {
       log(reason), await applyConfig(config2);
@@ -66840,41 +67301,41 @@ async function main() {
     receivePiece: (at, data, sha256) => backups.receivePiece(at, data, sha256),
     modPieceOut: (sha256, at) => store.read(sha256, at),
     exportIdentity: async () => {
-      let control2 = JSON.parse(await (0, import_promises58.readFile)(import_node_path47.default.join(DATA, "control.json"), "utf8")), relay;
+      let control2 = JSON.parse(await (0, import_promises59.readFile)(import_node_path48.default.join(DATA, "control.json"), "utf8")), relay;
       try {
-        relay = JSON.parse(await (0, import_promises58.readFile)(import_node_path47.default.join(DATA, "relay.json"), "utf8"));
+        relay = JSON.parse(await (0, import_promises59.readFile)(import_node_path48.default.join(DATA, "relay.json"), "utf8"));
       } catch {
       }
       let push;
       try {
-        push = JSON.parse(await (0, import_promises58.readFile)(import_node_path47.default.join(DATA, "push.json"), "utf8"));
+        push = JSON.parse(await (0, import_promises59.readFile)(import_node_path48.default.join(DATA, "push.json"), "utf8"));
       } catch {
       }
       return { control: { key: control2.key, cert: control2.cert }, ...relay ? { relay } : {}, ...push ? { push } : {} };
     },
     importIdentity: async (identity) => {
-      if (await saveJson(import_node_path47.default.join(DATA, "control.json"), identity.control), control.setSecureContext({ key: identity.control.key, cert: identity.control.cert, minVersion: "TLSv1.2" }), identity.relay) {
-        let file2 = import_node_path47.default.join(DATA, "relay.json"), tmp = `${file2}.${process.pid}.tmp`;
-        await (0, import_promises58.writeFile)(tmp, JSON.stringify(identity.relay), { mode: 384 }), await (0, import_promises58.rename)(tmp, file2), relayKeysNow = await relayKeys(file2).catch(() => {
+      if (await saveJson(import_node_path48.default.join(DATA, "control.json"), identity.control), control.setSecureContext({ key: identity.control.key, cert: identity.control.cert, minVersion: "TLSv1.2" }), identity.relay) {
+        let file2 = import_node_path48.default.join(DATA, "relay.json"), tmp = `${file2}.${process.pid}.tmp`;
+        await (0, import_promises59.writeFile)(tmp, JSON.stringify(identity.relay), { mode: 384 }), await (0, import_promises59.rename)(tmp, file2), relayKeysNow = await relayKeys(file2).catch(() => {
         }), desk.relayId = relayKeysNow?.rid;
       }
       if (identity.push) {
-        let file2 = import_node_path47.default.join(DATA, "push.json"), tmp = `${file2}.${process.pid}.tmp`;
-        await (0, import_promises58.writeFile)(tmp, JSON.stringify(identity.push), { mode: 384 }), await (0, import_promises58.rename)(tmp, file2), pushNow = await pushKeys(file2).catch(() => {
+        let file2 = import_node_path48.default.join(DATA, "push.json"), tmp = `${file2}.${process.pid}.tmp`;
+        await (0, import_promises59.writeFile)(tmp, JSON.stringify(identity.push), { mode: 384 }), await (0, import_promises59.rename)(tmp, file2), pushNow = await pushKeys(file2).catch(() => {
         });
       }
       log("This machine took over the server\u2019s keys and devices: it waits until the move is finished.");
     },
     forgetIdentity: async () => {
-      await (0, import_promises58.rm)(import_node_path47.default.join(DATA, "control.json"), { force: !0 });
+      await (0, import_promises59.rm)(import_node_path48.default.join(DATA, "control.json"), { force: !0 });
       let made = await controlCert();
-      return control.setSecureContext({ key: made.key, cert: made.cert, minVersion: "TLSv1.2" }), await (0, import_promises58.rm)(import_node_path47.default.join(DATA, "relay.json"), { force: !0 }), relayKeysNow = await relayKeys(import_node_path47.default.join(DATA, "relay.json")).catch(() => {
-      }), desk.relayId = relayKeysNow?.rid, await (0, import_promises58.rm)(import_node_path47.default.join(DATA, "push.json"), { force: !0 }), pushNow = await pushKeys(import_node_path47.default.join(DATA, "push.json")).catch(() => {
+      return control.setSecureContext({ key: made.key, cert: made.cert, minVersion: "TLSv1.2" }), await (0, import_promises59.rm)(import_node_path48.default.join(DATA, "relay.json"), { force: !0 }), relayKeysNow = await relayKeys(import_node_path48.default.join(DATA, "relay.json")).catch(() => {
+      }), desk.relayId = relayKeysNow?.rid, await (0, import_promises59.rm)(import_node_path48.default.join(DATA, "push.json"), { force: !0 }), pushNow = await pushKeys(import_node_path48.default.join(DATA, "push.json")).catch(() => {
       }), await backups.clear(), log("The move was given up: this machine forgot the server\u2019s keys and what it received, and waits for an owner."), made.fingerprint;
     },
     // ((The listing and the phones' line follow the move's state; the game follows it through `apply`.))
     moving: (line6) => {
-      line6 && log(line6), !desk.state.owner && desk.claimCode && (0, import_promises58.writeFile)(import_node_path47.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
+      line6 && log(line6), !desk.state.owner && desk.claimCode && (0, import_promises59.writeFile)(import_node_path48.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
 `).catch(() => {
       }), downAlerts(), publish(), relayWanted();
     },
@@ -66907,7 +67368,7 @@ async function main() {
     fileGet: async (name) => {
       let where = fileOf(name);
       if (!where) throw new Error("This server has no such file.");
-      let pack = packFor(desk.state.config.game), text5 = await (0, import_promises58.readFile)(where, "utf8").catch(() => pack.files.fresh(name, desk.state.config, runner?.status().mc));
+      let pack = packFor(desk.state.config.game), text5 = await (0, import_promises59.readFile)(where, "utf8").catch(() => pack.files.fresh(name, desk.state.config, runner?.status().mc));
       return { name, text: text5, history: (await fileHistory(where)).map(({ at, by }) => ({ at, by })) };
     },
     fileSettings: async (name, text5, config2) => packFor(config2.game)?.files?.settings(name, text5, config2, runner?.status().mc) ?? { error: "This server has no such file." },
@@ -66915,16 +67376,16 @@ async function main() {
       let where = fileOf(name);
       if (!where) throw new Error("This server has no such file.");
       let dir = fileHistoryDir(where);
-      if (await (0, import_promises58.mkdir)(dir, { recursive: !0, mode: 448 }), undo) {
+      if (await (0, import_promises59.mkdir)(dir, { recursive: !0, mode: 448 }), undo) {
         let newest = (await fileHistory(where))[0];
-        newest && await (0, import_promises58.rm)(import_node_path47.default.join(dir, newest.file), { force: !0 });
+        newest && await (0, import_promises59.rm)(import_node_path48.default.join(dir, newest.file), { force: !0 });
       } else {
-        let before = await (0, import_promises58.readFile)(where, "utf8").catch(() => {
+        let before = await (0, import_promises59.readFile)(where, "utf8").catch(() => {
         });
-        before !== void 0 && await saveJson(import_node_path47.default.join(dir, `${Date.now()}-${(0, import_node_crypto45.randomBytes)(4).toString("hex")}.json`), { at: Date.now(), by: by.slice(0, 32), text: before });
-        for (let old of (await fileHistory(where)).slice(10)) await (0, import_promises58.rm)(import_node_path47.default.join(dir, old.file), { force: !0 });
+        before !== void 0 && await saveJson(import_node_path48.default.join(dir, `${Date.now()}-${(0, import_node_crypto45.randomBytes)(4).toString("hex")}.json`), { at: Date.now(), by: by.slice(0, 32), text: before });
+        for (let old of (await fileHistory(where)).slice(10)) await (0, import_promises59.rm)(import_node_path48.default.join(dir, old.file), { force: !0 });
       }
-      await (0, import_promises58.mkdir)(import_node_path47.default.dirname(where), { recursive: !0 }), await (0, import_promises58.writeFile)(where, text5), log(undo ? `${by} took back the last change of ${name}.` : `${by} changed ${name}.`);
+      await (0, import_promises59.mkdir)(import_node_path48.default.dirname(where), { recursive: !0 }), await (0, import_promises59.writeFile)(where, text5), log(undo ? `${by} took back the last change of ${name}.` : `${by} changed ${name}.`);
     },
     fileBefore: async (name) => {
       let where = fileOf(name);
@@ -66936,7 +67397,7 @@ async function main() {
     pushChanged: () => downAlerts(),
     // ((3.0.0, H8) Minecraft's server picture: kept here, put into the game's folder at its next start.)
     setIcon: async (icon) => {
-      icon ? await (0, import_promises58.writeFile)(import_node_path47.default.join(DATA, "mc-icon.png"), icon) : await (0, import_promises58.rm)(import_node_path47.default.join(DATA, "mc-icon.png"), { force: !0 }), iconNow = !!icon;
+      icon ? await (0, import_promises59.writeFile)(import_node_path48.default.join(DATA, "mc-icon.png"), icon) : await (0, import_promises59.rm)(import_node_path48.default.join(DATA, "mc-icon.png"), { force: !0 }), iconNow = !!icon;
     },
     hasIcon: () => iconNow,
     settingsSaved: () => {
@@ -66947,8 +67408,8 @@ async function main() {
       return want ? desk.state.named === want ? { host: nameHost(want) } : { problem: nameProblem ?? (relayLine?.online ? "dns" : "line") } : {};
     },
     setPhoto: async (photo) => {
-      photoNow = photo, photo ? await (0, import_promises58.writeFile)(import_node_path47.default.join(DATA, "photo.bin"), Buffer.concat([Buffer.from(`${photo.type}
-`), photo.data])) : await (0, import_promises58.rm)(import_node_path47.default.join(DATA, "photo.bin"), { force: !0 }), log(photo ? "The owner put a new photo on the server." : "The owner took the photo off."), cloud?.setPhoto(photo);
+      photoNow = photo, photo ? await (0, import_promises59.writeFile)(import_node_path48.default.join(DATA, "photo.bin"), Buffer.concat([Buffer.from(`${photo.type}
+`), photo.data])) : await (0, import_promises59.rm)(import_node_path48.default.join(DATA, "photo.bin"), { force: !0 }), log(photo ? "The owner put a new photo on the server." : "The owner took the photo off."), cloud?.setPhoto(photo);
     },
     update: async () => {
       let base = process.env.TANDEM_SERVER_BASE ?? SERVER_DOWNLOADS, sums = await (await fetch(`${base}/SHA256SUMS`, { signal: AbortSignal.timeout(15e3) })).text(), want = /^([a-f0-9]{64})\s+tandem-server\.cjs$/m.exec(sums)?.[1];
@@ -66958,20 +67419,20 @@ async function main() {
       let data = Buffer.from(await response.arrayBuffer());
       if ((0, import_node_crypto45.createHash)("sha256").update(data).digest("hex") !== want) throw new Error("The update arrived damaged. Try again.");
       let version2 = /Tandem Server (\d+\.\d+\.\d+)/.exec(data.subarray(0, 200).toString("utf8"))?.[1] ?? "new";
-      return await (0, import_promises58.mkdir)(import_node_path47.default.join(DATA, "app"), { recursive: !0 }), await (0, import_promises58.writeFile)(import_node_path47.default.join(DATA, "app", "tandem-server.cjs.new"), data), await (0, import_promises58.rename)(import_node_path47.default.join(DATA, "app", "tandem-server.cjs.new"), import_node_path47.default.join(DATA, "app", "tandem-server.cjs")), log(`Updating Tandem Server to ${version2}: restarting in a moment.`), setTimeout(() => void quitSoon(), 1500).unref(), version2;
+      return await (0, import_promises59.mkdir)(import_node_path48.default.join(DATA, "app"), { recursive: !0 }), await (0, import_promises59.writeFile)(import_node_path48.default.join(DATA, "app", "tandem-server.cjs.new"), data), await (0, import_promises59.rename)(import_node_path48.default.join(DATA, "app", "tandem-server.cjs.new"), import_node_path48.default.join(DATA, "app", "tandem-server.cjs")), log(`Updating Tandem Server to ${version2}: restarting in a moment.`), setTimeout(() => void quitSoon(), 1500).unref(), version2;
     }
-  }, latestVersion, photoNow, iconNow = !1, nameProblem, backups = new Backups(import_node_path47.default.join(DATA, "backups"), { freeMb: async () => (await readDisk(), diskNow.freeMb || Number.MAX_SAFE_INTEGER), log: (line6) => log(line6) });
+  }, latestVersion, photoNow, iconNow = !1, nameProblem, backups = new Backups(import_node_path48.default.join(DATA, "backups"), { freeMb: async () => (await readDisk(), diskNow.freeMb || Number.MAX_SAFE_INTEGER), log: (line6) => log(line6) });
   await backups.load(), store.keepAlso = () => backups.modsNeeded();
-  let modPics = new ModPics(import_node_path47.default.join(DATA, "mod-pics"));
+  let modPics = new ModPics(import_node_path48.default.join(DATA, "mod-pics"));
   await modPics.load();
   let fileOf = (name) => {
     let config2 = desk.state.config, pack = packFor(config2.game);
     return pack?.files?.list(config2).includes(name) ? pack.files.where(name, config2, tools) : void 0;
-  }, fileHistoryDir = (where) => import_node_path47.default.join(DATA, "file-history", (0, import_node_crypto45.createHash)("sha256").update(where).digest("hex").slice(0, 16)), fileHistory = async (where) => {
-    let dir = fileHistoryDir(where), names = (await (0, import_promises58.readdir)(dir).catch(() => [])).filter((item) => /^\d{13}-[0-9a-f]{8}\.json$/.test(item)).sort().reverse(), out = [];
+  }, fileHistoryDir = (where) => import_node_path48.default.join(DATA, "file-history", (0, import_node_crypto45.createHash)("sha256").update(where).digest("hex").slice(0, 16)), fileHistory = async (where) => {
+    let dir = fileHistoryDir(where), names = (await (0, import_promises59.readdir)(dir).catch(() => [])).filter((item) => /^\d{13}-[0-9a-f]{8}\.json$/.test(item)).sort().reverse(), out = [];
     for (let file2 of names)
       try {
-        let kept = JSON.parse(await (0, import_promises58.readFile)(import_node_path47.default.join(dir, file2), "utf8"));
+        let kept = JSON.parse(await (0, import_promises59.readFile)(import_node_path48.default.join(dir, file2), "utf8"));
         typeof kept.text == "string" && out.push({ file: file2, at: typeof kept.at == "number" ? kept.at : 0, by: typeof kept.by == "string" ? kept.by : "", text: kept.text });
       } catch {
       }
@@ -66987,9 +67448,9 @@ async function main() {
     }, world = worldFor(config2), live = !game2?.stopped && runner?.worldPlace && runner.quiet ? runner : void 0;
     return backups.make(kind, why, content, world ? { ...world, ...live && live.worldPlace().root === world.root ? { quiet: (read) => live.quiet(read) } : {}, ...game2?.move ? { move: game2.move } : {} } : void 0, by, progress);
   }, relayKeysNow, relayLine, relayFor = "";
-  iconNow = await (0, import_promises58.stat)(import_node_path47.default.join(DATA, "mc-icon.png")).then(() => !0, () => !1);
+  iconNow = await (0, import_promises59.stat)(import_node_path48.default.join(DATA, "mc-icon.png")).then(() => !0, () => !1);
   try {
-    let saved = await (0, import_promises58.readFile)(import_node_path47.default.join(DATA, "photo.bin")), cut = saved.indexOf(10);
+    let saved = await (0, import_promises59.readFile)(import_node_path48.default.join(DATA, "photo.bin")), cut = saved.indexOf(10);
     cut > 0 && (photoNow = { type: saved.subarray(0, cut).toString(), data: saved.subarray(cut + 1) });
   } catch {
   }
@@ -67024,7 +67485,7 @@ async function main() {
     let last2 = warned.get(k) ?? 0;
     Date.now() - last2 < again || (warned.set(k, Date.now()), alert({ k, ...more }));
   }, quitSoon = async () => {
-  }, desk = new ServerDesk(state, cert.fingerprint, game, (value2) => saveJson(import_node_path47.default.join(DATA, "state.json"), value2), VERSION);
+  }, desk = new ServerDesk(state, cert.fingerprint, game, (value2) => saveJson(import_node_path48.default.join(DATA, "state.json"), value2), VERSION);
   if (COMMAND === "code") {
     process.stdout.write(desk.claimCode ? `${desk.claimCode}
 ` : `This server already has an owner. To give it to someone else: sudo tandem-server reset-owner
@@ -67037,9 +67498,9 @@ async function main() {
 `);
     return;
   }
-  await saveJson(import_node_path47.default.join(DATA, "state.json"), desk.state), relayKeysNow = await relayKeys(import_node_path47.default.join(DATA, "relay.json")).catch((error62) => {
+  await saveJson(import_node_path48.default.join(DATA, "state.json"), desk.state), relayKeysNow = await relayKeys(import_node_path48.default.join(DATA, "relay.json")).catch((error62) => {
     log(`The phones' line has no keys: ${error62.message}`);
-  }), pushNow = await pushKeys(import_node_path47.default.join(DATA, "push.json")).catch((error62) => {
+  }), pushNow = await pushKeys(import_node_path48.default.join(DATA, "push.json")).catch((error62) => {
     log(`Alerts for phones have no key: ${error62.message}`);
   }), relayKeysNow && (desk.relayId = relayKeysNow.rid);
   let relayWanted = () => {
@@ -67161,17 +67622,17 @@ async function main() {
   });
   control.headersTimeout = 1e4, control.requestTimeout = 6e4, await new Promise((resolve, reject) => {
     control.once("error", reject), control.listen(CONTROL_PORT, LOOPBACK ? "127.0.0.1" : "0.0.0.0", () => resolve());
-  }), log(`Tandem Server ${VERSION} is ready. Control port ${CONTROL_PORT}, game port ${GAME_PORT}.`), desk.claimCode ? (await (0, import_promises58.writeFile)(import_node_path47.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
-`), log(`Not owned yet. In Tandem: My servers > Add a server, then type this code: ${desk.claimCode}`)) : await (0, import_promises58.rm)(import_node_path47.default.join(DATA, "claim-code.txt"), { force: !0 }), await readDisk(), desk.state.owner && await applyConfig(desk.state.config), relayWanted();
+  }), log(`Tandem Server ${VERSION} is ready. Control port ${CONTROL_PORT}, game port ${GAME_PORT}.`), desk.claimCode ? (await (0, import_promises59.writeFile)(import_node_path48.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
+`), log(`Not owned yet. In Tandem: My servers > Add a server, then type this code: ${desk.claimCode}`)) : await (0, import_promises59.rm)(import_node_path48.default.join(DATA, "claim-code.txt"), { force: !0 }), await readDisk(), desk.state.owner && await applyConfig(desk.state.config), relayWanted();
   let autoBackup = !1, logsTrimmedAt = 0, trimGameLogs = async () => {
     let world = worldFor(desk.state.config);
     if (!world) return;
-    let dir = import_node_path47.default.join(world.root, "logs"), gone = 0;
-    for (let name of await (0, import_promises58.readdir)(dir).catch(() => [])) {
+    let dir = import_node_path48.default.join(world.root, "logs"), gone = 0;
+    for (let name of await (0, import_promises59.readdir)(dir).catch(() => [])) {
       if (!/^\d{4}-\d{2}-\d{2}-\d+\.log\.gz$/.test(name)) continue;
-      let file2 = import_node_path47.default.join(dir, name), info = await (0, import_promises58.stat)(file2).catch(() => {
+      let file2 = import_node_path48.default.join(dir, name), info = await (0, import_promises59.stat)(file2).catch(() => {
       });
-      info?.isFile() && Date.now() - info.mtimeMs > 14 * 864e5 && (await (0, import_promises58.rm)(file2, { force: !0 }), gone++);
+      info?.isFile() && Date.now() - info.mtimeMs > 14 * 864e5 && (await (0, import_promises59.rm)(file2, { force: !0 }), gone++);
     }
     if (gone) {
       let memory2 = { ...desk.state.autopilot ?? {} };
