@@ -178,7 +178,9 @@ if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
   # (3.0.0, H8) Minecraft's own port, used only when the owner turns on "Open to Minecraft directly" (nothing listens on it otherwise).
   ufw allow 25565/tcp >/dev/null; echo "Opened 25565 (TCP) for Minecraft, used only when you open the server to Minecraft directly."
   # (3.0.0, H8) Geyser's port for Bedrock players (phones, tablets, consoles), used only when the owner lets them in.
-  ufw allow 19132/udp >/dev/null; echo "Opened 19132 (UDP) for Minecraft Bedrock players, used only when you let them in."
+  # (3.1) Bedrock 26.60 (27 Oct 2026) connects only over NetherNet: Geyser's signalling needs TCP on the same port as the
+  # game's UDP (geysermc.org/blog/preparing-for-nethernet, read 9 Dec 2026; seen in the lab: "Built-in signaling started on http://0.0.0.0:<port>").
+  ufw allow 19132/udp >/dev/null; ufw allow 19132/tcp >/dev/null; echo "Opened 19132 (UDP and TCP) for Minecraft Bedrock players, used only when you let them in."
   # (3.0.0, Part I) The live web map of a Paper server (squaremap's own web server), used only when the owner turns it on.
   ufw allow 8080/tcp >/dev/null; echo "Opened 8080 (TCP) for the live web map, used only when you turn it on."
   # (3.0.0, milestone 6) Valheim's own two ports (Join IP), used only by a Valheim server.
