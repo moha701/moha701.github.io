@@ -56,6 +56,7 @@ mkdir -p /opt/tandem-server /var/lib/tandem-server
 chown tandem:tandem /var/lib/tandem-server && chmod 700 /var/lib/tandem-server
 # ((3.1) `tandem-server update` on a server that takes only signed updates: the program comes from the developer's GitHub
 #  release, checked against the sums whose signature the running program checked (TANDEM_SIGNED_SUMS).)
+TANDEM_SIGNED_SUMS="${TANDEM_SIGNED_SUMS:-}"; TANDEM_SIGNED_BASE="${TANDEM_SIGNED_BASE:-}"
 if [ -n "$TANDEM_SIGNED_SUMS" ] && [ -f "$TANDEM_SIGNED_SUMS" ] && [ -n "$TANDEM_SIGNED_BASE" ]; then
   curl -fsSL "$TANDEM_SIGNED_BASE/tandem-server.cjs" -o /opt/tandem-server/tandem-server.cjs.new
   want=$(awk '$1=="file" && $2=="tandem-server.cjs"{print $3}' "$TANDEM_SIGNED_SUMS")
