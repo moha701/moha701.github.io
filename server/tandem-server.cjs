@@ -1,4 +1,4 @@
-// Tandem Server 3.0.23. All rights reserved.
+// Tandem Server 3.0.24. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -29,9 +29,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 )), __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: !0 }), mod);
 
-// ../t/node_modules/reflect-metadata/Reflect.js
+// ../../../../../../home/claude/t/node_modules/reflect-metadata/Reflect.js
 var require_Reflect = __commonJS({
-  "../t/node_modules/reflect-metadata/Reflect.js"() {
+  "../../../../../../home/claude/t/node_modules/reflect-metadata/Reflect.js"() {
     var Reflect2;
     (function(Reflect3) {
       (function(factory) {
@@ -848,7 +848,7 @@ var require_Reflect = __commonJS({
   }
 });
 
-// ../t/node_modules/tslib/tslib.es6.mjs
+// ../../../../../../home/claude/t/node_modules/tslib/tslib.es6.mjs
 var tslib_es6_exports = {};
 __export(tslib_es6_exports, {
   __addDisposableResource: () => __addDisposableResource,
@@ -1235,7 +1235,7 @@ function __rewriteRelativeImportExtension(path56, preserveJsx) {
   }) : path56;
 }
 var extendStatics, __assign, __createBinding, __setModuleDefault, ownKeys, _SuppressedError, tslib_es6_default, init_tslib_es6 = __esm({
-  "../t/node_modules/tslib/tslib.es6.mjs"() {
+  "../../../../../../home/claude/t/node_modules/tslib/tslib.es6.mjs"() {
     extendStatics = function(d, b) {
       return extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
         d2.__proto__ = b2;
@@ -1313,9 +1313,9 @@ var extendStatics, __assign, __createBinding, __setModuleDefault, ownKeys, _Supp
   }
 });
 
-// ../t/node_modules/pvtsutils/build/index.js
+// ../../../../../../home/claude/t/node_modules/pvtsutils/build/index.js
 var require_build = __commonJS({
-  "../t/node_modules/pvtsutils/build/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/pvtsutils/build/index.js"(exports2) {
     "use strict";
     var ARRAY_BUFFER_NAME = "[object ArrayBuffer]", BufferSourceConverter = class _BufferSourceConverter {
       static isArrayBuffer(data) {
@@ -1591,9 +1591,9 @@ var require_build = __commonJS({
   }
 });
 
-// ../t/node_modules/pvutils/build/utils.js
+// ../../../../../../home/claude/t/node_modules/pvutils/build/utils.js
 var require_utils = __commonJS({
-  "../t/node_modules/pvutils/build/utils.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/pvutils/build/utils.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     function getUTCDate(date5) {
@@ -1809,9 +1809,9 @@ var require_utils = __commonJS({
   }
 });
 
-// ../t/node_modules/asn1js/build/index.js
+// ../../../../../../home/claude/t/node_modules/asn1js/build/index.js
 var require_build2 = __commonJS({
-  "../t/node_modules/asn1js/build/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/asn1js/build/index.js"(exports2) {
     "use strict";
     var pvtsutils = require_build(), pvutils = require_utils();
     function _interopNamespaceDefault(e2) {
@@ -4233,9 +4233,9 @@ ${values.join(`
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/bytes/buffer-source.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/buffer-source.js
 var require_buffer_source = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/bytes/buffer-source.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/buffer-source.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isArrayBuffer = isArrayBuffer;
@@ -4321,9 +4321,9 @@ var require_buffer_source = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/bytes/concat.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/concat.js
 var require_concat = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/bytes/concat.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/concat.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.concatToUint8Array = concatToUint8Array;
@@ -4349,9 +4349,9 @@ var require_concat = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/bytes/equal.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/equal.js
 var require_equal = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/bytes/equal.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/equal.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.equal = equal;
@@ -4368,9 +4368,9 @@ var require_equal = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/bytes/sequence.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/sequence.js
 var require_sequence = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/bytes/sequence.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/sequence.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.indexOf = indexOf;
@@ -4476,9 +4476,9 @@ var require_sequence = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/bytes/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/index.js
 var require_bytes = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/bytes/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.tail = exports2.startsWith = exports2.slice = exports2.lastIndexOf = exports2.indexOf = exports2.includes = exports2.endsWith = exports2.copy = exports2.compare = exports2.equal = exports2.concatToUint8Array = exports2.concat = exports2.toViewCopy = exports2.toView = exports2.toUint8ArrayCopy = exports2.toUint8Array = exports2.toArrayBufferLike = exports2.toArrayBuffer = exports2.isSharedArrayBuffer = exports2.isBufferSource = exports2.isArrayBufferView = exports2.isArrayBufferLike = exports2.isArrayBuffer = exports2.assertBufferSource = void 0;
@@ -4561,9 +4561,9 @@ var require_bytes = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/encoding/binary.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/binary.js
 var require_binary = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/encoding/binary.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/binary.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.binary = void 0;
@@ -4590,9 +4590,9 @@ var require_binary = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/encoding/hex.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/hex.js
 var require_hex = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/encoding/hex.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/hex.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.hex = exports2.formats = void 0;
@@ -4761,9 +4761,9 @@ var require_hex = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/encoding/utf8.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/utf8.js
 var require_utf8 = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/encoding/utf8.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/utf8.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.utf8 = void 0;
@@ -4780,9 +4780,9 @@ var require_utf8 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/encoding/utf16.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/utf16.js
 var require_utf16 = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/encoding/utf16.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/utf16.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.utf16 = void 0;
@@ -4805,9 +4805,9 @@ var require_utf16 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/encoding/base64.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/base64.js
 var require_base64 = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/encoding/base64.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/base64.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.base64 = void 0;
@@ -4848,9 +4848,9 @@ var require_base64 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/encoding/base64url.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/base64url.js
 var require_base64url = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/encoding/base64url.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/base64url.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.base64url = void 0;
@@ -4878,9 +4878,9 @@ var require_base64url = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/encoding/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/index.js
 var require_encoding = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/encoding/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.base64url = exports2.base64 = exports2.utf16 = exports2.utf8 = exports2.hex = exports2.binary = void 0;
@@ -4894,9 +4894,9 @@ var require_encoding = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/pem/pem.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/pem/pem.js
 var require_pem = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/pem/pem.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/pem/pem.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.pemConverter = exports2.pem = void 0;
@@ -5022,9 +5022,9 @@ var require_pem = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/pem/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/pem/index.js
 var require_pem2 = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/pem/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/pem/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.pemConverter = exports2.pem = exports2.parse = exports2.format = exports2.findAll = exports2.find = exports2.encodeMany = exports2.encode = exports2.decodeFirst = exports2.decode = void 0;
@@ -5062,9 +5062,9 @@ var require_pem2 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/converters/registry.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/registry.js
 var require_registry = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/converters/registry.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/registry.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.createConverterRegistry = createConverterRegistry;
@@ -5203,9 +5203,9 @@ var require_registry = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/converters/defaults.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/defaults.js
 var require_defaults = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/converters/defaults.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/defaults.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.defaultConverterRegistry = exports2.defaultConverters = exports2.utf16leConverter = exports2.utf16beConverter = exports2.utf8Converter = exports2.base64urlConverter = exports2.base64Converter = exports2.hexConverter = exports2.binaryConverter = exports2.pemConverter = void 0;
@@ -5281,9 +5281,9 @@ var require_defaults = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/converters/convert.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/convert.js
 var require_convert = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/converters/convert.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/convert.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.convert = void 0;
@@ -5356,9 +5356,9 @@ var require_convert = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/converters/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/index.js
 var require_converters = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/converters/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.convert = exports2.utf8Converter = exports2.utf16leConverter = exports2.utf16beConverter = exports2.pemConverter = exports2.hexConverter = exports2.defaultConverters = exports2.defaultConverterRegistry = exports2.binaryConverter = exports2.base64urlConverter = exports2.base64Converter = exports2.createConverterRegistry = void 0;
@@ -5404,9 +5404,9 @@ var require_converters = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/legacy/buffer-source-converter.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/buffer-source-converter.js
 var require_buffer_source_converter = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/legacy/buffer-source-converter.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/buffer-source-converter.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.BufferSourceConverter = void 0;
@@ -5443,9 +5443,9 @@ var require_buffer_source_converter = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/legacy/convert.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/convert.js
 var require_convert2 = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/legacy/convert.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/convert.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Convert = void 0;
@@ -5518,9 +5518,9 @@ var require_convert2 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/legacy/functions.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/functions.js
 var require_functions = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/legacy/functions.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/functions.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.assign = assign;
@@ -5543,9 +5543,9 @@ var require_functions = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/legacy/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/index.js
 var require_legacy = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/legacy/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isEqual = exports2.combine = exports2.assign = exports2.Convert = exports2.BufferSourceConverter = void 0;
@@ -5570,9 +5570,9 @@ var require_legacy = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/utils/build/cjs/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/index.js
 var require_cjs = __commonJS({
-  "../t/node_modules/@peculiar/utils/build/cjs/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.bytes = void 0;
@@ -5586,9 +5586,9 @@ var require_cjs = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/enums.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/enums.js
 var require_enums = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/enums.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/enums.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnPropTypes = exports2.AsnTypeTypes = void 0;
@@ -5603,9 +5603,9 @@ var require_enums = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/types/bit_string.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/types/bit_string.js
 var require_bit_string = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/types/bit_string.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/types/bit_string.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.BitString = void 0;
@@ -5656,9 +5656,9 @@ var require_bit_string = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/types/octet_string.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/types/octet_string.js
 var require_octet_string = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/types/octet_string.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/types/octet_string.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.OctetString = void 0;
@@ -5689,9 +5689,9 @@ var require_octet_string = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/types/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/types/index.js
 var require_types = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/types/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/types/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -5700,9 +5700,9 @@ var require_types = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/converters.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/converters.js
 var require_converters2 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/converters.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/converters.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnNullConverter = exports2.AsnGeneralizedTimeConverter = exports2.AsnUTCTimeConverter = exports2.AsnCharacterStringConverter = exports2.AsnGeneralStringConverter = exports2.AsnVisibleStringConverter = exports2.AsnGraphicStringConverter = exports2.AsnIA5StringConverter = exports2.AsnVideotexStringConverter = exports2.AsnTeletexStringConverter = exports2.AsnPrintableStringConverter = exports2.AsnNumericStringConverter = exports2.AsnUniversalStringConverter = exports2.AsnBmpStringConverter = exports2.AsnUtf8StringConverter = exports2.AsnConstructedOctetStringConverter = exports2.AsnOctetStringConverter = exports2.AsnBooleanConverter = exports2.AsnRelativeObjectIdentifierConverter = exports2.AsnObjectIdentifierConverter = exports2.AsnBitStringConverter = exports2.AsnIntegerBigIntConverter = exports2.AsnIntegerArrayBufferConverter = exports2.AsnEnumeratedConverter = exports2.AsnIntegerConverter = exports2.AsnAnyConverter = void 0;
@@ -5844,9 +5844,9 @@ var require_converters2 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/helper.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/helper.js
 var require_helper = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/helper.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/helper.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isConvertible = isConvertible;
@@ -5874,9 +5874,9 @@ var require_helper = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/schema.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/schema.js
 var require_schema = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/schema.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/schema.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnSchemaStorage = void 0;
@@ -5997,9 +5997,9 @@ var require_schema = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/storage.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/storage.js
 var require_storage = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/storage.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/storage.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.schemaStorage = void 0;
@@ -6008,9 +6008,9 @@ var require_storage = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/decorators.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/decorators.js
 var require_decorators = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/decorators.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/decorators.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnProp = exports2.AsnSequenceType = exports2.AsnSetType = exports2.AsnChoiceType = exports2.AsnType = void 0;
@@ -6047,9 +6047,9 @@ var require_decorators = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/errors/schema_validation.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/errors/schema_validation.js
 var require_schema_validation = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/errors/schema_validation.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/errors/schema_validation.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnSchemaValidationError = void 0;
@@ -6060,9 +6060,9 @@ var require_schema_validation = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/errors/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/errors/index.js
 var require_errors = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/errors/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/errors/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -6070,9 +6070,9 @@ var require_errors = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/parser.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/parser.js
 var require_parser = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/parser.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/parser.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnParser = void 0;
@@ -6290,9 +6290,9 @@ var require_parser = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/serializer.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/serializer.js
 var require_serializer = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/serializer.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/serializer.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnSerializer = void 0;
@@ -6399,9 +6399,9 @@ var require_serializer = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/objects.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/objects.js
 var require_objects = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/objects.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/objects.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnArray = void 0;
@@ -6420,9 +6420,9 @@ var require_objects = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/convert.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/convert.js
 var require_convert3 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/convert.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/convert.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnConvert = void 0;
@@ -6444,9 +6444,9 @@ var require_convert3 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-schema/build/cjs/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/index.js
 var require_cjs2 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-schema/build/cjs/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnSerializer = exports2.AsnParser = exports2.AsnPropTypes = exports2.AsnTypeTypes = exports2.AsnSetType = exports2.AsnSequenceType = exports2.AsnChoiceType = exports2.AsnType = exports2.AsnProp = void 0;
@@ -6490,9 +6490,9 @@ var require_cjs2 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/ip_converter.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/ip_converter.js
 var require_ip_converter = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/ip_converter.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/ip_converter.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.IpConverter = void 0;
@@ -6600,9 +6600,9 @@ var require_ip_converter = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/name.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/name.js
 var require_name = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/name.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/name.js"(exports2) {
     "use strict";
     var RelativeDistinguishedName_1, RDNSequence_1, Name_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -6709,9 +6709,9 @@ var require_name = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/general_name.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/general_name.js
 var require_general_name = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/general_name.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/general_name.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.GeneralName = exports2.EDIPartyName = exports2.OtherName = exports2.AsnIpConverter = void 0;
@@ -6844,9 +6844,9 @@ var require_general_name = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/object_identifiers.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/object_identifiers.js
 var require_object_identifiers = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/object_identifiers.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/object_identifiers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_alg_unsigned = exports2.id_ce = exports2.id_ad_caRepository = exports2.id_ad_timeStamping = exports2.id_ad_caIssuers = exports2.id_ad_ocsp = exports2.id_qt_unotice = exports2.id_qt_csp = exports2.id_ad = exports2.id_kp = exports2.id_qt = exports2.id_pe = exports2.id_pkix = void 0;
@@ -6866,9 +6866,9 @@ var require_object_identifiers = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_information_access.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_information_access.js
 var require_authority_information_access = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_information_access.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_information_access.js"(exports2) {
     "use strict";
     var AuthorityInfoAccessSyntax_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -6904,9 +6904,9 @@ var require_authority_information_access = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_key_identifier.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_key_identifier.js
 var require_authority_key_identifier = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_key_identifier.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_key_identifier.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AuthorityKeyIdentifier = exports2.KeyIdentifier = exports2.id_ce_authorityKeyIdentifier = void 0;
@@ -6953,9 +6953,9 @@ var require_authority_key_identifier = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/basic_constraints.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/basic_constraints.js
 var require_basic_constraints = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/basic_constraints.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/basic_constraints.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.BasicConstraints = exports2.id_ce_basicConstraints = void 0;
@@ -6984,9 +6984,9 @@ var require_basic_constraints = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/general_names.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/general_names.js
 var require_general_names = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/general_names.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/general_names.js"(exports2) {
     "use strict";
     var GeneralNames_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7006,9 +7006,9 @@ var require_general_names = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_issuer.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_issuer.js
 var require_certificate_issuer = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_issuer.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_issuer.js"(exports2) {
     "use strict";
     var CertificateIssuer_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7027,9 +7027,9 @@ var require_certificate_issuer = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_policies.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_policies.js
 var require_certificate_policies = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_policies.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_policies.js"(exports2) {
     "use strict";
     var CertificatePolicies_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7166,9 +7166,9 @@ var require_certificate_policies = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_number.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_number.js
 var require_crl_number = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_number.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_number.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.CRLNumber = exports2.id_ce_cRLNumber = void 0;
@@ -7190,9 +7190,9 @@ var require_crl_number = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_delta_indicator.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_delta_indicator.js
 var require_crl_delta_indicator = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_delta_indicator.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_delta_indicator.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.BaseCRLNumber = exports2.id_ce_deltaCRLIndicator = void 0;
@@ -7207,9 +7207,9 @@ var require_crl_delta_indicator = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_distribution_points.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_distribution_points.js
 var require_crl_distribution_points = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_distribution_points.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_distribution_points.js"(exports2) {
     "use strict";
     var CRLDistributionPoints_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7304,9 +7304,9 @@ var require_crl_distribution_points = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_freshest.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_freshest.js
 var require_crl_freshest = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_freshest.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_freshest.js"(exports2) {
     "use strict";
     var FreshestCRL_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7328,9 +7328,9 @@ var require_crl_freshest = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_issuing_distribution_point.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_issuing_distribution_point.js
 var require_crl_issuing_distribution_point = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_issuing_distribution_point.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_issuing_distribution_point.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.IssuingDistributionPoint = exports2.id_ce_issuingDistributionPoint = void 0;
@@ -7399,9 +7399,9 @@ var require_crl_issuing_distribution_point = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_reason.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_reason.js
 var require_crl_reason = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_reason.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_reason.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.CRLReason = exports2.CRLReasons = exports2.id_ce_cRLReasons = void 0;
@@ -7433,9 +7433,9 @@ var require_crl_reason = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/extended_key_usage.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/extended_key_usage.js
 var require_extended_key_usage = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/extended_key_usage.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/extended_key_usage.js"(exports2) {
     "use strict";
     var ExtendedKeyUsage_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7464,9 +7464,9 @@ var require_extended_key_usage = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/inhibit_any_policy.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/inhibit_any_policy.js
 var require_inhibit_any_policy = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/inhibit_any_policy.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/inhibit_any_policy.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.InhibitAnyPolicy = exports2.id_ce_inhibitAnyPolicy = void 0;
@@ -7491,9 +7491,9 @@ var require_inhibit_any_policy = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/invalidity_date.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/invalidity_date.js
 var require_invalidity_date = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/invalidity_date.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/invalidity_date.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.InvalidityDate = exports2.id_ce_invalidityDate = void 0;
@@ -7515,9 +7515,9 @@ var require_invalidity_date = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/issuer_alternative_name.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/issuer_alternative_name.js
 var require_issuer_alternative_name = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/issuer_alternative_name.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/issuer_alternative_name.js"(exports2) {
     "use strict";
     var IssueAlternativeName_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7536,9 +7536,9 @@ var require_issuer_alternative_name = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/key_usage.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/key_usage.js
 var require_key_usage = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/key_usage.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/key_usage.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.KeyUsage = exports2.KeyUsageFlags = exports2.id_ce_keyUsage = void 0;
@@ -7561,9 +7561,9 @@ var require_key_usage = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/name_constraints.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/name_constraints.js
 var require_name_constraints = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/name_constraints.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/name_constraints.js"(exports2) {
     "use strict";
     var GeneralSubtrees_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7637,9 +7637,9 @@ var require_name_constraints = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_constraints.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_constraints.js
 var require_policy_constraints = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_constraints.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_constraints.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.PolicyConstraints = exports2.id_ce_policyConstraints = void 0;
@@ -7674,9 +7674,9 @@ var require_policy_constraints = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_mappings.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_mappings.js
 var require_policy_mappings = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_mappings.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_mappings.js"(exports2) {
     "use strict";
     var PolicyMappings_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7712,9 +7712,9 @@ var require_policy_mappings = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_alternative_name.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_alternative_name.js
 var require_subject_alternative_name = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_alternative_name.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_alternative_name.js"(exports2) {
     "use strict";
     var SubjectAlternativeName_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7733,9 +7733,9 @@ var require_subject_alternative_name = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/attribute.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/attribute.js
 var require_attribute = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/attribute.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/attribute.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Attribute = void 0;
@@ -7759,9 +7759,9 @@ var require_attribute = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_directory_attributes.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_directory_attributes.js
 var require_subject_directory_attributes = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_directory_attributes.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_directory_attributes.js"(exports2) {
     "use strict";
     var SubjectDirectoryAttributes_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7783,9 +7783,9 @@ var require_subject_directory_attributes = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_key_identifier.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_key_identifier.js
 var require_subject_key_identifier = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_key_identifier.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_key_identifier.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SubjectKeyIdentifier = exports2.id_ce_subjectKeyIdentifier = void 0;
@@ -7797,9 +7797,9 @@ var require_subject_key_identifier = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/private_key_usage_period.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/private_key_usage_period.js
 var require_private_key_usage_period = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/private_key_usage_period.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/private_key_usage_period.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.PrivateKeyUsagePeriod = exports2.id_ce_privateKeyUsagePeriod = void 0;
@@ -7832,9 +7832,9 @@ var require_private_key_usage_period = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/entrust_version_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/entrust_version_info.js
 var require_entrust_version_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/entrust_version_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/entrust_version_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.EntrustVersionInfo = exports2.EntrustInfo = exports2.EntrustInfoFlags = exports2.id_entrust_entrustVersInfo = void 0;
@@ -7871,9 +7871,9 @@ var require_entrust_version_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_info_access.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_info_access.js
 var require_subject_info_access = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_info_access.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_info_access.js"(exports2) {
     "use strict";
     var SubjectInfoAccessSyntax_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7895,9 +7895,9 @@ var require_subject_info_access = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/index.js
 var require_extensions = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -7929,9 +7929,9 @@ var require_extensions = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/algorithm_identifier.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/algorithm_identifier.js
 var require_algorithm_identifier = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/algorithm_identifier.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/algorithm_identifier.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AlgorithmIdentifier = void 0;
@@ -7958,9 +7958,9 @@ var require_algorithm_identifier = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/subject_public_key_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/subject_public_key_info.js
 var require_subject_public_key_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/subject_public_key_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/subject_public_key_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SubjectPublicKeyInfo = void 0;
@@ -7981,9 +7981,9 @@ var require_subject_public_key_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/time.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/time.js
 var require_time = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/time.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/time.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Time = void 0;
@@ -8018,9 +8018,9 @@ var require_time = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/validity.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/validity.js
 var require_validity = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/validity.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/validity.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Validity = void 0;
@@ -8041,9 +8041,9 @@ var require_validity = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extension.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extension.js
 var require_extension = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extension.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extension.js"(exports2) {
     "use strict";
     var Extensions_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -8085,9 +8085,9 @@ var require_extension = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/types.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/types.js
 var require_types2 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/types.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/types.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Version = void 0;
@@ -8098,9 +8098,9 @@ var require_types2 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_certificate.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_certificate.js
 var require_tbs_certificate = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_certificate.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_certificate.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.TBSCertificate = void 0;
@@ -8174,9 +8174,9 @@ var require_tbs_certificate = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/certificate.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/certificate.js
 var require_certificate = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/certificate.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/certificate.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Certificate = void 0;
@@ -8205,9 +8205,9 @@ var require_certificate = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_cert_list.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_cert_list.js
 var require_tbs_cert_list = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_cert_list.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_cert_list.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.TBSCertList = exports2.RevokedCertificate = void 0;
@@ -8288,9 +8288,9 @@ var require_tbs_cert_list = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/certificate_list.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/certificate_list.js
 var require_certificate_list = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/certificate_list.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/certificate_list.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.CertificateList = void 0;
@@ -8319,9 +8319,9 @@ var require_certificate_list = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509/build/cjs/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/index.js
 var require_cjs3 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509/build/cjs/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -8344,9 +8344,9 @@ var require_cjs3 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/issuer_and_serial_number.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/issuer_and_serial_number.js
 var require_issuer_and_serial_number = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/issuer_and_serial_number.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/issuer_and_serial_number.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.IssuerAndSerialNumber = void 0;
@@ -8370,9 +8370,9 @@ var require_issuer_and_serial_number = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/signer_identifier.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/signer_identifier.js
 var require_signer_identifier = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/signer_identifier.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/signer_identifier.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SignerIdentifier = void 0;
@@ -8400,9 +8400,9 @@ var require_signer_identifier = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/types.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/types.js
 var require_types3 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/types.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/types.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.KeyDerivationAlgorithmIdentifier = exports2.MessageAuthenticationCodeAlgorithm = exports2.ContentEncryptionAlgorithmIdentifier = exports2.KeyEncryptionAlgorithmIdentifier = exports2.SignatureAlgorithmIdentifier = exports2.DigestAlgorithmIdentifier = exports2.CMSVersion = void 0;
@@ -8449,9 +8449,9 @@ var require_types3 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/attribute.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attribute.js
 var require_attribute2 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/attribute.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attribute.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Attribute = void 0;
@@ -8475,9 +8475,9 @@ var require_attribute2 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/signer_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/signer_info.js
 var require_signer_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/signer_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/signer_info.js"(exports2) {
     "use strict";
     var SignerInfos_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -8545,9 +8545,9 @@ var require_signer_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/counter_signature.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/counter_signature.js
 var require_counter_signature = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/counter_signature.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/counter_signature.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.CounterSignature = exports2.id_counterSignature = void 0;
@@ -8562,9 +8562,9 @@ var require_counter_signature = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/message_digest.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/message_digest.js
 var require_message_digest = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/message_digest.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/message_digest.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.MessageDigest = exports2.id_messageDigest = void 0;
@@ -8576,9 +8576,9 @@ var require_message_digest = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/signing_time.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/signing_time.js
 var require_signing_time = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/signing_time.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/signing_time.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SigningTime = exports2.id_signingTime = void 0;
@@ -8593,9 +8593,9 @@ var require_signing_time = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/index.js
 var require_attributes = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_contentType = void 0;
@@ -8607,9 +8607,9 @@ var require_attributes = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_clear_attrs.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_clear_attrs.js
 var require_aa_clear_attrs = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_clear_attrs.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_clear_attrs.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ACClearAttrs = void 0;
@@ -8637,9 +8637,9 @@ var require_aa_clear_attrs = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_spec.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_spec.js
 var require_attr_spec = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_spec.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_spec.js"(exports2) {
     "use strict";
     var AttrSpec_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -8659,9 +8659,9 @@ var require_attr_spec = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_controls.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_controls.js
 var require_aa_controls = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_controls.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_controls.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AAControls = void 0;
@@ -8706,9 +8706,9 @@ var require_aa_controls = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/issuer_serial.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/issuer_serial.js
 var require_issuer_serial = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/issuer_serial.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/issuer_serial.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.IssuerSerial = void 0;
@@ -8739,9 +8739,9 @@ var require_issuer_serial = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_digest_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_digest_info.js
 var require_object_digest_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_digest_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_digest_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ObjectDigestInfo = exports2.DigestedObjectType = void 0;
@@ -8777,9 +8777,9 @@ var require_object_digest_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/v2_form.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/v2_form.js
 var require_v2_form = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/v2_form.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/v2_form.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.V2Form = void 0;
@@ -8817,9 +8817,9 @@ var require_v2_form = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_issuer.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_issuer.js
 var require_attr_cert_issuer = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_issuer.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_issuer.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AttCertIssuer = void 0;
@@ -8850,9 +8850,9 @@ var require_attr_cert_issuer = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_validity_period.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_validity_period.js
 var require_attr_cert_validity_period = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_validity_period.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_validity_period.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AttCertValidityPeriod = void 0;
@@ -8873,9 +8873,9 @@ var require_attr_cert_validity_period = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/holder.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/holder.js
 var require_holder = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/holder.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/holder.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Holder = void 0;
@@ -8915,9 +8915,9 @@ var require_holder = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate_info.js
 var require_attribute_certificate_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AttributeCertificateInfo = exports2.AttCertVersion = void 0;
@@ -8982,9 +8982,9 @@ var require_attribute_certificate_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate.js
 var require_attribute_certificate = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AttributeCertificate = void 0;
@@ -9009,9 +9009,9 @@ var require_attribute_certificate = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/class_list.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/class_list.js
 var require_class_list = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/class_list.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/class_list.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ClassList = exports2.ClassListFlags = void 0;
@@ -9025,9 +9025,9 @@ var require_class_list = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/security_category.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/security_category.js
 var require_security_category = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/security_category.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/security_category.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SecurityCategory = void 0;
@@ -9056,9 +9056,9 @@ var require_security_category = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/clearance.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/clearance.js
 var require_clearance = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/clearance.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/clearance.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Clearance = void 0;
@@ -9089,9 +9089,9 @@ var require_clearance = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/ietf_attr_syntax.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/ietf_attr_syntax.js
 var require_ietf_attr_syntax = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/ietf_attr_syntax.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/ietf_attr_syntax.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.IetfAttrSyntax = exports2.IetfAttrSyntaxValueChoices = void 0;
@@ -9138,9 +9138,9 @@ var require_ietf_attr_syntax = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_identifiers.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_identifiers.js
 var require_object_identifiers2 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_identifiers.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_identifiers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_at_clearance = exports2.id_at_role = exports2.id_at = exports2.id_aca_encAttrs = exports2.id_aca_group = exports2.id_aca_chargingIdentity = exports2.id_aca_accessIdentity = exports2.id_aca_authenticationInfo = exports2.id_aca = exports2.id_ce_targetInformation = exports2.id_pe_ac_proxying = exports2.id_pe_aaControls = exports2.id_pe_ac_auditIdentity = void 0;
@@ -9161,9 +9161,9 @@ var require_object_identifiers2 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/target.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/target.js
 var require_target = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/target.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/target.js"(exports2) {
     "use strict";
     var Targets_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -9240,9 +9240,9 @@ var require_target = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/proxy_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/proxy_info.js
 var require_proxy_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/proxy_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/proxy_info.js"(exports2) {
     "use strict";
     var ProxyInfo_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -9262,9 +9262,9 @@ var require_proxy_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/role_syntax.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/role_syntax.js
 var require_role_syntax = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/role_syntax.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/role_syntax.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.RoleSyntax = void 0;
@@ -9294,9 +9294,9 @@ var require_role_syntax = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/svce_auth_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/svce_auth_info.js
 var require_svce_auth_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/svce_auth_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/svce_auth_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SvceAuthInfo = void 0;
@@ -9324,9 +9324,9 @@ var require_svce_auth_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/index.js
 var require_cjs4 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -9353,9 +9353,9 @@ var require_cjs4 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/certificate_choices.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/certificate_choices.js
 var require_certificate_choices = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/certificate_choices.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/certificate_choices.js"(exports2) {
     "use strict";
     var CertificateSet_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -9418,9 +9418,9 @@ var require_certificate_choices = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/content_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/content_info.js
 var require_content_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/content_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/content_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ContentInfo = void 0;
@@ -9444,9 +9444,9 @@ var require_content_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/encapsulated_content_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/encapsulated_content_info.js
 var require_encapsulated_content_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/encapsulated_content_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/encapsulated_content_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.EncapsulatedContentInfo = exports2.EncapsulatedContent = void 0;
@@ -9488,9 +9488,9 @@ var require_encapsulated_content_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/encrypted_content_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/encrypted_content_info.js
 var require_encrypted_content_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/encrypted_content_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/encrypted_content_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.EncryptedContentInfo = exports2.EncryptedContent = void 0;
@@ -9547,9 +9547,9 @@ var require_encrypted_content_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/other_key_attribute.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/other_key_attribute.js
 var require_other_key_attribute = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/other_key_attribute.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/other_key_attribute.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.OtherKeyAttribute = void 0;
@@ -9573,9 +9573,9 @@ var require_other_key_attribute = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/key_agree_recipient_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/key_agree_recipient_info.js
 var require_key_agree_recipient_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/key_agree_recipient_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/key_agree_recipient_info.js"(exports2) {
     "use strict";
     var RecipientEncryptedKeys_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -9739,9 +9739,9 @@ var require_key_agree_recipient_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/key_trans_recipient_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/key_trans_recipient_info.js
 var require_key_trans_recipient_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/key_trans_recipient_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/key_trans_recipient_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.KeyTransRecipientInfo = exports2.RecipientIdentifier = void 0;
@@ -9791,9 +9791,9 @@ var require_key_trans_recipient_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/kek_recipient_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/kek_recipient_info.js
 var require_kek_recipient_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/kek_recipient_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/kek_recipient_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.KEKRecipientInfo = exports2.KEKIdentifier = void 0;
@@ -9846,9 +9846,9 @@ var require_kek_recipient_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/password_recipient_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/password_recipient_info.js
 var require_password_recipient_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/password_recipient_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/password_recipient_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.PasswordRecipientInfo = void 0;
@@ -9881,9 +9881,9 @@ var require_password_recipient_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_info.js
 var require_recipient_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.RecipientInfo = exports2.OtherRecipientInfo = void 0;
@@ -9956,9 +9956,9 @@ var require_recipient_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_infos.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_infos.js
 var require_recipient_infos = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_infos.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_infos.js"(exports2) {
     "use strict";
     var RecipientInfos_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -9978,9 +9978,9 @@ var require_recipient_infos = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/revocation_info_choice.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/revocation_info_choice.js
 var require_revocation_info_choice = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/revocation_info_choice.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/revocation_info_choice.js"(exports2) {
     "use strict";
     var RevocationInfoChoices_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -10035,9 +10035,9 @@ var require_revocation_info_choice = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/originator_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/originator_info.js
 var require_originator_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/originator_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/originator_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.OriginatorInfo = void 0;
@@ -10068,9 +10068,9 @@ var require_originator_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/enveloped_data.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/enveloped_data.js
 var require_enveloped_data = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/enveloped_data.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/enveloped_data.js"(exports2) {
     "use strict";
     var UnprotectedAttributes_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -10126,9 +10126,9 @@ var require_enveloped_data = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/object_identifiers.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/object_identifiers.js
 var require_object_identifiers3 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/object_identifiers.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/object_identifiers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_authData = exports2.id_encryptedData = exports2.id_digestedData = exports2.id_envelopedData = exports2.id_signedData = exports2.id_data = exports2.id_ct_contentInfo = void 0;
@@ -10142,9 +10142,9 @@ var require_object_identifiers3 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/signed_data.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/signed_data.js
 var require_signed_data = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/signed_data.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/signed_data.js"(exports2) {
     "use strict";
     var DigestAlgorithmIdentifiers_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -10204,9 +10204,9 @@ var require_signed_data = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-cms/build/cjs/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/index.js
 var require_cjs5 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-cms/build/cjs/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -10234,9 +10234,9 @@ var require_cjs5 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-ecc/build/cjs/object_identifiers.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/object_identifiers.js
 var require_object_identifiers4 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-ecc/build/cjs/object_identifiers.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/object_identifiers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_sect571r1 = exports2.id_sect571k1 = exports2.id_secp521r1 = exports2.id_sect409r1 = exports2.id_sect409k1 = exports2.id_secp384r1 = exports2.id_sect283r1 = exports2.id_sect283k1 = exports2.id_secp256r1 = exports2.id_sect233r1 = exports2.id_sect233k1 = exports2.id_secp224r1 = exports2.id_sect163r2 = exports2.id_sect163k1 = exports2.id_secp192r1 = exports2.id_ecdsaWithSHA512 = exports2.id_ecdsaWithSHA384 = exports2.id_ecdsaWithSHA256 = exports2.id_ecdsaWithSHA224 = exports2.id_ecdsaWithSHA1 = exports2.id_ecMQV = exports2.id_ecDH = exports2.id_ecPublicKey = void 0;
@@ -10266,9 +10266,9 @@ var require_object_identifiers4 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-ecc/build/cjs/algorithms.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/algorithms.js
 var require_algorithms = __commonJS({
-  "../t/node_modules/@peculiar/asn1-ecc/build/cjs/algorithms.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/algorithms.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ecdsaWithSHA512 = exports2.ecdsaWithSHA384 = exports2.ecdsaWithSHA256 = exports2.ecdsaWithSHA224 = exports2.ecdsaWithSHA1 = void 0;
@@ -10284,9 +10284,9 @@ var require_algorithms = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-ecc/build/cjs/rfc3279.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/rfc3279.js
 var require_rfc3279 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-ecc/build/cjs/rfc3279.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/rfc3279.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SpecifiedECDomain = exports2.ECPVer = exports2.Curve = exports2.FieldElement = exports2.ECPoint = exports2.FieldID = void 0;
@@ -10383,9 +10383,9 @@ var require_rfc3279 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_parameters.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_parameters.js
 var require_ec_parameters = __commonJS({
-  "../t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_parameters.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_parameters.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ECParameters = void 0;
@@ -10413,9 +10413,9 @@ var require_ec_parameters = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_private_key.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_private_key.js
 var require_ec_private_key = __commonJS({
-  "../t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_private_key.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_private_key.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ECPrivateKey = void 0;
@@ -10452,9 +10452,9 @@ var require_ec_private_key = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_signature_value.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_signature_value.js
 var require_ec_signature_value = __commonJS({
-  "../t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_signature_value.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_signature_value.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ECDSASigValue = void 0;
@@ -10481,9 +10481,9 @@ var require_ec_signature_value = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-ecc/build/cjs/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/index.js
 var require_cjs6 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-ecc/build/cjs/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -10496,9 +10496,9 @@ var require_cjs6 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/object_identifiers.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/object_identifiers.js
 var require_object_identifiers5 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/object_identifiers.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/object_identifiers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_mgf1 = exports2.id_md5 = exports2.id_md2 = exports2.id_sha512_256 = exports2.id_sha512_224 = exports2.id_sha512 = exports2.id_sha384 = exports2.id_sha256 = exports2.id_sha224 = exports2.id_sha1 = exports2.id_sha512_256WithRSAEncryption = exports2.id_sha512_224WithRSAEncryption = exports2.id_sha512WithRSAEncryption = exports2.id_sha384WithRSAEncryption = exports2.id_sha256WithRSAEncryption = exports2.id_ssha224WithRSAEncryption = exports2.id_sha224WithRSAEncryption = exports2.id_sha1WithRSAEncryption = exports2.id_md5WithRSAEncryption = exports2.id_md2WithRSAEncryption = exports2.id_RSASSA_PSS = exports2.id_pSpecified = exports2.id_RSAES_OAEP = exports2.id_rsaEncryption = exports2.id_pkcs_1 = void 0;
@@ -10530,9 +10530,9 @@ var require_object_identifiers5 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/algorithms.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/algorithms.js
 var require_algorithms2 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/algorithms.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/algorithms.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.sha512_256WithRSAEncryption = exports2.sha512_224WithRSAEncryption = exports2.sha512WithRSAEncryption = exports2.sha384WithRSAEncryption = exports2.sha256WithRSAEncryption = exports2.sha224WithRSAEncryption = exports2.sha1WithRSAEncryption = exports2.md5WithRSAEncryption = exports2.md2WithRSAEncryption = exports2.rsaEncryption = exports2.pSpecifiedEmpty = exports2.mgf1SHA1 = exports2.sha512_256 = exports2.sha512_224 = exports2.sha512 = exports2.sha384 = exports2.sha256 = exports2.sha224 = exports2.sha1 = exports2.md4 = exports2.md2 = void 0;
@@ -10573,9 +10573,9 @@ var require_algorithms2 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsaes_oaep.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsaes_oaep.js
 var require_rsaes_oaep = __commonJS({
-  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsaes_oaep.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsaes_oaep.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.RSAES_OAEP = exports2.RsaEsOaepParams = void 0;
@@ -10619,9 +10619,9 @@ var require_rsaes_oaep = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pss.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pss.js
 var require_rsassa_pss = __commonJS({
-  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pss.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pss.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.RSASSA_PSS = exports2.RsaSaPssParams = void 0;
@@ -10673,9 +10673,9 @@ var require_rsassa_pss = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pkcs1_v1_5.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pkcs1_v1_5.js
 var require_rsassa_pkcs1_v1_5 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pkcs1_v1_5.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pkcs1_v1_5.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.DigestInfo = void 0;
@@ -10696,9 +10696,9 @@ var require_rsassa_pkcs1_v1_5 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/index.js
 var require_parameters = __commonJS({
-  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -10708,9 +10708,9 @@ var require_parameters = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/other_prime_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/other_prime_info.js
 var require_other_prime_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/other_prime_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/other_prime_info.js"(exports2) {
     "use strict";
     var OtherPrimeInfos_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -10757,9 +10757,9 @@ var require_other_prime_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_private_key.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_private_key.js
 var require_rsa_private_key = __commonJS({
-  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_private_key.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_private_key.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.RSAPrivateKey = void 0;
@@ -10839,9 +10839,9 @@ var require_rsa_private_key = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_public_key.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_public_key.js
 var require_rsa_public_key = __commonJS({
-  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_public_key.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_public_key.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.RSAPublicKey = void 0;
@@ -10868,9 +10868,9 @@ var require_rsa_public_key = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/index.js
 var require_cjs7 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -10883,7 +10883,7 @@ var require_cjs7 = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/node_modules/tslib/tslib.es6.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/node_modules/tslib/tslib.es6.js
 var tslib_es6_exports2 = {};
 __export(tslib_es6_exports2, {
   __assign: () => __assign2,
@@ -11162,7 +11162,7 @@ function __classPrivateFieldSet2(receiver, privateMap, value2) {
   return privateMap.set(receiver, value2), value2;
 }
 var extendStatics2, __assign2, init_tslib_es62 = __esm({
-  "../t/node_modules/tsyringe/node_modules/tslib/tslib.es6.js"() {
+  "../../../../../../home/claude/t/node_modules/tsyringe/node_modules/tslib/tslib.es6.js"() {
     extendStatics2 = function(d, b) {
       return extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
         d2.__proto__ = b2;
@@ -11182,9 +11182,9 @@ var extendStatics2, __assign2, init_tslib_es62 = __esm({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/types/lifecycle.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/types/lifecycle.js
 var require_lifecycle = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/types/lifecycle.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/types/lifecycle.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var Lifecycle;
@@ -11195,9 +11195,9 @@ var require_lifecycle = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/types/index.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/types/index.js
 var require_types4 = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/types/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/types/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var lifecycle_1 = require_lifecycle();
@@ -11207,9 +11207,9 @@ var require_types4 = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/reflection-helpers.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/reflection-helpers.js
 var require_reflection_helpers = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/reflection-helpers.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/reflection-helpers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.defineInjectionTokenMetadata = exports2.getParamInfo = exports2.INJECTION_TOKEN_METADATA_KEY = void 0;
@@ -11235,9 +11235,9 @@ var require_reflection_helpers = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/providers/class-provider.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/class-provider.js
 var require_class_provider = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/providers/class-provider.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/class-provider.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isClassProvider = void 0;
@@ -11248,9 +11248,9 @@ var require_class_provider = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/providers/factory-provider.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/factory-provider.js
 var require_factory_provider = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/providers/factory-provider.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/factory-provider.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isFactoryProvider = void 0;
@@ -11261,9 +11261,9 @@ var require_factory_provider = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/lazy-helpers.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/lazy-helpers.js
 var require_lazy_helpers = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/lazy-helpers.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/lazy-helpers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.delay = exports2.DelayedConstructor = void 0;
@@ -11308,9 +11308,9 @@ var require_lazy_helpers = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/providers/injection-token.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/injection-token.js
 var require_injection_token = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/providers/injection-token.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/injection-token.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isConstructorToken = exports2.isTransformDescriptor = exports2.isTokenDescriptor = exports2.isNormalToken = void 0;
@@ -11334,9 +11334,9 @@ var require_injection_token = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/providers/token-provider.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/token-provider.js
 var require_token_provider = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/providers/token-provider.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/token-provider.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isTokenProvider = void 0;
@@ -11347,9 +11347,9 @@ var require_token_provider = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/providers/value-provider.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/value-provider.js
 var require_value_provider = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/providers/value-provider.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/value-provider.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isValueProvider = void 0;
@@ -11360,9 +11360,9 @@ var require_value_provider = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/providers/index.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/index.js
 var require_providers = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/providers/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var class_provider_1 = require_class_provider();
@@ -11388,9 +11388,9 @@ var require_providers = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/providers/provider.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/provider.js
 var require_provider = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/providers/provider.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/provider.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isProvider = void 0;
@@ -11402,9 +11402,9 @@ var require_provider = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/registry-base.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/registry-base.js
 var require_registry_base = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/registry-base.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/registry-base.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var RegistryBase = class {
@@ -11442,9 +11442,9 @@ var require_registry_base = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/registry.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/registry.js
 var require_registry2 = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/registry.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/registry.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var registry_base_1 = require_registry_base(), Registry = class extends registry_base_1.default {
@@ -11453,9 +11453,9 @@ var require_registry2 = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/resolution-context.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/resolution-context.js
 var require_resolution_context = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/resolution-context.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/resolution-context.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var ResolutionContext = class {
@@ -11467,9 +11467,9 @@ var require_resolution_context = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/error-helpers.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/error-helpers.js
 var require_error_helpers = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/error-helpers.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/error-helpers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.formatErrorCtor = void 0;
@@ -11489,9 +11489,9 @@ var require_error_helpers = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/types/disposable.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/types/disposable.js
 var require_disposable = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/types/disposable.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/types/disposable.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isDisposable = void 0;
@@ -11502,9 +11502,9 @@ var require_disposable = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/interceptors.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/interceptors.js
 var require_interceptors = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/interceptors.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/interceptors.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.PostResolutionInterceptors = exports2.PreResolutionInterceptors = void 0;
@@ -11523,9 +11523,9 @@ var require_interceptors = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/dependency-container.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/dependency-container.js
 var require_dependency_container = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/dependency-container.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/dependency-container.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.instance = exports2.typeInfo = void 0;
@@ -11720,9 +11720,9 @@ var require_dependency_container = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/decorators/auto-injectable.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/auto-injectable.js
 var require_auto_injectable = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/decorators/auto-injectable.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/auto-injectable.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var reflection_helpers_1 = require_reflection_helpers(), dependency_container_1 = require_dependency_container(), injection_token_1 = require_injection_token(), error_helpers_1 = require_error_helpers();
@@ -11747,9 +11747,9 @@ var require_auto_injectable = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/decorators/inject.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject.js
 var require_inject = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/decorators/inject.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var reflection_helpers_1 = require_reflection_helpers();
@@ -11765,9 +11765,9 @@ var require_inject = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/decorators/injectable.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/injectable.js
 var require_injectable = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/decorators/injectable.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/injectable.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var reflection_helpers_1 = require_reflection_helpers(), dependency_container_1 = require_dependency_container(), dependency_container_2 = require_dependency_container();
@@ -11782,9 +11782,9 @@ var require_injectable = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/decorators/registry.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/registry.js
 var require_registry3 = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/decorators/registry.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/registry.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es62(), __toCommonJS(tslib_es6_exports2)), dependency_container_1 = require_dependency_container();
@@ -11800,9 +11800,9 @@ var require_registry3 = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/decorators/singleton.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/singleton.js
 var require_singleton = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/decorators/singleton.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/singleton.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var injectable_1 = require_injectable(), dependency_container_1 = require_dependency_container();
@@ -11815,9 +11815,9 @@ var require_singleton = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/decorators/inject-all.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject-all.js
 var require_inject_all = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/decorators/inject-all.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject-all.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var reflection_helpers_1 = require_reflection_helpers();
@@ -11833,9 +11833,9 @@ var require_inject_all = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/decorators/inject-all-with-transform.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject-all-with-transform.js
 var require_inject_all_with_transform = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/decorators/inject-all-with-transform.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject-all-with-transform.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var reflection_helpers_1 = require_reflection_helpers();
@@ -11852,9 +11852,9 @@ var require_inject_all_with_transform = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/decorators/inject-with-transform.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject-with-transform.js
 var require_inject_with_transform = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/decorators/inject-with-transform.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject-with-transform.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var reflection_helpers_1 = require_reflection_helpers();
@@ -11868,9 +11868,9 @@ var require_inject_with_transform = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/decorators/scoped.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/scoped.js
 var require_scoped = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/decorators/scoped.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/scoped.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var injectable_1 = require_injectable(), dependency_container_1 = require_dependency_container();
@@ -11885,9 +11885,9 @@ var require_scoped = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/decorators/index.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/index.js
 var require_decorators2 = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/decorators/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var auto_injectable_1 = require_auto_injectable();
@@ -11929,9 +11929,9 @@ var require_decorators2 = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/factories/instance-caching-factory.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/instance-caching-factory.js
 var require_instance_caching_factory = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/factories/instance-caching-factory.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/instance-caching-factory.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     function instanceCachingFactory(factoryFunc) {
@@ -11942,9 +11942,9 @@ var require_instance_caching_factory = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/factories/instance-per-container-caching-factory.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/instance-per-container-caching-factory.js
 var require_instance_per_container_caching_factory = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/factories/instance-per-container-caching-factory.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/instance-per-container-caching-factory.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     function instancePerContainerCachingFactory(factoryFunc) {
@@ -11958,9 +11958,9 @@ var require_instance_per_container_caching_factory = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/factories/predicate-aware-class-factory.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/predicate-aware-class-factory.js
 var require_predicate_aware_class_factory = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/factories/predicate-aware-class-factory.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/predicate-aware-class-factory.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     function predicateAwareClassFactory(predicate, trueConstructor, falseConstructor, useCaching = !0) {
@@ -11974,9 +11974,9 @@ var require_predicate_aware_class_factory = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/factories/index.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/index.js
 var require_factories = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/factories/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var instance_caching_factory_1 = require_instance_caching_factory();
@@ -11994,9 +11994,9 @@ var require_factories = __commonJS({
   }
 });
 
-// ../t/node_modules/tsyringe/dist/cjs/index.js
+// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/index.js
 var require_cjs8 = __commonJS({
-  "../t/node_modules/tsyringe/dist/cjs/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es62(), __toCommonJS(tslib_es6_exports2));
@@ -12020,9 +12020,9 @@ var require_cjs8 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/attribute.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/attribute.js
 var require_attribute3 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/attribute.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/attribute.js"(exports2) {
     "use strict";
     var PKCS12AttrSet_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -12059,9 +12059,9 @@ var require_attribute3 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/authenticated_safe.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/authenticated_safe.js
 var require_authenticated_safe = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/authenticated_safe.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/authenticated_safe.js"(exports2) {
     "use strict";
     var AuthenticatedSafe_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -12081,9 +12081,9 @@ var require_authenticated_safe = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/object_identifiers.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/object_identifiers.js
 var require_object_identifiers6 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/object_identifiers.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/object_identifiers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_bagtypes = exports2.id_pbewithSHAAnd40BitRC2_CBC = exports2.id_pbeWithSHAAnd128BitRC2_CBC = exports2.id_pbeWithSHAAnd2_KeyTripleDES_CBC = exports2.id_pbeWithSHAAnd3_KeyTripleDES_CBC = exports2.id_pbeWithSHAAnd40BitRC4 = exports2.id_pbeWithSHAAnd128BitRC4 = exports2.id_pkcs_12PbeIds = exports2.id_pkcs_12 = exports2.id_pkcs = exports2.id_rsadsi = void 0;
@@ -12101,9 +12101,9 @@ var require_object_identifiers6 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/types.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/types.js
 var require_types5 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/types.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/types.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_pkcs_9 = exports2.id_SafeContents = exports2.id_SecretBag = exports2.id_CRLBag = exports2.id_certBag = exports2.id_pkcs8ShroudedKeyBag = exports2.id_keyBag = void 0;
@@ -12118,9 +12118,9 @@ var require_types5 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/cert_bag.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/cert_bag.js
 var require_cert_bag = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/cert_bag.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/cert_bag.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_sdsiCertificate = exports2.id_x509Certificate = exports2.id_certTypes = exports2.CertBag = void 0;
@@ -12147,9 +12147,9 @@ var require_cert_bag = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/crl_bag.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/crl_bag.js
 var require_crl_bag = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/crl_bag.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/crl_bag.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_x509CRL = exports2.id_crlTypes = exports2.CRLBag = void 0;
@@ -12175,9 +12175,9 @@ var require_crl_bag = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pkcs8/build/cjs/encrypted_private_key_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs8/build/cjs/encrypted_private_key_info.js
 var require_encrypted_private_key_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pkcs8/build/cjs/encrypted_private_key_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs8/build/cjs/encrypted_private_key_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.EncryptedPrivateKeyInfo = exports2.EncryptedData = void 0;
@@ -12201,9 +12201,9 @@ var require_encrypted_private_key_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pkcs8/build/cjs/private_key_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs8/build/cjs/private_key_info.js
 var require_private_key_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pkcs8/build/cjs/private_key_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs8/build/cjs/private_key_info.js"(exports2) {
     "use strict";
     var Attributes_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -12257,9 +12257,9 @@ var require_private_key_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pkcs8/build/cjs/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs8/build/cjs/index.js
 var require_cjs9 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pkcs8/build/cjs/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs8/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -12268,9 +12268,9 @@ var require_cjs9 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/key_bag.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/key_bag.js
 var require_key_bag = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/key_bag.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/key_bag.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.KeyBag = void 0;
@@ -12283,9 +12283,9 @@ var require_key_bag = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/pkcs8_shrouded_key_bag.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/pkcs8_shrouded_key_bag.js
 var require_pkcs8_shrouded_key_bag = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/pkcs8_shrouded_key_bag.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/pkcs8_shrouded_key_bag.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.PKCS8ShroudedKeyBag = void 0;
@@ -12298,9 +12298,9 @@ var require_pkcs8_shrouded_key_bag = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/secret_bag.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/secret_bag.js
 var require_secret_bag = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/secret_bag.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/secret_bag.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SecretBag = void 0;
@@ -12324,9 +12324,9 @@ var require_secret_bag = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/index.js
 var require_bags = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -12339,9 +12339,9 @@ var require_bags = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/mac_data.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/mac_data.js
 var require_mac_data = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/mac_data.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/mac_data.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.MacData = void 0;
@@ -12369,9 +12369,9 @@ var require_mac_data = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/pfx.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/pfx.js
 var require_pfx = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/pfx.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/pfx.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.PFX = void 0;
@@ -12399,9 +12399,9 @@ var require_pfx = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/safe_bag.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/safe_bag.js
 var require_safe_bag = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/safe_bag.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/safe_bag.js"(exports2) {
     "use strict";
     var SafeContents_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -12446,9 +12446,9 @@ var require_safe_bag = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/index.js
 var require_cjs10 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -12462,9 +12462,9 @@ var require_cjs10 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-pkcs9/build/cjs/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs9/build/cjs/index.js
 var require_cjs11 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-pkcs9/build/cjs/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs9/build/cjs/index.js"(exports2) {
     "use strict";
     var ExtensionRequest_1, ExtendedCertificateAttributes_1, SMIMECapabilities_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -12758,9 +12758,9 @@ var require_cjs11 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-csr/build/cjs/attributes.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/attributes.js
 var require_attributes2 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-csr/build/cjs/attributes.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/attributes.js"(exports2) {
     "use strict";
     var Attributes_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -12780,9 +12780,9 @@ var require_attributes2 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request_info.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request_info.js
 var require_certification_request_info = __commonJS({
-  "../t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request_info.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.CertificationRequestInfo = void 0;
@@ -12816,9 +12816,9 @@ var require_certification_request_info = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request.js
 var require_certification_request = __commonJS({
-  "../t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.CertificationRequest = void 0;
@@ -12847,9 +12847,9 @@ var require_certification_request = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/asn1-csr/build/cjs/index.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/index.js
 var require_cjs12 = __commonJS({
-  "../t/node_modules/@peculiar/asn1-csr/build/cjs/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -12859,9 +12859,9 @@ var require_cjs12 = __commonJS({
   }
 });
 
-// ../t/node_modules/@peculiar/x509/build/x509.cjs.js
+// ../../../../../../home/claude/t/node_modules/@peculiar/x509/build/x509.cjs.js
 var require_x509_cjs = __commonJS({
-  "../t/node_modules/@peculiar/x509/build/x509.cjs.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/@peculiar/x509/build/x509.cjs.js"(exports2) {
     "use strict";
     require_Reflect();
     var asn1Schema = require_cjs2(), asn1X509 = require_cjs3(), pvtsutils = require_build(), tslib = (init_tslib_es6(), __toCommonJS(tslib_es6_exports)), asn1Cms = require_cjs5(), asn1Ecc = require_cjs6(), asn1Rsa = require_cjs7(), tsyringe = require_cjs8(), asnPkcs9 = require_cjs11(), asn1Csr = require_cjs12();
@@ -15216,9 +15216,9 @@ var require_x509_cjs = __commonJS({
   }
 });
 
-// ../t/node_modules/selfsigned/index.js
+// ../../../../../../home/claude/t/node_modules/selfsigned/index.js
 var require_selfsigned = __commonJS({
-  "../t/node_modules/selfsigned/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/selfsigned/index.js"(exports2) {
     var { X509CertificateGenerator, X509Certificate: X509Certificate6, cryptoProvider, X509ChainBuilder, BasicConstraintsExtension, KeyUsagesExtension, KeyUsageFlags, ExtendedKeyUsageExtension, ExtendedKeyUsage, SubjectAlternativeNameExtension, GeneralName } = require_x509_cjs(), nodeCrypto = require("crypto"), crypto2 = nodeCrypto.webcrypto;
     cryptoProvider.set(crypto2);
     function toPositiveHex(hexString) {
@@ -15523,9 +15523,9 @@ var require_selfsigned = __commonJS({
   }
 });
 
-// ../t/node_modules/ws/lib/constants.js
+// ../../../../../../home/claude/t/node_modules/ws/lib/constants.js
 var require_constants = __commonJS({
-  "../t/node_modules/ws/lib/constants.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/ws/lib/constants.js"(exports2, module2) {
     "use strict";
     var BINARY_TYPES = ["nodebuffer", "arraybuffer", "fragments"], hasBlob = typeof Blob < "u";
     hasBlob && BINARY_TYPES.push("blob");
@@ -15545,9 +15545,9 @@ var require_constants = __commonJS({
   }
 });
 
-// ../t/node_modules/ws/lib/buffer-util.js
+// ../../../../../../home/claude/t/node_modules/ws/lib/buffer-util.js
 var require_buffer_util = __commonJS({
-  "../t/node_modules/ws/lib/buffer-util.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/ws/lib/buffer-util.js"(exports2, module2) {
     "use strict";
     var { EMPTY_BUFFER } = require_constants(), FastBuffer = Buffer[Symbol.species];
     function concat(list2, totalLength) {
@@ -15596,9 +15596,9 @@ var require_buffer_util = __commonJS({
   }
 });
 
-// ../t/node_modules/ws/lib/limiter.js
+// ../../../../../../home/claude/t/node_modules/ws/lib/limiter.js
 var require_limiter = __commonJS({
-  "../t/node_modules/ws/lib/limiter.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/ws/lib/limiter.js"(exports2, module2) {
     "use strict";
     var kDone = Symbol("kDone"), kRun = Symbol("kRun"), Limiter = class {
       /**
@@ -15637,9 +15637,9 @@ var require_limiter = __commonJS({
   }
 });
 
-// ../t/node_modules/ws/lib/permessage-deflate.js
+// ../../../../../../home/claude/t/node_modules/ws/lib/permessage-deflate.js
 var require_permessage_deflate = __commonJS({
-  "../t/node_modules/ws/lib/permessage-deflate.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/ws/lib/permessage-deflate.js"(exports2, module2) {
     "use strict";
     var zlib3 = require("zlib"), bufferUtil = require_buffer_util(), Limiter = require_limiter(), { kStatusCode } = require_constants(), FastBuffer = Buffer[Symbol.species], TRAILER = Buffer.from([0, 0, 255, 255]), kPerMessageDeflate = Symbol("permessage-deflate"), kTotalLength = Symbol("total-length"), kCallback = Symbol("callback"), kBuffers = Symbol("buffers"), kError = Symbol("error"), zlibLimiter, PerMessageDeflate2 = class {
       /**
@@ -15897,9 +15897,9 @@ var require_permessage_deflate = __commonJS({
   }
 });
 
-// ../t/node_modules/ws/lib/validation.js
+// ../../../../../../home/claude/t/node_modules/ws/lib/validation.js
 var require_validation = __commonJS({
-  "../t/node_modules/ws/lib/validation.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/ws/lib/validation.js"(exports2, module2) {
     "use strict";
     var { isUtf8 } = require("buffer"), { hasBlob } = require_constants(), tokenChars = [
       0,
@@ -16089,9 +16089,9 @@ var require_validation = __commonJS({
   }
 });
 
-// ../t/node_modules/ws/lib/receiver.js
+// ../../../../../../home/claude/t/node_modules/ws/lib/receiver.js
 var require_receiver = __commonJS({
-  "../t/node_modules/ws/lib/receiver.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/ws/lib/receiver.js"(exports2, module2) {
     "use strict";
     var { Writable } = require("stream"), PerMessageDeflate2 = require_permessage_deflate(), {
       BINARY_TYPES,
@@ -16590,9 +16590,9 @@ var require_receiver = __commonJS({
   }
 });
 
-// ../t/node_modules/ws/lib/sender.js
+// ../../../../../../home/claude/t/node_modules/ws/lib/sender.js
 var require_sender = __commonJS({
-  "../t/node_modules/ws/lib/sender.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/ws/lib/sender.js"(exports2, module2) {
     "use strict";
     var { Duplex: Duplex2 } = require("stream"), { randomFillSync } = require("crypto"), {
       types: { isUint8Array }
@@ -16884,9 +16884,9 @@ var require_sender = __commonJS({
   }
 });
 
-// ../t/node_modules/ws/lib/event-target.js
+// ../../../../../../home/claude/t/node_modules/ws/lib/event-target.js
 var require_event_target = __commonJS({
-  "../t/node_modules/ws/lib/event-target.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/ws/lib/event-target.js"(exports2, module2) {
     "use strict";
     var { kForOnEventAttribute, kListener } = require_constants(), kCode = Symbol("kCode"), kData = Symbol("kData"), kError = Symbol("kError"), kMessage = Symbol("kMessage"), kReason = Symbol("kReason"), kTarget = Symbol("kTarget"), kType = Symbol("kType"), kWasClean = Symbol("kWasClean"), Event = class {
       /**
@@ -17079,9 +17079,9 @@ var require_event_target = __commonJS({
   }
 });
 
-// ../t/node_modules/ws/lib/extension.js
+// ../../../../../../home/claude/t/node_modules/ws/lib/extension.js
 var require_extension2 = __commonJS({
-  "../t/node_modules/ws/lib/extension.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/ws/lib/extension.js"(exports2, module2) {
     "use strict";
     var { tokenChars } = require_validation();
     function push(dest, name, elem) {
@@ -17164,9 +17164,9 @@ var require_extension2 = __commonJS({
   }
 });
 
-// ../t/node_modules/ws/lib/websocket.js
+// ../../../../../../home/claude/t/node_modules/ws/lib/websocket.js
 var require_websocket = __commonJS({
-  "../t/node_modules/ws/lib/websocket.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/ws/lib/websocket.js"(exports2, module2) {
     "use strict";
     var EventEmitter8 = require("events"), https10 = require("https"), http9 = require("http"), net12 = require("net"), tls2 = require("tls"), { randomBytes: randomBytes25, createHash: createHash34 } = require("crypto"), { Duplex: Duplex2, Readable: Readable4 } = require("stream"), { URL: URL2 } = require("url"), PerMessageDeflate2 = require_permessage_deflate(), Receiver2 = require_receiver(), Sender2 = require_sender(), { isBlob: isBlob2 } = require_validation(), {
       BINARY_TYPES,
@@ -17764,9 +17764,9 @@ var require_websocket = __commonJS({
   }
 });
 
-// ../t/node_modules/ws/lib/stream.js
+// ../../../../../../home/claude/t/node_modules/ws/lib/stream.js
 var require_stream = __commonJS({
-  "../t/node_modules/ws/lib/stream.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/ws/lib/stream.js"(exports2, module2) {
     "use strict";
     var WebSocket2 = require_websocket(), { Duplex: Duplex2 } = require("stream");
     function emitClose(stream2) {
@@ -17830,9 +17830,9 @@ var require_stream = __commonJS({
   }
 });
 
-// ../t/node_modules/ws/lib/subprotocol.js
+// ../../../../../../home/claude/t/node_modules/ws/lib/subprotocol.js
 var require_subprotocol = __commonJS({
-  "../t/node_modules/ws/lib/subprotocol.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/ws/lib/subprotocol.js"(exports2, module2) {
     "use strict";
     var { tokenChars } = require_validation();
     function parse3(header2) {
@@ -17865,9 +17865,9 @@ var require_subprotocol = __commonJS({
   }
 });
 
-// ../t/node_modules/ws/lib/websocket-server.js
+// ../../../../../../home/claude/t/node_modules/ws/lib/websocket-server.js
 var require_websocket_server = __commonJS({
-  "../t/node_modules/ws/lib/websocket-server.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/ws/lib/websocket-server.js"(exports2, module2) {
     "use strict";
     var EventEmitter8 = require("events"), http9 = require("http"), { Duplex: Duplex2 } = require("stream"), { createHash: createHash34 } = require("crypto"), extension2 = require_extension2(), PerMessageDeflate2 = require_permessage_deflate(), subprotocol2 = require_subprotocol(), WebSocket2 = require_websocket(), { CLOSE_TIMEOUT, GUID, kWebSocket } = require_constants(), keyRegex = /^[+/0-9A-Za-z]{22}==$/, RUNNING = 0, CLOSING = 1, CLOSED = 2, WebSocketServer2 = class extends EventEmitter8 {
       /**
@@ -18179,9 +18179,9 @@ var require_websocket_server = __commonJS({
   }
 });
 
-// ../t/node_modules/pend/index.js
+// ../../../../../../home/claude/t/node_modules/pend/index.js
 var require_pend = __commonJS({
-  "../t/node_modules/pend/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/pend/index.js"(exports2, module2) {
     module2.exports = Pend;
     function Pend() {
       this.pending = 0, this.max = 1 / 0, this.listeners = [], this.waiting = [], this.error = null;
@@ -18218,9 +18218,9 @@ var require_pend = __commonJS({
   }
 });
 
-// ../t/node_modules/yauzl/fd-slicer.js
+// ../../../../../../home/claude/t/node_modules/yauzl/fd-slicer.js
 var require_fd_slicer = __commonJS({
-  "../t/node_modules/yauzl/fd-slicer.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/yauzl/fd-slicer.js"(exports2) {
     var fs2 = require("fs"), util = require("util"), stream2 = require("stream"), Readable4 = stream2.Readable, PassThrough3 = stream2.PassThrough, Pend = require_pend(), EventEmitter8 = require("events").EventEmitter;
     exports2.BufferSlicer = BufferSlicer;
     exports2.FdSlicer = FdSlicer;
@@ -18315,9 +18315,9 @@ var require_fd_slicer = __commonJS({
   }
 });
 
-// ../t/node_modules/yauzl/crc32.js
+// ../../../../../../home/claude/t/node_modules/yauzl/crc32.js
 var require_crc32 = __commonJS({
-  "../t/node_modules/yauzl/crc32.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/yauzl/crc32.js"(exports2, module2) {
     var CRC_TABLE2 = new Int32Array([
       0,
       1996959894,
@@ -18586,9 +18586,9 @@ var require_crc32 = __commonJS({
   }
 });
 
-// ../t/node_modules/yauzl/index.js
+// ../../../../../../home/claude/t/node_modules/yauzl/index.js
 var require_yauzl = __commonJS({
-  "../t/node_modules/yauzl/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/yauzl/index.js"(exports2) {
     var fs2 = require("fs"), zlib3 = require("zlib"), fd_slicer = require_fd_slicer(), util = require("util"), EventEmitter8 = require("events").EventEmitter, Transform3 = require("stream").Transform, PassThrough3 = require("stream").PassThrough, Writable = require("stream").Writable, crc322 = typeof zlib3.crc32 == "function" ? zlib3.crc32 : require_crc32();
     exports2.open = open14;
     exports2.fromFd = fromFd;
@@ -19158,9 +19158,9 @@ var require_yauzl = __commonJS({
   }
 });
 
-// ../t/node_modules/buffer-crc32/dist/index.cjs
+// ../../../../../../home/claude/t/node_modules/buffer-crc32/dist/index.cjs
 var require_dist = __commonJS({
-  "../t/node_modules/buffer-crc32/dist/index.cjs"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/buffer-crc32/dist/index.cjs"(exports2, module2) {
     "use strict";
     function getDefaultExportFromCjs(x2) {
       return x2 && x2.__esModule && Object.prototype.hasOwnProperty.call(x2, "default") ? x2.default : x2;
@@ -19457,9 +19457,9 @@ var require_dist = __commonJS({
   }
 });
 
-// ../t/node_modules/yazl/index.js
+// ../../../../../../home/claude/t/node_modules/yazl/index.js
 var require_yazl = __commonJS({
-  "../t/node_modules/yazl/index.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/yazl/index.js"(exports2) {
     var fs2 = require("fs"), Transform3 = require("stream").Transform, PassThrough3 = require("stream").PassThrough, zlib3 = require("zlib"), util = require("util"), EventEmitter8 = require("events").EventEmitter, errorMonitor = require("events").errorMonitor, crc322 = require_dist();
     exports2.ZipFile = ZipFile;
     exports2.dateToDosDateTime = dateToDosDateTime;
@@ -19806,9 +19806,9 @@ var require_yazl = __commonJS({
   }
 });
 
-// ../t/node_modules/unordered-array-remove/index.js
+// ../../../../../../home/claude/t/node_modules/unordered-array-remove/index.js
 var require_unordered_array_remove = __commonJS({
-  "../t/node_modules/unordered-array-remove/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/unordered-array-remove/index.js"(exports2, module2) {
     module2.exports = remove;
     function remove(arr, i2) {
       if (!(i2 >= arr.length || i2 < 0)) {
@@ -19823,9 +19823,9 @@ var require_unordered_array_remove = __commonJS({
   }
 });
 
-// ../t/node_modules/isexe/windows.js
+// ../../../../../../home/claude/t/node_modules/isexe/windows.js
 var require_windows = __commonJS({
-  "../t/node_modules/isexe/windows.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/isexe/windows.js"(exports2, module2) {
     module2.exports = isexe;
     isexe.sync = sync2;
     var fs2 = require("fs");
@@ -19854,9 +19854,9 @@ var require_windows = __commonJS({
   }
 });
 
-// ../t/node_modules/isexe/mode.js
+// ../../../../../../home/claude/t/node_modules/isexe/mode.js
 var require_mode = __commonJS({
-  "../t/node_modules/isexe/mode.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/isexe/mode.js"(exports2, module2) {
     module2.exports = isexe;
     isexe.sync = sync2;
     var fs2 = require("fs");
@@ -19878,9 +19878,9 @@ var require_mode = __commonJS({
   }
 });
 
-// ../t/node_modules/isexe/index.js
+// ../../../../../../home/claude/t/node_modules/isexe/index.js
 var require_isexe = __commonJS({
-  "../t/node_modules/isexe/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/isexe/index.js"(exports2, module2) {
     var fs2 = require("fs"), core;
     process.platform === "win32" || global.TESTING_WINDOWS ? core = require_windows() : core = require_mode();
     module2.exports = isexe;
@@ -19911,9 +19911,9 @@ var require_isexe = __commonJS({
   }
 });
 
-// ../t/node_modules/which/which.js
+// ../../../../../../home/claude/t/node_modules/which/which.js
 var require_which = __commonJS({
-  "../t/node_modules/which/which.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/which/which.js"(exports2, module2) {
     var isWindows = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys", path56 = require("path"), COLON2 = isWindows ? ";" : ":", isexe = require_isexe(), getNotFoundError = (cmd) => Object.assign(new Error(`not found: ${cmd}`), { code: "ENOENT" }), getPathInfo = (cmd, opt) => {
       let colon = opt.colon || COLON2, pathEnv = cmd.match(/\//) || isWindows && cmd.match(/\\/) ? [""] : [
         // windows always checks the cwd first
@@ -19975,9 +19975,9 @@ var require_which = __commonJS({
   }
 });
 
-// ../t/node_modules/path-key/index.js
+// ../../../../../../home/claude/t/node_modules/path-key/index.js
 var require_path_key = __commonJS({
-  "../t/node_modules/path-key/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/path-key/index.js"(exports2, module2) {
     "use strict";
     var pathKey2 = (options2 = {}) => {
       let environment = options2.env || process.env;
@@ -19988,9 +19988,9 @@ var require_path_key = __commonJS({
   }
 });
 
-// ../t/node_modules/cross-spawn/lib/util/resolveCommand.js
+// ../../../../../../home/claude/t/node_modules/cross-spawn/lib/util/resolveCommand.js
 var require_resolveCommand = __commonJS({
-  "../t/node_modules/cross-spawn/lib/util/resolveCommand.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/cross-spawn/lib/util/resolveCommand.js"(exports2, module2) {
     "use strict";
     var path56 = require("path"), which = require_which(), getPathKey = require_path_key();
     function resolveCommandAttempt(parsed, withoutPathExt) {
@@ -20019,9 +20019,9 @@ var require_resolveCommand = __commonJS({
   }
 });
 
-// ../t/node_modules/cross-spawn/lib/util/escape.js
+// ../../../../../../home/claude/t/node_modules/cross-spawn/lib/util/escape.js
 var require_escape = __commonJS({
-  "../t/node_modules/cross-spawn/lib/util/escape.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/cross-spawn/lib/util/escape.js"(exports2, module2) {
     "use strict";
     var metaCharsRegExp = /([()\][%!^"`<>&|;, *?])/g;
     function escapeCommand(arg) {
@@ -20035,17 +20035,17 @@ var require_escape = __commonJS({
   }
 });
 
-// ../t/node_modules/shebang-regex/index.js
+// ../../../../../../home/claude/t/node_modules/shebang-regex/index.js
 var require_shebang_regex = __commonJS({
-  "../t/node_modules/shebang-regex/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/shebang-regex/index.js"(exports2, module2) {
     "use strict";
     module2.exports = /^#!(.*)/;
   }
 });
 
-// ../t/node_modules/shebang-command/index.js
+// ../../../../../../home/claude/t/node_modules/shebang-command/index.js
 var require_shebang_command = __commonJS({
-  "../t/node_modules/shebang-command/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/shebang-command/index.js"(exports2, module2) {
     "use strict";
     var shebangRegex = require_shebang_regex();
     module2.exports = (string4 = "") => {
@@ -20058,9 +20058,9 @@ var require_shebang_command = __commonJS({
   }
 });
 
-// ../t/node_modules/cross-spawn/lib/util/readShebang.js
+// ../../../../../../home/claude/t/node_modules/cross-spawn/lib/util/readShebang.js
 var require_readShebang = __commonJS({
-  "../t/node_modules/cross-spawn/lib/util/readShebang.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/cross-spawn/lib/util/readShebang.js"(exports2, module2) {
     "use strict";
     var fs2 = require("fs"), shebangCommand = require_shebang_command();
     function readShebang(command) {
@@ -20075,9 +20075,9 @@ var require_readShebang = __commonJS({
   }
 });
 
-// ../t/node_modules/cross-spawn/lib/parse.js
+// ../../../../../../home/claude/t/node_modules/cross-spawn/lib/parse.js
 var require_parse = __commonJS({
-  "../t/node_modules/cross-spawn/lib/parse.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/cross-spawn/lib/parse.js"(exports2, module2) {
     "use strict";
     var path56 = require("path"), resolveCommand = require_resolveCommand(), escape3 = require_escape(), readShebang = require_readShebang(), isWin = process.platform === "win32", isExecutableRegExp = /\.(?:com|exe)$/i, isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
     function detectShebang(parsed) {
@@ -20115,9 +20115,9 @@ var require_parse = __commonJS({
   }
 });
 
-// ../t/node_modules/cross-spawn/lib/enoent.js
+// ../../../../../../home/claude/t/node_modules/cross-spawn/lib/enoent.js
 var require_enoent = __commonJS({
-  "../t/node_modules/cross-spawn/lib/enoent.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/cross-spawn/lib/enoent.js"(exports2, module2) {
     "use strict";
     var isWin = process.platform === "win32";
     function notFoundError(original, syscall) {
@@ -20157,9 +20157,9 @@ var require_enoent = __commonJS({
   }
 });
 
-// ../t/node_modules/cross-spawn/index.js
+// ../../../../../../home/claude/t/node_modules/cross-spawn/index.js
 var require_cross_spawn = __commonJS({
-  "../t/node_modules/cross-spawn/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/cross-spawn/index.js"(exports2, module2) {
     "use strict";
     var cp4 = require("child_process"), parse3 = require_parse(), enoent = require_enoent();
     function spawn19(command, args2, options2) {
@@ -20178,18 +20178,18 @@ var require_cross_spawn = __commonJS({
   }
 });
 
-// ../t/node_modules/strip-final-newline/index.js
+// ../../../../../../home/claude/t/node_modules/strip-final-newline/index.js
 function stripFinalNewline(input2) {
   let LF2 = typeof input2 == "string" ? `
 ` : 10, CR2 = typeof input2 == "string" ? "\r" : 13;
   return input2[input2.length - 1] === LF2 && (input2 = input2.slice(0, -1)), input2[input2.length - 1] === CR2 && (input2 = input2.slice(0, -1)), input2;
 }
 var init_strip_final_newline = __esm({
-  "../t/node_modules/strip-final-newline/index.js"() {
+  "../../../../../../home/claude/t/node_modules/strip-final-newline/index.js"() {
   }
 });
 
-// ../t/node_modules/npm-run-path/node_modules/path-key/index.js
+// ../../../../../../home/claude/t/node_modules/npm-run-path/node_modules/path-key/index.js
 function pathKey(options2 = {}) {
   let {
     env = process.env,
@@ -20198,13 +20198,13 @@ function pathKey(options2 = {}) {
   return platform2 !== "win32" ? "PATH" : Object.keys(env).reverse().find((key) => key.toUpperCase() === "PATH") || "Path";
 }
 var init_path_key = __esm({
-  "../t/node_modules/npm-run-path/node_modules/path-key/index.js"() {
+  "../../../../../../home/claude/t/node_modules/npm-run-path/node_modules/path-key/index.js"() {
   }
 });
 
-// ../t/node_modules/npm-run-path/index.js
+// ../../../../../../home/claude/t/node_modules/npm-run-path/index.js
 var import_node_process, import_node_path5, import_node_url, npmRunPath, applyPreferLocal, applyExecPath, npmRunPathEnv, init_npm_run_path = __esm({
-  "../t/node_modules/npm-run-path/index.js"() {
+  "../../../../../../home/claude/t/node_modules/npm-run-path/index.js"() {
     import_node_process = __toESM(require("node:process"), 1), import_node_path5 = __toESM(require("node:path"), 1), import_node_url = require("node:url");
     init_path_key();
     npmRunPath = ({
@@ -20231,7 +20231,7 @@ var import_node_process, import_node_path5, import_node_url, npmRunPath, applyPr
   }
 });
 
-// ../t/node_modules/mimic-fn/index.js
+// ../../../../../../home/claude/t/node_modules/mimic-fn/index.js
 function mimicFunction(to, from, { ignoreNonConfigurable = !1 } = {}) {
   let { name } = to;
   for (let property of Reflect.ownKeys(from))
@@ -20239,7 +20239,7 @@ function mimicFunction(to, from, { ignoreNonConfigurable = !1 } = {}) {
   return changePrototype(to, from), changeToString(to, from, name), to;
 }
 var copyProperty, canCopyProperty, changePrototype, wrappedToString, toStringDescriptor, toStringName, changeToString, init_mimic_fn = __esm({
-  "../t/node_modules/mimic-fn/index.js"() {
+  "../../../../../../home/claude/t/node_modules/mimic-fn/index.js"() {
     copyProperty = (to, from, property, ignoreNonConfigurable) => {
       if (property === "length" || property === "prototype" || property === "arguments" || property === "caller")
         return;
@@ -20258,9 +20258,9 @@ ${fromBody}`, toStringDescriptor = Object.getOwnPropertyDescriptor(Function.prot
   }
 });
 
-// ../t/node_modules/onetime/index.js
+// ../../../../../../home/claude/t/node_modules/onetime/index.js
 var calledFunctions, onetime, onetime_default, init_onetime = __esm({
-  "../t/node_modules/onetime/index.js"() {
+  "../../../../../../home/claude/t/node_modules/onetime/index.js"() {
     init_mimic_fn();
     calledFunctions = /* @__PURE__ */ new WeakMap(), onetime = (function_, options2 = {}) => {
       if (typeof function_ != "function")
@@ -20283,9 +20283,9 @@ var calledFunctions, onetime, onetime_default, init_onetime = __esm({
   }
 });
 
-// ../t/node_modules/human-signals/build/src/realtime.js
+// ../../../../../../home/claude/t/node_modules/human-signals/build/src/realtime.js
 var getRealtimeSignals, getRealtimeSignal, SIGRTMIN, SIGRTMAX, init_realtime = __esm({
-  "../t/node_modules/human-signals/build/src/realtime.js"() {
+  "../../../../../../home/claude/t/node_modules/human-signals/build/src/realtime.js"() {
     getRealtimeSignals = () => {
       let length = SIGRTMAX - SIGRTMIN + 1;
       return Array.from({ length }, getRealtimeSignal);
@@ -20299,9 +20299,9 @@ var getRealtimeSignals, getRealtimeSignal, SIGRTMIN, SIGRTMAX, init_realtime = _
   }
 });
 
-// ../t/node_modules/human-signals/build/src/core.js
+// ../../../../../../home/claude/t/node_modules/human-signals/build/src/core.js
 var SIGNALS, init_core = __esm({
-  "../t/node_modules/human-signals/build/src/core.js"() {
+  "../../../../../../home/claude/t/node_modules/human-signals/build/src/core.js"() {
     SIGNALS = [
       {
         name: "SIGHUP",
@@ -20576,9 +20576,9 @@ var SIGNALS, init_core = __esm({
   }
 });
 
-// ../t/node_modules/human-signals/build/src/signals.js
+// ../../../../../../home/claude/t/node_modules/human-signals/build/src/signals.js
 var import_node_os, getSignals, normalizeSignal, init_signals = __esm({
-  "../t/node_modules/human-signals/build/src/signals.js"() {
+  "../../../../../../home/claude/t/node_modules/human-signals/build/src/signals.js"() {
     import_node_os = require("node:os");
     init_core();
     init_realtime();
@@ -20601,9 +20601,9 @@ var import_node_os, getSignals, normalizeSignal, init_signals = __esm({
   }
 });
 
-// ../t/node_modules/human-signals/build/src/main.js
+// ../../../../../../home/claude/t/node_modules/human-signals/build/src/main.js
 var import_node_os2, getSignalsByName, getSignalByName, signalsByName, getSignalsByNumber, getSignalByNumber, findSignalByNumber, signalsByNumber, init_main = __esm({
-  "../t/node_modules/human-signals/build/src/main.js"() {
+  "../../../../../../home/claude/t/node_modules/human-signals/build/src/main.js"() {
     import_node_os2 = require("node:os");
     init_signals();
     getSignalsByName = () => {
@@ -20643,9 +20643,9 @@ var import_node_os2, getSignalsByName, getSignalByName, signalsByName, getSignal
   }
 });
 
-// ../t/node_modules/execa/lib/error.js
+// ../../../../../../home/claude/t/node_modules/execa/lib/error.js
 var import_node_process2, getErrorPrefix, makeError, init_error = __esm({
-  "../t/node_modules/execa/lib/error.js"() {
+  "../../../../../../home/claude/t/node_modules/execa/lib/error.js"() {
     import_node_process2 = __toESM(require("node:process"), 1);
     init_main();
     getErrorPrefix = ({ timedOut, timeout, errorCode: errorCode2, signal, signalDescription, exitCode, isCanceled }) => timedOut ? `timed out after ${timeout} milliseconds` : isCanceled ? "was canceled" : errorCode2 !== void 0 ? `failed with ${errorCode2}` : signal !== void 0 ? `was killed with ${signal} (${signalDescription})` : exitCode !== void 0 ? `failed with exit code ${exitCode}` : "failed", makeError = ({
@@ -20671,9 +20671,9 @@ ${error62.message}` : execaMessage, message = [shortMessage, stderr, stdout].fil
   }
 });
 
-// ../t/node_modules/execa/lib/stdio.js
+// ../../../../../../home/claude/t/node_modules/execa/lib/stdio.js
 var aliases, hasAlias, normalizeStdio, init_stdio = __esm({
-  "../t/node_modules/execa/lib/stdio.js"() {
+  "../../../../../../home/claude/t/node_modules/execa/lib/stdio.js"() {
     aliases = ["stdin", "stdout", "stderr"], hasAlias = (options2) => aliases.some((alias) => options2[alias] !== void 0), normalizeStdio = (options2) => {
       if (!options2)
         return;
@@ -20692,9 +20692,9 @@ var aliases, hasAlias, normalizeStdio, init_stdio = __esm({
   }
 });
 
-// ../t/node_modules/signal-exit/signals.js
+// ../../../../../../home/claude/t/node_modules/signal-exit/signals.js
 var require_signals = __commonJS({
-  "../t/node_modules/signal-exit/signals.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/signal-exit/signals.js"(exports2, module2) {
     module2.exports = [
       "SIGABRT",
       "SIGALRM",
@@ -20725,9 +20725,9 @@ var require_signals = __commonJS({
   }
 });
 
-// ../t/node_modules/signal-exit/index.js
+// ../../../../../../home/claude/t/node_modules/signal-exit/index.js
 var require_signal_exit = __commonJS({
-  "../t/node_modules/signal-exit/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/signal-exit/index.js"(exports2, module2) {
     var process6 = global.process, processOk = function(process7) {
       return process7 && typeof process7 == "object" && typeof process7.removeListener == "function" && typeof process7.emit == "function" && typeof process7.reallyExit == "function" && typeof process7.listeners == "function" && typeof process7.kill == "function" && typeof process7.pid == "number" && typeof process7.on == "function";
     };
@@ -20786,9 +20786,9 @@ var require_signal_exit = __commonJS({
   }
 });
 
-// ../t/node_modules/execa/lib/kill.js
+// ../../../../../../home/claude/t/node_modules/execa/lib/kill.js
 var import_node_os3, import_signal_exit, DEFAULT_FORCE_KILL_TIMEOUT, spawnedKill, setKillTimeout, shouldForceKill, isSigterm, getForceKillAfterTimeout, spawnedCancel, timeoutKill, setupTimeout, validateTimeout, setExitHandler, init_kill = __esm({
-  "../t/node_modules/execa/lib/kill.js"() {
+  "../../../../../../home/claude/t/node_modules/execa/lib/kill.js"() {
     import_node_os3 = __toESM(require("node:os"), 1), import_signal_exit = __toESM(require_signal_exit(), 1), DEFAULT_FORCE_KILL_TIMEOUT = 1e3 * 5, spawnedKill = (kill, signal = "SIGTERM", options2 = {}) => {
       let killResult = kill(signal);
       return setKillTimeout(kill, signal, options2, killResult), killResult;
@@ -20836,7 +20836,7 @@ var import_node_os3, import_signal_exit, DEFAULT_FORCE_KILL_TIMEOUT, spawnedKill
   }
 });
 
-// ../t/node_modules/is-stream/index.js
+// ../../../../../../home/claude/t/node_modules/is-stream/index.js
 function isStream(stream2) {
   return stream2 !== null && typeof stream2 == "object" && typeof stream2.pipe == "function";
 }
@@ -20844,13 +20844,13 @@ function isWritableStream(stream2) {
   return isStream(stream2) && stream2.writable !== !1 && typeof stream2._write == "function" && typeof stream2._writableState == "object";
 }
 var init_is_stream = __esm({
-  "../t/node_modules/is-stream/index.js"() {
+  "../../../../../../home/claude/t/node_modules/is-stream/index.js"() {
   }
 });
 
-// ../t/node_modules/execa/lib/pipe.js
+// ../../../../../../home/claude/t/node_modules/execa/lib/pipe.js
 var import_node_fs3, import_node_child_process, isExecaChildProcess, pipeToTarget, addPipeMethods, init_pipe = __esm({
-  "../t/node_modules/execa/lib/pipe.js"() {
+  "../../../../../../home/claude/t/node_modules/execa/lib/pipe.js"() {
     import_node_fs3 = require("node:fs"), import_node_child_process = require("node:child_process");
     init_is_stream();
     isExecaChildProcess = (target) => target instanceof import_node_child_process.ChildProcess && typeof target.then == "function", pipeToTarget = (spawned, streamName, target) => {
@@ -20869,9 +20869,9 @@ var import_node_fs3, import_node_child_process, isExecaChildProcess, pipeToTarge
   }
 });
 
-// ../t/node_modules/get-stream/buffer-stream.js
+// ../../../../../../home/claude/t/node_modules/get-stream/buffer-stream.js
 var require_buffer_stream = __commonJS({
-  "../t/node_modules/get-stream/buffer-stream.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/get-stream/buffer-stream.js"(exports2, module2) {
     "use strict";
     var { PassThrough: PassThroughStream } = require("stream");
     module2.exports = (options2) => {
@@ -20888,9 +20888,9 @@ var require_buffer_stream = __commonJS({
   }
 });
 
-// ../t/node_modules/get-stream/index.js
+// ../../../../../../home/claude/t/node_modules/get-stream/index.js
 var require_get_stream = __commonJS({
-  "../t/node_modules/get-stream/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/get-stream/index.js"(exports2, module2) {
     "use strict";
     var { constants: BufferConstants } = require("buffer"), stream2 = require("stream"), { promisify: promisify9 } = require("util"), bufferStream = require_buffer_stream(), streamPipelinePromisified = promisify9(stream2.pipeline), MaxBufferError = class extends Error {
       constructor() {
@@ -20927,9 +20927,9 @@ var require_get_stream = __commonJS({
   }
 });
 
-// ../t/node_modules/merge-stream/index.js
+// ../../../../../../home/claude/t/node_modules/merge-stream/index.js
 var require_merge_stream = __commonJS({
-  "../t/node_modules/merge-stream/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/merge-stream/index.js"(exports2, module2) {
     "use strict";
     var { PassThrough: PassThrough3 } = require("stream");
     module2.exports = function() {
@@ -20950,9 +20950,9 @@ var require_merge_stream = __commonJS({
   }
 });
 
-// ../t/node_modules/execa/lib/stream.js
+// ../../../../../../home/claude/t/node_modules/execa/lib/stream.js
 var import_node_fs4, import_get_stream, import_merge_stream, validateInputOptions, getInputSync, handleInputSync, getInput, handleInput, makeAllStream, getBufferedData, getStreamPromise, getSpawnedResult, init_stream = __esm({
-  "../t/node_modules/execa/lib/stream.js"() {
+  "../../../../../../home/claude/t/node_modules/execa/lib/stream.js"() {
     import_node_fs4 = require("node:fs");
     init_is_stream();
     import_get_stream = __toESM(require_get_stream(), 1), import_merge_stream = __toESM(require_merge_stream(), 1), validateInputOptions = (input2) => {
@@ -20999,9 +20999,9 @@ var import_node_fs4, import_get_stream, import_merge_stream, validateInputOption
   }
 });
 
-// ../t/node_modules/execa/lib/promise.js
+// ../../../../../../home/claude/t/node_modules/execa/lib/promise.js
 var nativePromisePrototype, descriptors, mergePromise, getSpawnedPromise, init_promise = __esm({
-  "../t/node_modules/execa/lib/promise.js"() {
+  "../../../../../../home/claude/t/node_modules/execa/lib/promise.js"() {
     nativePromisePrototype = (async () => {
     })().constructor.prototype, descriptors = ["then", "catch", "finally"].map((property) => [
       property,
@@ -21023,9 +21023,9 @@ var nativePromisePrototype, descriptors, mergePromise, getSpawnedPromise, init_p
   }
 });
 
-// ../t/node_modules/execa/lib/command.js
+// ../../../../../../home/claude/t/node_modules/execa/lib/command.js
 var import_node_buffer, import_node_child_process2, normalizeArgs, NO_ESCAPE_REGEXP, DOUBLE_QUOTES_REGEXP, escapeArg, joinCommand, getEscapedCommand, SPACES_REGEXP, parseExpression, concatTokens, parseTemplate, parseTemplates, init_command = __esm({
-  "../t/node_modules/execa/lib/command.js"() {
+  "../../../../../../home/claude/t/node_modules/execa/lib/command.js"() {
     import_node_buffer = require("node:buffer"), import_node_child_process2 = require("node:child_process"), normalizeArgs = (file2, args2 = []) => Array.isArray(args2) ? [file2, ...args2] : [file2], NO_ESCAPE_REGEXP = /^[\w.-]+$/, DOUBLE_QUOTES_REGEXP = /"/g, escapeArg = (arg) => typeof arg != "string" || NO_ESCAPE_REGEXP.test(arg) ? arg : `"${arg.replace(DOUBLE_QUOTES_REGEXP, '\\"')}"`, joinCommand = (file2, args2) => normalizeArgs(file2, args2).join(" "), getEscapedCommand = (file2, args2) => normalizeArgs(file2, args2).map((arg) => escapeArg(arg)).join(" "), SPACES_REGEXP = / +/g, parseExpression = (expression) => {
       let typeOfExpression = typeof expression;
       if (typeOfExpression === "string")
@@ -21068,9 +21068,9 @@ var import_node_buffer, import_node_child_process2, normalizeArgs, NO_ESCAPE_REG
   }
 });
 
-// ../t/node_modules/execa/lib/verbose.js
+// ../../../../../../home/claude/t/node_modules/execa/lib/verbose.js
 var import_node_util, import_node_process3, verboseDefault, padField, getTimestamp, logCommand, init_verbose = __esm({
-  "../t/node_modules/execa/lib/verbose.js"() {
+  "../../../../../../home/claude/t/node_modules/execa/lib/verbose.js"() {
     import_node_util = require("node:util"), import_node_process3 = __toESM(require("node:process"), 1), verboseDefault = (0, import_node_util.debuglog)("execa").enabled, padField = (field, padding) => String(field).padStart(padding, "0"), getTimestamp = () => {
       let date5 = /* @__PURE__ */ new Date();
       return `${padField(date5.getHours(), 2)}:${padField(date5.getMinutes(), 2)}:${padField(date5.getSeconds(), 2)}.${padField(date5.getMilliseconds(), 3)}`;
@@ -21081,7 +21081,7 @@ var import_node_util, import_node_process3, verboseDefault, padField, getTimesta
   }
 });
 
-// ../t/node_modules/execa/index.js
+// ../../../../../../home/claude/t/node_modules/execa/index.js
 function execa(file2, args2, options2) {
   let parsed = handleArguments(file2, args2, options2), command = joinCommand(file2, args2), escapedCommand = getEscapedCommand(file2, args2);
   logCommand(escapedCommand, parsed.options), validateTimeout(parsed.options);
@@ -21207,7 +21207,7 @@ function create$(options2) {
   }, $2;
 }
 var import_node_buffer2, import_node_path6, import_node_child_process3, import_node_process4, import_cross_spawn, DEFAULT_MAX_BUFFER, getEnv, handleArguments, handleOutput, normalizeScriptStdin, normalizeScriptOptions, $, init_execa = __esm({
-  "../t/node_modules/execa/index.js"() {
+  "../../../../../../home/claude/t/node_modules/execa/index.js"() {
     import_node_buffer2 = require("node:buffer"), import_node_path6 = __toESM(require("node:path"), 1), import_node_child_process3 = __toESM(require("node:child_process"), 1), import_node_process4 = __toESM(require("node:process"), 1), import_cross_spawn = __toESM(require_cross_spawn(), 1);
     init_strip_final_newline();
     init_npm_run_path();
@@ -21251,9 +21251,9 @@ var import_node_buffer2, import_node_path6, import_node_child_process3, import_n
   }
 });
 
-// ../t/node_modules/default-gateway/index.js
+// ../../../../../../home/claude/t/node_modules/default-gateway/index.js
 var import_node_net4, import_node_os4, plat, dests, promise2, sync, gateway4sync, init_default_gateway = __esm({
-  "../t/node_modules/default-gateway/index.js"() {
+  "../../../../../../home/claude/t/node_modules/default-gateway/index.js"() {
     import_node_net4 = require("node:net");
     init_execa();
     import_node_os4 = require("node:os"), plat = (0, import_node_os4.platform)(), dests = /* @__PURE__ */ new Set(["default", "0.0.0.0", "0.0.0.0/0", "::", "::/0"]);
@@ -21437,9 +21437,9 @@ var import_node_net4, import_node_os4, plat, dests, promise2, sync, gateway4sync
   }
 });
 
-// ../t/node_modules/ms/index.js
+// ../../../../../../home/claude/t/node_modules/ms/index.js
 var require_ms = __commonJS({
-  "../t/node_modules/ms/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/ms/index.js"(exports2, module2) {
     var s3 = 1e3, m2 = s3 * 60, h2 = m2 * 60, d = h2 * 24, w = d * 7, y = d * 365.25;
     module2.exports = function(val, options2) {
       options2 = options2 || {};
@@ -21519,9 +21519,9 @@ var require_ms = __commonJS({
   }
 });
 
-// ../t/node_modules/debug/src/common.js
+// ../../../../../../home/claude/t/node_modules/debug/src/common.js
 var require_common = __commonJS({
-  "../t/node_modules/debug/src/common.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/debug/src/common.js"(exports2, module2) {
     function setup(env) {
       createDebug.debug = createDebug, createDebug.default = createDebug, createDebug.coerce = coerce, createDebug.disable = disable, createDebug.enable = enable, createDebug.enabled = enabled, createDebug.humanize = require_ms(), createDebug.destroy = destroy, Object.keys(env).forEach((key) => {
         createDebug[key] = env[key];
@@ -21613,9 +21613,9 @@ var require_common = __commonJS({
   }
 });
 
-// ../t/node_modules/debug/src/browser.js
+// ../../../../../../home/claude/t/node_modules/debug/src/browser.js
 var require_browser = __commonJS({
-  "../t/node_modules/debug/src/browser.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/debug/src/browser.js"(exports2, module2) {
     exports2.formatArgs = formatArgs;
     exports2.save = save;
     exports2.load = load;
@@ -21761,9 +21761,9 @@ var require_browser = __commonJS({
   }
 });
 
-// ../t/node_modules/has-flag/index.js
+// ../../../../../../home/claude/t/node_modules/has-flag/index.js
 var require_has_flag = __commonJS({
-  "../t/node_modules/has-flag/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/has-flag/index.js"(exports2, module2) {
     "use strict";
     module2.exports = (flag3, argv = process.argv) => {
       let prefix = flag3.startsWith("-") ? "" : flag3.length === 1 ? "-" : "--", position = argv.indexOf(prefix + flag3), terminatorPosition = argv.indexOf("--");
@@ -21772,9 +21772,9 @@ var require_has_flag = __commonJS({
   }
 });
 
-// ../t/node_modules/supports-color/index.js
+// ../../../../../../home/claude/t/node_modules/supports-color/index.js
 var require_supports_color = __commonJS({
-  "../t/node_modules/supports-color/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/supports-color/index.js"(exports2, module2) {
     "use strict";
     var os9 = require("os"), tty = require("tty"), hasFlag = require_has_flag(), { env } = process, forceColor;
     hasFlag("no-color") || hasFlag("no-colors") || hasFlag("color=false") || hasFlag("color=never") ? forceColor = 0 : (hasFlag("color") || hasFlag("colors") || hasFlag("color=true") || hasFlag("color=always")) && (forceColor = 1);
@@ -21832,9 +21832,9 @@ var require_supports_color = __commonJS({
   }
 });
 
-// ../t/node_modules/debug/src/node.js
+// ../../../../../../home/claude/t/node_modules/debug/src/node.js
 var require_node = __commonJS({
-  "../t/node_modules/debug/src/node.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/debug/src/node.js"(exports2, module2) {
     var tty = require("tty"), util = require("util");
     exports2.init = init;
     exports2.log = log2;
@@ -21978,14 +21978,14 @@ var require_node = __commonJS({
   }
 });
 
-// ../t/node_modules/debug/src/index.js
+// ../../../../../../home/claude/t/node_modules/debug/src/index.js
 var require_src = __commonJS({
-  "../t/node_modules/debug/src/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/debug/src/index.js"(exports2, module2) {
     typeof process > "u" || process.type === "renderer" || process.browser === !0 || process.__nwjs ? module2.exports = require_browser() : module2.exports = require_node();
   }
 });
 
-// ../t/node_modules/data-uri-to-buffer/dist/index.js
+// ../../../../../../home/claude/t/node_modules/data-uri-to-buffer/dist/index.js
 function dataUriToBuffer(uri) {
   if (!/^data:/i.test(uri))
     throw new TypeError('`uri` does not appear to be a Data URI (must begin with "data:")');
@@ -22001,14 +22001,14 @@ function dataUriToBuffer(uri) {
   return buffer.type = type2, buffer.typeFull = typeFull, buffer.charset = charset, buffer;
 }
 var dist_default, init_dist = __esm({
-  "../t/node_modules/data-uri-to-buffer/dist/index.js"() {
+  "../../../../../../home/claude/t/node_modules/data-uri-to-buffer/dist/index.js"() {
     dist_default = dataUriToBuffer;
   }
 });
 
-// ../t/node_modules/web-streams-polyfill/dist/ponyfill.es2018.js
+// ../../../../../../home/claude/t/node_modules/web-streams-polyfill/dist/ponyfill.es2018.js
 var require_ponyfill_es2018 = __commonJS({
-  "../t/node_modules/web-streams-polyfill/dist/ponyfill.es2018.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/web-streams-polyfill/dist/ponyfill.es2018.js"(exports2, module2) {
     (function(global2, factory) {
       typeof exports2 == "object" && typeof module2 < "u" ? factory(exports2) : typeof define == "function" && define.amd ? define(["exports"], factory) : (global2 = typeof globalThis < "u" ? globalThis : global2 || self, factory(global2.WebStreamsPolyfill = {}));
     })(exports2, (function(exports3) {
@@ -24652,9 +24652,9 @@ var require_ponyfill_es2018 = __commonJS({
   }
 });
 
-// ../t/node_modules/fetch-blob/streams.cjs
+// ../../../../../../home/claude/t/node_modules/fetch-blob/streams.cjs
 var require_streams = __commonJS({
-  "../t/node_modules/fetch-blob/streams.cjs"() {
+  "../../../../../../home/claude/t/node_modules/fetch-blob/streams.cjs"() {
     if (!globalThis.ReadableStream)
       try {
         let process6 = require("node:process"), { emitWarning } = process6;
@@ -24684,7 +24684,7 @@ var require_streams = __commonJS({
   }
 });
 
-// ../t/node_modules/fetch-blob/index.js
+// ../../../../../../home/claude/t/node_modules/fetch-blob/index.js
 async function* toIterator(parts, clone3 = !0) {
   for (let part of parts)
     if ("stream" in part)
@@ -24713,7 +24713,7 @@ async function* toIterator(parts, clone3 = !0) {
     }
 }
 var import_streams, POOL_SIZE, _Blob, Blob3, fetch_blob_default, init_fetch_blob = __esm({
-  "../t/node_modules/fetch-blob/index.js"() {
+  "../../../../../../home/claude/t/node_modules/fetch-blob/index.js"() {
     import_streams = __toESM(require_streams(), 1);
     POOL_SIZE = 65536;
     _Blob = class Blob2 {
@@ -24841,9 +24841,9 @@ var import_streams, POOL_SIZE, _Blob, Blob3, fetch_blob_default, init_fetch_blob
   }
 });
 
-// ../t/node_modules/fetch-blob/file.js
+// ../../../../../../home/claude/t/node_modules/fetch-blob/file.js
 var _File, File3, file_default, init_file = __esm({
-  "../t/node_modules/fetch-blob/file.js"() {
+  "../../../../../../home/claude/t/node_modules/fetch-blob/file.js"() {
     init_fetch_blob();
     _File = class extends fetch_blob_default {
       #lastModified = 0;
@@ -24877,7 +24877,7 @@ var _File, File3, file_default, init_file = __esm({
   }
 });
 
-// ../t/node_modules/formdata-polyfill/esm.min.js
+// ../../../../../../home/claude/t/node_modules/formdata-polyfill/esm.min.js
 function formDataToBlob(F2, B = fetch_blob_default) {
   var b = `${r()}${r()}`.replace(/\./g, "").slice(-28).padStart(32, "-"), c = [], p = `--${b}\r
 Content-Disposition: form-data; name="`;
@@ -24892,7 +24892,7 @@ Content-Type: ${v.type || "application/octet-stream"}\r
 `)), c.push(`--${b}--`), new B(c, { type: "multipart/form-data; boundary=" + b });
 }
 var t, i, h, r, m, f, e, x, FormData, init_esm_min = __esm({
-  "../t/node_modules/formdata-polyfill/esm.min.js"() {
+  "../../../../../../home/claude/t/node_modules/formdata-polyfill/esm.min.js"() {
     init_fetch_blob();
     init_file();
     ({ toStringTag: t, iterator: i, hasInstance: h } = Symbol), r = Math.random, m = "append,set,get,getAll,delete,keys,values,entries,forEach,constructor".split(","), f = (a, b, c) => (a += "", /^(Blob|File)$/.test(b && b[t]) ? [(c = c !== void 0 ? c + "" : b[t] == "File" ? b.name : "blob", a), b.name !== c || b[t] == "blob" ? new file_default([b], c, b) : b] : [a, b + ""]), e = (c, f3) => (f3 ? c : c.replace(/\r?\n|\r/g, `\r
@@ -24954,9 +24954,9 @@ var t, i, h, r, m, f, e, x, FormData, init_esm_min = __esm({
   }
 });
 
-// ../t/node_modules/node-fetch/src/errors/base.js
+// ../../../../../../home/claude/t/node_modules/node-fetch/src/errors/base.js
 var FetchBaseError, init_base = __esm({
-  "../t/node_modules/node-fetch/src/errors/base.js"() {
+  "../../../../../../home/claude/t/node_modules/node-fetch/src/errors/base.js"() {
     FetchBaseError = class extends Error {
       constructor(message, type2) {
         super(message), Error.captureStackTrace(this, this.constructor), this.type = type2;
@@ -24971,9 +24971,9 @@ var FetchBaseError, init_base = __esm({
   }
 });
 
-// ../t/node_modules/node-fetch/src/errors/fetch-error.js
+// ../../../../../../home/claude/t/node_modules/node-fetch/src/errors/fetch-error.js
 var FetchError, init_fetch_error = __esm({
-  "../t/node_modules/node-fetch/src/errors/fetch-error.js"() {
+  "../../../../../../home/claude/t/node_modules/node-fetch/src/errors/fetch-error.js"() {
     init_base();
     FetchError = class extends FetchBaseError {
       /**
@@ -24988,9 +24988,9 @@ var FetchError, init_fetch_error = __esm({
   }
 });
 
-// ../t/node_modules/node-fetch/src/utils/is.js
+// ../../../../../../home/claude/t/node_modules/node-fetch/src/utils/is.js
 var NAME, isURLSearchParameters, isBlob, isAbortSignal, isDomainOrSubdomain, isSameProtocol, init_is = __esm({
-  "../t/node_modules/node-fetch/src/utils/is.js"() {
+  "../../../../../../home/claude/t/node_modules/node-fetch/src/utils/is.js"() {
     NAME = Symbol.toStringTag, isURLSearchParameters = (object2) => typeof object2 == "object" && typeof object2.append == "function" && typeof object2.delete == "function" && typeof object2.get == "function" && typeof object2.getAll == "function" && typeof object2.has == "function" && typeof object2.set == "function" && typeof object2.sort == "function" && object2[NAME] === "URLSearchParams", isBlob = (object2) => object2 && typeof object2 == "object" && typeof object2.arrayBuffer == "function" && typeof object2.type == "string" && typeof object2.stream == "function" && typeof object2.constructor == "function" && /^(Blob|File)$/.test(object2[NAME]), isAbortSignal = (object2) => typeof object2 == "object" && (object2[NAME] === "AbortSignal" || object2[NAME] === "EventTarget"), isDomainOrSubdomain = (destination, original) => {
       let orig = new URL(original).hostname, dest = new URL(destination).hostname;
       return orig === dest || orig.endsWith(`.${dest}`);
@@ -25001,9 +25001,9 @@ var NAME, isURLSearchParameters, isBlob, isAbortSignal, isDomainOrSubdomain, isS
   }
 });
 
-// ../t/node_modules/node-domexception/index.js
+// ../../../../../../home/claude/t/node_modules/node-domexception/index.js
 var require_node_domexception = __commonJS({
-  "../t/node_modules/node-domexception/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/node-domexception/index.js"(exports2, module2) {
     if (!globalThis.DOMException)
       try {
         let { MessageChannel } = require("worker_threads"), port = new MessageChannel().port1, ab = new ArrayBuffer();
@@ -25015,9 +25015,9 @@ var require_node_domexception = __commonJS({
   }
 });
 
-// ../t/node_modules/fetch-blob/from.js
+// ../../../../../../home/claude/t/node_modules/fetch-blob/from.js
 var import_node_fs5, import_node_domexception, stat4, init_from = __esm({
-  "../t/node_modules/fetch-blob/from.js"() {
+  "../../../../../../home/claude/t/node_modules/fetch-blob/from.js"() {
     import_node_fs5 = require("node:fs"), import_node_domexception = __toESM(require_node_domexception(), 1);
     init_file();
     init_fetch_blob();
@@ -25025,7 +25025,7 @@ var import_node_fs5, import_node_domexception, stat4, init_from = __esm({
   }
 });
 
-// ../t/node_modules/node-fetch/src/utils/multipart-parser.js
+// ../../../../../../home/claude/t/node_modules/node-fetch/src/utils/multipart-parser.js
 var multipart_parser_exports = {};
 __export(multipart_parser_exports, {
   toFormData: () => toFormData
@@ -25071,7 +25071,7 @@ async function toFormData(Body2, ct) {
   return parser.end(), formData;
 }
 var s2, S, f2, F, LF, CR, SPACE, HYPHEN, COLON, A, Z, lower, noop, MultipartParser, init_multipart_parser = __esm({
-  "../t/node_modules/node-fetch/src/utils/multipart-parser.js"() {
+  "../../../../../../home/claude/t/node_modules/node-fetch/src/utils/multipart-parser.js"() {
     init_from();
     init_esm_min();
     s2 = 0, S = {
@@ -25217,7 +25217,7 @@ var s2, S, f2, F, LF, CR, SPACE, HYPHEN, COLON, A, Z, lower, noop, MultipartPars
   }
 });
 
-// ../t/node_modules/node-fetch/src/body.js
+// ../../../../../../home/claude/t/node_modules/node-fetch/src/body.js
 async function consumeBody(data) {
   if (data[INTERNALS].disturbed)
     throw new TypeError(`body used already for: ${data.url}`);
@@ -25250,7 +25250,7 @@ async function consumeBody(data) {
     throw new FetchError(`Premature close of server response while trying to fetch ${data.url}`);
 }
 var import_node_stream, import_node_util2, import_node_buffer3, pipeline3, INTERNALS, Body, clone2, getNonSpecFormDataBoundary, extractContentType, getTotalBytes, writeToStream, init_body = __esm({
-  "../t/node_modules/node-fetch/src/body.js"() {
+  "../../../../../../home/claude/t/node_modules/node-fetch/src/body.js"() {
     import_node_stream = __toESM(require("node:stream"), 1), import_node_util2 = require("node:util"), import_node_buffer3 = require("node:buffer");
     init_fetch_blob();
     init_esm_min();
@@ -25372,7 +25372,7 @@ var import_node_stream, import_node_util2, import_node_buffer3, pipeline3, INTER
   }
 });
 
-// ../t/node_modules/node-fetch/src/headers.js
+// ../../../../../../home/claude/t/node_modules/node-fetch/src/headers.js
 function fromRawHeaders(headers = []) {
   return new Headers(
     headers.reduce((result, value2, index, array2) => (index % 2 === 0 && result.push(array2.slice(index, index + 2)), result), []).filter(([name, value2]) => {
@@ -25385,7 +25385,7 @@ function fromRawHeaders(headers = []) {
   );
 }
 var import_node_util3, import_node_http, validateHeaderName, validateHeaderValue, Headers, init_headers = __esm({
-  "../t/node_modules/node-fetch/src/headers.js"() {
+  "../../../../../../home/claude/t/node_modules/node-fetch/src/headers.js"() {
     import_node_util3 = require("node:util"), import_node_http = __toESM(require("node:http"), 1), validateHeaderName = typeof import_node_http.default.validateHeaderName == "function" ? import_node_http.default.validateHeaderName : (name) => {
       if (!/^[\^`\-\w!#$%&'*+.|~]+$/.test(name)) {
         let error62 = new TypeError(`Header name must be a valid HTTP token [${name}]`);
@@ -25510,16 +25510,16 @@ var import_node_util3, import_node_http, validateHeaderName, validateHeaderValue
   }
 });
 
-// ../t/node_modules/node-fetch/src/utils/is-redirect.js
+// ../../../../../../home/claude/t/node_modules/node-fetch/src/utils/is-redirect.js
 var redirectStatus, isRedirect, init_is_redirect = __esm({
-  "../t/node_modules/node-fetch/src/utils/is-redirect.js"() {
+  "../../../../../../home/claude/t/node_modules/node-fetch/src/utils/is-redirect.js"() {
     redirectStatus = /* @__PURE__ */ new Set([301, 302, 303, 307, 308]), isRedirect = (code) => redirectStatus.has(code);
   }
 });
 
-// ../t/node_modules/node-fetch/src/response.js
+// ../../../../../../home/claude/t/node_modules/node-fetch/src/response.js
 var INTERNALS2, Response, init_response = __esm({
-  "../t/node_modules/node-fetch/src/response.js"() {
+  "../../../../../../home/claude/t/node_modules/node-fetch/src/response.js"() {
     init_headers();
     init_body();
     init_is_redirect();
@@ -25632,9 +25632,9 @@ var INTERNALS2, Response, init_response = __esm({
   }
 });
 
-// ../t/node_modules/node-fetch/src/utils/get-search.js
+// ../../../../../../home/claude/t/node_modules/node-fetch/src/utils/get-search.js
 var getSearch, init_get_search = __esm({
-  "../t/node_modules/node-fetch/src/utils/get-search.js"() {
+  "../../../../../../home/claude/t/node_modules/node-fetch/src/utils/get-search.js"() {
     getSearch = (parsedURL) => {
       if (parsedURL.search)
         return parsedURL.search;
@@ -25644,7 +25644,7 @@ var getSearch, init_get_search = __esm({
   }
 });
 
-// ../t/node_modules/node-fetch/src/utils/referrer.js
+// ../../../../../../home/claude/t/node_modules/node-fetch/src/utils/referrer.js
 function stripURLForUseAsAReferrer(url2, originOnly = !1) {
   return url2 == null || (url2 = new URL(url2), /^(about|blob|data):$/.test(url2.protocol)) ? "no-referrer" : (url2.username = "", url2.password = "", url2.hash = "", originOnly && (url2.pathname = "", url2.search = ""), url2);
 }
@@ -25699,7 +25699,7 @@ function parseReferrerPolicyFromHeader(headers) {
   return policy;
 }
 var import_node_net5, ReferrerPolicy, DEFAULT_REFERRER_POLICY, init_referrer = __esm({
-  "../t/node_modules/node-fetch/src/utils/referrer.js"() {
+  "../../../../../../home/claude/t/node_modules/node-fetch/src/utils/referrer.js"() {
     import_node_net5 = require("node:net");
     ReferrerPolicy = /* @__PURE__ */ new Set([
       "",
@@ -25715,9 +25715,9 @@ var import_node_net5, ReferrerPolicy, DEFAULT_REFERRER_POLICY, init_referrer = _
   }
 });
 
-// ../t/node_modules/node-fetch/src/request.js
+// ../../../../../../home/claude/t/node_modules/node-fetch/src/request.js
 var import_node_url2, import_node_util4, INTERNALS3, isRequest, doBadDataWarn, Request, getNodeRequestOptions, init_request = __esm({
-  "../t/node_modules/node-fetch/src/request.js"() {
+  "../../../../../../home/claude/t/node_modules/node-fetch/src/request.js"() {
     import_node_url2 = require("node:url"), import_node_util4 = require("node:util");
     init_headers();
     init_body();
@@ -25851,9 +25851,9 @@ var import_node_url2, import_node_util4, INTERNALS3, isRequest, doBadDataWarn, R
   }
 });
 
-// ../t/node_modules/node-fetch/src/errors/abort-error.js
+// ../../../../../../home/claude/t/node_modules/node-fetch/src/errors/abort-error.js
 var AbortError, init_abort_error = __esm({
-  "../t/node_modules/node-fetch/src/errors/abort-error.js"() {
+  "../../../../../../home/claude/t/node_modules/node-fetch/src/errors/abort-error.js"() {
     init_base();
     AbortError = class extends FetchBaseError {
       constructor(message, type2 = "aborted") {
@@ -25863,7 +25863,7 @@ var AbortError, init_abort_error = __esm({
   }
 });
 
-// ../t/node_modules/node-fetch/src/index.js
+// ../../../../../../home/claude/t/node_modules/node-fetch/src/index.js
 async function fetch2(url2, options_) {
   return new Promise((resolve, reject) => {
     let request = new Request(url2, options_), { parsedURL, options: options2 } = getNodeRequestOptions(request);
@@ -26035,7 +26035,7 @@ function fixResponseChunkedTransferBadEnding(request, errorCallback) {
   });
 }
 var import_node_http2, import_node_https2, import_node_zlib, import_node_stream2, import_node_buffer4, supportedSchemas, init_src = __esm({
-  "../t/node_modules/node-fetch/src/index.js"() {
+  "../../../../../../home/claude/t/node_modules/node-fetch/src/index.js"() {
     import_node_http2 = __toESM(require("node:http"), 1), import_node_https2 = __toESM(require("node:https"), 1), import_node_zlib = __toESM(require("node:zlib"), 1), import_node_stream2 = __toESM(require("node:stream"), 1), import_node_buffer4 = require("node:buffer");
     init_dist();
     init_body();
@@ -26053,17 +26053,17 @@ var import_node_http2, import_node_https2, import_node_zlib, import_node_stream2
   }
 });
 
-// ../t/node_modules/cross-fetch-ponyfill/_node.js
+// ../../../../../../home/claude/t/node_modules/cross-fetch-ponyfill/_node.js
 var fetch3, node_default, Blob4, File4, FormData3, Headers2, Request2, Response2, AbortController2, AbortSignal2, init_node = __esm({
-  "../t/node_modules/cross-fetch-ponyfill/_node.js"() {
+  "../../../../../../home/claude/t/node_modules/cross-fetch-ponyfill/_node.js"() {
     init_src();
     fetch3 = global.fetch || fetch2, node_default = fetch3, Blob4 = global.Blob || fetch_blob_default, File4 = global.File || file_default, FormData3 = global.FormData || FormData, Headers2 = global.Headers || Headers, Request2 = global.Request || Request, Response2 = global.Response || Response, AbortController2 = global.AbortController, AbortSignal2 = global.AbortSignal;
   }
 });
 
-// ../t/node_modules/xml2js/lib/defaults.js
+// ../../../../../../home/claude/t/node_modules/xml2js/lib/defaults.js
 var require_defaults2 = __commonJS({
-  "../t/node_modules/xml2js/lib/defaults.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/xml2js/lib/defaults.js"(exports2) {
     (function() {
       exports2.defaults = {
         "0.1": {
@@ -26138,9 +26138,9 @@ var require_defaults2 = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/Utility.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/Utility.js
 var require_Utility = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/Utility.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/Utility.js"(exports2, module2) {
     (function() {
       var assign, getValue, isArray, isEmpty, isFunction, isObject2, isPlainObject2, slice = [].slice, hasProp = {}.hasOwnProperty;
       assign = function() {
@@ -26178,9 +26178,9 @@ var require_Utility = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLDOMImplementation.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMImplementation.js
 var require_XMLDOMImplementation = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLDOMImplementation.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMImplementation.js"(exports2, module2) {
     (function() {
       var XMLDOMImplementation;
       module2.exports = XMLDOMImplementation = (function() {
@@ -26202,9 +26202,9 @@ var require_XMLDOMImplementation = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLDOMErrorHandler.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMErrorHandler.js
 var require_XMLDOMErrorHandler = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLDOMErrorHandler.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMErrorHandler.js"(exports2, module2) {
     (function() {
       var XMLDOMErrorHandler;
       module2.exports = XMLDOMErrorHandler = (function() {
@@ -26218,9 +26218,9 @@ var require_XMLDOMErrorHandler = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLDOMStringList.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMStringList.js
 var require_XMLDOMStringList = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLDOMStringList.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMStringList.js"(exports2, module2) {
     (function() {
       var XMLDOMStringList;
       module2.exports = XMLDOMStringList = (function() {
@@ -26241,9 +26241,9 @@ var require_XMLDOMStringList = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLDOMConfiguration.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMConfiguration.js
 var require_XMLDOMConfiguration = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLDOMConfiguration.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMConfiguration.js"(exports2, module2) {
     (function() {
       var XMLDOMConfiguration, XMLDOMErrorHandler, XMLDOMStringList;
       XMLDOMErrorHandler = require_XMLDOMErrorHandler(), XMLDOMStringList = require_XMLDOMStringList(), module2.exports = XMLDOMConfiguration = (function() {
@@ -26285,9 +26285,9 @@ var require_XMLDOMConfiguration = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/NodeType.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/NodeType.js
 var require_NodeType = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/NodeType.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/NodeType.js"(exports2, module2) {
     (function() {
       module2.exports = {
         Element: 1,
@@ -26312,9 +26312,9 @@ var require_NodeType = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLAttribute.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLAttribute.js
 var require_XMLAttribute = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLAttribute.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLAttribute.js"(exports2, module2) {
     (function() {
       var NodeType, XMLAttribute, XMLNode;
       NodeType = require_NodeType(), XMLNode = require_XMLNode(), module2.exports = XMLAttribute = (function() {
@@ -26368,9 +26368,9 @@ var require_XMLAttribute = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLNamedNodeMap.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLNamedNodeMap.js
 var require_XMLNamedNodeMap = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLNamedNodeMap.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLNamedNodeMap.js"(exports2, module2) {
     (function() {
       var XMLNamedNodeMap;
       module2.exports = XMLNamedNodeMap = (function() {
@@ -26405,9 +26405,9 @@ var require_XMLNamedNodeMap = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLElement.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLElement.js
 var require_XMLElement = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLElement.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLElement.js"(exports2, module2) {
     (function() {
       var NodeType, XMLAttribute, XMLElement, XMLNamedNodeMap, XMLNode, getValue, isFunction, isObject2, ref, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26550,9 +26550,9 @@ var require_XMLElement = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLCharacterData.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLCharacterData.js
 var require_XMLCharacterData = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLCharacterData.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLCharacterData.js"(exports2, module2) {
     (function() {
       var XMLCharacterData, XMLNode, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26605,9 +26605,9 @@ var require_XMLCharacterData = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLCData.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLCData.js
 var require_XMLCData = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLCData.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLCData.js"(exports2, module2) {
     (function() {
       var NodeType, XMLCData, XMLCharacterData, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26634,9 +26634,9 @@ var require_XMLCData = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLComment.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLComment.js
 var require_XMLComment = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLComment.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLComment.js"(exports2, module2) {
     (function() {
       var NodeType, XMLCharacterData, XMLComment, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26663,9 +26663,9 @@ var require_XMLComment = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLDeclaration.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDeclaration.js
 var require_XMLDeclaration = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLDeclaration.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDeclaration.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDeclaration, XMLNode, isObject2, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26689,9 +26689,9 @@ var require_XMLDeclaration = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLDTDAttList.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDAttList.js
 var require_XMLDTDAttList = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLDTDAttList.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDAttList.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDTDAttList, XMLNode, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26726,9 +26726,9 @@ var require_XMLDTDAttList = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLDTDEntity.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDEntity.js
 var require_XMLDTDEntity = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLDTDEntity.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDEntity.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDTDEntity, XMLNode, isObject2, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26788,9 +26788,9 @@ var require_XMLDTDEntity = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLDTDElement.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDElement.js
 var require_XMLDTDElement = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLDTDElement.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDElement.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDTDElement, XMLNode, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26815,9 +26815,9 @@ var require_XMLDTDElement = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLDTDNotation.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDNotation.js
 var require_XMLDTDNotation = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLDTDNotation.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDNotation.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDTDNotation, XMLNode, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26852,9 +26852,9 @@ var require_XMLDTDNotation = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLDocType.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDocType.js
 var require_XMLDocType = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLDocType.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDocType.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDTDAttList, XMLDTDElement, XMLDTDEntity, XMLDTDNotation, XMLDocType, XMLNamedNodeMap, XMLNode, isObject2, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26940,9 +26940,9 @@ var require_XMLDocType = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLRaw.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLRaw.js
 var require_XMLRaw = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLRaw.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLRaw.js"(exports2, module2) {
     (function() {
       var NodeType, XMLNode, XMLRaw, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26969,9 +26969,9 @@ var require_XMLRaw = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLText.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLText.js
 var require_XMLText = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLText.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLText.js"(exports2, module2) {
     (function() {
       var NodeType, XMLCharacterData, XMLText, extend2 = function(child, parent) {
         for (var key in parent)
@@ -27015,9 +27015,9 @@ var require_XMLText = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLProcessingInstruction.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLProcessingInstruction.js
 var require_XMLProcessingInstruction = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLProcessingInstruction.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLProcessingInstruction.js"(exports2, module2) {
     (function() {
       var NodeType, XMLCharacterData, XMLProcessingInstruction, extend2 = function(child, parent) {
         for (var key in parent)
@@ -27046,9 +27046,9 @@ var require_XMLProcessingInstruction = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLDummy.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDummy.js
 var require_XMLDummy = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLDummy.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDummy.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDummy, XMLNode, extend2 = function(child, parent) {
         for (var key in parent)
@@ -27073,9 +27073,9 @@ var require_XMLDummy = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLNodeList.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLNodeList.js
 var require_XMLNodeList = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLNodeList.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLNodeList.js"(exports2, module2) {
     (function() {
       var XMLNodeList;
       module2.exports = XMLNodeList = (function() {
@@ -27096,9 +27096,9 @@ var require_XMLNodeList = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/DocumentPosition.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/DocumentPosition.js
 var require_DocumentPosition = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/DocumentPosition.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/DocumentPosition.js"(exports2, module2) {
     (function() {
       module2.exports = {
         Disconnected: 1,
@@ -27112,9 +27112,9 @@ var require_DocumentPosition = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLNode.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLNode.js
 var require_XMLNode = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLNode.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLNode.js"(exports2, module2) {
     (function() {
       var DocumentPosition, NodeType, XMLCData, XMLComment, XMLDeclaration, XMLDocType, XMLDummy, XMLElement, XMLNamedNodeMap, XMLNode, XMLNodeList, XMLProcessingInstruction, XMLRaw, XMLText, getValue, isEmpty, isFunction, isObject2, ref1, hasProp = {}.hasOwnProperty;
       ref1 = require_Utility(), isObject2 = ref1.isObject, isFunction = ref1.isFunction, isEmpty = ref1.isEmpty, getValue = ref1.getValue, XMLElement = null, XMLCData = null, XMLComment = null, XMLDeclaration = null, XMLDocType = null, XMLRaw = null, XMLText = null, XMLProcessingInstruction = null, XMLDummy = null, NodeType = null, XMLNodeList = null, XMLNamedNodeMap = null, DocumentPosition = null, module2.exports = XMLNode = (function() {
@@ -27426,9 +27426,9 @@ var require_XMLNode = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLStringifier.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLStringifier.js
 var require_XMLStringifier = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLStringifier.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLStringifier.js"(exports2, module2) {
     (function() {
       var XMLStringifier, bind = function(fn, me) {
         return function() {
@@ -27524,9 +27524,9 @@ var require_XMLStringifier = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/WriterState.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/WriterState.js
 var require_WriterState = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/WriterState.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/WriterState.js"(exports2, module2) {
     (function() {
       module2.exports = {
         None: 0,
@@ -27538,9 +27538,9 @@ var require_WriterState = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLWriterBase.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLWriterBase.js
 var require_XMLWriterBase = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLWriterBase.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLWriterBase.js"(exports2, module2) {
     (function() {
       var NodeType, WriterState, XMLCData, XMLComment, XMLDTDAttList, XMLDTDElement, XMLDTDEntity, XMLDTDNotation, XMLDeclaration, XMLDocType, XMLDummy, XMLElement, XMLProcessingInstruction, XMLRaw, XMLText, XMLWriterBase, assign, hasProp = {}.hasOwnProperty;
       assign = require_Utility().assign, NodeType = require_NodeType(), XMLDeclaration = require_XMLDeclaration(), XMLDocType = require_XMLDocType(), XMLCData = require_XMLCData(), XMLComment = require_XMLComment(), XMLElement = require_XMLElement(), XMLRaw = require_XMLRaw(), XMLText = require_XMLText(), XMLProcessingInstruction = require_XMLProcessingInstruction(), XMLDummy = require_XMLDummy(), XMLDTDAttList = require_XMLDTDAttList(), XMLDTDElement = require_XMLDTDElement(), XMLDTDEntity = require_XMLDTDEntity(), XMLDTDNotation = require_XMLDTDNotation(), WriterState = require_WriterState(), module2.exports = XMLWriterBase = (function() {
@@ -27667,9 +27667,9 @@ var require_XMLWriterBase = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLStringWriter.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLStringWriter.js
 var require_XMLStringWriter = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLStringWriter.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLStringWriter.js"(exports2, module2) {
     (function() {
       var XMLStringWriter, XMLWriterBase, extend2 = function(child, parent) {
         for (var key in parent)
@@ -27695,9 +27695,9 @@ var require_XMLStringWriter = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLDocument.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDocument.js
 var require_XMLDocument = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLDocument.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDocument.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDOMConfiguration, XMLDOMImplementation, XMLDocument, XMLNode, XMLStringWriter, XMLStringifier, isPlainObject2, extend2 = function(child, parent) {
         for (var key in parent)
@@ -27821,9 +27821,9 @@ var require_XMLDocument = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLDocumentCB.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDocumentCB.js
 var require_XMLDocumentCB = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLDocumentCB.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDocumentCB.js"(exports2, module2) {
     (function() {
       var NodeType, WriterState, XMLAttribute, XMLCData, XMLComment, XMLDTDAttList, XMLDTDElement, XMLDTDEntity, XMLDTDNotation, XMLDeclaration, XMLDocType, XMLDocument, XMLDocumentCB, XMLElement, XMLProcessingInstruction, XMLRaw, XMLStringWriter, XMLStringifier, XMLText, getValue, isFunction, isObject2, isPlainObject2, ref, hasProp = {}.hasOwnProperty;
       ref = require_Utility(), isObject2 = ref.isObject, isFunction = ref.isFunction, isPlainObject2 = ref.isPlainObject, getValue = ref.getValue, NodeType = require_NodeType(), XMLDocument = require_XMLDocument(), XMLElement = require_XMLElement(), XMLCData = require_XMLCData(), XMLComment = require_XMLComment(), XMLRaw = require_XMLRaw(), XMLText = require_XMLText(), XMLProcessingInstruction = require_XMLProcessingInstruction(), XMLDeclaration = require_XMLDeclaration(), XMLDocType = require_XMLDocType(), XMLDTDAttList = require_XMLDTDAttList(), XMLDTDEntity = require_XMLDTDEntity(), XMLDTDElement = require_XMLDTDElement(), XMLDTDNotation = require_XMLDTDNotation(), XMLAttribute = require_XMLAttribute(), XMLStringifier = require_XMLStringifier(), XMLStringWriter = require_XMLStringWriter(), WriterState = require_WriterState(), module2.exports = XMLDocumentCB = (function() {
@@ -28023,9 +28023,9 @@ var require_XMLDocumentCB = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/XMLStreamWriter.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLStreamWriter.js
 var require_XMLStreamWriter = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/XMLStreamWriter.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLStreamWriter.js"(exports2, module2) {
     (function() {
       var NodeType, WriterState, XMLStreamWriter, XMLWriterBase, extend2 = function(child, parent) {
         for (var key in parent)
@@ -28102,9 +28102,9 @@ var require_XMLStreamWriter = __commonJS({
   }
 });
 
-// ../t/node_modules/xmlbuilder/lib/index.js
+// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/index.js
 var require_lib = __commonJS({
-  "../t/node_modules/xmlbuilder/lib/index.js"(exports2, module2) {
+  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/index.js"(exports2, module2) {
     (function() {
       var NodeType, WriterState, XMLDOMImplementation, XMLDocument, XMLDocumentCB, XMLStreamWriter, XMLStringWriter, assign, isFunction, ref;
       ref = require_Utility(), assign = ref.assign, isFunction = ref.isFunction, XMLDOMImplementation = require_XMLDOMImplementation(), XMLDocument = require_XMLDocument(), XMLDocumentCB = require_XMLDocumentCB(), XMLStringWriter = require_XMLStringWriter(), XMLStreamWriter = require_XMLStreamWriter(), NodeType = require_NodeType(), WriterState = require_WriterState(), module2.exports.create = function(name, xmldec, doctype, options2) {
@@ -28124,9 +28124,9 @@ var require_lib = __commonJS({
   }
 });
 
-// ../t/node_modules/xml2js/lib/builder.js
+// ../../../../../../home/claude/t/node_modules/xml2js/lib/builder.js
 var require_builder = __commonJS({
-  "../t/node_modules/xml2js/lib/builder.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/xml2js/lib/builder.js"(exports2) {
     (function() {
       "use strict";
       var builder, defaults, escapeCDATA, requiresCDATA, wrapCDATA, hasProp = {}.hasOwnProperty;
@@ -28184,9 +28184,9 @@ var require_builder = __commonJS({
   }
 });
 
-// ../t/node_modules/sax/lib/sax.js
+// ../../../../../../home/claude/t/node_modules/sax/lib/sax.js
 var require_sax = __commonJS({
-  "../t/node_modules/sax/lib/sax.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/sax/lib/sax.js"(exports2) {
     (function(sax) {
       sax.parser = function(strict, opt) {
         return new SAXParser(strict, opt);
@@ -29142,9 +29142,9 @@ Actual: ` + parser.attribValue
   }
 });
 
-// ../t/node_modules/xml2js/lib/bom.js
+// ../../../../../../home/claude/t/node_modules/xml2js/lib/bom.js
 var require_bom = __commonJS({
-  "../t/node_modules/xml2js/lib/bom.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/xml2js/lib/bom.js"(exports2) {
     (function() {
       "use strict";
       exports2.stripBOM = function(str) {
@@ -29154,9 +29154,9 @@ var require_bom = __commonJS({
   }
 });
 
-// ../t/node_modules/xml2js/lib/processors.js
+// ../../../../../../home/claude/t/node_modules/xml2js/lib/processors.js
 var require_processors = __commonJS({
-  "../t/node_modules/xml2js/lib/processors.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/xml2js/lib/processors.js"(exports2) {
     (function() {
       "use strict";
       var prefixMatch;
@@ -29175,9 +29175,9 @@ var require_processors = __commonJS({
   }
 });
 
-// ../t/node_modules/xml2js/lib/parser.js
+// ../../../../../../home/claude/t/node_modules/xml2js/lib/parser.js
 var require_parser2 = __commonJS({
-  "../t/node_modules/xml2js/lib/parser.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/xml2js/lib/parser.js"(exports2) {
     (function() {
       "use strict";
       var bom, defaults, defineProperty, events, isEmpty, processItem, processors, sax, setImmediate2, bind = function(fn, me) {
@@ -29332,9 +29332,9 @@ var require_parser2 = __commonJS({
   }
 });
 
-// ../t/node_modules/xml2js/lib/xml2js.js
+// ../../../../../../home/claude/t/node_modules/xml2js/lib/xml2js.js
 var require_xml2js = __commonJS({
-  "../t/node_modules/xml2js/lib/xml2js.js"(exports2) {
+  "../../../../../../home/claude/t/node_modules/xml2js/lib/xml2js.js"(exports2) {
     (function() {
       "use strict";
       var builder, defaults, parser, processors, extend2 = function(child, parent) {
@@ -29356,9 +29356,9 @@ var require_xml2js = __commonJS({
   }
 });
 
-// ../t/node_modules/@silentbot1/nat-api/lib/upnp/device.js
+// ../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/upnp/device.js
 var import_xml2js, ERROR_MESSAGES, Device, init_device = __esm({
-  "../t/node_modules/@silentbot1/nat-api/lib/upnp/device.js"() {
+  "../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/upnp/device.js"() {
     init_node();
     import_xml2js = __toESM(require_xml2js(), 1), ERROR_MESSAGES = {
       606: "Action not authorized",
@@ -29452,9 +29452,9 @@ var import_xml2js, ERROR_MESSAGES, Device, init_device = __esm({
   }
 });
 
-// ../t/node_modules/@silentbot1/nat-api/lib/upnp/ssdp.js
+// ../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/upnp/ssdp.js
 var import_dgram, import_os, import_events, MULTICAST_IP_ADDRESS, MULTICAST_PORT, Ssdp, init_ssdp = __esm({
-  "../t/node_modules/@silentbot1/nat-api/lib/upnp/ssdp.js"() {
+  "../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/upnp/ssdp.js"() {
     import_dgram = __toESM(require("dgram"), 1), import_os = __toESM(require("os"), 1);
     init_device();
     import_events = require("events"), MULTICAST_IP_ADDRESS = "239.255.255.250", MULTICAST_PORT = 1900, Ssdp = class extends import_events.EventEmitter {
@@ -29557,9 +29557,9 @@ ST: ` + device + `\r
   }
 });
 
-// ../t/node_modules/@silentbot1/nat-api/lib/upnp/index.js
+// ../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/upnp/index.js
 var Client, init_upnp = __esm({
-  "../t/node_modules/@silentbot1/nat-api/lib/upnp/index.js"() {
+  "../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/upnp/index.js"() {
     init_ssdp();
     Client = class {
       constructor(opts = {}) {
@@ -29649,9 +29649,9 @@ var Client, init_upnp = __esm({
   }
 });
 
-// ../t/node_modules/@silentbot1/nat-api/lib/pmp/index.js
+// ../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/pmp/index.js
 var import_dgram2, import_debug, import_events2, debug, CLIENT_PORT, SERVER_PORT, OP_EXTERNAL_IP, OP_MAP_UDP, OP_MAP_TCP, SERVER_DELTA, RESULT_CODES, Client2, init_pmp = __esm({
-  "../t/node_modules/@silentbot1/nat-api/lib/pmp/index.js"() {
+  "../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/pmp/index.js"() {
     import_dgram2 = __toESM(require("dgram"), 1), import_debug = __toESM(require_src(), 1), import_events2 = require("events"), debug = (0, import_debug.default)("nat-pmp"), CLIENT_PORT = 5350, SERVER_PORT = 5351, OP_EXTERNAL_IP = 0, OP_MAP_UDP = 1, OP_MAP_TCP = 2, SERVER_DELTA = 128, RESULT_CODES = {
       0: "Success",
       1: "Unsupported Version",
@@ -29792,13 +29792,13 @@ var import_dgram2, import_debug, import_events2, debug, CLIENT_PORT, SERVER_PORT
   }
 });
 
-// ../t/node_modules/@silentbot1/nat-api/index.js
+// ../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/index.js
 var nat_api_exports = {};
 __export(nat_api_exports, {
   default: () => NatAPI
 });
 var import_unordered_array_remove, import_debug2, debug2, NatAPI, init_nat_api = __esm({
-  "../t/node_modules/@silentbot1/nat-api/index.js"() {
+  "../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/index.js"() {
     import_unordered_array_remove = __toESM(require_unordered_array_remove(), 1);
     init_default_gateway();
     import_debug2 = __toESM(require_src(), 1);
@@ -30159,7 +30159,7 @@ var import_node_https9 = __toESM(require("node:https"), 1), import_node_os13 = _
 // src/main/cloud.ts
 var import_node_crypto = require("node:crypto"), import_node_events = require("node:events");
 
-// ../t/node_modules/ws/wrapper.mjs
+// ../../../../../../home/claude/t/node_modules/ws/wrapper.mjs
 var import_stream = __toESM(require_stream(), 1), import_extension = __toESM(require_extension2(), 1), import_permessage_deflate = __toESM(require_permessage_deflate(), 1), import_receiver = __toESM(require_receiver(), 1), import_sender = __toESM(require_sender(), 1), import_subprotocol = __toESM(require_subprotocol(), 1), import_websocket = __toESM(require_websocket(), 1), import_websocket_server = __toESM(require_websocket_server(), 1);
 var wrapper_default = import_websocket.default;
 
@@ -31996,7 +31996,7 @@ function scheduleDue(schedule, now, done, playersOn, lastSaid) {
 }
 var nextEvent = (schedule, now) => schedule?.events.find((event) => event.at > now - 2 * 36e5);
 
-// ../t/node_modules/zod/v4/classic/external.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/classic/external.js
 var external_exports = {};
 __export(external_exports, {
   $brand: () => $brand,
@@ -32259,7 +32259,7 @@ __export(external_exports, {
   xor: () => xor
 });
 
-// ../t/node_modules/zod/v4/core/index.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/index.js
 var core_exports2 = {};
 __export(core_exports2, {
   $ZodAny: () => $ZodAny,
@@ -32576,7 +32576,7 @@ __export(core_exports2, {
   withParser: () => withParser
 });
 
-// ../t/node_modules/zod/v4/core/util.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES,
@@ -33226,7 +33226,7 @@ function constantCatch(value2) {
   return fn[CONSTANT_CATCH] = !0, fn;
 }
 
-// ../t/node_modules/zod/v4/core/core.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/core.js
 var _a, NEVER = /* @__PURE__ */ Object.freeze({
   status: "aborted"
 }), _zodDesc = { value: void 0, enumerable: !1 }, _E = "captureStackTrace" in Error ? Error : null;
@@ -33315,7 +33315,7 @@ function config(newConfig) {
   return newConfig && Object.assign(globalConfig, newConfig), globalConfig;
 }
 
-// ../t/node_modules/zod/v4/core/errors.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/errors.js
 function _getMessage() {
   let internals = this._zod;
   return internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2)), internals.message;
@@ -33433,7 +33433,7 @@ function prettifyError(error62) {
 `);
 }
 
-// ../t/node_modules/zod/v4/core/parse.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -33525,7 +33525,7 @@ var validateAsync = async (schema, value2, _ctx) => {
   return _safeParseAsync(_Err)(schema, value2, ctx);
 }, safeEncodeAsync = /* @__PURE__ */ _safeEncodeAsync($ZodRealError), _safeDecodeAsync = (_Err) => async (schema, value2, _ctx) => _safeParseAsync(_Err)(schema, value2, _ctx), safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync($ZodRealError);
 
-// ../t/node_modules/zod/v4/core/regexes.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/regexes.js
 var regexes_exports = {};
 __export(regexes_exports, {
   anyString: () => anyString,
@@ -33636,7 +33636,7 @@ function fixedBase64url(length) {
 }
 var md5_hex = /^[0-9a-fA-F]{32}$/, md5_base64 = /* @__PURE__ */ fixedBase64(22, "=="), md5_base64url = /* @__PURE__ */ fixedBase64url(22), sha1_hex = /^[0-9a-fA-F]{40}$/, sha1_base64 = /* @__PURE__ */ fixedBase64(27, "="), sha1_base64url = /* @__PURE__ */ fixedBase64url(27), sha256_hex = /^[0-9a-fA-F]{64}$/, sha256_base64 = /* @__PURE__ */ fixedBase64(43, "="), sha256_base64url = /* @__PURE__ */ fixedBase64url(43), sha384_hex = /^[0-9a-fA-F]{96}$/, sha384_base64 = /* @__PURE__ */ fixedBase64(64, ""), sha384_base64url = /* @__PURE__ */ fixedBase64url(64), sha512_hex = /^[0-9a-fA-F]{128}$/, sha512_base64 = /* @__PURE__ */ fixedBase64(86, "=="), sha512_base64url = /* @__PURE__ */ fixedBase64url(86);
 
-// ../t/node_modules/zod/v4/core/checks.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a3;
   inst._zod ?? (inst._zod = {}), inst._zod.def = def, (_a3 = inst._zod).onattach ?? (_a3.onattach = []);
@@ -33995,7 +33995,7 @@ var $ZodCheckProperty = /* @__PURE__ */ $constructor("$ZodCheckProperty", (inst,
   };
 });
 
-// ../t/node_modules/zod/v4/core/doc.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/doc.js
 var Doc = class {
   constructor(args2 = [], closed = {}) {
     this.content = [], this.indent = 0, this.args = args2, this.closed = closed;
@@ -34028,14 +34028,14 @@ ${content.join(`
   }
 };
 
-// ../t/node_modules/zod/v4/core/versions.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 6,
   patch: 7
 };
 
-// ../t/node_modules/zod/v4/core/schemas.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a3;
   inst ?? (inst = {}), inst._zod.def = def, inst._zod.bag = inst._zod.bag || {}, inst._zod.version = version;
@@ -35618,7 +35618,7 @@ function handleRefineResult(result, payload, input2, inst) {
   }
 }
 
-// ../t/node_modules/zod/v4/core/memoizer.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/memoizer.js
 var $ZodCyclicError = class extends Error {
   constructor() {
     super("Cannot parse a reference cycle that closes through a transform"), this.name = "ZodCyclicError";
@@ -35816,7 +35816,7 @@ function isBackEdge(ctx, value2) {
   return backEdges !== void 0 && isRef(value2) && backEdges.has(value2);
 }
 
-// ../t/node_modules/zod/v4/locales/index.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/index.js
 var locales_exports = {};
 __export(locales_exports, {
   ar: () => ar_default,
@@ -35884,7 +35884,7 @@ __export(locales_exports, {
   zhTW: () => zh_TW_default
 });
 
-// ../t/node_modules/zod/v4/locales/ar.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ar.js
 var error = () => {
   let Sizable = {
     string: { unit: "\u062D\u0631\u0641", verb: "\u0623\u0646 \u064A\u062D\u0648\u064A" },
@@ -35973,7 +35973,7 @@ function ar_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/az.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/az.js
 var error2 = () => {
   let Sizable = {
     string: { unit: "simvol", verb: "olmal\u0131d\u0131r" },
@@ -36062,7 +36062,7 @@ function az_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/be.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/be.js
 function getBelarusianPlural(count2, one, few, many) {
   let absCount = Math.abs(count2), lastDigit = absCount % 10, lastTwoDigits = absCount % 100;
   return lastTwoDigits >= 11 && lastTwoDigits <= 19 ? many : lastDigit === 1 ? one : lastDigit >= 2 && lastDigit <= 4 ? few : many;
@@ -36200,7 +36200,7 @@ function be_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/bg.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/bg.js
 var error4 = () => {
   let Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0430", verb: "\u0434\u0430 \u0441\u044A\u0434\u044A\u0440\u0436\u0430" },
@@ -36300,7 +36300,7 @@ function bg_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/bn.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/bn.js
 var error5 = () => {
   let Sizable = {
     string: { unit: "\u0985\u0995\u09CD\u09B7\u09B0", verb: "\u09A5\u09BE\u0995\u09A4\u09C7 \u09B9\u09AC\u09C7" },
@@ -36389,7 +36389,7 @@ function bn_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/ca.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ca.js
 var error6 = () => {
   let Sizable = {
     string: { unit: "car\xE0cters", verb: "contenir" },
@@ -36479,7 +36479,7 @@ function ca_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/ckb.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ckb.js
 var error7 = () => {
   let Sizable = {
     string: { unit: "\u067E\u06CC\u062A", verb: "\u0628\u06CE\u062A" },
@@ -36586,7 +36586,7 @@ function ckb_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/cs.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/cs.js
 var error8 = () => {
   let Sizable = {
     string: { unit: "znak\u016F", verb: "m\xEDt" },
@@ -36679,7 +36679,7 @@ function cs_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/da.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/da.js
 var error9 = () => {
   let Sizable = {
     string: { unit: "tegn", verb: "havde" },
@@ -36775,7 +36775,7 @@ function da_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/de.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/de.js
 var error10 = () => {
   let Sizable = {
     string: { unit: "Zeichen", verb: "zu haben" },
@@ -36866,7 +36866,7 @@ function de_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/el.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/el.js
 var error11 = () => {
   let Sizable = {
     string: { unit: "\u03C7\u03B1\u03C1\u03B1\u03BA\u03C4\u03AE\u03C1\u03B5\u03C2", verb: "\u03BD\u03B1 \u03AD\u03C7\u03B5\u03B9" },
@@ -36955,7 +36955,7 @@ function el_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/en.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/en.js
 var error12 = () => {
   let Sizable = {
     string: { unit: "characters", verb: "to have" },
@@ -37049,7 +37049,7 @@ function en_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/eo.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/eo.js
 var error13 = () => {
   let Sizable = {
     string: { unit: "karaktrojn", verb: "havi" },
@@ -37141,7 +37141,7 @@ function eo_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/es.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/es.js
 var error14 = () => {
   let Sizable = {
     string: { unit: "caracteres", verb: "tener" },
@@ -37253,7 +37253,7 @@ function es_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/fa.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/fa.js
 var error15 = () => {
   let Sizable = {
     string: { unit: "\u06A9\u0627\u0631\u0627\u06A9\u062A\u0631", verb: "\u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F" },
@@ -37344,7 +37344,7 @@ function fa_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/fi.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/fi.js
 var error16 = () => {
   let Sizable = {
     string: { unit: "merkki\xE4", subject: "merkkijonon" },
@@ -37437,7 +37437,7 @@ function fi_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/fr.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/fr.js
 var error17 = () => {
   let Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -37545,7 +37545,7 @@ function fr_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/fr-CA.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/fr-CA.js
 var error18 = () => {
   let Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -37634,7 +37634,7 @@ function fr_CA_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/gu.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/gu.js
 var error19 = () => {
   let Sizable = {
     string: { unit: "\u0A85\u0A95\u0ACD\u0AB7\u0AB0", verb: "\u0AB9\u0ACB\u0AB5\u0ABE \u0A9C\u0ACB\u0A88\u0A8F" },
@@ -37723,7 +37723,7 @@ function gu_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/he.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/he.js
 var error20 = () => {
   let TypeNames = {
     string: { label: "\u05DE\u05D7\u05E8\u05D5\u05D6\u05EA", gender: "f" },
@@ -37879,7 +37879,7 @@ function he_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/hi.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/hi.js
 var error21 = () => {
   let Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0930\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F" },
@@ -37968,7 +37968,7 @@ function hi_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/hr.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/hr.js
 var error22 = () => {
   let Sizable = {
     string: { unit: "znakova", verb: "imati" },
@@ -38070,7 +38070,7 @@ function hr_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/hu.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/hu.js
 var error23 = () => {
   let Sizable = {
     string: { unit: "karakter", verb: "legyen" },
@@ -38161,7 +38161,7 @@ function hu_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/hy.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/hy.js
 function getArmenianPlural(count2, one, many) {
   return Math.abs(count2) === 1 ? one : many;
 }
@@ -38299,7 +38299,7 @@ function hy_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/id.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/id.js
 var error25 = () => {
   let Sizable = {
     string: { unit: "karakter", verb: "memiliki" },
@@ -38388,7 +38388,7 @@ function id_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/is.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/is.js
 var error26 = () => {
   let Sizable = {
     string: { unit: "stafi", verb: "a\xF0 hafa" },
@@ -38479,7 +38479,7 @@ function is_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/it.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/it.js
 var error27 = () => {
   let Sizable = {
     string: { unit: "caratteri", verb: "avere" },
@@ -38570,7 +38570,7 @@ function it_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/ja.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ja.js
 var error28 = () => {
   let Sizable = {
     string: { unit: "\u6587\u5B57", verb: "\u3067\u3042\u308B" },
@@ -38661,7 +38661,7 @@ function ja_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/ka.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ka.js
 var error29 = () => {
   let Sizable = {
     string: { unit: "\u10E1\u10D8\u10DB\u10D1\u10DD\u10DA\u10DD", verb: "\u10E3\u10DC\u10D3\u10D0 \u10E8\u10D4\u10D8\u10EA\u10D0\u10D5\u10D3\u10D4\u10E1" },
@@ -38755,7 +38755,7 @@ function ka_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/km.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/km.js
 var error30 = () => {
   let Sizable = {
     string: { unit: "\u178F\u17BD\u17A2\u1780\u17D2\u179F\u179A", verb: "\u1782\u17BD\u179A\u1798\u17B6\u1793" },
@@ -38847,12 +38847,12 @@ function km_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/kh.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/kh.js
 function kh_default() {
   return km_default();
 }
 
-// ../t/node_modules/zod/v4/locales/kn.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/kn.js
 var error31 = () => {
   let Sizable = {
     string: { unit: "\u0C85\u0C95\u0CCD\u0CB7\u0CB0\u0C97\u0CB3\u0CC1", verb: "\u0CB9\u0CCA\u0C82\u0CA6\u0CB2\u0CC1" },
@@ -38943,7 +38943,7 @@ function kn_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/ko.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ko.js
 var error32 = () => {
   let Sizable = {
     string: { unit: "\uBB38\uC790", verb: "to have" },
@@ -39032,7 +39032,7 @@ function ko_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/lt.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/lt.js
 var capitalizeFirstCharacter = (text5) => text5.charAt(0).toUpperCase() + text5.slice(1);
 function getUnitTypeFromNumber(number5) {
   let abs = Math.abs(number5), last = abs % 10, last2 = abs % 100;
@@ -39211,7 +39211,7 @@ function lt_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/mk.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/mk.js
 var error34 = () => {
   let Sizable = {
     string: { unit: "\u0437\u043D\u0430\u0446\u0438", verb: "\u0434\u0430 \u0438\u043C\u0430\u0430\u0442" },
@@ -39302,7 +39302,7 @@ function mk_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/ms.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ms.js
 var error35 = () => {
   let Sizable = {
     string: { unit: "aksara", verb: "mempunyai" },
@@ -39392,7 +39392,7 @@ function ms_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/ne.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ne.js
 var error36 = () => {
   let Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0939\u0941\u0928\u0941\u092A\u0930\u094D\u091B" },
@@ -39481,7 +39481,7 @@ function ne_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/nl.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/nl.js
 var error37 = () => {
   let Sizable = {
     string: { unit: "tekens", verb: "heeft" },
@@ -39571,7 +39571,7 @@ function nl_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/nn.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/nn.js
 var error38 = () => {
   let Sizable = {
     string: { unit: "teikn", verb: "\xE5 ha" },
@@ -39662,7 +39662,7 @@ function nn_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/no.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/no.js
 var error39 = () => {
   let Sizable = {
     string: { unit: "tegn", verb: "\xE5 ha" },
@@ -39753,7 +39753,7 @@ function no_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/ota.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ota.js
 var error40 = () => {
   let Sizable = {
     string: { unit: "harf", verb: "olmal\u0131d\u0131r" },
@@ -39845,7 +39845,7 @@ function ota_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/ps.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ps.js
 var error41 = () => {
   let Sizable = {
     string: { unit: "\u062A\u0648\u06A9\u064A", verb: "\u0648\u0644\u0631\u064A" },
@@ -39936,7 +39936,7 @@ function ps_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/pl.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/pl.js
 var error42 = () => {
   let Sizable = {
     string: { unit: "znak\xF3w", verb: "mie\u0107" },
@@ -40027,7 +40027,7 @@ function pl_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/pt.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/pt.js
 var error43 = () => {
   let Sizable = {
     string: { unit: "caracteres" },
@@ -40146,7 +40146,7 @@ function pt_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/pt-BR.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/pt-BR.js
 var error44 = () => {
   let Sizable = {
     string: { unit: "caracteres" },
@@ -40265,7 +40265,7 @@ function pt_BR_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/ro.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ro.js
 var error45 = () => {
   let Sizable = {
     string: { unit: "caractere", verb: "s\u0103 aib\u0103" },
@@ -40367,7 +40367,7 @@ function ro_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/ru.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ru.js
 function getRussianPlural(count2, one, few, many) {
   let absCount = Math.abs(count2), lastDigit = absCount % 10, lastTwoDigits = absCount % 100;
   return lastTwoDigits >= 11 && lastTwoDigits <= 19 ? many : lastDigit === 1 ? one : lastDigit >= 2 && lastDigit <= 4 ? few : many;
@@ -40505,7 +40505,7 @@ function ru_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/sk.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/sk.js
 var error47 = () => {
   let Sizable = {
     string: { unit: "znakov", verb: "ma\u0165" },
@@ -40598,7 +40598,7 @@ function sk_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/sl.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/sl.js
 var error48 = () => {
   let Sizable = {
     string: { unit: "znakov", verb: "imeti" },
@@ -40689,7 +40689,7 @@ function sl_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/sv.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/sv.js
 var error49 = () => {
   let Sizable = {
     string: { unit: "tecken", verb: "att ha" },
@@ -40780,7 +40780,7 @@ function sv_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/ta.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ta.js
 var error50 = () => {
   let Sizable = {
     string: { unit: "\u0B8E\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BCD\u0B95\u0BB3\u0BCD", verb: "\u0B95\u0BCA\u0BA3\u0BCD\u0B9F\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD" },
@@ -40872,7 +40872,7 @@ function ta_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/tg.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/tg.js
 var error51 = () => {
   let Sizable = {
     string: { unit: "\u0430\u043B\u043E\u043C\u0430\u0442", verb: "\u0434\u043E\u0448\u0442\u0430 \u0431\u043E\u0448\u0430\u0434" },
@@ -40966,7 +40966,7 @@ function tg_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/th.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/th.js
 var error52 = () => {
   let Sizable = {
     string: { unit: "\u0E15\u0E31\u0E27\u0E2D\u0E31\u0E01\u0E29\u0E23", verb: "\u0E04\u0E27\u0E23\u0E21\u0E35" },
@@ -41058,7 +41058,7 @@ function th_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/tk.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/tk.js
 var error53 = () => {
   let Sizable = {
     string: { unit: "simwol", verb: "bolmaly" },
@@ -41147,7 +41147,7 @@ function tk_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/tr.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/tr.js
 var error54 = () => {
   let Sizable = {
     string: { unit: "karakter", verb: "olmal\u0131" },
@@ -41236,7 +41236,7 @@ function tr_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/uk.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/uk.js
 var error55 = () => {
   let Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0456\u0432", verb: "\u043C\u0430\u0442\u0438\u043C\u0435" },
@@ -41327,12 +41327,12 @@ function uk_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/ua.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ua.js
 function ua_default() {
   return uk_default();
 }
 
-// ../t/node_modules/zod/v4/locales/ur.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ur.js
 var error56 = () => {
   let Sizable = {
     string: { unit: "\u062D\u0631\u0648\u0641", verb: "\u06C1\u0648\u0646\u0627" },
@@ -41424,7 +41424,7 @@ function ur_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/uz.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/uz.js
 var error57 = () => {
   let Sizable = {
     string: { unit: "belgi", verb: "bo\u2018lishi kerak" },
@@ -41515,7 +41515,7 @@ function uz_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/vi.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/vi.js
 var error58 = () => {
   let Sizable = {
     string: { unit: "k\xFD t\u1EF1", verb: "c\xF3" },
@@ -41606,7 +41606,7 @@ function vi_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/zh-CN.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/zh-CN.js
 var error59 = () => {
   let Sizable = {
     string: { unit: "\u5B57\u7B26", verb: "\u5305\u542B" },
@@ -41698,7 +41698,7 @@ function zh_CN_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/zh-TW.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/zh-TW.js
 var error60 = () => {
   let Sizable = {
     string: { unit: "\u5B57\u5143", verb: "\u64C1\u6709" },
@@ -41787,7 +41787,7 @@ function zh_TW_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/locales/yo.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/locales/yo.js
 var error61 = () => {
   let Sizable = {
     string: { unit: "\xE0mi", verb: "n\xED" },
@@ -41878,7 +41878,7 @@ function yo_default() {
   };
 }
 
-// ../t/node_modules/zod/v4/core/registries.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/registries.js
 var _a2, $output = /* @__PURE__ */ Symbol("ZodOutput"), $input = /* @__PURE__ */ Symbol("ZodInput"), $ZodRegistry = class {
   constructor() {
     this._map = /* @__PURE__ */ new WeakMap(), this._idmap = /* @__PURE__ */ new Map();
@@ -41914,7 +41914,7 @@ function registry() {
 (_a2 = globalThis).__zod_globalRegistry ?? (_a2.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
 
-// ../t/node_modules/zod/v4/core/compile.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/compile.js
 var INVALID = Symbol.for("zod.compile.invalid"), FALLBACK_FLAG = Symbol.for("zod.compile.fallback"), ZodCompileAsyncError = class extends Error {
   constructor(message = "z.compile does not support async refinements, transforms, or checks") {
     super(message), this.name = "ZodCompileAsyncError";
@@ -43098,7 +43098,7 @@ function generateTransformCheck(doc, ctx, schema, accessor) {
   return accessor;
 }
 
-// ../t/node_modules/zod/v4/core/api.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   return def.checks && (def.checks = [...def.checks]), def;
 }
@@ -44099,7 +44099,7 @@ function _stringFormat(Class2, format, fnOrRegex, _params = {}) {
   return fnOrRegex instanceof RegExp && (def.pattern = fnOrRegex), new Class2(def);
 }
 
-// ../t/node_modules/zod/v4/core/to-json-schema.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (let source of sources)
     for (let key of Reflect.ownKeys(source))
@@ -44467,7 +44467,7 @@ var createToJSONSchemaMethod = (schema, processors = {}) => (params) => {
   return processSchema(schema, ctx), extractDefs(ctx, schema), finalize(ctx, schema);
 };
 
-// ../t/node_modules/zod/v4/core/json-schema-processors.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/json-schema-processors.js
 var narrowMin = (agg, key, value2) => {
   (agg[key] === void 0 || value2 > agg[key]) && (agg[key] = value2);
 }, narrowMax = (agg, key, value2) => {
@@ -44901,7 +44901,7 @@ function toJSONSchema(input2, params) {
   return processSchema(input2, ctx), extractDefs(ctx, input2), finalize(ctx, input2);
 }
 
-// ../t/node_modules/zod/v4/core/json-schema-generator.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/json-schema-generator.js
 var JSONSchemaGenerator = class {
   /** @deprecated Access via ctx instead */
   get metadataRegistry() {
@@ -44964,10 +44964,10 @@ var JSONSchemaGenerator = class {
   }
 };
 
-// ../t/node_modules/zod/v4/core/json-schema.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/json-schema.js
 var json_schema_exports = {};
 
-// ../t/node_modules/zod/v4/classic/schemas.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/classic/schemas.js
 var schemas_exports2 = {};
 __export(schemas_exports2, {
   ZodAny: () => ZodAny,
@@ -45148,7 +45148,7 @@ __export(schemas_exports2, {
   xor: () => xor
 });
 
-// ../t/node_modules/zod/v4/classic/checks.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/classic/checks.js
 var checks_exports2 = {};
 __export(checks_exports2, {
   endsWith: () => _endsWith,
@@ -45183,7 +45183,7 @@ __export(checks_exports2, {
   uppercase: () => _uppercase
 });
 
-// ../t/node_modules/zod/v4/classic/errors.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
 function _lazyMethod(proto, key, make) {
   Object.defineProperty(proto, key, {
@@ -45216,10 +45216,10 @@ var initializer2 = (inst, issues) => {
   Parent: Error
 });
 
-// ../t/node_modules/zod/v4/classic/parse.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/classic/parse.js
 var parse2 = /* @__PURE__ */ _parse(ZodRealError), parseAsync2 = /* @__PURE__ */ _parseAsync(ZodRealError), safeParse2 = /* @__PURE__ */ _safeParse(ZodRealError), safeParseAsync2 = /* @__PURE__ */ _safeParseAsync(ZodRealError), encode3 = /* @__PURE__ */ _encode(ZodRealError), decode2 = /* @__PURE__ */ _decode(ZodRealError), encodeAsync2 = /* @__PURE__ */ _encodeAsync(ZodRealError), decodeAsync2 = /* @__PURE__ */ _decodeAsync(ZodRealError), safeEncode2 = /* @__PURE__ */ _safeEncode(ZodRealError), safeDecode2 = /* @__PURE__ */ _safeDecode(ZodRealError), safeEncodeAsync2 = /* @__PURE__ */ _safeEncodeAsync(ZodRealError), safeDecodeAsync2 = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-// ../t/node_modules/zod/v4/classic/schemas.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/classic/schemas.js
 function _ensureDefaultLocale() {
   globalConfig.localeError || config(en_default());
 }
@@ -46466,7 +46466,7 @@ function preprocess(fn, schema) {
   });
 }
 
-// ../t/node_modules/zod/v4/classic/compat.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/classic/compat.js
 var ZodIssueCode = {
   invalid_type: "invalid_type",
   too_big: "too_big",
@@ -46491,7 +46491,7 @@ function getErrorMap() {
 var ZodFirstPartyTypeKind;
 ZodFirstPartyTypeKind || (ZodFirstPartyTypeKind = {});
 
-// ../t/node_modules/zod/v4/classic/iso.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/classic/iso.js
 var iso_exports = {};
 __export(iso_exports, {
   ZodISODate: () => ZodISODate,
@@ -46516,7 +46516,7 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 
-// ../t/node_modules/zod/v4/classic/from-json-schema.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/classic/from-json-schema.js
 var z = {
   ...schemas_exports2,
   ...checks_exports2,
@@ -46991,7 +46991,7 @@ function fromJSONSchema(schema, params) {
   return convertSchema(normalized, ctx);
 }
 
-// ../t/node_modules/zod/v4/core/visit.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/core/visit.js
 var RESOLVING = Symbol("z.visit/resolving");
 function visit(schema, fnOrHandlers) {
   let fn = typeof fnOrHandlers == "function" ? fnOrHandlers : (node2, rewritten) => {
@@ -47111,7 +47111,7 @@ function visit(schema, fnOrHandlers) {
   return run5(schema);
 }
 
-// ../t/node_modules/zod/v4/classic/deep-partial.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/classic/deep-partial.js
 function deepPartial(schema) {
   return visit(schema, {
     object: (s3) => s3.partial(),
@@ -47123,7 +47123,7 @@ function deepPartial(schema) {
   });
 }
 
-// ../t/node_modules/zod/v4/classic/in-out.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/classic/in-out.js
 function withChecks(side, checks) {
   if (!checks?.length)
     return side;
@@ -47153,7 +47153,7 @@ function output(schema) {
   });
 }
 
-// ../t/node_modules/zod/v4/classic/coerce.js
+// ../../../../../../home/claude/t/node_modules/zod/v4/classic/coerce.js
 var coerce_exports = {};
 __export(coerce_exports, {
   bigint: () => bigint3,
@@ -52275,7 +52275,7 @@ async function moveInto(from, to) {
 
 // src/server/runtime.ts
 var import_node_path11 = __toESM(require("node:path"), 1), import_node_crypto14 = require("node:crypto"), import_promises13 = require("node:fs/promises");
-var VERSION = "3.0.23", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.24", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path11.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -68581,7 +68581,11 @@ var PASS = ["content-type", "content-encoding", "cache-control", "last-modified"
 };
 
 // src/server/packs/minecraft.ts
-var MC_LOCAL_PORT = 25565, MAP3D_PREBUILD = 512, MAP3D_AREA = 256, JAVAS = new JavaPicker({
+var MC_LOCAL_PORT = 25565, MAP3D_PREBUILD = 512, MAP3D_AREA = 256, MAP3D_DIMENSIONS = [{ w: "world_nether", name: "the Nether", r: 256 }, { w: "world_the_end", name: "the End", r: 256 }];
+function nextDimension(mark, has) {
+  return MAP3D_DIMENSIONS.find((d) => !(mark.areas ?? []).includes(`dim:${d.w}`) && has(d.w));
+}
+var JAVAS = new JavaPicker({
   root: DATA,
   fetch: (url2, init) => fetch(url2, init),
   log: (line6) => log(line6),
@@ -68778,6 +68782,8 @@ var PAPER_DIR = import_node_path55.default.join(DATA, "minecraft-paper"), PAPER_
   tickTimer;
   /** (3.0.0, Part F) The world pre-builder (Chunky, a Paper plugin): working now, and what this world has had built. */
   prebuilding = !1;
+  /** (3.1.4) When Chunky last said a task started or went on (a dimension it does not take is then skipped, not waited on for ever). */
+  prebuildSeen = 0;
   /** (3.1, C3) Single mods from Modrinth (mods folder, or plugins on Paper): src/server/mc-mods.ts. */
   mods = new ModInstaller({ fetch: (url2, init) => fetch(url2, init), ...LOOPBACK && process.env.TANDEM_MODRINTH_API ? { api: process.env.TANDEM_MODRINTH_API, local: !0 } : {}, log });
   /** (3.1, C3) The mods the last start could not put on (no version for this Minecraft), and the ones taken out after a crash. */
@@ -68986,7 +68992,7 @@ eula=true
       this.online.set(joined[1], Date.now()), first && (this.letHomesGo(), this.prebuildPause());
     }
     let left = /: (\.?[A-Za-z0-9_]{1,16}) left the game/.exec(row);
-    left && this.direct.delete(left[1]), left && this.online.delete(left[1]) && this.online.size === 0 && (this.keepHomesNow(), this.prebuildGo()), /\[Chunky\][^\n]*Task finished for/.test(row) && this.prebuildDone();
+    left && this.direct.delete(left[1]), left && this.online.delete(left[1]) && this.online.size === 0 && (this.keepHomesNow(), this.prebuildGo()), /\[Chunky\][^\n]*Task finished for/.test(row) && this.prebuildDone(), /\[Chunky\][^\n]*Task (started|continuing) for/.test(row) && (this.prebuildSeen = Date.now());
   }
   /** (2.4.2) Settings Minecraft takes as commands once it runs: operators (added and taken away) and keepInventory. */
   /**
@@ -69207,8 +69213,21 @@ eula=true
       mark.started && mark.radius === radius && !mark.area ? this.command("chunky continue", !1) : (this.command("chunky world world", !1), this.command("chunky spawn", !1), this.command(`chunky radius ${radius}`, !1), this.command("chunky start", !1), await save({ ...mark, radius, started: !0, done: !1, area: void 0 })), this.prebuilding = !0, log(`Nobody is on: the world around spawn is being pre-built (${radius} blocks each way). It pauses when someone joins.`);
       return;
     }
-    let area = mark.area ? { key: mark.area } : await this.nextArea(mark);
-    area && (mark.area ? this.command("chunky continue", !1) : "w" in area && (this.command(`chunky world ${area.w}`, !1), this.command(`chunky center ${area.x} ${area.z}`, !1), this.command(`chunky radius ${MAP3D_AREA}`, !1), this.command("chunky start", !1), await save({ ...mark, area: area.key })), this.prebuilding = !0, log(`Nobody is on: the land around where a player last was is being built for the map (${MAP3D_AREA} blocks each way). It pauses when someone joins.`));
+    let dim = this.map3d && !mark.area ? nextDimension(mark, (folder) => (0, import_node_fs19.existsSync)(import_node_path55.default.join(this.dir(), folder))) : void 0, area = mark.area ? { key: mark.area } : dim ? { key: `dim:${dim.w}`, w: dim.w, x: 0, z: 0, r: dim.r } : await this.nextArea(mark);
+    if (!area) return;
+    mark.area ? this.command("chunky continue", !1) : "w" in area && (this.command(`chunky world ${area.w}`, !1), this.command(`chunky center ${area.x} ${area.z}`, !1), this.command(`chunky radius ${"r" in area ? area.r : MAP3D_AREA}`, !1), this.command("chunky start", !1), await save({ ...mark, area: area.key })), this.prebuilding = !0;
+    let building = MAP3D_DIMENSIONS.find((d) => area.key === `dim:${d.w}`);
+    if (building) {
+      let askedAt = Date.now();
+      setTimeout(() => void (async () => {
+        if (this.prebuildSeen >= askedAt || !this.prebuilding) return;
+        let now = await this.prebuildMark();
+        now.area === area.key && (this.prebuilding = !1, await save({ ...now, area: void 0, areas: [...now.areas ?? [], area.key].slice(-200) }).catch(() => {
+        }), log(`Chunky did not start building ${building.name}: it is left out of the pre-building (it is drawn on the map once someone goes there).`), this.online.size || this.prebuildGo());
+      })().catch(() => {
+      }), 9e4).unref?.();
+    }
+    log(building ? `Nobody is on: ${building.name} is being built for the map (${building.r} blocks each way from its middle), so it is on the map before anyone goes there. It pauses when someone joins.` : `Nobody is on: the land around where a player last was is being built for the map (${MAP3D_AREA} blocks each way). It pauses when someone joins.`);
   }
   prebuildPause() {
     this.prebuilding && (this.prebuilding = !1, this.command("chunky pause", !1), log("A player joined: the pre-building pauses until nobody is on."));
@@ -69217,9 +69236,15 @@ eula=true
     let radius = this.prebuildRadius();
     if (this.prebuilding = !1, !radius) return;
     let mark = await this.prebuildMark();
-    mark.area ? (await (0, import_promises69.writeFile)(import_node_path55.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, area: void 0, areas: [...mark.areas ?? [], mark.area].slice(-200) })).catch(() => {
-    }), log("The land around a player\u2019s last place is built: the map has no edge there.")) : (await (0, import_promises69.writeFile)(import_node_path55.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, radius, started: !0, done: !0 })).catch(() => {
-    }), log(`The world is pre-built around spawn (${radius} blocks each way): exploring there does not make the server lag any more.`)), this.online.size || this.prebuildGo();
+    if (mark.area) {
+      await (0, import_promises69.writeFile)(import_node_path55.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, area: void 0, areas: [...mark.areas ?? [], mark.area].slice(-200) })).catch(() => {
+      });
+      let built = MAP3D_DIMENSIONS.find((d) => mark.area === `dim:${d.w}`);
+      log(built ? `${built.name[0].toUpperCase()}${built.name.slice(1)} is built around its middle: it is on the map.` : "The land around a player\u2019s last place is built: the map has no edge there.");
+    } else
+      await (0, import_promises69.writeFile)(import_node_path55.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, radius, started: !0, done: !0 })).catch(() => {
+      }), log(`The world is pre-built around spawn (${radius} blocks each way): exploring there does not make the server lag any more.`);
+    this.online.size || this.prebuildGo();
   }
   /** (3.0.0, his word of 3 Dec) While nobody is on: the areas around recent players' homes keep working (mc-homes.ts). */
   async keepHomesNow() {
