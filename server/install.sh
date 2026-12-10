@@ -114,7 +114,8 @@ AmbientCapabilities=
 SystemCallArchitectures=$ARCHS
 UMask=0077
 ReadWritePaths=/var/lib/tandem-server
-LimitNOFILE=65536
+# (3.1) ARK: Survival Evolved's server wants up to 100000 open files (ark.wiki.gg, "Dedicated server setup").
+LimitNOFILE=100000
 
 [Install]
 WantedBy=multi-user.target
@@ -200,6 +201,7 @@ if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
   ufw allow 7778 >/dev/null; echo "Opened 7778 (TCP and UDP) for Core Keeper's direct connect, used only when you turn it on."
   ufw allow 27015/udp >/dev/null; echo "Opened 27015 (UDP) for Garry's Mod, used only by a Garry's Mod server."
   ufw allow 34197/udp >/dev/null; echo "Opened 34197 (UDP) for Factorio, used only by a Factorio server."
+  ufw allow 27016/udp >/dev/null; echo "Opened 27016 (UDP) for Unturned (with 27015 above), used only by an Unturned server."
 else echo "No firewall is on: ports 30814 and 30815 are open."; fi
 
 systemctl daemon-reload
