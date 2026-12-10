@@ -1,4 +1,4 @@
-// Tandem Server 3.0.28. All rights reserved.
+// Tandem Server 3.0.29. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -1229,10 +1229,10 @@ function __disposeResources(env) {
   }
   return next();
 }
-function __rewriteRelativeImportExtension(path57, preserveJsx) {
-  return typeof path57 == "string" && /^\.\.?\//.test(path57) ? path57.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m2, tsx, d, ext, cm) {
+function __rewriteRelativeImportExtension(path58, preserveJsx) {
+  return typeof path58 == "string" && /^\.\.?\//.test(path58) ? path58.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m2, tsx, d, ext, cm) {
     return tsx ? preserveJsx ? ".jsx" : ".js" : d && (!ext || !cm) ? m2 : d + ext + "." + cm.toLowerCase() + "js";
-  }) : path57;
+  }) : path58;
 }
 var extendStatics, __assign, __createBinding, __setModuleDefault, ownKeys, _SuppressedError, tslib_es6_default, init_tslib_es6 = __esm({
   "../t/node_modules/tslib/tslib.es6.mjs"() {
@@ -11539,12 +11539,12 @@ var require_dependency_container = __commonJS({
         this.ensureNotDisposed();
         let provider;
         if (provider_1.isProvider(providerOrConstructor) ? provider = providerOrConstructor : provider = { useClass: providerOrConstructor }, providers_1.isTokenProvider(provider)) {
-          let path57 = [token], tokenProvider = provider;
+          let path58 = [token], tokenProvider = provider;
           for (; tokenProvider != null; ) {
             let currentToken = tokenProvider.useToken;
-            if (path57.includes(currentToken))
-              throw new Error(`Token registration cycle detected! ${[...path57, currentToken].join(" -> ")}`);
-            path57.push(currentToken);
+            if (path58.includes(currentToken))
+              throw new Error(`Token registration cycle detected! ${[...path58, currentToken].join(" -> ")}`);
+            path58.push(currentToken);
             let registration = this._registry.get(currentToken);
             registration && providers_1.isTokenProvider(registration.provider) ? tokenProvider = registration.provider : tokenProvider = null;
           }
@@ -18606,9 +18606,9 @@ var require_yauzl = __commonJS({
     exports2.Entry = Entry;
     exports2.LocalFileHeader = LocalFileHeader;
     exports2.RandomAccessReader = RandomAccessReader;
-    function openPromise(path57, options2) {
+    function openPromise(path58, options2) {
       return new Promise((resolve, reject) => {
-        open14(path57, { ...options2, lazyEntries: !0 }, function(err, zipfile) {
+        open14(path58, { ...options2, lazyEntries: !0 }, function(err, zipfile) {
           if (err) return reject(err);
           resolve(zipfile);
         });
@@ -18638,8 +18638,8 @@ var require_yauzl = __commonJS({
         });
       });
     }
-    function open14(path57, options2, callback) {
-      typeof options2 == "function" && (callback = options2, options2 = null), options2 == null && (options2 = {}), options2.autoClose == null && (options2.autoClose = !0), options2.lazyEntries == null && (options2.lazyEntries = !1), options2.decodeStrings == null && (options2.decodeStrings = !0), options2.validateEntrySizes == null && (options2.validateEntrySizes = !0), options2.strictFileNames == null && (options2.strictFileNames = !1), callback == null && (callback = defaultCallback), fs2.open(path57, "r", function(err, fd) {
+    function open14(path58, options2, callback) {
+      typeof options2 == "function" && (callback = options2, options2 = null), options2 == null && (options2 = {}), options2.autoClose == null && (options2.autoClose = !0), options2.lazyEntries == null && (options2.lazyEntries = !1), options2.decodeStrings == null && (options2.decodeStrings = !0), options2.validateEntrySizes == null && (options2.validateEntrySizes = !0), options2.strictFileNames == null && (options2.strictFileNames = !1), callback == null && (callback = defaultCallback), fs2.open(path58, "r", function(err, fd) {
         if (err) return callback(err);
         fromFd(fd, options2, function(err2, zipfile) {
           err2 && fs2.close(fd, defaultCallback), callback(err2, zipfile);
@@ -19829,27 +19829,27 @@ var require_windows = __commonJS({
     module2.exports = isexe;
     isexe.sync = sync2;
     var fs2 = require("fs");
-    function checkPathExt(path57, options2) {
+    function checkPathExt(path58, options2) {
       var pathext = options2.pathExt !== void 0 ? options2.pathExt : process.env.PATHEXT;
       if (!pathext || (pathext = pathext.split(";"), pathext.indexOf("") !== -1))
         return !0;
       for (var i2 = 0; i2 < pathext.length; i2++) {
         var p = pathext[i2].toLowerCase();
-        if (p && path57.substr(-p.length).toLowerCase() === p)
+        if (p && path58.substr(-p.length).toLowerCase() === p)
           return !0;
       }
       return !1;
     }
-    function checkStat(stat36, path57, options2) {
-      return !stat36.isSymbolicLink() && !stat36.isFile() ? !1 : checkPathExt(path57, options2);
+    function checkStat(stat37, path58, options2) {
+      return !stat37.isSymbolicLink() && !stat37.isFile() ? !1 : checkPathExt(path58, options2);
     }
-    function isexe(path57, options2, cb) {
-      fs2.stat(path57, function(er, stat36) {
-        cb(er, er ? !1 : checkStat(stat36, path57, options2));
+    function isexe(path58, options2, cb) {
+      fs2.stat(path58, function(er, stat37) {
+        cb(er, er ? !1 : checkStat(stat37, path58, options2));
       });
     }
-    function sync2(path57, options2) {
-      return checkStat(fs2.statSync(path57), path57, options2);
+    function sync2(path58, options2) {
+      return checkStat(fs2.statSync(path58), path58, options2);
     }
   }
 });
@@ -19860,19 +19860,19 @@ var require_mode = __commonJS({
     module2.exports = isexe;
     isexe.sync = sync2;
     var fs2 = require("fs");
-    function isexe(path57, options2, cb) {
-      fs2.stat(path57, function(er, stat36) {
-        cb(er, er ? !1 : checkStat(stat36, options2));
+    function isexe(path58, options2, cb) {
+      fs2.stat(path58, function(er, stat37) {
+        cb(er, er ? !1 : checkStat(stat37, options2));
       });
     }
-    function sync2(path57, options2) {
-      return checkStat(fs2.statSync(path57), options2);
+    function sync2(path58, options2) {
+      return checkStat(fs2.statSync(path58), options2);
     }
-    function checkStat(stat36, options2) {
-      return stat36.isFile() && checkMode(stat36, options2);
+    function checkStat(stat37, options2) {
+      return stat37.isFile() && checkMode(stat37, options2);
     }
-    function checkMode(stat36, options2) {
-      var mod = stat36.mode, uid = stat36.uid, gid = stat36.gid, myUid = options2.uid !== void 0 ? options2.uid : process.getuid && process.getuid(), myGid = options2.gid !== void 0 ? options2.gid : process.getgid && process.getgid(), u = parseInt("100", 8), g = parseInt("010", 8), o = parseInt("001", 8), ug = u | g, ret = mod & o || mod & g && gid === myGid || mod & u && uid === myUid || mod & ug && myUid === 0;
+    function checkMode(stat37, options2) {
+      var mod = stat37.mode, uid = stat37.uid, gid = stat37.gid, myUid = options2.uid !== void 0 ? options2.uid : process.getuid && process.getuid(), myGid = options2.gid !== void 0 ? options2.gid : process.getgid && process.getgid(), u = parseInt("100", 8), g = parseInt("010", 8), o = parseInt("001", 8), ug = u | g, ret = mod & o || mod & g && gid === myGid || mod & u && uid === myUid || mod & ug && myUid === 0;
       return ret;
     }
   }
@@ -19885,23 +19885,23 @@ var require_isexe = __commonJS({
     process.platform === "win32" || global.TESTING_WINDOWS ? core = require_windows() : core = require_mode();
     module2.exports = isexe;
     isexe.sync = sync2;
-    function isexe(path57, options2, cb) {
+    function isexe(path58, options2, cb) {
       if (typeof options2 == "function" && (cb = options2, options2 = {}), !cb) {
         if (typeof Promise != "function")
           throw new TypeError("callback not provided");
         return new Promise(function(resolve, reject) {
-          isexe(path57, options2 || {}, function(er, is) {
+          isexe(path58, options2 || {}, function(er, is) {
             er ? reject(er) : resolve(is);
           });
         });
       }
-      core(path57, options2 || {}, function(er, is) {
+      core(path58, options2 || {}, function(er, is) {
         er && (er.code === "EACCES" || options2 && options2.ignoreErrors) && (er = null, is = !1), cb(er, is);
       });
     }
-    function sync2(path57, options2) {
+    function sync2(path58, options2) {
       try {
-        return core.sync(path57, options2 || {});
+        return core.sync(path58, options2 || {});
       } catch (er) {
         if (options2 && options2.ignoreErrors || er.code === "EACCES")
           return !1;
@@ -19914,7 +19914,7 @@ var require_isexe = __commonJS({
 // ../t/node_modules/which/which.js
 var require_which = __commonJS({
   "../t/node_modules/which/which.js"(exports2, module2) {
-    var isWindows = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys", path57 = require("path"), COLON2 = isWindows ? ";" : ":", isexe = require_isexe(), getNotFoundError = (cmd) => Object.assign(new Error(`not found: ${cmd}`), { code: "ENOENT" }), getPathInfo = (cmd, opt) => {
+    var isWindows = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys", path58 = require("path"), COLON2 = isWindows ? ";" : ":", isexe = require_isexe(), getNotFoundError = (cmd) => Object.assign(new Error(`not found: ${cmd}`), { code: "ENOENT" }), getPathInfo = (cmd, opt) => {
       let colon = opt.colon || COLON2, pathEnv = cmd.match(/\//) || isWindows && cmd.match(/\\/) ? [""] : [
         // windows always checks the cwd first
         ...isWindows ? [process.cwd()] : [],
@@ -19931,7 +19931,7 @@ var require_which = __commonJS({
       let { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt), found2 = [], step = (i2) => new Promise((resolve, reject) => {
         if (i2 === pathEnv.length)
           return opt.all && found2.length ? resolve(found2) : reject(getNotFoundError(cmd));
-        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path57.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
+        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path58.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
         resolve(subStep(p, i2, 0));
       }), subStep = (p, i2, ii) => new Promise((resolve, reject) => {
         if (ii === pathExt.length)
@@ -19951,7 +19951,7 @@ var require_which = __commonJS({
       opt = opt || {};
       let { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt), found2 = [];
       for (let i2 = 0; i2 < pathEnv.length; i2++) {
-        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path57.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
+        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path58.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
         for (let j = 0; j < pathExt.length; j++) {
           let cur = p + pathExt[j];
           try {
@@ -19992,7 +19992,7 @@ var require_path_key = __commonJS({
 var require_resolveCommand = __commonJS({
   "../t/node_modules/cross-spawn/lib/util/resolveCommand.js"(exports2, module2) {
     "use strict";
-    var path57 = require("path"), which = require_which(), getPathKey = require_path_key();
+    var path58 = require("path"), which = require_which(), getPathKey = require_path_key();
     function resolveCommandAttempt(parsed, withoutPathExt) {
       let env = parsed.options.env || process.env, cwd = process.cwd(), hasCustomCwd = parsed.options.cwd != null, shouldSwitchCwd = hasCustomCwd && process.chdir !== void 0 && !process.chdir.disabled;
       if (shouldSwitchCwd)
@@ -20004,13 +20004,13 @@ var require_resolveCommand = __commonJS({
       try {
         resolved = which.sync(parsed.command, {
           path: env[getPathKey({ env })],
-          pathExt: withoutPathExt ? path57.delimiter : void 0
+          pathExt: withoutPathExt ? path58.delimiter : void 0
         });
       } catch {
       } finally {
         shouldSwitchCwd && process.chdir(cwd);
       }
-      return resolved && (resolved = path57.resolve(hasCustomCwd ? parsed.options.cwd : "", resolved)), resolved;
+      return resolved && (resolved = path58.resolve(hasCustomCwd ? parsed.options.cwd : "", resolved)), resolved;
     }
     function resolveCommand(parsed) {
       return resolveCommandAttempt(parsed) || resolveCommandAttempt(parsed, !0);
@@ -20052,7 +20052,7 @@ var require_shebang_command = __commonJS({
       let match = string4.match(shebangRegex);
       if (!match)
         return null;
-      let [path57, argument] = match[0].replace(/#! ?/, "").split(" "), binary = path57.split("/").pop();
+      let [path58, argument] = match[0].replace(/#! ?/, "").split(" "), binary = path58.split("/").pop();
       return binary === "env" ? argument : argument ? `${binary} ${argument}` : binary;
     };
   }
@@ -20079,7 +20079,7 @@ var require_readShebang = __commonJS({
 var require_parse = __commonJS({
   "../t/node_modules/cross-spawn/lib/parse.js"(exports2, module2) {
     "use strict";
-    var path57 = require("path"), resolveCommand = require_resolveCommand(), escape3 = require_escape(), readShebang = require_readShebang(), isWin = process.platform === "win32", isExecutableRegExp = /\.(?:com|exe)$/i, isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
+    var path58 = require("path"), resolveCommand = require_resolveCommand(), escape3 = require_escape(), readShebang = require_readShebang(), isWin = process.platform === "win32", isExecutableRegExp = /\.(?:com|exe)$/i, isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
     function detectShebang(parsed) {
       parsed.file = resolveCommand(parsed);
       let shebang = parsed.file && readShebang(parsed.file);
@@ -20091,7 +20091,7 @@ var require_parse = __commonJS({
       let commandFile = detectShebang(parsed), needsShell = !isExecutableRegExp.test(commandFile);
       if (parsed.options.forceShell || needsShell) {
         let needsDoubleEscapeMetaChars = isCmdShimRegExp.test(commandFile);
-        parsed.command = path57.normalize(parsed.command), parsed.command = escape3.command(parsed.command), parsed.args = parsed.args.map((arg) => escape3.argument(arg, needsDoubleEscapeMetaChars));
+        parsed.command = path58.normalize(parsed.command), parsed.command = escape3.command(parsed.command), parsed.args = parsed.args.map((arg) => escape3.argument(arg, needsDoubleEscapeMetaChars));
         let shellCommand = [parsed.command].concat(parsed.args).join(" ");
         parsed.args = ["/d", "/s", "/c", `"${shellCommand}"`], parsed.command = process.env.comspec || "cmd.exe", parsed.options.windowsVerbatimArguments = !0;
       }
@@ -30154,7 +30154,7 @@ function withoutFolders(text5) {
 }
 
 // src/server/main.ts
-var import_node_https9 = __toESM(require("node:https"), 1), import_node_os13 = __toESM(require("node:os"), 1), import_node_path57 = __toESM(require("node:path"), 1), import_node_crypto50 = require("node:crypto"), import_promises71 = require("node:fs/promises"), import_selfsigned5 = __toESM(require_selfsigned(), 1);
+var import_node_https9 = __toESM(require("node:https"), 1), import_node_os13 = __toESM(require("node:os"), 1), import_node_path58 = __toESM(require("node:path"), 1), import_node_crypto50 = require("node:crypto"), import_promises72 = require("node:fs/promises"), import_selfsigned5 = __toESM(require_selfsigned(), 1);
 
 // src/main/cloud.ts
 var import_node_crypto = require("node:crypto"), import_node_events = require("node:events");
@@ -31114,10 +31114,10 @@ function cleanClaimCode(input2) {
     return `${plain4.slice(0, 4)}-${plain4.slice(4, 8)}-${plain4.slice(8, 12)}`;
 }
 var codeMatches = (code, fingerprint) => code.slice(-4) === fingerprintPart(fingerprint), bodyHash = (body) => (0, import_node_crypto3.createHash)("sha256").update(body, "utf8").digest("hex");
-function requestText(method, path57, time3, nonce2, body) {
+function requestText(method, path58, time3, nonce2, body) {
   return `tandem-server-v1
 ${method.toUpperCase()}
-${path57}
+${path58}
 ${time3}
 ${nonce2}
 ${bodyHash(body)}`;
@@ -32780,8 +32780,8 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path57) {
-  return path57 ? path57.reduce((acc, key) => acc?.[key], obj) : obj;
+function getElementAtPath(obj, path58) {
+  return path58 ? path58.reduce((acc, key) => acc?.[key], obj) : obj;
 }
 function promiseAllObject(promisesObj) {
   let keys = Object.keys(promisesObj), promises = keys.map((key) => promisesObj[key]);
@@ -33019,10 +33019,10 @@ function explicitlyAborted(x2, startIndex = 0) {
       return !0;
   return !1;
 }
-function prefixIssues(path57, issues) {
+function prefixIssues(path58, issues) {
   return issues.map((iss) => {
     var _a3;
-    return (_a3 = iss).path ?? (_a3.path = []), iss.path.unshift(path57), iss;
+    return (_a3 = iss).path ?? (_a3.path = []), iss.path.unshift(path58), iss;
   });
 }
 function unwrapMessage(message) {
@@ -33355,16 +33355,16 @@ function flattenError(error62, mapper = (issue2) => issue2.message) {
   return { formErrors, fieldErrors };
 }
 function formatError(error62, mapper = (issue2) => issue2.message) {
-  let fieldErrors = { _errors: [] }, processError = (error63, path57 = []) => {
+  let fieldErrors = { _errors: [] }, processError = (error63, path58 = []) => {
     for (let issue2 of error63.issues)
       if (issue2.code === "invalid_union" && issue2.errors.length)
-        issue2.errors.map((issues) => processError({ issues }, [...path57, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path58, ...issue2.path]));
       else if (issue2.code === "invalid_key")
-        processError({ issues: issue2.issues }, [...path57, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path58, ...issue2.path]);
       else if (issue2.code === "invalid_element")
-        processError({ issues: issue2.issues }, [...path57, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path58, ...issue2.path]);
       else {
-        let fullpath = [...path57, ...issue2.path];
+        let fullpath = [...path58, ...issue2.path];
         if (fullpath.length === 0)
           fieldErrors._errors.push(mapper(issue2));
         else {
@@ -33390,17 +33390,17 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
   return processError(error62), fieldErrors;
 }
 function treeifyError(error62, mapper = (issue2) => issue2.message) {
-  let result = { errors: [] }, processError = (error63, path57 = []) => {
+  let result = { errors: [] }, processError = (error63, path58 = []) => {
     var _a3;
     for (let issue2 of error63.issues)
       if (issue2.code === "invalid_union" && issue2.errors.length)
-        issue2.errors.map((issues) => processError({ issues }, [...path57, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path58, ...issue2.path]));
       else if (issue2.code === "invalid_key")
-        processError({ issues: issue2.issues }, [...path57, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path58, ...issue2.path]);
       else if (issue2.code === "invalid_element")
-        processError({ issues: issue2.issues }, [...path57, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path58, ...issue2.path]);
       else {
-        let fullpath = [...path57, ...issue2.path];
+        let fullpath = [...path58, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -33420,8 +33420,8 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
   return processError(error62), result;
 }
 function toDotPath(_path) {
-  let segs = [], path57 = _path.map((seg) => typeof seg == "object" ? seg.key : seg);
-  for (let seg of path57)
+  let segs = [], path58 = _path.map((seg) => typeof seg == "object" ? seg.key : seg);
+  for (let seg of path58)
     typeof seg == "number" ? segs.push(`[${seg}]`) : typeof seg == "symbol" ? segs.push(`[${JSON.stringify(String(seg))}]`) : /[^\w$]/.test(seg) ? segs.push(`[${JSON.stringify(seg)}]`) : (segs.length && segs.push("."), segs.push(seg));
   return segs.join("");
 }
@@ -46605,12 +46605,12 @@ function decodeJSONPointerSegment(segment) {
 function resolveRef(ref, ctx) {
   if (!ref.startsWith("#"))
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
-  let path57 = ref.slice(1).split("/").filter(Boolean);
-  if (path57.length === 0)
+  let path58 = ref.slice(1).split("/").filter(Boolean);
+  if (path58.length === 0)
     return ctx.rootSchema;
   let defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path57[0] === defsKey) {
-    let key = path57[1] === void 0 ? void 0 : decodeJSONPointerSegment(path57[1]);
+  if (path58[0] === defsKey) {
+    let key = path58[1] === void 0 ? void 0 : decodeJSONPointerSegment(path58[1]);
     if (!key || !ctx.defs[key])
       throw new Error(`Reference not found: ${ref}`);
     return ctx.defs[key];
@@ -49295,28 +49295,28 @@ var header = (req, name) => {
     };
   }
   async handle(req) {
-    let path57 = req.path.split("?")[0];
-    if (req.method === "GET" && path57 === "/v1/info") return { status: 200, json: this.info() };
-    if (req.method === "POST" && path57 === "/v1/claim") return this.claim(req);
-    if (req.method === "GET" && path57 === "/v1/photo") {
+    let path58 = req.path.split("?")[0];
+    if (req.method === "GET" && path58 === "/v1/info") return { status: 200, json: this.info() };
+    if (req.method === "POST" && path58 === "/v1/claim") return this.claim(req);
+    if (req.method === "GET" && path58 === "/v1/photo") {
       let photo = this.game.photo();
       return photo ? { status: 200, json: null, raw: photo } : { status: 404, json: { error: "No photo." } };
     }
-    let who = this.signedBy(req, path57);
+    let who = this.signedBy(req, path58);
     if (!who.ok) return { status: who.status, json: { error: who.error } };
     let me = who.device;
     if (!me) return { status: 403, json: { error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } };
-    let reply = await this.signed(req, path57, me);
+    let reply = await this.signed(req, path58, me);
     return me.role === "owner" && reply.status === 200 ? { ...reply, byOwner: !0 } : reply;
   }
   /** A request signed by one of the server's devices. */
-  async signed(req, path57, me) {
+  async signed(req, path58, me) {
     let moved = this.state.move?.moved;
     if (moved) return { status: 410, json: { error: "This server moved to another machine. Tandem follows it by itself.", moved: { host: moved.host, port: moved.port } } };
-    if (me.used = this.now(), me.kind === "card" && path57 !== "/v1/devices/add") return { status: 403, json: { error: "A recovery card can only add a device. Use it in Tandem: My servers > Add a server > Use a recovery card." } };
-    if ((OWNER_ONLY.includes(path57) || path57.startsWith("/v1/fs/")) && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } };
+    if (me.used = this.now(), me.kind === "card" && path58 !== "/v1/devices/add") return { status: 403, json: { error: "A recovery card can only add a device. Use it in Tandem: My servers > Add a server > Use a recovery card." } };
+    if ((OWNER_ONLY.includes(path58) || path58.startsWith("/v1/fs/")) && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } };
     let admin = () => this.admin(me);
-    if (req.method === "GET" && path57 === "/v1/admin") return { status: 200, json: admin() };
+    if (req.method === "GET" && path58 === "/v1/admin") return { status: 200, json: admin() };
     let body;
     try {
       body = req.body ? JSON.parse(req.body) : {};
@@ -49324,7 +49324,7 @@ var header = (req, name) => {
       return { status: 400, json: { error: "That request could not be read." } };
     }
     if (!body || typeof body != "object" || Array.isArray(body)) return { status: 400, json: { error: "That request could not be read." } };
-    if (req.method === "POST" && path57 === "/v1/config") {
+    if (req.method === "POST" && path58 === "/v1/config") {
       let parsed = serverConfigSchema.safeParse(body.config);
       if (!parsed.success) return { status: 400, json: { error: settingsProblem(parsed.error.issues) } };
       let config2 = body.full === !0 ? parsed.data : keepNewer(this.state.config, parsed.data);
@@ -49351,7 +49351,7 @@ var header = (req, name) => {
         }
       return parts.length && (this.note(me, "settings", { parts }), this.state.undo = [...this.state.undo ?? [], { at: this.now(), by: me.name, config: this.state.config, plan: this.state.plan }].slice(-10)), this.state.config = config2, this.state.plan = plan, await this.save(this.state), parts.length && parts.every((part) => LIGHT_PARTS.includes(part)) && this.game.settingsSaved ? this.game.settingsSaved() : await this.game.apply(config2, me.role === "owner" ? "The owner changed the settings." : `${me.name} (a helper) changed the settings.`), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path57 === "/v1/versions") {
+    if (req.method === "POST" && path58 === "/v1/versions") {
       if (!this.game.versions) return { status: 404, json: { error: "This game has no version list." } };
       try {
         return { status: 200, json: { versions: await this.game.versions(this.state.config, body.fresh === !0) } };
@@ -49359,36 +49359,36 @@ var header = (req, name) => {
         return { status: 409, json: { error: error62.message } };
       }
     }
-    if (req.method === "POST" && path57 === "/v1/update-game") {
+    if (req.method === "POST" && path58 === "/v1/update-game") {
       let when = body.when === "empty" ? "empty" : "now";
       if (!this.updateGame) return { status: 404, json: { error: "This server cannot take a game update from here." } };
       let said = await this.updateGame(when, me.name);
       return "error" in said ? { status: 409, json: { error: said.error } } : (this.note(me, "settings", { parts: ["version"] }), { status: 200, json: { ...admin(), said: said.text } });
     }
-    if (req.method === "POST" && path57 === "/v1/check-update") {
+    if (req.method === "POST" && path58 === "/v1/check-update") {
       if (!this.checkUpdateNow) return { status: 404, json: { error: "This server cannot look for a game update." } };
       let waiting = await this.checkUpdateNow();
       return { status: 200, json: { ...admin(), waiting: waiting ?? null } };
     }
-    if (req.method === "POST" && path57 === "/v1/clan-picture/remove") {
+    if (req.method === "POST" && path58 === "/v1/clan-picture/remove") {
       let clan = typeof body.clan == "string" ? body.clan.slice(0, 64) : "";
       return !this.game.removeClanPicture || !await this.game.removeClanPicture(clan) ? { status: 404, json: { error: "That clan has no picture on the map any more." } } : { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path57 === "/v1/kick") {
+    if (req.method === "POST" && path58 === "/v1/kick") {
       let id3 = typeof body.playerId == "string" ? body.playerId : "", out = this.game.kick(id3, body.ban === !0);
       return out ? (this.note(me, body.ban === !0 ? "ban" : "kick", { about: out.name }), body.ban === !0 && out.key && !this.state.bans.some((ban) => ban.key === out.key) && (this.state.bans = [...this.state.bans, { key: out.key, name: out.name.slice(0, 32), at: this.now(), ...out.mc ? { mc: out.mc } : {} }].slice(-500)), await this.save(this.state), { status: 200, json: admin() }) : { status: 404, json: { error: "That player is not on the server any more." } };
     }
-    if (req.method === "POST" && path57 === "/v1/unban") {
+    if (req.method === "POST" && path58 === "/v1/unban") {
       let key = typeof body.key == "string" ? body.key : "", was = this.state.bans.find((ban) => ban.key === key);
       return was && (this.note(me, "unban", { about: was.name }), this.game.unban?.(was)), this.state.bans = this.state.bans.filter((ban) => ban.key !== key), await this.save(this.state), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path57 === "/v1/mapvote") {
+    if (req.method === "POST" && path58 === "/v1/mapvote") {
       let problem = this.game.voteNow ? this.game.voteNow() : "This server cannot hold a map vote.";
       return problem ? { status: 409, json: { error: problem } } : (this.note(me, "vote"), { status: 200, json: admin() });
     }
-    if (req.method === "POST" && path57 === "/v1/restart")
+    if (req.method === "POST" && path58 === "/v1/restart")
       return this.note(me, "restart"), await this.save(this.state), await this.game.apply(this.state.config, me.role === "owner" ? "The owner restarted the server." : `${me.name} (a helper) restarted the server.`), { status: 200, json: admin() };
-    if (req.method === "POST" && path57 === "/v1/photo") {
+    if (req.method === "POST" && path58 === "/v1/photo") {
       if (body.data === void 0 && typeof body.icon == "string") {
         let icon = body.icon.length < 9e4 ? Buffer.from(body.icon, "base64") : void 0;
         return !this.game.photo() || !icon || !isMcIcon(icon) || !this.game.setIcon ? { status: 400, json: { error: "That picture is not a 64 x 64 PNG." } } : (await this.game.setIcon(icon), { status: 200, json: admin() });
@@ -49403,28 +49403,28 @@ var header = (req, name) => {
       }
       return this.note(me, "photo"), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path57.startsWith("/v1/mods/")) {
+    if (req.method === "POST" && path58.startsWith("/v1/mods/")) {
       let sha256 = typeof body.sha256 == "string" && /^[a-f0-9]{64}$/.test(body.sha256) ? body.sha256 : void 0;
       if (!sha256) return { status: 400, json: { error: "That mod cannot be read." } };
       try {
-        if (path57 === "/v1/mods/begin") {
+        if (path58 === "/v1/mods/begin") {
           let size = typeof body.size == "number" && Number.isSafeInteger(body.size) ? body.size : -1;
           if (size <= 0 || size > SERVER_MODS.MAX_BYTES) return { status: 400, json: { error: "A mod can be at most 8 GB." } };
           let name = typeof body.name == "string" ? body.name : "", begun = await this.game.modBegin({ sha256, size, name, lua: body.lua === !0 });
           return begun.have < size && (this.sending.set(sha256, name.slice(0, 120)), this.sending.size > 300 && this.sending.delete(this.sending.keys().next().value)), { status: 200, json: begun };
         }
-        if (path57 === "/v1/mods/get") {
+        if (path58 === "/v1/mods/get") {
           if (me.role !== "owner" || me.kind !== "pc" || !this.game.modPieceOut) return { status: 403, json: { error: "Mods are read from the server by an owner\u2019s PC." } };
           let at = typeof body.at == "number" && Number.isSafeInteger(body.at) && body.at >= 0 ? body.at : -1, piece = await this.game.modPieceOut(sha256, at);
           return { status: 200, json: { size: piece.size, data: piece.data.toString("base64") } };
         }
-        if (path57 === "/v1/mods/piece") {
+        if (path58 === "/v1/mods/piece") {
           let at = typeof body.at == "number" && Number.isSafeInteger(body.at) && body.at >= 0 ? body.at : -1, data = typeof body.data == "string" && body.data.length <= Math.ceil(SERVER_MODS.PIECE / 3) * 4 + 4 ? Buffer.from(body.data, "base64") : void 0;
           if (at < 0 || !data || !data.length) return { status: 400, json: { error: "That piece cannot be read." } };
           let result = await this.game.modPiece(sha256, at, data);
           return result.done && (this.note(me, "mod-add", { about: (this.sending.get(sha256) || this.game.mods().list.find((mod) => mod.sha256 === sha256)?.name || sha256.slice(0, 12)).replace(/\.zip$/i, "") }), this.sending.delete(sha256)), { status: 200, json: { ...result, ...result.done ? { admin: admin() } : {} } };
         }
-        if (path57 === "/v1/mods/remove") {
+        if (path58 === "/v1/mods/remove") {
           if (this.state.config.beamng?.map.mod === sha256) return { status: 409, json: { error: "This mod holds the server\u2019s map. Pick another map and save first." } };
           let name = this.game.mods().list.find((mod) => mod.sha256 === sha256)?.name;
           return this.game.backupNow && await this.game.backupNow("before", "mods", me.name).catch(() => {
@@ -49435,10 +49435,10 @@ var header = (req, name) => {
       }
       return { status: 404, json: { error: "Not found." } };
     }
-    if (req.method === "POST" && (path57 === "/v1/command" || path57 === "/v1/newworld" || path57 === "/v1/newnether" || path57 === "/v1/newend")) {
+    if (req.method === "POST" && (path58 === "/v1/command" || path58 === "/v1/newworld" || path58 === "/v1/newnether" || path58 === "/v1/newend")) {
       if (this.state.config.game !== "minecraft") return { status: 400, json: { error: "That is for Minecraft servers." } };
-      if (path57 === "/v1/newnether" || path57 === "/v1/newend") {
-        let end = path57 === "/v1/newend", place3 = end ? "End" : "Nether", reset = end ? this.game.resetEnd : this.game.resetNether;
+      if (path58 === "/v1/newnether" || path58 === "/v1/newend") {
+        let end = path58 === "/v1/newend", place3 = end ? "End" : "Nether", reset = end ? this.game.resetEnd : this.game.resetNether;
         if (!reset) return { status: 404, json: { error: `Update the server first: this server cannot make a new ${place3} yet.` } };
         if (this.worldWork?.busy) return { status: 409, json: { error: "A new world is being made already." } };
         this.worldWork = { busy: !0, text: `Making a new ${place3}: the world is backed up first.`, at: this.now() };
@@ -49452,7 +49452,7 @@ var header = (req, name) => {
           }
         })(), { status: 200, json: admin() };
       }
-      if (path57 === "/v1/newworld") {
+      if (path58 === "/v1/newworld") {
         if (this.worldWork?.busy) return { status: 409, json: { error: "A new world is being made already." } };
         this.worldWork = { busy: !0, text: "Making a new world: the old one is backed up first.", at: this.now() };
         let work = this.worldWork;
@@ -49484,12 +49484,12 @@ var header = (req, name) => {
       }
       return !line6.trim() || line6.length > 200 || /[\u0000-\u001f]/.test(line6) ? { status: 400, json: { error: "Type one command (at most 200 letters)." } } : this.game.command(line6) ? (this.note(me, "command", { about: line6 }), { status: 200, json: admin() }) : { status: 409, json: { error: "Minecraft is not running right now. Try again when it is." } };
     }
-    if (req.method === "POST" && path57.startsWith("/v1/fs/")) {
+    if (req.method === "POST" && path58.startsWith("/v1/fs/")) {
       let fs2 = this.game.fsDesk?.();
       if (!fs2) return { status: 404, json: { error: "This server has no files to show." } };
       let { desk, place: place3, running } = fs2, who = { by: me.name, device: me.id };
       try {
-        switch (path57) {
+        switch (path58) {
           case "/v1/fs/list":
             return { status: 200, json: await desk.list(place3, body.path ?? "", typeof body.page == "number" ? body.page : 0) };
           case "/v1/fs/read":
@@ -49576,20 +49576,20 @@ var header = (req, name) => {
         return { status: 409, json: { error: code === "ENOSPC" ? "The server\u2019s disk is full." : code === "EACCES" || code === "EPERM" ? "The server may not change that file (it belongs to the system)." : code === "ENOTEMPTY" || code === "EEXIST" ? "Something with that name is already there." : `That did not work: ${error62.message.replace(/\/[^\s]*\//g, "")}` } };
       }
     }
-    if (req.method === "POST" && (path57 === "/v1/files/get" || path57 === "/v1/files/put" || path57 === "/v1/files/undo")) {
+    if (req.method === "POST" && (path58 === "/v1/files/get" || path58 === "/v1/files/put" || path58 === "/v1/files/undo")) {
       let name = typeof body.name == "string" ? body.name : "";
       if (!this.game.files || !this.game.files().includes(name)) return { status: 404, json: { error: "This server has no such file." } };
       try {
-        if (path57 === "/v1/files/get") return { status: 200, json: { file: await this.game.fileGet(name) } };
-        let text5 = path57 === "/v1/files/undo" ? await this.game.fileBefore(name) : typeof body.text == "string" ? body.text : void 0;
-        if (text5 === void 0) return { status: 400, json: { error: path57 === "/v1/files/undo" ? "There is no earlier version of this file." : "That request could not be read." } };
-        let saved = await this.saveSettingsFile(me, name, text5, path57 === "/v1/files/undo");
+        if (path58 === "/v1/files/get") return { status: 200, json: { file: await this.game.fileGet(name) } };
+        let text5 = path58 === "/v1/files/undo" ? await this.game.fileBefore(name) : typeof body.text == "string" ? body.text : void 0;
+        if (text5 === void 0) return { status: 400, json: { error: path58 === "/v1/files/undo" ? "There is no earlier version of this file." : "That request could not be read." } };
+        let saved = await this.saveSettingsFile(me, name, text5, path58 === "/v1/files/undo");
         return saved || { status: 200, json: { ...admin(), file: await this.game.fileGet(name) } };
       } catch (error62) {
         return { status: 409, json: { error: error62.message } };
       }
     }
-    if (req.method === "POST" && path57 === "/v1/update") {
+    if (req.method === "POST" && path58 === "/v1/update") {
       let latest = this.game.latest();
       if (this.updateWork?.busy) return { status: 200, json: { updating: this.updateWork.version } };
       if (!latest) {
@@ -49610,16 +49610,16 @@ var header = (req, name) => {
         }
       })(), { status: 200, json: { updating: latest } };
     }
-    if (req.method === "POST" && path57 === "/v1/release")
+    if (req.method === "POST" && path58 === "/v1/release")
       return this.ownersLeft(me.id) === 0 ? (await this.resetOwner(), { status: 200, json: { released: !0 } }) : (this.state.devices = this.devices.filter((device) => device.id !== me.id), this.note(me, "leave"), this.keepOwner(), await this.save(this.state), this.game.dropped?.(me.id), { status: 200, json: { released: !0 } });
-    if (path57.startsWith("/v1/devices/") && req.method === "POST") return this.deviceRequest(path57, body, me);
-    if (path57.startsWith("/v1/pc/") && req.method === "POST") return this.pcRequest(path57, body, me);
-    if (path57.startsWith("/v1/backups/") && req.method === "POST") return this.backupRequest(path57, body, me);
-    if (path57.startsWith("/v1/move/") && req.method === "POST") return this.moveRequest(path57, body, me);
-    if (req.method === "POST" && (path57 === "/v1/push/on" || path57 === "/v1/push/off")) {
+    if (path58.startsWith("/v1/devices/") && req.method === "POST") return this.deviceRequest(path58, body, me);
+    if (path58.startsWith("/v1/pc/") && req.method === "POST") return this.pcRequest(path58, body, me);
+    if (path58.startsWith("/v1/backups/") && req.method === "POST") return this.backupRequest(path58, body, me);
+    if (path58.startsWith("/v1/move/") && req.method === "POST") return this.moveRequest(path58, body, me);
+    if (req.method === "POST" && (path58 === "/v1/push/on" || path58 === "/v1/push/off")) {
       if (me.kind !== "phone") return { status: 403, json: { error: "Alerts are for phones." } };
       let others = (this.state.push ?? []).filter((sub) => sub.device !== me.id);
-      if (path57 === "/v1/push/on") {
+      if (path58 === "/v1/push/on") {
         let sub = cleanSub(body, me.id, this.now(), this.game.pushHostOk?.bind(this.game));
         if (!sub) return { status: 400, json: { error: "This browser\u2019s alerts cannot be used here." } };
         this.state.push = [...others, sub].slice(-DEVICES.MAX);
@@ -49633,10 +49633,10 @@ var header = (req, name) => {
    * backup's settings, bans, world and mods come back), undo the last change of the settings, and a piece of one to
    * download. Read docs/SERVERS.md "Backups".
    */
-  async backupRequest(path57, body, me) {
+  async backupRequest(path58, body, me) {
     let id3 = typeof body.id == "string" && /^[a-z0-9-]{8,40}$/.test(body.id) ? body.id : void 0;
     try {
-      if (path57 === "/v1/backups/make") {
+      if (path58 === "/v1/backups/make") {
         if (!this.game.backupNow) return { status: 404, json: { error: "Not found." } };
         if (this.backupWork?.busy) return { status: 200, json: { ...this.admin(me), backingUp: !0 } };
         let work = this.backupWork = { busy: !0, text: "Making a backup.", at: this.now() }, made = this.game.backupNow("manual", "asked", me.name, (done2, total) => {
@@ -49650,9 +49650,9 @@ var header = (req, name) => {
         return (body.wait === !0 ? await made : await Promise.race([made, new Promise((resolve) => setTimeout(() => resolve(!1), BACKUP_ANSWER.ms))])) ? { status: 200, json: this.admin(me) } : (made.catch(() => {
         }), { status: 200, json: { ...this.admin(me), backingUp: !0 } });
       }
-      if (path57 === "/v1/backups/restore")
+      if (path58 === "/v1/backups/restore")
         return me.role !== "owner" ? { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } } : !this.game.restoreBackup || !id3 ? { status: 400, json: { error: "Choose a backup." } } : await this.putBack(id3, me, "put a backup back");
-      if (path57 === "/v1/backups/undo") {
+      if (path58 === "/v1/backups/undo") {
         let last = this.state.undo?.at(-1);
         if (!last) return { status: 409, json: { error: "There is no change to undo." } };
         if (me.role !== "owner") {
@@ -49663,10 +49663,10 @@ var header = (req, name) => {
         let parts = changedParts(this.state.config, last.config);
         return last.plan !== this.state.plan && parts.push("plan"), this.state.config = last.config, this.state.plan = last.plan, this.note(me, "undo", { parts }), await this.save(this.state), await this.game.apply(this.state.config, `${me.name} undid the last change.`), { status: 200, json: this.admin(me) };
       }
-      if (path57 === "/v1/backups/receive" || path57 === "/v1/backups/receive-piece") {
+      if (path58 === "/v1/backups/receive" || path58 === "/v1/backups/receive-piece") {
         if (me.role !== "owner" || me.kind !== "pc") return { status: 403, json: { error: "Backups are sent from an owner\u2019s PC." } };
         if (!this.game.receiveBegin || !this.game.receivePiece) return { status: 404, json: { error: "Not found." } };
-        if (path57 === "/v1/backups/receive") {
+        if (path58 === "/v1/backups/receive") {
           let size = typeof body.size == "number" ? body.size : -1, token = typeof body.token == "string" ? body.token : "";
           return { status: 200, json: await this.game.receiveBegin(size, token, me.name) };
         }
@@ -49675,7 +49675,7 @@ var header = (req, name) => {
         let got = await this.game.receivePiece(at, data, typeof body.sha256 == "string" ? body.sha256 : void 0);
         return { status: 200, json: { have: got.have, ...got.done ? { done: got.done, admin: this.admin(me) } : {} } };
       }
-      if (path57 === "/v1/backups/piece") {
+      if (path58 === "/v1/backups/piece") {
         if (me.role !== "owner" || me.kind === "phone") return { status: 403, json: { error: "Backups are downloaded to an owner\u2019s PC." } };
         let at = typeof body.at == "number" ? body.at : -1;
         if (!this.game.backupPiece || !id3) return { status: 400, json: { error: "Choose a backup." } };
@@ -49724,20 +49724,20 @@ var header = (req, name) => {
    *   `resume` (the move was given up: the game runs again).
    * Backups travel with `/v1/backups/receive*` and `/v1/backups/piece`; the PC can read nothing of the identity.
    */
-  async moveRequest(path57, body, me) {
+  async moveRequest(path58, body, me) {
     if (me.role !== "owner" || me.kind !== "pc") return { status: 403, json: { error: "A server is moved from an owner\u2019s PC." } };
     if (!this.game.exportIdentity || !this.game.importIdentity || !this.game.backupNow || !this.game.restoreBackup) return { status: 404, json: { error: "Not found." } };
     let move = this.state.move ?? {};
     try {
-      if (path57 === "/v1/move/key")
+      if (path58 === "/v1/move/key")
         return this.devices.length !== 1 || move.leaving ? { status: 409, json: { error: "That machine already runs a server with other devices. Move onto a new machine (install Tandem Server on it first)." } } : { status: 200, json: { key: await this.moveKey.open() } };
-      if (path57 === "/v1/move/out") {
+      if (path58 === "/v1/move/out") {
         let to = typeof body.to == "string" && /^[A-Za-z0-9_-]{80,100}$/.test(body.to) ? body.to : void 0;
         if (!to) return { status: 400, json: { error: "The new machine\u2019s key cannot be read." } };
         let backup = await this.game.backupNow("before", "move", me.name), sealed = await sealIdentity({ v: 1, ...await this.game.exportIdentity(), devices: this.devices.map((device) => ({ ...device })), changes: [...this.state.changes ?? []], subs: [...this.state.push ?? []] }, to);
         return this.note(me, "move"), await this.save(this.state), { status: 200, json: { backup, sealed } };
       }
-      if (path57 === "/v1/move/in") {
+      if (path58 === "/v1/move/in") {
         let id3 = typeof body.backup == "string" && /^[a-z0-9-]{8,40}$/.test(body.backup) ? body.backup : void 0;
         if (!id3) return { status: 400, json: { error: "Choose a backup." } };
         if (body.sealed !== void 0) {
@@ -49748,15 +49748,15 @@ var header = (req, name) => {
         } else if (!move.standby) return { status: 409, json: { error: "This machine is not waiting for a move." } };
         return await this.putBack(id3, me, "moved the server here");
       }
-      if (path57 === "/v1/move/forget")
+      if (path58 === "/v1/move/forget")
         return !move.standby || !this.game.forgetIdentity ? { status: 409, json: { error: "This machine is not waiting for a move." } } : (this.fingerprint = await this.game.forgetIdentity(), delete this.state.move, await this.resetOwner(), this.game.moving?.(), { status: 200, json: { forgotten: !0 } });
-      if (path57 === "/v1/move/live")
+      if (path58 === "/v1/move/live")
         return move.standby ? (delete this.state.move, this.note(me, "move", { about: "live" }), await this.save(this.state), this.game.moving?.("The move is finished: this machine is the server now."), { status: 200, json: this.admin(me) }) : { status: 409, json: { error: "This machine is not waiting for a move." } };
-      if (path57 === "/v1/move/stop")
+      if (path58 === "/v1/move/stop")
         return move.standby ? { status: 409, json: { error: "This is the new machine." } } : (this.state.move = { leaving: { at: this.now() } }, await this.save(this.state), await this.game.apply(this.state.config, "The server stopped for the last copy of a move."), this.game.moving?.(), { status: 200, json: { backup: await this.game.backupNow("before", "move", me.name) } });
-      if (path57 === "/v1/move/resume")
+      if (path58 === "/v1/move/resume")
         return move.leaving ? (delete this.state.move, await this.save(this.state), this.game.moving?.(), await this.game.apply(this.state.config, "The move was given up: the server runs here again."), { status: 200, json: this.admin(me) }) : { status: 200, json: this.admin(me) };
-      if (path57 === "/v1/move/done") {
+      if (path58 === "/v1/move/done") {
         let host = typeof body.host == "string" && body.host.length <= 64 && /^[0-9a-fA-F.:]+$/.test(body.host) ? body.host : void 0, port = typeof body.port == "number" && Number.isInteger(body.port) && body.port > 0 && body.port < 65536 ? body.port : void 0;
         return !move.leaving || !host || !port ? { status: 409, json: { error: "Stop the server for its last copy first." } } : (this.note(me, "move", { about: "done" }), this.state.move = { moved: { host, port, at: this.now() } }, await this.save(this.state), this.game.moving?.(), await this.game.apply(this.state.config, "The server moved to another machine. This machine runs nothing now; its backups stay here."), { status: 200, json: { moved: { host, port } } });
       }
@@ -49770,11 +49770,11 @@ var header = (req, name) => {
    * name and size: only what its owner's Tandem lists as shareable); a phone (or any device) asks that PC for some
    * (`/v1/pc/ask`); the PC reads what it was asked (`/v1/pc/inbox`) and sends them the usual way. The phone sends no file.
    */
-  async pcRequest(path57, body, me) {
-    if (path57 === "/v1/pc/pic" || path57 === "/v1/pc/pic-get") {
+  async pcRequest(path58, body, me) {
+    if (path58 === "/v1/pc/pic" || path58 === "/v1/pc/pic-get") {
       let pics = this.game.modPics?.(), sha256 = typeof body.sha256 == "string" && /^[a-f0-9]{64}$/.test(body.sha256) ? body.sha256 : void 0;
       if (!pics || !sha256) return { status: 400, json: { error: "That picture cannot be read." } };
-      if (path57 === "/v1/pc/pic-get") {
+      if (path58 === "/v1/pc/pic-get") {
         let pic = await pics.get(sha256);
         return pic ? { status: 200, json: null, raw: pic } : { status: 404, json: { error: "No picture." } };
       }
@@ -49782,7 +49782,7 @@ var header = (req, name) => {
       let known = this.pcLists.get(me.id)?.mods.some((mod) => mod.sha256 === sha256) || this.game.mods().list.some((mod) => mod.sha256 === sha256), data = typeof body.data == "string" && body.data.length <= 9e4 ? Buffer.from(body.data, "base64") : void 0;
       return !known || !data || !await pics.put(sha256, data) ? { status: 400, json: { error: "That picture is not kept here (a JPEG, PNG or WebP of a mod this server knows, 64 KB at most)." } } : { status: 200, json: { kept: !0 } };
     }
-    if (path57 === "/v1/pc/mods") {
+    if (path58 === "/v1/pc/mods") {
       if (me.kind !== "pc") return { status: 403, json: { error: "Only a PC can offer its mods." } };
       let mods = (Array.isArray(body.mods) ? body.mods : []).slice(0, SERVER_MODS.MAX_MODS).flatMap((item) => {
         let mod = item;
@@ -49790,7 +49790,7 @@ var header = (req, name) => {
       });
       return this.pcLists.set(me.id, { at: this.now(), mods }), { status: 200, json: { ok: !0 } };
     }
-    if (path57 === "/v1/pc/ask") {
+    if (path58 === "/v1/pc/ask") {
       let pc = typeof body.pc == "string" ? body.pc : "", list2 = this.pcLists.get(pc);
       if (!list2 || !this.devices.some((device) => device.id === pc && device.kind === "pc")) return { status: 404, json: { error: "That PC has not told the server its mods. Open Tandem on it." } };
       let known = new Set(list2.mods.map((mod) => mod.sha256)), mods = [...new Set((Array.isArray(body.mods) ? body.mods : []).filter((sha) => typeof sha == "string" && known.has(sha)))].slice(0, 64);
@@ -49798,7 +49798,7 @@ var header = (req, name) => {
       let waiting = [...this.pcAsks.get(pc) ?? [], { at: this.now(), by: me.name, mods }].slice(-10);
       return this.pcAsks.set(pc, waiting), { status: 200, json: { ok: !0, waiting: waiting.length } };
     }
-    if (path57 === "/v1/pc/inbox") {
+    if (path58 === "/v1/pc/inbox") {
       if (me.kind !== "pc") return { status: 403, json: { error: "Only a PC has an inbox." } };
       let asks = this.pcAsks.get(me.id) ?? [];
       return this.pcAsks.delete(me.id), { status: 200, json: { asks } };
@@ -49806,9 +49806,9 @@ var header = (req, name) => {
     return { status: 404, json: { error: "Not found." } };
   }
   /** (3.0.0) The device list: codes that add a device, removing one, its role, its name, the recovery card. */
-  async deviceRequest(path57, body, me) {
+  async deviceRequest(path58, body, me) {
     let name = (value2, fallback) => typeof value2 == "string" && value2.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 32) || fallback, target = typeof body.id == "string" ? this.devices.find((device) => device.id === body.id) : void 0;
-    if (path57 === "/v1/devices/add") {
+    if (path58 === "/v1/devices/add") {
       let role = body.role === "helper" ? "helper" : body.role === "owner" ? "owner" : void 0;
       if (!role) return { status: 400, json: { error: "Choose owner or helper." } };
       if (this.devices.length >= DEVICES.MAX) return { status: 409, json: { error: `A server keeps ${DEVICES.MAX} devices at most. Remove one first.` } };
@@ -49818,19 +49818,19 @@ var header = (req, name) => {
       let code = makeClaimCode((0, import_node_crypto6.randomBytes)(16), this.fingerprint), until = now + DEVICE_CODE.LIFE_MS;
       return this.adding.set(code, { role, name: name(body.name, role === "owner" ? "Owner" : "Helper"), by: me.name, until }), me.kind === "card" && this.note(me, "card-used"), await this.save(this.state), { status: 200, json: { code, until, role } };
     }
-    if (path57 === "/v1/devices/name") {
+    if (path58 === "/v1/devices/name") {
       if (!target) return { status: 404, json: { error: "That device is not on the server\u2019s list." } };
       if (target.id !== me.id && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that." } };
       let was = target.name;
       return target.name = name(body.name, target.name), was !== target.name && this.note(me, "device-name", { about: `${was} \u2192 ${target.name}` }), this.keepOwner(), await this.save(this.state), { status: 200, json: this.admin(me) };
     }
-    if (path57 === "/v1/devices/remove")
+    if (path58 === "/v1/devices/remove")
       return target ? target.role === "owner" && target.kind !== "card" && this.ownersLeft(target.id) === 0 ? { status: 409, json: { error: "This is the server\u2019s last owner. Make another device an owner first." } } : (this.state.devices = this.devices.filter((device) => device.id !== target.id), this.state.push = (this.state.push ?? []).filter((sub) => sub.device !== target.id), this.note(me, "device-remove", { about: target.name }), this.keepOwner(), await this.save(this.state), this.game.dropped?.(target.id), this.game.pushChanged?.(), { status: 200, json: this.devices.some((device) => device.id === me.id) ? this.admin(me) : { removed: !0 } }) : { status: 404, json: { error: "That device is not on the server\u2019s list." } };
-    if (path57 === "/v1/devices/role") {
+    if (path58 === "/v1/devices/role") {
       let role = body.role === "helper" ? "helper" : body.role === "owner" ? "owner" : void 0;
       return !target || !role ? { status: 400, json: { error: "Choose a device and owner or helper." } } : target.kind === "card" ? { status: 400, json: { error: "A recovery card is always an owner\u2019s." } } : target.role === "owner" && role === "helper" && this.ownersLeft(target.id) === 0 ? { status: 409, json: { error: "This is the server\u2019s last owner. Make another device an owner first." } } : (target.role !== role && (target.role = role, this.note(me, "device-role", { about: target.name }), this.keepOwner(), await this.save(this.state)), { status: 200, json: this.admin(me) });
     }
-    if (path57 === "/v1/devices/card") {
+    if (path58 === "/v1/devices/card") {
       let card = typeof body.card == "string" && DEVICE_KEY.test(body.card) && body.card.length === 43 ? body.card : void 0;
       if (!card || !verifyDevice(card, body.proof, cardProofText(this.fingerprint, card))) return { status: 400, json: { error: "That recovery card could not be read. Make a new one." } };
       let others = this.devices.filter((device) => device.kind !== "card" && device.id !== card);
@@ -49896,7 +49896,7 @@ var header = (req, name) => {
     return device.used = now, this.note({ ...device, name: waiting.by, role: "owner" }, "device-add", { about: device.name }), this.keepOwner(), await this.save(this.state), { status: 200, json: this.admin(device), ...device.role === "owner" ? { byOwner: !0 } : {} };
   }
   /** The request is signed by one of the server's devices (or, for a claim, by any key: it becomes a device). */
-  signedBy(req, path57) {
+  signedBy(req, path58) {
     let id3 = header(req, "x-tandem-id"), sig = header(req, "x-tandem-sig"), nonce2 = header(req, "x-tandem-nonce"), time3 = Number(header(req, "x-tandem-time"));
     if (!id3 || !DEVICE_KEY.test(id3) || !sig || !nonce2 || !NONCE.test(nonce2) || !Number.isFinite(time3)) return { ok: !1, status: 401, error: "Only the owner\u2019s Tandem can do that." };
     let now = this.now();
@@ -49905,10 +49905,10 @@ var header = (req, name) => {
     if (this.seen.has(nonce2)) return { ok: !1, status: 401, error: "That request was already used." };
     let bound = header(req, "x-tandem-for");
     if ((req.via === "relay" || bound !== void 0) && (!this.relayId || bound !== this.relayId)) return { ok: !1, status: 401, error: "That request is not for this server." };
-    if (!verifyDevice(id3, sig, `${requestText(req.method, path57, time3, nonce2, req.body ?? "")}${bound !== void 0 ? `
+    if (!verifyDevice(id3, sig, `${requestText(req.method, path58, time3, nonce2, req.body ?? "")}${bound !== void 0 ? `
 for:${bound}` : ""}`)) return { ok: !1, status: 401, error: "Only the owner\u2019s Tandem can do that." };
     let device = this.devices.find((item) => item.id === id3);
-    return path57 !== "/v1/claim" && !device ? { ok: !1, status: 403, error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } : (this.seen.set(nonce2, now), { ok: !0, id: id3, ...device ? { device } : {} });
+    return path58 !== "/v1/claim" && !device ? { ok: !1, status: 403, error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } : (this.seen.set(nonce2, now), { ok: !0, id: id3, ...device ? { device } : {} });
   }
 };
 function settingsProblem(issues) {
@@ -52275,7 +52275,7 @@ async function moveInto(from, to) {
 
 // src/server/runtime.ts
 var import_node_path11 = __toESM(require("node:path"), 1), import_node_crypto14 = require("node:crypto"), import_promises13 = require("node:fs/promises");
-var VERSION = "3.0.28", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.29", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path11.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -57146,12 +57146,12 @@ var id = external_exports.string().regex(AC_ID), shortText = external_exports.st
   headers(extra = {}) {
     return { Authorization: `Bearer ${this.target.secret}`, ...this.pass ? { "X-AC-Pass": this.pass } : {}, Connection: "close", ...extra };
   }
-  call(method, path57, body, timeout = 1e4, signal, extra = {}) {
+  call(method, path58, body, timeout = 1e4, signal, extra = {}) {
     return new Promise((resolve, reject) => {
       let text5 = body === void 0 ? void 0 : JSON.stringify(body), request = import_node_https5.default.request({
         host: this.target.host,
         port: this.target.port,
-        path: path57,
+        path: path58,
         method,
         agent: this.agent(timeout),
         timeout,
@@ -64260,7 +64260,7 @@ var GMOD_DIR = import_node_path44.default.join(DATA, "gmod"), SERVER_DIR9 = impo
 };
 
 // src/server/packs/minecraft.ts
-var import_node_os12 = __toESM(require("node:os"), 1), import_node_path56 = __toESM(require("node:path"), 1), import_node_crypto49 = require("node:crypto"), import_promises70 = require("node:fs/promises"), import_node_fs19 = require("node:fs"), import_node_child_process25 = require("node:child_process");
+var import_node_os12 = __toESM(require("node:os"), 1), import_node_path57 = __toESM(require("node:path"), 1), import_node_crypto49 = require("node:crypto"), import_promises71 = require("node:fs/promises"), import_node_fs19 = require("node:fs"), import_node_child_process25 = require("node:child_process");
 
 // src/main/minecraft/host.ts
 var import_node_https8 = __toESM(require("node:https"), 1), import_node_net19 = __toESM(require("node:net"), 1), import_node_os11 = require("node:os"), import_node_crypto38 = require("node:crypto");
@@ -67007,6 +67007,16 @@ var kept = (line6, rules) => !!rules.pvp && line6.viewer.role !== "owner", LiveM
   get viewers() {
     return this.lines.size;
   }
+  /** (3.1.6, the space saver) Where the players are (Bukkit world, blocks): the land near them that keeps only its far view is drawn again first. */
+  spots() {
+    return [...this.players.values()].map((p) => ({ id: p.id, w: p.w, x: p.x / 32, z: p.z / 32 }));
+  }
+  /** (3.1.6) BlueMap drew a region again: the pages load the near pieces they could not before. Drawn again because a
+   *  player came near (`near`): only viewers who may see that player are told (a PvP server's other clans learn nothing). */
+  tilesBack(map2, box, near) {
+    let rules = this.options.rules(), mover = near ? this.players.get(near) : void 0;
+    for (let line6 of this.lines) (!near || mover && this.sees(line6.viewer, mover, rules)) && this.send(line6, { t: "tb", m: map2, b: box }, !0);
+  }
   get connected() {
     return !!this.plugin;
   }
@@ -68296,6 +68306,19 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     }
     function pieceOf(x, y, z) { return (Math.floor(x / PIECE) * PIECE) + ',' + (Math.floor(y / PIECE) * PIECE) + ',' + (Math.floor(z / PIECE) * PIECE); }
     function cutFor(p) { if (!caveOn || mode === 'eyes') return 9999; var y = p && p.states.length ? p.states[p.states.length - 1].y : cube.y + cube.s; return Math.max(1, Math.min(cube.s, Math.floor(y) - cube.y + 3)); }
+    // ((3.1.6, the space saver) BlueMap drew a region again: its near pieces this page asked for before and did not get are
+    //  asked for again (BlueMap's own page would only ask once they left the view and came back).)
+    function backTiles(m) {
+      try {
+        var map = viewer.map, b = m.b; if (!map || !map.data || map.data.id !== m.m || !Array.isArray(b) || b.length !== 4) return;
+        var tm = map.hiresTileManager; if (!tm || !tm.tiles || !tm.tileLoader) return;
+        tm.tiles.forEach(function (tile) {
+          if (!tile || tile.loaded || tile.loading || tile.x < b[0] || tile.x > b[2] || tile.z < b[1] || tile.z > b[3]) return;
+          var p = tile.load(tm.tileLoader, true); if (p && p.catch) p.catch(function () {});
+        });
+        viewer.redraw && viewer.redraw();
+      } catch (e) { /* BlueMap's page changed: its tiles come back when they leave the view and come back */ }
+    }
     function readSnap(s) {
       var names = new Array(s.s * s.s * s.s), at = 0;
       for (var i = 0; i + 1 < s.rle.length; i += 2) { var n = s.pal[s.rle[i + 1]] || 'unknown'; for (var k = 0; k < s.rle[i] && at < names.length; k++) names[at++] = n; }
@@ -68483,6 +68506,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       } else if (m.t === 'snap') readSnap(m);
       else if (m.t === 'b') { for (var c = 0; c < m.l.length; c++) changeBlock(m.l[c]); window.__tandemLive.changedAt = Date.now(); viewer.redraw(); }
       else if (m.t === 'time') { if (typeof m.w === 'string' && typeof m.d === 'number') gameTime[m.w] = m.d; }
+      else if (m.t === 'tb') backTiles(m);
       else if (m.t === 'area') { if (target && cube.names) { send({ t: 'watch', id: target, r: quality === 'low' ? 20 : 32 }); lastWatch = now; } }
     }
 
@@ -69184,7 +69208,8 @@ var PASS = ["content-type", "content-encoding", "cache-control", "last-modified"
       res.writeHead(503, { "content-type": "text/plain; charset=utf-8", "retry-after": "30" }), res.end("The map is starting. Try again in a minute.");
       return;
     }
-    if (markersFile) {
+    let hires = response.statusCode === 204 ? /^\/maps\/([A-Za-z0-9_.-]{1,64})\/tiles\/0\/([-0-9xz/]{4,40}\.prbm)$/.exec(rest) : null;
+    if (hires && this.options.saver?.wanted(hires[1], hires[2]), markersFile) {
       let parts = [], size = 0;
       for await (let chunk of response) {
         if (size += chunk.length, size > 8 * 1024 * 1024) break;
@@ -69233,10 +69258,342 @@ var PASS = ["content-type", "content-encoding", "cache-control", "last-modified"
   }
 };
 
+// src/server/mc-mapsaver.ts
+var import_node_zlib8 = require("node:zlib"), import_promises70 = require("node:fs/promises"), import_node_path56 = __toESM(require("node:path"), 1), SAVER = {
+  /** Ticks a chunk must have had a player near (InhabitedTime) to count as lived: one minute. */
+  LIVED: 1200,
+  /** A near piece drawn less than a day ago is never removed (new land, or land just drawn again for someone). */
+  AGE_MS: 24 * 36e5,
+  /** At most one pass every 20 hours. */
+  EVERY_MS: 20 * 36e5,
+  /** Land this near a player is drawn again first (the map shows near pieces up to 300 blocks from the camera). */
+  NEAR: 400,
+  /** A viewer looking closely: at most one region every 15 s, and 120 a day. */
+  ASK_GAP_MS: 15e3,
+  ASKS_A_DAY: 120,
+  /** How long a region drawn again is watched for its first piece (then the viewers are told). */
+  BACK_MS: 18e4,
+  /** Limits on what is read. */
+  MAX_TILES: 6e5,
+  MAX_REGION: 160 * 1024 * 1024,
+  MAX_CHUNK: 32 * 1024 * 1024,
+  MAX_REGIONS: 4e4,
+  /** BlueMap's region (the game's region file): 512 x 512 blocks. */
+  REGION: 512
+}, INHABITED = Buffer.concat([Buffer.from([4, 0, 13]), Buffer.from("InhabitedTime", "latin1")]);
+function regionLived(data, lived = SAVER.LIVED) {
+  let out = new Uint8Array(1024);
+  if (data.length < 8192) return out;
+  for (let i2 = 0; i2 < 1024; i2++) {
+    let at = (data[i2 * 4] << 16 | data[i2 * 4 + 1] << 8 | data[i2 * 4 + 2]) * 4096, sectors = data[i2 * 4 + 3];
+    if (!at || !sectors || (out[i2] = 2, at < 8192 || at + 5 > data.length)) continue;
+    let length = data.readUInt32BE(at), kind = data[at + 4];
+    if (length < 2 || at + 4 + length > data.length || (kind & 128) !== 0) continue;
+    let body = data.subarray(at + 5, at + 4 + length), nbt;
+    try {
+      nbt = kind === 1 ? (0, import_node_zlib8.gunzipSync)(body, { maxOutputLength: SAVER.MAX_CHUNK }) : kind === 2 ? (0, import_node_zlib8.inflateSync)(body, { maxOutputLength: SAVER.MAX_CHUNK }) : kind === 3 ? body : void 0;
+    } catch {
+      nbt = void 0;
+    }
+    if (!nbt || nbt[0] !== 10) continue;
+    let found2 = nbt.indexOf(INHABITED);
+    if (found2 < 0 || found2 + INHABITED.length + 8 > nbt.length) continue;
+    let time3 = nbt.readBigInt64BE(found2 + INHABITED.length);
+    time3 >= 0n && time3 < BigInt(lived) && (out[i2] = 1);
+  }
+  return out;
+}
+function tileOf(rel) {
+  let flat = rel.split(/[\\/]/).join(""), m2 = /^x(-?\d{1,7})z(-?\d{1,7})\.prbm(?:\.[a-z0-9]{1,8})?$/.exec(flat);
+  if (m2)
+    return { x: Number(m2[1]), z: Number(m2[2]) };
+}
+function tilePath(x2, z2, ending) {
+  let part = (n) => {
+    let s3 = String(Math.abs(n));
+    return `${n < 0 ? "-" : ""}${s3.split("").join("/")}`;
+  };
+  return `x${part(x2)}/z${part(z2)}${ending}`;
+}
+function gridOf(settings) {
+  let hires = settings?.hires, pair = (v, min) => Array.isArray(v) && v.length >= 2 && v.slice(0, 2).every((n) => Number.isInteger(n) && n >= min && n <= 4096) ? v : void 0, size = pair(hires?.tileSize, 1), move = pair(hires?.translate, -4096) ?? [0, 0];
+  return size ? { sx: size[0], sz: size[1], tx: move[0], tz: move[1] } : void 0;
+}
+function blocksOf(tile, g) {
+  let x0 = tile.x * g.sx + g.tx, z0 = tile.z * g.sz + g.tz;
+  return { x0, z0, x1: x0 + g.sx - 1, z1: z0 + g.sz - 1 };
+}
+function regionOfTile(tile, g) {
+  let b = blocksOf(tile, g);
+  return { rx: Math.floor(b.x0 / SAVER.REGION), rz: Math.floor(b.z0 / SAVER.REGION) };
+}
+function tilesOfRegion(rx, rz, g) {
+  let x0 = rx * SAVER.REGION, z0 = rz * SAVER.REGION;
+  return [Math.floor((x0 - g.tx) / g.sx), Math.floor((z0 - g.tz) / g.sz), Math.floor((x0 + SAVER.REGION - 1 - g.tx) / g.sx), Math.floor((z0 + SAVER.REGION - 1 - g.tz) / g.sz)];
+}
+function unlived(tile, g, lived) {
+  let b = blocksOf(tile, g), any2 = !1;
+  for (let cx = Math.floor(b.x0 / 16); cx <= Math.floor(b.x1 / 16); cx++) for (let cz = Math.floor(b.z0 / 16); cz <= Math.floor(b.z1 / 16); cz++) {
+    let chunks = lived(Math.floor(cx / 32), Math.floor(cz / 32)), v = chunks ? chunks[(cx & 31) + (cz & 31) * 32] : 0;
+    if (v === 2) return !1;
+    v === 1 && (any2 = !0);
+  }
+  return any2;
+}
+function dimensionOfWorld(name) {
+  return /_the_end$/.test(name) ? "the_end" : /_nether$/.test(name) ? "the_nether" : "overworld";
+}
+var SAFE2 = /^[A-Za-z0-9_.-]{1,64}$/;
+function confValue(text5, key) {
+  let m2 = new RegExp(`^[ \\t]*${key}[ \\t]*[:=][ \\t]*"?([^"\\n#]*)"?`, "m").exec(text5);
+  return m2 ? m2[1].trim() : void 0;
+}
+var MapSaver = class {
+  constructor(folder, options2) {
+    this.folder = folder;
+    this.options = options2;
+  }
+  memo;
+  running = !1;
+  lastAsk = 0;
+  mapsMemo;
+  asked = /* @__PURE__ */ new Map();
+  askTimer;
+  busy = /* @__PURE__ */ new Set();
+  now() {
+    return this.options.now?.() ?? Date.now();
+  }
+  inside(file2) {
+    let rel = import_node_path56.default.relative(this.folder, file2);
+    return !!rel && !rel.startsWith("..") && !import_node_path56.default.isAbsolute(rel);
+  }
+  /** BlueMap's maps that keep their pictures as files, each with its dimension, its near pieces' folder and the game's region files. */
+  async maps() {
+    if (this.mapsMemo && this.now() - this.mapsMemo.at < 6e4) return this.mapsMemo.list;
+    let conf = import_node_path56.default.join(this.folder, "plugins", "BlueMap"), rootText = await (0, import_promises70.readFile)(import_node_path56.default.join(conf, "storages", "file.conf"), "utf8").catch(() => ""), root = import_node_path56.default.resolve(this.folder, (confValue(rootText, "root") ?? "bluemap/web/maps") || "bluemap/web/maps"), list2 = [];
+    if (!this.inside(root)) return list2;
+    for (let name of (await (0, import_promises70.readdir)(import_node_path56.default.join(conf, "maps")).catch(() => [])).sort()) {
+      let m2 = /^(.+)\.conf$/.exec(name);
+      if (!m2 || !SAFE2.test(m2[1])) continue;
+      let text5 = await (0, import_promises70.readFile)(import_node_path56.default.join(conf, "maps", name), "utf8").catch(() => "");
+      if ((confValue(text5, "storage") ?? "file") !== "file" || confValue(text5, "enable-hires") === "false") continue;
+      let world = (confValue(text5, "world") ?? "").replace(/^\.\//, "");
+      if (!SAFE2.test(world) || world === ".." || world === ".") continue;
+      let dimension = confValue(text5, "dimension") ?? "minecraft:overworld", dm = /^([a-z0-9_.-]{1,64}):([a-z0-9_./-]{1,64})$/.exec(dimension);
+      if (!dm || dm[2].includes("..")) continue;
+      let base = import_node_path56.default.join(this.folder, world), old = dm[2] === "the_nether" ? import_node_path56.default.join(base, "DIM-1", "region") : dm[2] === "the_end" ? import_node_path56.default.join(base, "DIM1", "region") : import_node_path56.default.join(base, "region"), fresh = import_node_path56.default.join(base, "dimensions", dm[1], ...dm[2].split("/"), "region"), regions = (await (0, import_promises70.stat)(fresh).catch(() => {
+      }))?.isDirectory() ? fresh : old;
+      if (!(await (0, import_promises70.stat)(regions).catch(() => {
+      }))?.isDirectory() || !this.inside(regions)) continue;
+      let mapDir = import_node_path56.default.join(root, m2[1]), grid = gridOf(await (0, import_promises70.readFile)(import_node_path56.default.join(mapDir, "settings.json"), "utf8").then(JSON.parse).catch(() => {
+      }));
+      grid && list2.push({ id: m2[1], dim: dm[2], tiles: import_node_path56.default.join(mapDir, "tiles", "0"), regions, grid });
+    }
+    return this.mapsMemo = { at: this.now(), list: list2 }, list2;
+  }
+  recordFile() {
+    return import_node_path56.default.join(this.folder, "plugins", "TandemMap", "saver.json");
+  }
+  async record() {
+    if (this.memo) return this.memo;
+    let file2 = this.recordFile(), read = {};
+    try {
+      read = JSON.parse(await (0, import_promises70.readFile)(file2, "utf8"));
+    } catch {
+      read = {};
+    }
+    let clean3 = { v: 1, at: Number.isFinite(read.at) ? Number(read.at) : 0, maps: {}, regions: {} };
+    if (read.maps && typeof read.maps == "object") {
+      for (let [map2, regions] of Object.entries(read.maps))
+        if (!(!SAFE2.test(map2) || !regions || typeof regions != "object"))
+          for (let [key, list2] of Object.entries(regions)) /^-?\d{1,6},-?\d{1,6}$/.test(key) && Array.isArray(list2) && list2.length % 2 === 0 && list2.every((n) => Number.isInteger(n)) && ((clean3.maps[map2] ??= {})[key] = list2);
+    }
+    if (read.regions && typeof read.regions == "object") for (let [file3, v] of Object.entries(read.regions)) Array.isArray(v) && v.length === 3 && typeof v[2] == "string" && (clean3.regions[file3] = v);
+    return read.asks && typeof read.asks.day == "string" && Number.isInteger(read.asks.n) && (clean3.asks = read.asks), this.memo = clean3, clean3;
+  }
+  async save() {
+    let file2 = this.recordFile();
+    this.memo && (await (0, import_promises70.mkdir)(import_node_path56.default.dirname(file2), { recursive: !0 }), await (0, import_promises70.writeFile)(`${file2}.part`, JSON.stringify(this.memo)), await (0, import_promises70.rename)(`${file2}.part`, file2));
+  }
+  /** Each region's chunks (regionLived), read again only when its file changed. */
+  async lived(map2, record2, seenFiles) {
+    let out = /* @__PURE__ */ new Map(), n = 0;
+    for (let name of await (0, import_promises70.readdir)(map2.regions).catch(() => [])) {
+      let m2 = /^r\.(-?\d{1,6})\.(-?\d{1,6})\.mca$/.exec(name);
+      if (!m2) continue;
+      if (++n > SAVER.MAX_REGIONS) break;
+      let file2 = import_node_path56.default.join(map2.regions, name), info = await (0, import_promises70.stat)(file2).catch(() => {
+      });
+      if (!info?.isFile()) continue;
+      let key = import_node_path56.default.relative(this.folder, file2).split(import_node_path56.default.sep).join("/"), seen = record2.regions[key];
+      if (seenFiles.add(key), seen && seen[0] === info.mtimeMs && seen[1] === info.size) {
+        let bits = Buffer.from(seen[2], "base64");
+        if (bits.length === 1024) {
+          out.set(`${m2[1]},${m2[2]}`, new Uint8Array(bits));
+          continue;
+        }
+      }
+      if (info.size > SAVER.MAX_REGION) {
+        out.set(`${m2[1]},${m2[2]}`, new Uint8Array(1024).fill(2));
+        continue;
+      }
+      let data = await (0, import_promises70.readFile)(file2).catch(() => {
+      });
+      if (!data) continue;
+      let chunks = regionLived(data);
+      out.set(`${m2[1]},${m2[2]}`, chunks), record2.regions[key] = [info.mtimeMs, info.size, Buffer.from(chunks).toString("base64")], await new Promise((resolve) => setImmediate(resolve));
+    }
+    return out;
+  }
+  /** The pass (while nobody is on): near pieces of land nobody has been near keep only their far view. */
+  async pass(force = !1) {
+    if (!this.running) {
+      this.running = !0;
+      try {
+        let maps = await this.maps();
+        if (!maps.length) return;
+        let record2 = await this.record(), now = this.now();
+        if (!force && now - record2.at < SAVER.EVERY_MS) return;
+        let result = { removed: 0, freed: 0, kept: 0, keptBytes: 0, lowBytes: 0, maps: maps.length }, wanted = /* @__PURE__ */ new Set(), ids2 = new Set(maps.map((map2) => map2.id));
+        for (let id3 of Object.keys(record2.maps)) ids2.has(id3) || delete record2.maps[id3];
+        for (let map2 of maps) {
+          let lived = await this.lived(map2, record2, wanted), ending = await this.ending();
+          for (let [key, pieces] of Object.entries(record2.maps[map2.id] ?? {})) {
+            let still = [];
+            for (let i2 = 0; i2 < pieces.length; i2 += 2) await (0, import_promises70.stat)(import_node_path56.default.join(map2.tiles, tilePath(pieces[i2], pieces[i2 + 1], ending))).catch(() => {
+            }) || still.push(pieces[i2], pieces[i2 + 1]);
+            still.length ? record2.maps[map2.id][key] = still : delete record2.maps[map2.id][key];
+          }
+          record2.maps[map2.id] && !Object.keys(record2.maps[map2.id]).length && delete record2.maps[map2.id];
+          let list2 = await (0, import_promises70.readdir)(map2.tiles, { recursive: !0 }).catch(() => []), seen = 0;
+          for (let rel of list2) {
+            if (++seen > SAVER.MAX_TILES) break;
+            let tile = tileOf(String(rel));
+            if (!tile) continue;
+            let file2 = import_node_path56.default.join(map2.tiles, String(rel)), info = await (0, import_promises70.stat)(file2).catch(() => {
+            });
+            if (!info?.isFile()) continue;
+            if (now - info.mtimeMs < SAVER.AGE_MS || !unlived(tile, map2.grid, (rx, rz) => lived.get(`${rx},${rz}`))) {
+              result.kept++, result.keptBytes += info.size;
+              continue;
+            }
+            await (0, import_promises70.rm)(file2, { force: !0 }), result.removed++, result.freed += info.size;
+            let r2 = regionOfTile(tile, map2.grid), key = `${r2.rx},${r2.rz}`, regions = record2.maps[map2.id] ??= {};
+            (regions[key] ??= []).push(tile.x, tile.z), seen % 500 === 0 && await new Promise((resolve) => setImmediate(resolve));
+          }
+          for (let lod of ["1", "2", "3"]) result.lowBytes += await folderSize(import_node_path56.default.join(import_node_path56.default.dirname(map2.tiles), lod));
+        }
+        for (let file2 of Object.keys(record2.regions)) wanted.has(file2) || delete record2.regions[file2];
+        record2.at = now, await this.save();
+        let mb2 = (n) => (n / 1024 / 1024).toFixed(n < 10 * 1024 * 1024 ? 1 : 0);
+        return this.options.log?.(result.removed ? `The live map's space saver: ${result.removed} near pieces of land nobody has been near keep only their far view (${mb2(result.freed)} MB freed). The map's pictures take ${mb2(result.keptBytes + result.lowBytes)} MB now. They are drawn again the moment someone goes near.` : `The live map's space saver: nothing to free (the map's pictures take ${mb2(result.keptBytes + result.lowBytes)} MB).`), result;
+      } catch (error62) {
+        this.options.log?.(`The live map's space saver could not run: ${error62.message}`);
+        return;
+      } finally {
+        this.running = !1;
+      }
+    }
+  }
+  /** How many near pieces are kept as far view only now (for the owner's screen and tests). */
+  async saved() {
+    let record2 = await this.record(), n = 0;
+    for (let regions of Object.values(record2.maps)) for (let list2 of Object.values(regions)) n += list2.length / 2;
+    return n;
+  }
+  /** Players' places (Bukkit world name, blocks): land near them that keeps only its far view is drawn again first. */
+  near(spots) {
+    (async () => {
+      let maps = await this.maps();
+      if (!maps.length) return;
+      let record2 = await this.record();
+      for (let spot of spots.slice(0, 200)) {
+        if (!Number.isFinite(spot.x) || !Number.isFinite(spot.z)) continue;
+        let dim = dimensionOfWorld(spot.w);
+        for (let map2 of maps)
+          if (!(map2.dim !== dim || !record2.maps[map2.id]))
+            for (let rx = Math.floor((spot.x - SAVER.NEAR) / SAVER.REGION); rx <= Math.floor((spot.x + SAVER.NEAR) / SAVER.REGION); rx++)
+              for (let rz = Math.floor((spot.z - SAVER.NEAR) / SAVER.REGION); rz <= Math.floor((spot.z + SAVER.NEAR) / SAVER.REGION); rz++)
+                record2.maps[map2.id]?.[`${rx},${rz}`] && await this.restore(map2, rx, rz, spot.id ?? "");
+      }
+    })().catch(() => {
+    });
+  }
+  /** A viewer asked for a near piece BlueMap does not have (`rel`: its path under tiles/0): if it is one the saver took, its region is drawn again. */
+  wanted(mapId, rel) {
+    (async () => {
+      let tile = tileOf(rel);
+      if (!tile || !SAFE2.test(mapId)) return;
+      let map2 = (await this.maps()).find((one) => one.id === mapId);
+      if (!map2) return;
+      let record2 = await this.record(), r2 = regionOfTile(tile, map2.grid), list2 = record2.maps[map2.id]?.[`${r2.rx},${r2.rz}`];
+      if (!list2) return;
+      let has = !1;
+      for (let i2 = 0; i2 < list2.length; i2 += 2) if (list2[i2] === tile.x && list2[i2 + 1] === tile.z) {
+        has = !0;
+        break;
+      }
+      if (!has) return;
+      let key = `${map2.id}:${r2.rx},${r2.rz}`;
+      this.busy.has(key) || this.asked.has(key) || this.asked.size >= 32 || (this.asked.set(key, { map: map2, rx: r2.rx, rz: r2.rz }), this.pump());
+    })().catch(() => {
+    });
+  }
+  /** The regions pages asked for, one at a time: SAVER.ASK_GAP_MS apart, SAVER.ASKS_A_DAY a day (a page asks for a piece once). */
+  pump() {
+    if (this.askTimer || !this.asked.size) return;
+    let wait = Math.max(0, Math.min(SAVER.ASK_GAP_MS, this.lastAsk + SAVER.ASK_GAP_MS - this.now()));
+    this.askTimer = setTimeout(() => void (async () => {
+      let first = this.asked.entries().next().value;
+      if (first) {
+        this.asked.delete(first[0]);
+        let record2 = await this.record(), now = this.now(), day = new Date(now).toISOString().slice(0, 10);
+        record2.asks?.day !== day && (record2.asks = { day, n: 0 }), record2.asks.n >= SAVER.ASKS_A_DAY ? this.asked.clear() : (this.lastAsk = now, record2.asks.n++, await this.save().catch(() => {
+        }), await this.restore(first[1].map, first[1].rx, first[1].rz));
+      }
+    })().catch(() => {
+    }).finally(() => {
+      this.askTimer = void 0, this.pump();
+    }), wait), this.askTimer.unref?.();
+  }
+  /** BlueMap draws one region again (all of it: its update works by region); once it is back the record forgets it and the viewers are told. */
+  async restore(map2, rx, rz, near) {
+    let key = `${map2.id}:${rx},${rz}`;
+    if (this.busy.has(key)) return;
+    let record2 = await this.record(), list2 = record2.maps[map2.id]?.[`${rx},${rz}`];
+    if (!list2?.length || this.options.command(`bluemap force-update ${map2.id} ${rx * SAVER.REGION + SAVER.REGION / 2} ${rz * SAVER.REGION + SAVER.REGION / 2} 1`) === !1) return;
+    this.busy.add(key);
+    let ending = await this.ending(), started = this.now(), files = [];
+    for (let i2 = 0; i2 < list2.length && files.length < 256; i2 += 2) files.push(import_node_path56.default.join(map2.tiles, tilePath(list2[i2], list2[i2 + 1], ending)));
+    let most = 0, movedAt = 0, look = setInterval(() => void Promise.all(files.map((file2) => (0, import_promises70.stat)(file2).then(() => 1, () => 0))).then((found2) => {
+      let now = this.now(), back = found2.reduce((a, b) => a + b, 0);
+      if (back > most && (most = back, movedAt = now), !(back === files.length || back > 0 && now - movedAt >= 1e4) && now - started < SAVER.BACK_MS || (clearInterval(look), this.busy.delete(key), !back)) return;
+      let regions = record2.maps[map2.id];
+      regions?.[`${rx},${rz}`] === list2 && (delete regions[`${rx},${rz}`], Object.keys(regions).length || delete record2.maps[map2.id]), this.save().catch(() => {
+      }), this.options.back?.(map2.id, tilesOfRegion(rx, rz, map2.grid), near);
+    }), 2e3);
+    look.unref?.();
+  }
+  /** The ending BlueMap gives near pieces in this map (".prbm.gz" with gzip, ".prbm" without). */
+  async ending() {
+    let text5 = await (0, import_promises70.readFile)(import_node_path56.default.join(this.folder, "plugins", "BlueMap", "storages", "file.conf"), "utf8").catch(() => ""), kind = confValue(text5, "compression") ?? "gzip";
+    return kind === "none" ? ".prbm" : kind === "gzip" ? ".prbm.gz" : kind === "deflate" ? ".prbm.deflate" : kind === "zstd" ? ".prbm.zstd" : ".prbm.gz";
+  }
+};
+async function folderSize(dir) {
+  let total = 0;
+  for (let rel of await (0, import_promises70.readdir)(dir, { recursive: !0 }).catch(() => [])) {
+    let info = await (0, import_promises70.stat)(import_node_path56.default.join(dir, String(rel))).catch(() => {
+    });
+    info?.isFile() && (total += info.size);
+  }
+  return total;
+}
+
 // src/server/packs/minecraft.ts
 var MC_LOCAL_PORT = 25565, MAP3D_PREBUILD = 512, MAP3D_AREA = 256, MAP3D_DIMENSIONS = [{ w: "world_nether", name: "the Nether", r: 256, dim: "the_nether" }, { w: "world_the_end", name: "the End", r: 256, dim: "the_end" }];
 function hasDimension(folder, d) {
-  return (0, import_node_fs19.existsSync)(import_node_path56.default.join(folder, d.w)) || (0, import_node_fs19.existsSync)(import_node_path56.default.join(folder, "world", "dimensions", "minecraft", d.dim));
+  return (0, import_node_fs19.existsSync)(import_node_path57.default.join(folder, d.w)) || (0, import_node_fs19.existsSync)(import_node_path57.default.join(folder, "world", "dimensions", "minecraft", d.dim));
 }
 function nextDimension(mark, has) {
   return MAP3D_DIMENSIONS.find((d) => !(mark.areas ?? []).includes(`dim:${d.w}`) && has(d.w));
@@ -69254,12 +69611,12 @@ function hideAddresses(row) {
 var MC_FLOOD = { perMinute: 30, quietMs: 10 * 6e4 };
 async function pardonInFolders(name, folders) {
   for (let dir of folders) {
-    let file2 = import_node_path56.default.join(dir, "banned-players.json");
+    let file2 = import_node_path57.default.join(dir, "banned-players.json");
     try {
-      let list2 = JSON.parse(await (0, import_promises70.readFile)(file2, "utf8"));
+      let list2 = JSON.parse(await (0, import_promises71.readFile)(file2, "utf8"));
       if (!Array.isArray(list2)) continue;
       let kept2 = list2.filter((entry) => String(entry?.name ?? "").toLowerCase() !== name.toLowerCase());
-      kept2.length !== list2.length && await (0, import_promises70.writeFile)(file2, JSON.stringify(kept2, null, 2));
+      kept2.length !== list2.length && await (0, import_promises71.writeFile)(file2, JSON.stringify(kept2, null, 2));
     } catch {
     }
   }
@@ -69295,7 +69652,7 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"];
 function mapThreads(empty, cores = import_node_os12.default.cpus().length) {
   return empty ? Math.max(1, Math.min(8, cores - 1)) : cores > 4 ? 2 : 1;
 }
-var PAPER_DIR = import_node_path56.default.join(DATA, "minecraft-paper"), PAPER_SAVES = [...MC_WORLD_FOLDERS, "plugins"], MinecraftRunner = class _MinecraftRunner {
+var PAPER_DIR = import_node_path57.default.join(DATA, "minecraft-paper"), PAPER_SAVES = [...MC_WORLD_FOLDERS, "plugins"], MinecraftRunner = class _MinecraftRunner {
   constructor(banned, packs, autopilot = () => {
   }, tools = {}) {
     this.banned = banned;
@@ -69327,10 +69684,13 @@ var PAPER_DIR = import_node_path56.default.join(DATA, "minecraft-paper"), PAPER_
   mapThreads = 1;
   mapEmptySince = 0;
   mapPace;
+  /** (3.1.6) The live map's space saver (mc-mapsaver.ts): a pass while nobody is on, and land near players drawn again while someone watches. */
+  mapSaver;
+  saverNear;
   async paceMap() {
     if (!this.map3d || this.state !== "running") return;
     let players = this.status().players, now = Date.now();
-    players > 0 ? this.mapEmptySince = 0 : this.mapEmptySince || (this.mapEmptySince = now);
+    players > 0 ? this.mapEmptySince = 0 : this.mapEmptySince || (this.mapEmptySince = now), players === 0 && this.mapEmptySince > 0 && now - this.mapEmptySince >= 10 * 6e4 && !this.prebuilding && this.ready && this.mapSaver?.pass();
     let want = mapThreads(players === 0 && this.mapEmptySince > 0 && now - this.mapEmptySince >= 3 * 6e4);
     want !== this.mapThreads && (await bluemapConfig(this.folder, { agreed: !0, threads: want }), this.mapThreads = want, this.command("bluemap reload light", !1), log(want > mapThreads(!1) ? `Nobody is on: the 3D map is drawn with ${want} threads until someone joins.` : "Someone joined: the 3D map is drawn gently again (the game comes first)."));
   }
@@ -69342,7 +69702,7 @@ var PAPER_DIR = import_node_path56.default.join(DATA, "minecraft-paper"), PAPER_
   purpur = !1;
   /** (2.4.2) The modpack running now (each pack has a folder, and so a world, of its own; plain Minecraft is in DATA/minecraft). */
   pack;
-  folder = import_node_path56.default.join(DATA, "minecraft");
+  folder = import_node_path57.default.join(DATA, "minecraft");
   paper = !1;
   /** (2.4.2) Minecraft's last lines (to find the mod a crash at start names), the mods taken off since the owner's start, and that start. */
   recent = [];
@@ -69373,13 +69733,13 @@ var PAPER_DIR = import_node_path56.default.join(DATA, "minecraft-paper"), PAPER_
   bridgePending;
   async versionMark() {
     try {
-      return JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(this.dir(), "tandem-version.json"), "utf8"));
+      return JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(this.dir(), "tandem-version.json"), "utf8"));
     } catch {
       return {};
     }
   }
   async saveMark(mark) {
-    await (0, import_promises70.writeFile)(import_node_path56.default.join(this.dir(), "tandem-version.json"), JSON.stringify(mark));
+    await (0, import_promises71.writeFile)(import_node_path57.default.join(this.dir(), "tandem-version.json"), JSON.stringify(mark));
   }
   async latestToRun(newest, label) {
     this.updatedTo = void 0, this.pending = void 0;
@@ -69474,7 +69834,7 @@ var PAPER_DIR = import_node_path56.default.join(DATA, "minecraft-paper"), PAPER_
       else if (mc.pack)
         this.pack = await this.packs.install(mc.pack, { speedMods: config2.autopilot?.on !== !1 }), this.paper = !1, this.folder = this.pack.dir, jar = this.pack.jar, this.version = this.pack.mc;
       else if (pluginServer(mc.kind)) {
-        this.pack = void 0, this.paper = !0, this.purpur = mc.kind === "purpur", this.folder = PAPER_DIR, await (0, import_promises70.mkdir)(this.folder, { recursive: !0 }), jar = this.purpur ? await this.purpurJar(mc.version) : await this.paperJar(mc.version);
+        this.pack = void 0, this.paper = !0, this.purpur = mc.kind === "purpur", this.folder = PAPER_DIR, await (0, import_promises71.mkdir)(this.folder, { recursive: !0 }), jar = this.purpur ? await this.purpurJar(mc.version) : await this.paperJar(mc.version);
         try {
           mc.prebuild || mc.webmap && mc.map3d ? await this.plugins.ensure(this.folder, "chunky", this.version) : await this.plugins.remove(this.folder, "chunky");
         } catch (error62) {
@@ -69495,18 +69855,18 @@ var PAPER_DIR = import_node_path56.default.join(DATA, "minecraft-paper"), PAPER_
         let release2 = await this.releaseFor(mc.version);
         this.pack = await this.packs.loaderServer(mc.kind, release2), this.paper = !1, this.folder = this.pack.dir, jar = this.pack.jar, this.version = this.pack.mc;
       } else
-        this.pack = void 0, this.paper = !1, this.folder = import_node_path56.default.join(DATA, "minecraft"), await (0, import_promises70.mkdir)(this.folder, { recursive: !0 }), jar = await this.serverJar(mc.version);
-      if (this.modsMissing = [], this.modsOff = [], this.version && (mc.mods?.length || await (0, import_promises70.stat)(import_node_path56.default.join(this.dir(), this.paper ? "plugins" : "mods", ".tandem-mods.json")).then(() => !0, () => !1))) {
+        this.pack = void 0, this.paper = !1, this.folder = import_node_path57.default.join(DATA, "minecraft"), await (0, import_promises71.mkdir)(this.folder, { recursive: !0 }), jar = await this.serverJar(mc.version);
+      if (this.modsMissing = [], this.modsOff = [], this.version && (mc.mods?.length || await (0, import_promises71.stat)(import_node_path57.default.join(this.dir(), this.paper ? "plugins" : "mods", ".tandem-mods.json")).then(() => !0, () => !1))) {
         let loaders = this.paper ? MOD_LOADERS[this.purpur ? "purpur" : "paper"] : this.pack ? MOD_LOADERS[this.pack.loader] ?? [] : [];
         if (loaders.length)
           try {
-            let out = await this.mods.apply(import_node_path56.default.join(this.dir(), this.paper ? "plugins" : "mods"), mc.mods ?? [], loaders, this.version);
+            let out = await this.mods.apply(import_node_path57.default.join(this.dir(), this.paper ? "plugins" : "mods"), mc.mods ?? [], loaders, this.version);
             this.modsMissing = out.missing.map((mod) => mod.name), this.modsOff = out.off, out.placed.length && log(`${this.paper ? "Plugins" : "Mods"} from Modrinth on this server: ${out.placed.length} (${out.placed.slice(0, 8).map((one) => one.name).join(", ")}${out.placed.length > 8 ? ", \u2026" : ""}).`), out.missing.length && log(`No version for Minecraft ${this.version} on Modrinth yet, so Minecraft starts without: ${this.modsMissing.join(", ")}.`), out.off.length && log(`Left out because it stopped Minecraft from starting (until a newer version comes out): ${out.off.join(", ")}.`);
           } catch (error62) {
             log(`The mods could not all be put on: ${error62.message} Minecraft starts with the ones it had.`);
           }
       }
-      await (0, import_promises70.writeFile)(import_node_path56.default.join(this.dir(), "eula.txt"), `# Accepted by the server's owner in Tandem (https://aka.ms/MinecraftEULA)
+      await (0, import_promises71.writeFile)(import_node_path57.default.join(this.dir(), "eula.txt"), `# Accepted by the server's owner in Tandem (https://aka.ms/MinecraftEULA)
 eula=true
 `), await this.placeIcon().catch(() => {
       });
@@ -69514,11 +69874,11 @@ eula=true
       (dials["view-distance"] !== (mc.viewDistance ?? 8) || dials["simulation-distance"] !== (mc.simulationDistance ?? 8)) && log(`Autopilot: Minecraft starts with view distance ${dials["view-distance"]} and simulation distance ${dials["simulation-distance"]} (your settings: ${mc.viewDistance ?? 8} and ${mc.simulationDistance ?? 8}).`);
       let setup = minecraftSetup(running, this.version, MC_LOCAL_PORT);
       this.rules = setup.commands;
-      let file2 = import_node_path56.default.join(this.dir(), "server.properties"), before = await (0, import_promises70.readFile)(file2, "utf8").catch(() => ""), packLines = await this.ownPackLines(mc, address, before);
-      await (0, import_promises70.writeFile)(file2, mergeProperties(before, { ...setup.properties, ...packLines }));
+      let file2 = import_node_path57.default.join(this.dir(), "server.properties"), before = await (0, import_promises71.readFile)(file2, "utf8").catch(() => ""), packLines = await this.ownPackLines(mc, address, before);
+      await (0, import_promises71.writeFile)(file2, mergeProperties(before, { ...setup.properties, ...packLines }));
       let memory2 = javaMemoryMb(import_node_os12.default.totalmem() / 1048576), need = Math.max(javaFor(this.version, this.mojangJava), this.javaFloor && this.javaFloor.version === this.version ? this.javaFloor.major : 0), picked = await JAVAS.pick(need, `Minecraft ${this.version ?? ""}`.trim());
       this.javaUsed = picked.major, this.javaBin = picked.bin, picked.own && log(`Minecraft ${this.version} needs Java ${need}: it starts with Java ${picked.major} from Tandem Server\u2019s own folder (the server\u2019s own Java is older).`), this.ready = !1;
-      let java = (0, import_node_child_process25.spawn)(picked.bin, [...jvmFlags(memory2), ...this.pack ? this.pack.launch.map((part) => part === "-jar" ? part : part.startsWith("@") ? `@${import_node_path56.default.join(this.dir(), part.slice(1))}` : import_node_path56.default.join(this.dir(), part)) : ["-jar", jar], "nogui"], { cwd: this.dir(), stdio: ["pipe", "pipe", "pipe"] });
+      let java = (0, import_node_child_process25.spawn)(picked.bin, [...jvmFlags(memory2), ...this.pack ? this.pack.launch.map((part) => part === "-jar" ? part : part.startsWith("@") ? `@${import_node_path57.default.join(this.dir(), part.slice(1))}` : import_node_path57.default.join(this.dir(), part)) : ["-jar", jar], "nogui"], { cwd: this.dir(), stdio: ["pipe", "pipe", "pipe"] });
       this.java = java;
       let read = (chunk) => {
         for (let row of chunk.toString("utf8").split(/\r?\n/)) row.trim() && this.line(row);
@@ -69555,7 +69915,7 @@ eula=true
         }
         if (code && !killed && pack && last && this.retries < 5) {
           let culprit = crashCulprit(this.recent);
-          culprit && this.mods.takeOut(import_node_path56.default.join(pack.dir, "mods"), culprit).then((name) => name ? [name] : this.packs.takeOff(pack.dir, [culprit])).then((names) => {
+          culprit && this.mods.takeOut(import_node_path57.default.join(pack.dir, "mods"), culprit).then((name) => name ? [name] : this.packs.takeOff(pack.dir, [culprit])).then((names) => {
             if (!names.length) {
               this.problem = `Minecraft crashed while starting because of the mod ${culprit}. Pick another version of the pack, or another pack.`;
               return;
@@ -69704,8 +70064,8 @@ eula=true
     let teams = !!(mc.smp && mc.webmap && (mc.mapTeams || mc.pvp !== !1));
     try {
       if (!this.mapSecret) {
-        let file2 = import_node_path56.default.join(DATA, "mc-map-secret");
-        this.mapSecret = (await (0, import_promises70.readFile)(file2, "utf8").catch(() => "")).trim(), /^[0-9a-f]{48}$/.test(this.mapSecret) || (this.mapSecret = (0, import_node_crypto49.randomBytes)(24).toString("hex"), await (0, import_promises70.writeFile)(file2, this.mapSecret, { mode: 384 }));
+        let file2 = import_node_path57.default.join(DATA, "mc-map-secret");
+        this.mapSecret = (await (0, import_promises71.readFile)(file2, "utf8").catch(() => "")).trim(), /^[0-9a-f]{48}$/.test(this.mapSecret) || (this.mapSecret = (0, import_node_crypto49.randomBytes)(24).toString("hex"), await (0, import_promises71.writeFile)(file2, this.mapSecret, { mode: 384 }));
       }
       let host = this.tools.hostName?.() ?? address;
       await placeSmp(this.folder, !!mc.smp, {
@@ -69726,15 +70086,18 @@ eula=true
       });
       try {
         this.mapThreads = mapThreads(!1), await bluemapConfig(this.folder, { agreed: !0, threads: this.mapThreads }), this.mapPace ??= setInterval(() => void this.paceMap().catch(() => {
-        }), 6e4), this.mapPace.unref?.(), this.map3dServer ??= new Map3D({ port: MC_MAP_PORT, inner: BLUEMAP_INNER_PORT, pack: this.packHost, serverFolder: this.folder, secret: () => this.mapSecret ?? "", clansFile: import_node_path56.default.join(this.folder, "plugins", "TandemSMP", "clans.json"), everyone: () => this.mapEveryone, pvp: () => this.mapPvp, java: () => this.javaBin, modelsKeep: import_node_path56.default.join(DATA, "mc-models"), log, skinDir: import_node_path56.default.join(DATA, "mc-skins"), claimsDir: import_node_path56.default.join(this.folder, "plugins", "GriefPreventionData", "ClaimData"), picturesFile: import_node_path56.default.join(DATA, "mc-clan-pictures.json"), ...LOOPBACK ? { bind: "127.0.0.1" } : {} }), await this.map3dServer.start(import_node_path56.default.join(this.folder, "plugins", "TandemMap")), log(this.mapPvp ? "PvP is on: the 3D map shows each player their own clan, and a player of another clan only while fighting them or their clan." : this.mapEveryone ? "The 3D map shows everyone on the surface; clans always see each other." : "The 3D map shows each player their own clan. Players get their own link with /map in the game.");
+        }), 6e4), this.mapPace.unref?.(), this.mapSaver ??= new MapSaver(this.folder, { command: (line6) => this.ready && this.command(line6, !1), log, back: (map2, box, near) => this.map3dServer?.live.tilesBack(map2, box, near) }), this.saverNear ??= setInterval(() => {
+          let live = this.map3dServer?.live;
+          live?.viewers && this.online.size && !this.mapPvp && this.mapSaver?.near(live.spots());
+        }, 1e4), this.saverNear.unref?.(), this.map3dServer ??= new Map3D({ port: MC_MAP_PORT, inner: BLUEMAP_INNER_PORT, pack: this.packHost, serverFolder: this.folder, saver: this.mapSaver, secret: () => this.mapSecret ?? "", clansFile: import_node_path57.default.join(this.folder, "plugins", "TandemSMP", "clans.json"), everyone: () => this.mapEveryone, pvp: () => this.mapPvp, java: () => this.javaBin, modelsKeep: import_node_path57.default.join(DATA, "mc-models"), log, skinDir: import_node_path57.default.join(DATA, "mc-skins"), claimsDir: import_node_path57.default.join(this.folder, "plugins", "GriefPreventionData", "ClaimData"), picturesFile: import_node_path57.default.join(DATA, "mc-clan-pictures.json"), ...LOOPBACK ? { bind: "127.0.0.1" } : {} }), await this.map3dServer.start(import_node_path57.default.join(this.folder, "plugins", "TandemMap")), log(this.mapPvp ? "PvP is on: the 3D map shows each player their own clan, and a player of another clan only while fighting them or their clan." : this.mapEveryone ? "The 3D map shows everyone on the surface; clans always see each other." : "The 3D map shows each player their own clan. Players get their own link with /map in the game.");
       } catch (error62) {
         log(`The 3D map could not open port ${MC_MAP_PORT} (${error62.message}): the map is off until it can.`);
       }
       return;
     }
     if (await this.map3dServer?.stop().catch(() => {
-    }), this.map3dServer = void 0, this.mapPace && (clearInterval(this.mapPace), this.mapPace = void 0), teams) {
-      this.clanMap ??= new ClanMap({ port: MC_MAP_PORT, inner: MAP_INNER_PORT, secret: () => this.mapSecret ?? "", clansFile: import_node_path56.default.join(this.folder, "plugins", "TandemSMP", "clans.json"), ...LOOPBACK ? { bind: "127.0.0.1" } : {} });
+    }), this.map3dServer = void 0, this.mapPace && (clearInterval(this.mapPace), this.mapPace = void 0), this.mapSaver = void 0, this.saverNear && (clearInterval(this.saverNear), this.saverNear = void 0), teams) {
+      this.clanMap ??= new ClanMap({ port: MC_MAP_PORT, inner: MAP_INNER_PORT, secret: () => this.mapSecret ?? "", clansFile: import_node_path57.default.join(this.folder, "plugins", "TandemSMP", "clans.json"), ...LOOPBACK ? { bind: "127.0.0.1" } : {} });
       try {
         await this.clanMap.start(), log("The live web map shows each player only their own clan. Players get their own link with /map in the game.");
       } catch (error62) {
@@ -69749,23 +70112,23 @@ eula=true
    * note `.tandem-paper.json` remembers what Tandem wrote). False when Paper has not written its files yet (a first start).
    */
   async writePaper() {
-    let note = import_node_path56.default.join(this.folder, ".tandem-paper.json"), before = await (0, import_promises70.readFile)(note, "utf8").then((text5) => cleanPaperSettings(JSON.parse(text5)), () => ({})), want = this.paperWanted, ids2 = [.../* @__PURE__ */ new Set([...Object.keys(before), ...Object.keys(want)])];
+    let note = import_node_path57.default.join(this.folder, ".tandem-paper.json"), before = await (0, import_promises71.readFile)(note, "utf8").then((text5) => cleanPaperSettings(JSON.parse(text5)), () => ({})), want = this.paperWanted, ids2 = [.../* @__PURE__ */ new Set([...Object.keys(before), ...Object.keys(want)])];
     if (!ids2.length) return !0;
     let missing = !1;
     for (let [file2, rel] of Object.entries(PAPER_FILES)) {
       let settings = ids2.map((id3) => PAPER_BY_ID.get(id3)).filter((setting) => !!setting && setting.file === file2);
       if (!settings.length) continue;
-      let abs = import_node_path56.default.join(this.folder, rel), text5 = await (0, import_promises70.readFile)(abs, "utf8").catch(() => {
+      let abs = import_node_path57.default.join(this.folder, rel), text5 = await (0, import_promises71.readFile)(abs, "utf8").catch(() => {
       });
       if (text5 === void 0) {
         missing = !0;
         continue;
       }
       let next = setYamlKeys(text5, settings.map((setting) => [[...setting.path], want[setting.id] ?? setting.def]));
-      next !== text5 && await (0, import_promises70.writeFile)(abs, next);
+      next !== text5 && await (0, import_promises71.writeFile)(abs, next);
     }
     if (missing) return !1;
-    await (0, import_promises70.writeFile)(note, JSON.stringify(want));
+    await (0, import_promises71.writeFile)(note, JSON.stringify(want));
     let count2 = Object.keys(want).length;
     return log(count2 ? `Paper\u2019s own settings: ${count2} changed from Paper\u2019s default (${Object.keys(want).slice(0, 6).map((id3) => PAPER_BY_ID.get(id3).label).join(", ")}${count2 > 6 ? ", \u2026" : ""}).` : "Paper\u2019s own settings: all back to Paper\u2019s default."), !0;
   }
@@ -69774,25 +70137,25 @@ eula=true
     let protection = this.protection;
     if (!protection) return !0;
     if (!await this.writePaper().catch((error62) => (log(`Paper\u2019s own settings could not be written: ${error62.message}`), !0))) return !1;
-    let file2 = import_node_path56.default.join(this.folder, "config", "paper-world-defaults.yml"), text5 = await (0, import_promises70.readFile)(file2, "utf8").catch(() => {
+    let file2 = import_node_path57.default.join(this.folder, "config", "paper-world-defaults.yml"), text5 = await (0, import_promises71.readFile)(file2, "utf8").catch(() => {
     });
     if (text5 === void 0) return !1;
     let next = setYamlKeys(text5, protectionKeys(protection));
-    next !== text5 && await (0, import_promises70.writeFile)(file2, next);
+    next !== text5 && await (0, import_promises71.writeFile)(file2, next);
     for (let [dim, old, keys] of [["the_nether", "world_nether", netherKeys(protection)], ["the_end", "world_the_end", endKeys(protection)]])
-      for (let own2 of [import_node_path56.default.join(this.folder, "world", "dimensions", "minecraft", dim, "paper-world.yml"), import_node_path56.default.join(this.folder, old, "paper-world.yml")]) {
-        let was = await (0, import_promises70.readFile)(own2, "utf8").catch(() => {
+      for (let own2 of [import_node_path57.default.join(this.folder, "world", "dimensions", "minecraft", dim, "paper-world.yml"), import_node_path57.default.join(this.folder, old, "paper-world.yml")]) {
+        let was = await (0, import_promises71.readFile)(own2, "utf8").catch(() => {
         });
         if (was !== void 0) {
           let changed = setYamlKeys(was, keys);
-          changed !== was && await (0, import_promises70.writeFile)(own2, changed);
+          changed !== was && await (0, import_promises71.writeFile)(own2, changed);
         }
       }
-    let raytrace = import_node_path56.default.join(this.folder, "plugins", "RayTraceAntiXray", "config.yml"), rayWas = await (0, import_promises70.readFile)(raytrace, "utf8").catch(() => {
+    let raytrace = import_node_path57.default.join(this.folder, "plugins", "RayTraceAntiXray", "config.yml"), rayWas = await (0, import_promises71.readFile)(raytrace, "utf8").catch(() => {
     });
     if (rayWas !== void 0 && protection.antiXray === "bases") {
       let changed = setYamlKeys(rayWas, raytraceKeys(protection));
-      changed !== rayWas && await (0, import_promises70.writeFile)(raytrace, changed);
+      changed !== rayWas && await (0, import_promises71.writeFile)(raytrace, changed);
     }
     let said = { off: "off", light: "on (light: ores inside rock look like stone)", ores: "on (ores: fake ores inside rock)", bases: "on (ores and bases)" }[protection.antiXray];
     return log(`Protection: anti-X-ray ${said}${protection.antiXray === "off" ? "" : `, up to height ${protection.height ?? XRAY_HEIGHT}`}, unpredictable ores ${protection.randomOres ? "on" : "off"}.`), !0;
@@ -69804,7 +70167,7 @@ eula=true
     this.pardons.clear();
     let had = [];
     try {
-      had = JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(this.dir(), "ops.json"), "utf8")).map((op) => String(op.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
+      had = JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(this.dir(), "ops.json"), "utf8")).map((op) => String(op.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
     } catch {
     }
     let want = new Set((mc.ops ?? []).map((name) => name.toLowerCase()));
@@ -69813,7 +70176,7 @@ eula=true
     if (mc.allow) {
       let listed = [];
       try {
-        listed = JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(this.dir(), "whitelist.json"), "utf8")).map((one) => String(one.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
+        listed = JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(this.dir(), "whitelist.json"), "utf8")).map((one) => String(one.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
       } catch {
       }
       let allow = new Set(mc.allow.map((name) => name.toLowerCase()));
@@ -69825,7 +70188,7 @@ eula=true
       this.ready && this.command("tick query", !1) && (this.tickAsked = Date.now());
     }, 3e4), this.tickTimer.unref?.()), await this.letHomesGo(), this.online.size || (await this.keepHomesNow(), await this.prebuildGo());
     try {
-      let unknown2 = [...readProperties(await (0, import_promises70.readFile)(import_node_path56.default.join(this.dir(), "server.properties"), "utf8")).keys()].filter((key) => !mcProperty(key) && !MC_GONE_PROPERTIES.includes(key)), mark = `${this.version}|${unknown2.join(",")}`;
+      let unknown2 = [...readProperties(await (0, import_promises71.readFile)(import_node_path57.default.join(this.dir(), "server.properties"), "utf8")).keys()].filter((key) => !mcProperty(key) && !MC_GONE_PROPERTIES.includes(key)), mark = `${this.version}|${unknown2.join(",")}`;
       unknown2.length && _MinecraftRunner.told !== mark && (_MinecraftRunner.told = mark, log(`Minecraft ${this.version ?? ""} has settings Tandem does not list yet: ${unknown2.slice(0, 20).join(", ")}. They are kept as they are (change them under Files).`));
     } catch {
     }
@@ -69838,7 +70201,7 @@ eula=true
    */
   async prebuildMark() {
     try {
-      return JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(this.dir(), "tandem-prebuild.json"), "utf8"));
+      return JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(this.dir(), "tandem-prebuild.json"), "utf8"));
     } catch {
       return {};
     }
@@ -69853,7 +70216,7 @@ eula=true
   async nextArea(mark) {
     if (this.map3d)
       try {
-        let data = JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(this.dir(), "plugins", "TandemMap", "areas.json"), "utf8"));
+        let data = JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(this.dir(), "plugins", "TandemMap", "areas.json"), "utf8"));
         for (let item of (Array.isArray(data.areas) ? data.areas : []).slice(-64).reverse()) {
           if (!Array.isArray(item) || typeof item[0] != "string" || !/^[A-Za-z0-9_.-]{1,64}$/.test(item[0]) || !Number.isInteger(item[1]) || !Number.isInteger(item[2]) || Math.abs(item[1]) > 3e7 || Math.abs(item[2]) > 3e7) continue;
           let key = `${item[0]}:${item[1]}:${item[2]}`;
@@ -69864,8 +70227,8 @@ eula=true
   }
   async prebuildGo() {
     let radius = this.prebuildRadius();
-    if (!this.paper || !radius || !this.ready || this.online.size || this.prebuilding || !(0, import_node_fs19.existsSync)(import_node_path56.default.join(this.dir(), "plugins", "tandem-chunky.jar"))) return;
-    let mark = await this.prebuildMark(), save = (next) => (0, import_promises70.writeFile)(import_node_path56.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify(next));
+    if (!this.paper || !radius || !this.ready || this.online.size || this.prebuilding || !(0, import_node_fs19.existsSync)(import_node_path57.default.join(this.dir(), "plugins", "tandem-chunky.jar"))) return;
+    let mark = await this.prebuildMark(), save = (next) => (0, import_promises71.writeFile)(import_node_path57.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify(next));
     if (this.online.size || !this.ready) return;
     if (!(mark.done && (mark.radius ?? 0) >= radius)) {
       mark.started && mark.radius === radius && !mark.area ? this.command("chunky continue", !1) : (this.command("chunky world world", !1), this.command("chunky spawn", !1), this.command(`chunky radius ${radius}`, !1), this.command("chunky start", !1), await save({ ...mark, radius, started: !0, done: !1, area: void 0 })), this.prebuilding = !0, log(`Nobody is on: the world around spawn is being pre-built (${radius} blocks each way). It pauses when someone joins.`);
@@ -69898,12 +70261,12 @@ eula=true
     if (this.prebuilding = !1, !radius) return;
     let mark = await this.prebuildMark();
     if (mark.area) {
-      await (0, import_promises70.writeFile)(import_node_path56.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, area: void 0, areas: [...mark.areas ?? [], mark.area].slice(-200) })).catch(() => {
+      await (0, import_promises71.writeFile)(import_node_path57.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, area: void 0, areas: [...mark.areas ?? [], mark.area].slice(-200) })).catch(() => {
       });
       let built = MAP3D_DIMENSIONS.find((d) => mark.area === `dim:${d.w}`);
       log(built ? `${built.name[0].toUpperCase()}${built.name.slice(1)} is built around its middle: it is on the map.` : "The land around a player\u2019s last place is built: the map has no edge there.");
     } else
-      await (0, import_promises70.writeFile)(import_node_path56.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, radius, started: !0, done: !0 })).catch(() => {
+      await (0, import_promises71.writeFile)(import_node_path57.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, radius, started: !0, done: !0 })).catch(() => {
       }), log(`The world is pre-built around spawn (${radius} blocks each way): exploring there does not make the server lag any more.`);
     this.online.size || this.prebuildGo();
   }
@@ -69911,7 +70274,7 @@ eula=true
   async keepHomesNow() {
     if (!(this.last?.config.minecraft?.keepGoing === !1 || !this.ready || this.online.size))
       try {
-        let homes = await mcHomes(import_node_path56.default.join(this.dir(), "world"));
+        let homes = await mcHomes(import_node_path57.default.join(this.dir(), "world"));
         if (!homes.length || this.online.size || !this.ready) return;
         await keepHomes(this.dir(), homes);
         for (let line6 of forceloadLines(homes, !0)) this.command(line6, !1);
@@ -69940,15 +70303,15 @@ eula=true
    * server-icon.png. When the photo is taken off, the picture Tandem put there goes too (never one the folder had of its own).
    */
   async placeIcon() {
-    let icon = await (0, import_promises70.readFile)(import_node_path56.default.join(DATA, "mc-icon.png")).catch(() => {
-    }), target = import_node_path56.default.join(this.dir(), "server-icon.png"), mark = import_node_path56.default.join(this.dir(), ".tandem-icon");
+    let icon = await (0, import_promises71.readFile)(import_node_path57.default.join(DATA, "mc-icon.png")).catch(() => {
+    }), target = import_node_path57.default.join(this.dir(), "server-icon.png"), mark = import_node_path57.default.join(this.dir(), ".tandem-icon");
     if (icon) {
-      await (0, import_promises70.writeFile)(target, icon), await (0, import_promises70.writeFile)(mark, (0, import_node_crypto49.createHash)("sha256").update(icon).digest("hex"));
+      await (0, import_promises71.writeFile)(target, icon), await (0, import_promises71.writeFile)(mark, (0, import_node_crypto49.createHash)("sha256").update(icon).digest("hex"));
       return;
     }
-    let was = await (0, import_promises70.readFile)(mark, "utf8").catch(() => ""), there = await (0, import_promises70.readFile)(target).catch(() => {
+    let was = await (0, import_promises71.readFile)(mark, "utf8").catch(() => ""), there = await (0, import_promises71.readFile)(target).catch(() => {
     });
-    was && there && (0, import_node_crypto49.createHash)("sha256").update(there).digest("hex") === was && await (0, import_promises70.rm)(target, { force: !0 }), await (0, import_promises70.rm)(mark, { force: !0 });
+    was && there && (0, import_node_crypto49.createHash)("sha256").update(there).digest("hex") === was && await (0, import_promises71.rm)(target, { force: !0 }), await (0, import_promises71.rm)(mark, { force: !0 });
   }
   /** (3.0.0, H3) A line for everyone in the game (Minecraft's own "say"). */
   announce(text5) {
@@ -70023,7 +70386,7 @@ eula=true
       } catch (error62) {
         throw await this.start(last.config, last.address), error62;
       }
-    for (let rel of folders) await (0, import_promises70.rm)(import_node_path56.default.join(this.dir(), ...rel), { recursive: !0, force: !0 });
+    for (let rel of folders) await (0, import_promises71.rm)(import_node_path57.default.join(this.dir(), ...rel), { recursive: !0, force: !0 });
     log(said), await this.start(last.config, last.address);
   }
   /** (2.4.2) A new world: Minecraft stops, its world folders (of this pack, or plain Minecraft's) are deleted, it starts again. */
@@ -70036,8 +70399,8 @@ eula=true
       } catch (error62) {
         throw await this.start(last.config, last.address), error62;
       }
-    for (let name of MC_WORLD_FOLDERS) await (0, import_promises70.rm)(import_node_path56.default.join(this.dir(), name), { recursive: !0, force: !0 });
-    await (0, import_promises70.rm)(import_node_path56.default.join(this.dir(), "tandem-prebuild.json"), { force: !0 }), log("The owner started a new world."), await this.start(last.config, last.address);
+    for (let name of MC_WORLD_FOLDERS) await (0, import_promises71.rm)(import_node_path57.default.join(this.dir(), name), { recursive: !0, force: !0 });
+    await (0, import_promises71.rm)(import_node_path57.default.join(this.dir(), "tandem-prebuild.json"), { force: !0 }), log("The owner started a new world."), await this.start(last.config, last.address);
   }
   /**
    * (3.0.0, Part I) Paper's server program from PaperMC's download service (src/shared/mc-paper.ts): the version asked,
@@ -70071,14 +70434,14 @@ eula=true
       }
     }
     this.version = version2;
-    let file2 = import_node_path56.default.join(this.dir(), `paper-${version2}-${build.id}.jar`);
-    if ((0, import_node_fs19.existsSync)(file2) && (0, import_node_crypto49.createHash)("sha256").update(await (0, import_promises70.readFile)(file2)).digest("hex") === build.sha256) return file2;
+    let file2 = import_node_path57.default.join(this.dir(), `paper-${version2}-${build.id}.jar`);
+    if ((0, import_node_fs19.existsSync)(file2) && (0, import_node_crypto49.createHash)("sha256").update(await (0, import_promises71.readFile)(file2)).digest("hex") === build.sha256) return file2;
     log(`Downloading Paper ${version2} (build ${build.id}${build.channel === "BETA" ? ", a beta: Paper has no stable build of this version yet" : ""}) from PaperMC\u2026`);
     let response = await fetch(build.url, { signal: AbortSignal.timeout(3e5), headers: { "user-agent": PAPER_AGENT } });
     if (!response.ok) throw new Error("Could not download Paper\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
     if ((0, import_node_crypto49.createHash)("sha256").update(data).digest("hex") !== build.sha256) throw new Error("Paper\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises70.writeFile)(file2, data), file2;
+    return await (0, import_promises71.writeFile)(file2, data), file2;
   }
   /**
    * (3.0.0, Part I) Purpur's server program (src/shared/mc-purpur.ts): the version asked, or for "latest" the newest of
@@ -70112,14 +70475,14 @@ eula=true
       }
     }
     this.version = version2;
-    let file2 = import_node_path56.default.join(this.dir(), `purpur-${version2}-${build.build}.jar`);
-    if ((0, import_node_fs19.existsSync)(file2) && (0, import_node_crypto49.createHash)("md5").update(await (0, import_promises70.readFile)(file2)).digest("hex") === build.md5) return file2;
+    let file2 = import_node_path57.default.join(this.dir(), `purpur-${version2}-${build.build}.jar`);
+    if ((0, import_node_fs19.existsSync)(file2) && (0, import_node_crypto49.createHash)("md5").update(await (0, import_promises71.readFile)(file2)).digest("hex") === build.md5) return file2;
     log(`Downloading Purpur ${version2} (build ${build.build}) from PurpurMC\u2026`);
     let response = await fetch(`${api}/${encodeURIComponent(version2)}/${build.build}/download`, { signal: AbortSignal.timeout(3e5), headers: { "user-agent": PAPER_AGENT } });
     if (!response.ok) throw new Error("Could not download Purpur\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
     if (data.length > 200 * 1024 * 1024 || (0, import_node_crypto49.createHash)("md5").update(data).digest("hex") !== build.md5) throw new Error("Purpur\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises70.writeFile)(file2, data), file2;
+    return await (0, import_promises71.writeFile)(file2, data), file2;
   }
   /**
    * (3.1, his "I can't even change the version") The versions this kind of server can run, read from Mojang and from
@@ -70194,15 +70557,15 @@ eula=true
     this.version = id3;
     let entry = manifest.versions.find((v) => v.id === id3);
     if (!entry) throw new Error(`Minecraft ${id3} was not found at Mojang.`);
-    let file2 = import_node_path56.default.join(this.dir(), `server-${id3}.jar`), meta3 = await (await fetch(entry.url, { signal: AbortSignal.timeout(3e4) })).json(), server = meta3.downloads?.server;
+    let file2 = import_node_path57.default.join(this.dir(), `server-${id3}.jar`), meta3 = await (await fetch(entry.url, { signal: AbortSignal.timeout(3e4) })).json(), server = meta3.downloads?.server;
     if (!server) throw new Error(`Minecraft ${id3} has no server program.`);
-    if (this.mojangJava = typeof meta3.javaVersion?.majorVersion == "number" ? meta3.javaVersion.majorVersion : void 0, (0, import_node_fs19.existsSync)(file2) && (0, import_node_crypto49.createHash)("sha1").update(await (0, import_promises70.readFile)(file2)).digest("hex") === server.sha1) return file2;
+    if (this.mojangJava = typeof meta3.javaVersion?.majorVersion == "number" ? meta3.javaVersion.majorVersion : void 0, (0, import_node_fs19.existsSync)(file2) && (0, import_node_crypto49.createHash)("sha1").update(await (0, import_promises71.readFile)(file2)).digest("hex") === server.sha1) return file2;
     log(`Downloading Minecraft ${id3}'s server program from Mojang\u2026`);
     let response = await fetch(server.url, { signal: AbortSignal.timeout(3e5) });
     if (!response.ok || !response.body) throw new Error("Could not download Minecraft\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
     if ((0, import_node_crypto49.createHash)("sha1").update(data).digest("hex") !== server.sha1) throw new Error("Minecraft\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises70.writeFile)(file2, data), file2;
+    return await (0, import_promises71.writeFile)(file2, data), file2;
   }
   /** (3.1, L6) The clans' pictures on the 3D map (only while it runs), and removing one. */
   /** (3.1, task S8) Tandem SMP's numbers (its stats.json, written every minute), read at most every 30 seconds. */
@@ -70210,8 +70573,8 @@ eula=true
   smpStats() {
     if (!this.last?.config.minecraft?.smp) return;
     let now = Date.now();
-    return this.smpStatsCache && now - this.smpStatsCache.at < 3e4 ? this.smpStatsCache.stats : (this.smpStatsCache = { at: now, stats: this.smpStatsCache?.stats }, (0, import_promises70.readFile)(import_node_path56.default.join(this.folder, "plugins", "TandemSMP", "stats.json"), "utf8").then(async (text5) => {
-      let parsed = JSON.parse(text5), at = (await (0, import_promises70.stat)(import_node_path56.default.join(this.folder, "plugins", "TandemSMP", "stats.json"))).mtimeMs, richest = Array.isArray(parsed.richest) ? parsed.richest.slice(0, 5).flatMap((item) => {
+    return this.smpStatsCache && now - this.smpStatsCache.at < 3e4 ? this.smpStatsCache.stats : (this.smpStatsCache = { at: now, stats: this.smpStatsCache?.stats }, (0, import_promises71.readFile)(import_node_path57.default.join(this.folder, "plugins", "TandemSMP", "stats.json"), "utf8").then(async (text5) => {
+      let parsed = JSON.parse(text5), at = (await (0, import_promises71.stat)(import_node_path57.default.join(this.folder, "plugins", "TandemSMP", "stats.json"))).mtimeMs, richest = Array.isArray(parsed.richest) ? parsed.richest.slice(0, 5).flatMap((item) => {
         let one = item;
         return typeof one.name == "string" && typeof one.cents == "number" ? [{ name: one.name.slice(0, 20), cents: Math.max(0, Math.floor(one.cents)) }] : [];
       }) : [], n = (v) => typeof v == "number" && Number.isFinite(v) ? Math.max(0, Math.floor(v)) : 0;
@@ -70293,7 +70656,7 @@ eula=true
     if (!name || !/^\.?[A-Za-z0-9_]{1,16}$/.test(name)) return;
     let live = this.java && this.java.exitCode === null ? this.dir() : void 0;
     live && this.ready && this.java?.stdin ? this.java.stdin.write(`pardon ${name}
-`) : live && this.pardons.add(name), this.packs.serverFolders().then((packs) => pardonInFolders(name, [import_node_path56.default.join(DATA, "minecraft"), PAPER_DIR, ...packs].filter((dir) => dir !== live)));
+`) : live && this.pardons.add(name), this.packs.serverFolders().then((packs) => pardonInFolders(name, [import_node_path57.default.join(DATA, "minecraft"), PAPER_DIR, ...packs].filter((dir) => dir !== live)));
   }
   invite() {
     let s3 = this.session, host = this.host;
@@ -70326,7 +70689,7 @@ eula=true
   },
   world: (config2, tools) => {
     try {
-      return config2.minecraft?.serverPack ? { root: serverPackDir(tools.mcPacks, config2.minecraft.serverPack.id), folders: [...GAME_FACTS.minecraft.saves] } : config2.minecraft?.pack ? { root: tools.mcPacks.dirOf(config2.minecraft.pack.project), folders: [...GAME_FACTS.minecraft.saves] } : modServer(config2.minecraft?.kind) ? { root: tools.mcPacks.loaderDir(config2.minecraft.kind), folders: [...GAME_FACTS.minecraft.saves] } : pluginServer(config2.minecraft?.kind) ? { root: PAPER_DIR, folders: [...PAPER_SAVES] } : { root: import_node_path56.default.join(DATA, "minecraft"), folders: [...GAME_FACTS.minecraft.saves] };
+      return config2.minecraft?.serverPack ? { root: serverPackDir(tools.mcPacks, config2.minecraft.serverPack.id), folders: [...GAME_FACTS.minecraft.saves] } : config2.minecraft?.pack ? { root: tools.mcPacks.dirOf(config2.minecraft.pack.project), folders: [...GAME_FACTS.minecraft.saves] } : modServer(config2.minecraft?.kind) ? { root: tools.mcPacks.loaderDir(config2.minecraft.kind), folders: [...GAME_FACTS.minecraft.saves] } : pluginServer(config2.minecraft?.kind) ? { root: PAPER_DIR, folders: [...PAPER_SAVES] } : { root: import_node_path57.default.join(DATA, "minecraft"), folders: [...GAME_FACTS.minecraft.saves] };
     } catch {
       return;
     }
@@ -70337,7 +70700,7 @@ eula=true
     where: (name, config2, tools) => {
       if (name !== "server.properties") return;
       let world = MINECRAFT_PACK.world(config2, tools);
-      return world ? import_node_path56.default.join(world.root, name) : void 0;
+      return world ? import_node_path57.default.join(world.root, name) : void 0;
     },
     settings: (name, text5, config2, version2) => settingsFromFile(text5, config2, version2),
     fresh: (name, config2, version2) => mergeProperties("", minecraftSetup(config2, version2, MC_LOCAL_PORT).properties)
@@ -70350,16 +70713,16 @@ var PACKS = { beamng: BEAMNG_PACK, minecraft: MINECRAFT_PACK, assetto: ASSETTO_P
 // src/server/main.ts
 async function loadState() {
   try {
-    let saved = JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(DATA, "state.json"), "utf8"));
+    let saved = JSON.parse(await (0, import_promises72.readFile)(import_node_path58.default.join(DATA, "state.json"), "utf8"));
     if (saved.v === 1 && saved.config) return { ...ServerDesk.fresh(), ...saved };
   } catch {
   }
   return ServerDesk.fresh();
 }
 async function controlCert() {
-  let file2 = import_node_path57.default.join(DATA, "control.json");
+  let file2 = import_node_path58.default.join(DATA, "control.json");
   try {
-    let saved = JSON.parse(await (0, import_promises71.readFile)(file2, "utf8"));
+    let saved = JSON.parse(await (0, import_promises72.readFile)(file2, "utf8"));
     return { ...saved, fingerprint: new import_node_crypto50.X509Certificate(saved.cert).fingerprint256.replaceAll(":", "").toLowerCase() };
   } catch {
   }
@@ -70368,7 +70731,7 @@ async function controlCert() {
 }
 async function memAvailableMb() {
   try {
-    let m2 = /^MemAvailable:\s+(\d+)\s+kB$/m.exec(await (0, import_promises71.readFile)("/proc/meminfo", "utf8"));
+    let m2 = /^MemAvailable:\s+(\d+)\s+kB$/m.exec(await (0, import_promises72.readFile)("/proc/meminfo", "utf8"));
     return m2 ? Math.round(Number(m2[1]) / 1024) : void 0;
   } catch {
     return;
@@ -70380,14 +70743,14 @@ function machine() {
 var diskNow = { totalMb: 0, freeMb: 0 };
 async function readDisk() {
   try {
-    let s3 = await (0, import_promises71.statfs)(DATA);
+    let s3 = await (0, import_promises72.statfs)(DATA);
     diskNow = { totalMb: Math.round(s3.blocks * s3.bsize / 1048576), freeMb: Math.round(s3.bavail * s3.bsize / 1048576) };
   } catch {
   }
 }
 async function netBytes() {
   try {
-    let text5 = await (0, import_promises71.readFile)("/proc/net/dev", "utf8"), rx = 0, tx = 0;
+    let text5 = await (0, import_promises72.readFile)("/proc/net/dev", "utf8"), rx = 0, tx = 0;
     for (let row of text5.split(`
 `).slice(2)) {
       let [name, rest] = row.split(":");
@@ -70401,11 +70764,11 @@ async function netBytes() {
   }
 }
 async function main() {
-  await (0, import_promises71.mkdir)(DATA, { recursive: !0, mode: 448 });
-  let cert = await controlCert(), state = await loadState(), runner, cloud, address = "127.0.0.1", store = new ModStore(import_node_path57.default.join(DATA, "mods"), (line6) => log(line6));
+  await (0, import_promises72.mkdir)(DATA, { recursive: !0, mode: 448 });
+  let cert = await controlCert(), state = await loadState(), runner, cloud, address = "127.0.0.1", store = new ModStore(import_node_path58.default.join(DATA, "mods"), (line6) => log(line6));
   await store.load(), store.kinds().catch(() => {
   });
-  let filesDesk = new FilesDesk({ work: import_node_path57.default.join(DATA, "files-desk") }), cdn = LOOPBACK ? process.env.TANDEM_PACK_CDN : void 0, packs = new PackInstaller(import_node_path57.default.join(DATA, "minecraft"), {
+  let filesDesk = new FilesDesk({ work: import_node_path58.default.join(DATA, "files-desk") }), cdn = LOOPBACK ? process.env.TANDEM_PACK_CDN : void 0, packs = new PackInstaller(import_node_path58.default.join(DATA, "minecraft"), {
     fetch: (url2, init) => fetch(cdn ? url2.replace(/^https:\/\/cdn\.modrinth\.com\//, `${cdn}/`) : url2, init),
     log: (line6) => log(line6),
     ...process.env.TANDEM_MODRINTH_API ? { api: process.env.TANDEM_MODRINTH_API } : {},
@@ -70436,7 +70799,7 @@ async function main() {
     },
     // ((3.0.0, H8) Minecraft's own ban goes with Tandem's, also while another game runs on the server.)
     unban: (ban) => {
-      runner?.unban ? runner.unban(ban) : ban.mc && packs.serverFolders().then((folders) => pardonInFolders(ban.mc, [import_node_path57.default.join(DATA, "minecraft"), PAPER_DIR, ...folders]));
+      runner?.unban ? runner.unban(ban) : ban.mc && packs.serverFolders().then((folders) => pardonInFolders(ban.mc, [import_node_path58.default.join(DATA, "minecraft"), PAPER_DIR, ...folders]));
     },
     apply: async (config2, reason) => {
       log(reason), await applyConfig(config2);
@@ -70531,41 +70894,41 @@ async function main() {
     receivePiece: (at, data, sha256) => backups.receivePiece(at, data, sha256),
     modPieceOut: (sha256, at) => store.read(sha256, at),
     exportIdentity: async () => {
-      let control2 = JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(DATA, "control.json"), "utf8")), relay;
+      let control2 = JSON.parse(await (0, import_promises72.readFile)(import_node_path58.default.join(DATA, "control.json"), "utf8")), relay;
       try {
-        relay = JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(DATA, "relay.json"), "utf8"));
+        relay = JSON.parse(await (0, import_promises72.readFile)(import_node_path58.default.join(DATA, "relay.json"), "utf8"));
       } catch {
       }
       let push;
       try {
-        push = JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(DATA, "push.json"), "utf8"));
+        push = JSON.parse(await (0, import_promises72.readFile)(import_node_path58.default.join(DATA, "push.json"), "utf8"));
       } catch {
       }
       return { control: { key: control2.key, cert: control2.cert }, ...relay ? { relay } : {}, ...push ? { push } : {} };
     },
     importIdentity: async (identity) => {
-      if (await saveJson(import_node_path57.default.join(DATA, "control.json"), identity.control), control.setSecureContext({ key: identity.control.key, cert: identity.control.cert, minVersion: "TLSv1.2" }), identity.relay) {
-        let file2 = import_node_path57.default.join(DATA, "relay.json"), tmp = `${file2}.${process.pid}.tmp`;
-        await (0, import_promises71.writeFile)(tmp, JSON.stringify(identity.relay), { mode: 384 }), await (0, import_promises71.rename)(tmp, file2), relayKeysNow = await relayKeys(file2).catch(() => {
+      if (await saveJson(import_node_path58.default.join(DATA, "control.json"), identity.control), control.setSecureContext({ key: identity.control.key, cert: identity.control.cert, minVersion: "TLSv1.2" }), identity.relay) {
+        let file2 = import_node_path58.default.join(DATA, "relay.json"), tmp = `${file2}.${process.pid}.tmp`;
+        await (0, import_promises72.writeFile)(tmp, JSON.stringify(identity.relay), { mode: 384 }), await (0, import_promises72.rename)(tmp, file2), relayKeysNow = await relayKeys(file2).catch(() => {
         }), desk.relayId = relayKeysNow?.rid;
       }
       if (identity.push) {
-        let file2 = import_node_path57.default.join(DATA, "push.json"), tmp = `${file2}.${process.pid}.tmp`;
-        await (0, import_promises71.writeFile)(tmp, JSON.stringify(identity.push), { mode: 384 }), await (0, import_promises71.rename)(tmp, file2), pushNow = await pushKeys(file2).catch(() => {
+        let file2 = import_node_path58.default.join(DATA, "push.json"), tmp = `${file2}.${process.pid}.tmp`;
+        await (0, import_promises72.writeFile)(tmp, JSON.stringify(identity.push), { mode: 384 }), await (0, import_promises72.rename)(tmp, file2), pushNow = await pushKeys(file2).catch(() => {
         });
       }
       log("This machine took over the server\u2019s keys and devices: it waits until the move is finished.");
     },
     forgetIdentity: async () => {
-      await (0, import_promises71.rm)(import_node_path57.default.join(DATA, "control.json"), { force: !0 });
+      await (0, import_promises72.rm)(import_node_path58.default.join(DATA, "control.json"), { force: !0 });
       let made = await controlCert();
-      return control.setSecureContext({ key: made.key, cert: made.cert, minVersion: "TLSv1.2" }), await (0, import_promises71.rm)(import_node_path57.default.join(DATA, "relay.json"), { force: !0 }), relayKeysNow = await relayKeys(import_node_path57.default.join(DATA, "relay.json")).catch(() => {
-      }), desk.relayId = relayKeysNow?.rid, await (0, import_promises71.rm)(import_node_path57.default.join(DATA, "push.json"), { force: !0 }), pushNow = await pushKeys(import_node_path57.default.join(DATA, "push.json")).catch(() => {
+      return control.setSecureContext({ key: made.key, cert: made.cert, minVersion: "TLSv1.2" }), await (0, import_promises72.rm)(import_node_path58.default.join(DATA, "relay.json"), { force: !0 }), relayKeysNow = await relayKeys(import_node_path58.default.join(DATA, "relay.json")).catch(() => {
+      }), desk.relayId = relayKeysNow?.rid, await (0, import_promises72.rm)(import_node_path58.default.join(DATA, "push.json"), { force: !0 }), pushNow = await pushKeys(import_node_path58.default.join(DATA, "push.json")).catch(() => {
       }), await backups.clear(), log("The move was given up: this machine forgot the server\u2019s keys and what it received, and waits for an owner."), made.fingerprint;
     },
     // ((The listing and the phones' line follow the move's state; the game follows it through `apply`.))
     moving: (line6) => {
-      line6 && log(line6), !desk.state.owner && desk.claimCode && (0, import_promises71.writeFile)(import_node_path57.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
+      line6 && log(line6), !desk.state.owner && desk.claimCode && (0, import_promises72.writeFile)(import_node_path58.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
 `).catch(() => {
       }), downAlerts(), publish(), relayWanted();
     },
@@ -70598,7 +70961,7 @@ async function main() {
     fileGet: async (name) => {
       let where = fileOf(name);
       if (!where) throw new Error("This server has no such file.");
-      let pack = packFor(desk.state.config.game), text5 = await (0, import_promises71.readFile)(where, "utf8").catch(() => pack.files.fresh(name, desk.state.config, runner?.status().mc));
+      let pack = packFor(desk.state.config.game), text5 = await (0, import_promises72.readFile)(where, "utf8").catch(() => pack.files.fresh(name, desk.state.config, runner?.status().mc));
       return { name, text: text5, history: (await fileHistory(where)).map(({ at, by }) => ({ at, by })) };
     },
     fileSettings: async (name, text5, config2) => packFor(config2.game)?.files?.settings(name, text5, config2, runner?.status().mc) ?? { error: "This server has no such file." },
@@ -70606,16 +70969,16 @@ async function main() {
       let where = fileOf(name);
       if (!where) throw new Error("This server has no such file.");
       let dir = fileHistoryDir(where);
-      if (await (0, import_promises71.mkdir)(dir, { recursive: !0, mode: 448 }), undo) {
+      if (await (0, import_promises72.mkdir)(dir, { recursive: !0, mode: 448 }), undo) {
         let newest = (await fileHistory(where))[0];
-        newest && await (0, import_promises71.rm)(import_node_path57.default.join(dir, newest.file), { force: !0 });
+        newest && await (0, import_promises72.rm)(import_node_path58.default.join(dir, newest.file), { force: !0 });
       } else {
-        let before = await (0, import_promises71.readFile)(where, "utf8").catch(() => {
+        let before = await (0, import_promises72.readFile)(where, "utf8").catch(() => {
         });
-        before !== void 0 && await saveJson(import_node_path57.default.join(dir, `${Date.now()}-${(0, import_node_crypto50.randomBytes)(4).toString("hex")}.json`), { at: Date.now(), by: by.slice(0, 32), text: before });
-        for (let old of (await fileHistory(where)).slice(10)) await (0, import_promises71.rm)(import_node_path57.default.join(dir, old.file), { force: !0 });
+        before !== void 0 && await saveJson(import_node_path58.default.join(dir, `${Date.now()}-${(0, import_node_crypto50.randomBytes)(4).toString("hex")}.json`), { at: Date.now(), by: by.slice(0, 32), text: before });
+        for (let old of (await fileHistory(where)).slice(10)) await (0, import_promises72.rm)(import_node_path58.default.join(dir, old.file), { force: !0 });
       }
-      await (0, import_promises71.mkdir)(import_node_path57.default.dirname(where), { recursive: !0 }), await (0, import_promises71.writeFile)(where, text5), log(undo ? `${by} took back the last change of ${name}.` : `${by} changed ${name}.`);
+      await (0, import_promises72.mkdir)(import_node_path58.default.dirname(where), { recursive: !0 }), await (0, import_promises72.writeFile)(where, text5), log(undo ? `${by} took back the last change of ${name}.` : `${by} changed ${name}.`);
     },
     fileBefore: async (name) => {
       let where = fileOf(name);
@@ -70627,7 +70990,7 @@ async function main() {
     pushChanged: () => downAlerts(),
     // ((3.0.0, H8) Minecraft's server picture: kept here, put into the game's folder at its next start.)
     setIcon: async (icon) => {
-      icon ? await (0, import_promises71.writeFile)(import_node_path57.default.join(DATA, "mc-icon.png"), icon) : await (0, import_promises71.rm)(import_node_path57.default.join(DATA, "mc-icon.png"), { force: !0 }), iconNow = !!icon;
+      icon ? await (0, import_promises72.writeFile)(import_node_path58.default.join(DATA, "mc-icon.png"), icon) : await (0, import_promises72.rm)(import_node_path58.default.join(DATA, "mc-icon.png"), { force: !0 }), iconNow = !!icon;
     },
     hasIcon: () => iconNow,
     settingsSaved: () => {
@@ -70638,8 +71001,8 @@ async function main() {
       return want ? desk.state.named === want ? { host: nameHost(want) } : { problem: nameProblem ?? (relayLine?.online ? "dns" : "line") } : {};
     },
     setPhoto: async (photo) => {
-      photoNow = photo, photo ? await (0, import_promises71.writeFile)(import_node_path57.default.join(DATA, "photo.bin"), Buffer.concat([Buffer.from(`${photo.type}
-`), photo.data])) : await (0, import_promises71.rm)(import_node_path57.default.join(DATA, "photo.bin"), { force: !0 }), log(photo ? "The owner put a new photo on the server." : "The owner took the photo off."), cloud?.setPhoto(photo);
+      photoNow = photo, photo ? await (0, import_promises72.writeFile)(import_node_path58.default.join(DATA, "photo.bin"), Buffer.concat([Buffer.from(`${photo.type}
+`), photo.data])) : await (0, import_promises72.rm)(import_node_path58.default.join(DATA, "photo.bin"), { force: !0 }), log(photo ? "The owner put a new photo on the server." : "The owner took the photo off."), cloud?.setPhoto(photo);
     },
     update: async () => {
       let base = process.env.TANDEM_SERVER_BASE ?? SERVER_DOWNLOADS, sums = await (await fetch(`${base}/SHA256SUMS`, { signal: AbortSignal.timeout(15e3) })).text(), want = /^([a-f0-9]{64})\s+tandem-server\.cjs$/m.exec(sums)?.[1];
@@ -70649,20 +71012,20 @@ async function main() {
       let data = Buffer.from(await response.arrayBuffer());
       if ((0, import_node_crypto50.createHash)("sha256").update(data).digest("hex") !== want) throw new Error("The update arrived damaged. Try again.");
       let version2 = /Tandem Server (\d+\.\d+\.\d+)/.exec(data.subarray(0, 200).toString("utf8"))?.[1] ?? "new";
-      return await (0, import_promises71.mkdir)(import_node_path57.default.join(DATA, "app"), { recursive: !0 }), await (0, import_promises71.writeFile)(import_node_path57.default.join(DATA, "app", "tandem-server.cjs.new"), data), await (0, import_promises71.rename)(import_node_path57.default.join(DATA, "app", "tandem-server.cjs.new"), import_node_path57.default.join(DATA, "app", "tandem-server.cjs")), log(`Updating Tandem Server to ${version2}: restarting in a moment.`), setTimeout(() => void quitSoon(), 1500).unref(), version2;
+      return await (0, import_promises72.mkdir)(import_node_path58.default.join(DATA, "app"), { recursive: !0 }), await (0, import_promises72.writeFile)(import_node_path58.default.join(DATA, "app", "tandem-server.cjs.new"), data), await (0, import_promises72.rename)(import_node_path58.default.join(DATA, "app", "tandem-server.cjs.new"), import_node_path58.default.join(DATA, "app", "tandem-server.cjs")), log(`Updating Tandem Server to ${version2}: restarting in a moment.`), setTimeout(() => void quitSoon(), 1500).unref(), version2;
     }
-  }, latestVersion, photoNow, iconNow = !1, nameProblem, backups = new Backups(import_node_path57.default.join(DATA, "backups"), { freeMb: async () => (await readDisk(), diskNow.freeMb || Number.MAX_SAFE_INTEGER), log: (line6) => log(line6) });
+  }, latestVersion, photoNow, iconNow = !1, nameProblem, backups = new Backups(import_node_path58.default.join(DATA, "backups"), { freeMb: async () => (await readDisk(), diskNow.freeMb || Number.MAX_SAFE_INTEGER), log: (line6) => log(line6) });
   await backups.load(), store.keepAlso = () => backups.modsNeeded();
-  let modPics = new ModPics(import_node_path57.default.join(DATA, "mod-pics"));
+  let modPics = new ModPics(import_node_path58.default.join(DATA, "mod-pics"));
   await modPics.load();
   let fileOf = (name) => {
     let config2 = desk.state.config, pack = packFor(config2.game);
     return pack?.files?.list(config2).includes(name) ? pack.files.where(name, config2, tools) : void 0;
-  }, fileHistoryDir = (where) => import_node_path57.default.join(DATA, "file-history", (0, import_node_crypto50.createHash)("sha256").update(where).digest("hex").slice(0, 16)), fileHistory = async (where) => {
-    let dir = fileHistoryDir(where), names = (await (0, import_promises71.readdir)(dir).catch(() => [])).filter((item) => /^\d{13}-[0-9a-f]{8}\.json$/.test(item)).sort().reverse(), out = [];
+  }, fileHistoryDir = (where) => import_node_path58.default.join(DATA, "file-history", (0, import_node_crypto50.createHash)("sha256").update(where).digest("hex").slice(0, 16)), fileHistory = async (where) => {
+    let dir = fileHistoryDir(where), names = (await (0, import_promises72.readdir)(dir).catch(() => [])).filter((item) => /^\d{13}-[0-9a-f]{8}\.json$/.test(item)).sort().reverse(), out = [];
     for (let file2 of names)
       try {
-        let kept2 = JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(dir, file2), "utf8"));
+        let kept2 = JSON.parse(await (0, import_promises72.readFile)(import_node_path58.default.join(dir, file2), "utf8"));
         typeof kept2.text == "string" && out.push({ file: file2, at: typeof kept2.at == "number" ? kept2.at : 0, by: typeof kept2.by == "string" ? kept2.by : "", text: kept2.text });
       } catch {
       }
@@ -70678,9 +71041,9 @@ async function main() {
     }, world = worldFor(config2), live = !game2?.stopped && runner?.worldPlace && runner.quiet ? runner : void 0;
     return backups.make(kind, why, content, world ? { ...world, ...live && live.worldPlace().root === world.root ? { quiet: (read) => live.quiet(read) } : {}, ...game2?.move ? { move: game2.move } : {} } : void 0, by, progress);
   }, relayKeysNow, relayLine, relayFor = "";
-  iconNow = await (0, import_promises71.stat)(import_node_path57.default.join(DATA, "mc-icon.png")).then(() => !0, () => !1);
+  iconNow = await (0, import_promises72.stat)(import_node_path58.default.join(DATA, "mc-icon.png")).then(() => !0, () => !1);
   try {
-    let saved = await (0, import_promises71.readFile)(import_node_path57.default.join(DATA, "photo.bin")), cut = saved.indexOf(10);
+    let saved = await (0, import_promises72.readFile)(import_node_path58.default.join(DATA, "photo.bin")), cut = saved.indexOf(10);
     cut > 0 && (photoNow = { type: saved.subarray(0, cut).toString(), data: saved.subarray(cut + 1) });
   } catch {
   }
@@ -70715,7 +71078,7 @@ async function main() {
     let last2 = warned.get(k) ?? 0;
     Date.now() - last2 < again || (warned.set(k, Date.now()), alert({ k, ...more }));
   }, quitSoon = async () => {
-  }, desk = new ServerDesk(state, cert.fingerprint, game, (value2) => saveJson(import_node_path57.default.join(DATA, "state.json"), value2), VERSION);
+  }, desk = new ServerDesk(state, cert.fingerprint, game, (value2) => saveJson(import_node_path58.default.join(DATA, "state.json"), value2), VERSION);
   if (COMMAND === "code") {
     process.stdout.write(desk.claimCode ? `${desk.claimCode}
 ` : `This server already has an owner. To give it to someone else: sudo tandem-server reset-owner
@@ -70728,9 +71091,9 @@ async function main() {
 `);
     return;
   }
-  await saveJson(import_node_path57.default.join(DATA, "state.json"), desk.state), relayKeysNow = await relayKeys(import_node_path57.default.join(DATA, "relay.json")).catch((error62) => {
+  await saveJson(import_node_path58.default.join(DATA, "state.json"), desk.state), relayKeysNow = await relayKeys(import_node_path58.default.join(DATA, "relay.json")).catch((error62) => {
     log(`The phones' line has no keys: ${error62.message}`);
-  }), pushNow = await pushKeys(import_node_path57.default.join(DATA, "push.json")).catch((error62) => {
+  }), pushNow = await pushKeys(import_node_path58.default.join(DATA, "push.json")).catch((error62) => {
     log(`Alerts for phones have no key: ${error62.message}`);
   }), relayKeysNow && (desk.relayId = relayKeysNow.rid);
   let relayWanted = () => {
@@ -70852,17 +71215,17 @@ async function main() {
   });
   control.headersTimeout = 1e4, control.requestTimeout = 6e4, await new Promise((resolve, reject) => {
     control.once("error", reject), control.listen(CONTROL_PORT, LOOPBACK ? "127.0.0.1" : "0.0.0.0", () => resolve());
-  }), log(`Tandem Server ${VERSION} is ready. Control port ${CONTROL_PORT}, game port ${GAME_PORT}.`), desk.claimCode ? (await (0, import_promises71.writeFile)(import_node_path57.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
-`), log(`Not owned yet. In Tandem: My servers > Add a server, then type this code: ${desk.claimCode}`)) : await (0, import_promises71.rm)(import_node_path57.default.join(DATA, "claim-code.txt"), { force: !0 }), await readDisk(), desk.state.owner && await applyConfig(desk.state.config), relayWanted();
+  }), log(`Tandem Server ${VERSION} is ready. Control port ${CONTROL_PORT}, game port ${GAME_PORT}.`), desk.claimCode ? (await (0, import_promises72.writeFile)(import_node_path58.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
+`), log(`Not owned yet. In Tandem: My servers > Add a server, then type this code: ${desk.claimCode}`)) : await (0, import_promises72.rm)(import_node_path58.default.join(DATA, "claim-code.txt"), { force: !0 }), await readDisk(), desk.state.owner && await applyConfig(desk.state.config), relayWanted();
   let autoBackup = !1, logsTrimmedAt = 0, trimGameLogs = async () => {
     let world = worldFor(desk.state.config);
     if (!world) return;
-    let dir = import_node_path57.default.join(world.root, "logs"), gone = 0;
-    for (let name of await (0, import_promises71.readdir)(dir).catch(() => [])) {
+    let dir = import_node_path58.default.join(world.root, "logs"), gone = 0;
+    for (let name of await (0, import_promises72.readdir)(dir).catch(() => [])) {
       if (!/^\d{4}-\d{2}-\d{2}-\d+\.log\.gz$/.test(name)) continue;
-      let file2 = import_node_path57.default.join(dir, name), info = await (0, import_promises71.stat)(file2).catch(() => {
+      let file2 = import_node_path58.default.join(dir, name), info = await (0, import_promises72.stat)(file2).catch(() => {
       });
-      info?.isFile() && Date.now() - info.mtimeMs > 14 * 864e5 && (await (0, import_promises71.rm)(file2, { force: !0 }), gone++);
+      info?.isFile() && Date.now() - info.mtimeMs > 14 * 864e5 && (await (0, import_promises72.rm)(file2, { force: !0 }), gone++);
     }
     if (gone) {
       let memory2 = { ...desk.state.autopilot ?? {} };
