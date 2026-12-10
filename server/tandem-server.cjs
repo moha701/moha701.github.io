@@ -1,4 +1,4 @@
-// Tandem Server 3.0.16. All rights reserved.
+// Tandem Server 3.0.17. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -51638,7 +51638,7 @@ function runJava(args2, cwd, bin = "java") {
 
 // src/server/runtime.ts
 var import_node_path10 = __toESM(require("node:path"), 1), import_node_crypto13 = require("node:crypto"), import_promises12 = require("node:fs/promises");
-var VERSION = "3.0.16", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.17", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path10.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -63710,9 +63710,10 @@ function compareMc(a, b) {
   }
   return 0;
 }
+var MC_ROWS_MAX = 200;
 function versionRows(input2) {
   let mojang = input2.mojang.filter((id3) => RELEASE.test(id3)), newest = [...mojang].sort(compareMc).reverse()[0], ids2 = input2.kind === "vanilla" ? mojang : (input2.kindVersions ?? []).filter((id3) => RELEASE.test(id3));
-  return [.../* @__PURE__ */ new Set([...ids2, ...newest ? [newest] : [], ...input2.running && RELEASE.test(input2.running) ? [input2.running] : []])].sort(compareMc).reverse().slice(0, 40).map((id3) => {
+  return [.../* @__PURE__ */ new Set([...ids2, ...newest ? [newest] : [], ...input2.running && RELEASE.test(input2.running) ? [input2.running] : []])].sort(compareMc).reverse().slice(0, MC_ROWS_MAX).map((id3) => {
     let build = input2.kind === "vanilla" ? mojang.includes(id3) ? "runs" : "none" : input2.builds?.[id3] ?? (ids2.includes(id3) ? "runs" : "none");
     return {
       id: id3,
