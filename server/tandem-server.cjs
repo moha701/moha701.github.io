@@ -1,4 +1,4 @@
-// Tandem Server 3.0.32. All rights reserved.
+// Tandem Server 3.0.33. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -52275,7 +52275,7 @@ async function moveInto(from, to) {
 
 // src/server/runtime.ts
 var import_node_path11 = __toESM(require("node:path"), 1), import_node_crypto14 = require("node:crypto"), import_promises13 = require("node:fs/promises");
-var VERSION = "3.0.32", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.33", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path11.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -65396,7 +65396,12 @@ var PluginInstaller = class {
     }
     let pick6 = pickPluginVersion(await answer.json().catch(() => {
     }), this.env.local);
-    if (!pick6) throw new Error(`The plugin ${plugin.slug} has no version for Minecraft ${mc} yet.`);
+    if (!pick6) {
+      let have2 = kept2[id3], file3 = have2 ? import_node_path48.default.join(folder, have2.file) : void 0;
+      if (file3 && await (0, import_promises61.readFile)(file3).then(() => !0, () => !1))
+        return this.env.log?.(`The plugin ${plugin.slug} has no version for Minecraft ${mc} yet: the one already on this server is kept until it has.`), file3;
+      throw new Error(`The plugin ${plugin.slug} has no version for Minecraft ${mc} yet.`);
+    }
     let file2 = `tandem-${plugin.slug}.jar`, target = import_node_path48.default.join(folder, file2);
     if (kept2[id3]?.version === pick6.id) {
       let data2 = await (0, import_promises61.readFile)(target).catch(() => {
