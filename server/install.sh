@@ -54,9 +54,16 @@ say "Tandem Server"
 id tandem >/dev/null 2>&1 || useradd --system --home-dir /var/lib/tandem-server --shell /usr/sbin/nologin tandem
 mkdir -p /opt/tandem-server /var/lib/tandem-server
 chown tandem:tandem /var/lib/tandem-server && chmod 700 /var/lib/tandem-server
-curl -fsSL "$BASE/tandem-server.cjs" -o /opt/tandem-server/tandem-server.cjs.new
-curl -fsSL "$BASE/SHA256SUMS" -o /opt/tandem-server/SHA256SUMS
-want=$(awk '/tandem-server.cjs/{print $1}' /opt/tandem-server/SHA256SUMS)
+# ((3.1) `tandem-server update` on a server that takes only signed updates: the program comes from the developer's GitHub
+#  release, checked against the sums whose signature the running program checked (TANDEM_SIGNED_SUMS).)
+if [ -n "$TANDEM_SIGNED_SUMS" ] && [ -f "$TANDEM_SIGNED_SUMS" ] && [ -n "$TANDEM_SIGNED_BASE" ]; then
+  curl -fsSL "$TANDEM_SIGNED_BASE/tandem-server.cjs" -o /opt/tandem-server/tandem-server.cjs.new
+  want=$(awk '$1=="file" && $2=="tandem-server.cjs"{print $3}' "$TANDEM_SIGNED_SUMS")
+else
+  curl -fsSL "$BASE/tandem-server.cjs" -o /opt/tandem-server/tandem-server.cjs.new
+  curl -fsSL "$BASE/SHA256SUMS" -o /opt/tandem-server/SHA256SUMS
+  want=$(awk '/tandem-server.cjs/{print $1}' /opt/tandem-server/SHA256SUMS)
+fi
 got=$(sha256sum /opt/tandem-server/tandem-server.cjs.new | awk '{print $1}')
 if [ -z "$want" ] || [ "$want" != "$got" ]; then echo "The download arrived damaged. Run the command again."; rm -f /opt/tandem-server/tandem-server.cjs.new; exit 1; fi
 mv /opt/tandem-server/tandem-server.cjs.new /opt/tandem-server/tandem-server.cjs
@@ -69,7 +76,16 @@ cat > /usr/local/bin/tandem-server <<'WRAP'
 case "$1" in
   status) exec systemctl status tandem-server --no-pager ;;
   log) exec journalctl -u tandem-server -n 80 --no-pager ;;
-  update) curl -fsSL "${TANDEM_SERVER_BASE:-https://moha701.github.io/server}/install.sh" | bash; exit $? ;;
+  update)
+    # ((3.1) The running program checks the developer's signature first (signed-installer); only a server that never saw a
+    #  signed update still takes the website's installer.)
+    prog=/opt/tandem-server/tandem-server.cjs; [ -f /var/lib/tandem-server/app/tandem-server.cjs ] && prog=/var/lib/tandem-server/app/tandem-server.cjs
+    tmp=$(mktemp -d); chown tandem "$tmp"
+    sudo -u tandem node "$prog" signed-installer --out "$tmp" --data /var/lib/tandem-server; code=$?
+    if [ "$code" = 0 ]; then TANDEM_SIGNED_SUMS="$tmp/server-sums.txt" TANDEM_SIGNED_BASE="https://github.com/moha701/beamng-friends-launcher/releases/latest/download" bash "$tmp/install.sh"; code=$?; rm -rf "$tmp"; exit $code; fi
+    rm -rf "$tmp"
+    if [ "$code" = 3 ]; then curl -fsSL "${TANDEM_SERVER_BASE:-https://moha701.github.io/server}/install.sh" | bash; exit $?; fi
+    echo "This server takes only updates signed by Tandem's developer, and no signed one could be checked just now. Nothing was changed. Try again later."; exit 1 ;;
   reset-owner) systemctl stop tandem-server; sudo -u tandem node /opt/tandem-server/tandem-server.cjs reset-owner --data /var/lib/tandem-server; systemctl start tandem-server; exit 0 ;;
   *) exec sudo -u tandem node /opt/tandem-server/tandem-server.cjs "${1:-code}" --data /var/lib/tandem-server ;;
 esac
