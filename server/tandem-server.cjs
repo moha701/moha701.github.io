@@ -1,4 +1,4 @@
-// Tandem Server 3.0.29. All rights reserved.
+// Tandem Server 3.0.30. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -52275,7 +52275,7 @@ async function moveInto(from, to) {
 
 // src/server/runtime.ts
 var import_node_path11 = __toESM(require("node:path"), 1), import_node_crypto14 = require("node:crypto"), import_promises13 = require("node:fs/promises");
-var VERSION = "3.0.29", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.30", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path11.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -67652,6 +67652,17 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     // ((3.1.5) A shield and a trident are drawn by the game with their own models (a "special" item: the base model gives
     //  where the hand holds it, the item's "transformation" turns it, then the shield or trident model with its picture).)
     var SPECIAL = { shield: ['shield#main', 'shield/shield_base_nopattern'], trident: ['trident#main', 'trident/trident'] };
+    // ((3.1.6, "literally everything") Items the game draws with code like their blocks (a chest, a banner, a head, a
+    //  shulker box, the decorated pot, the conduit): BlueMap's model of the block (the same as on the ground), held as
+    //  the item's own base model says. A banner's cloth takes its dye; a shulker box its own picture.)
+    function blockSpecial(kind, m) {
+      if (kind === 'chest') { var t = String(m.texture || 'normal').replace(/^minecraft:/, ''); return { model: MC.models['entity/chest/' + t] ? 'entity/chest/' + t : 'entity/chest/normal' }; }
+      if (kind === 'banner') return { model: 'entity/banner', tint: DYE[String(m.color || 'white')] || DYE.white };
+      if (kind === 'head') { var k = String(m.kind || ''); return { model: 'entity/' + ({ skeleton: 'skeleton_skull', wither_skeleton: 'wither_skeleton_skull' }[k] || k + '_head') }; }
+      if (kind === 'shulker_box') { var dye = /^(?:minecraft:)?shulker_([a-z_]+)$/.exec(String(m.texture || '')); return dye && DYE[dye[1]] ? { model: 'entity/dyed_shulker_box', tint: DYE[dye[1]] } : { model: 'entity/shulker_box' }; }
+      if (kind === 'decorated_pot' || kind === 'conduit') return { model: 'entity/' + kind };
+      return null;
+    }
     function itemRef(name, ticks) {
       var def = MC.items && MC.items[name], m = def && def.model, n = 0, flip = [1, 1, 1];
       while (m && n++ < 10) {
@@ -67659,7 +67670,8 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
         if (m.transformation && Array.isArray(m.transformation.scale)) flip = flip.map(function (v, i) { return v * (+m.transformation.scale[i] || 1); });
         if (type === 'model') return String(m.model || '').replace(/^minecraft:/, '');
         if (type === 'special') {
-          var kind = String(m.model && m.model.type || '').replace(/^minecraft:/, ''); if (!SPECIAL[kind] || !m.base) return null;
+          var kind = String(m.model && m.model.type || '').replace(/^minecraft:/, ''); if (!m.base) return null;
+          if (!SPECIAL[kind]) { var bs = blockSpecial(kind, m.model || {}); return bs && MC.models[bs.model] ? { block: bs, base: String(m.base).replace(/^minecraft:/, ''), size: Math.abs(flip[0]) || 1 } : null; }
           return { special: SPECIAL[kind], base: String(m.base).replace(/^minecraft:/, ''), flip: flip };
         }
         if (type === 'condition') m = /using_item/.test(String(m.property)) && ticks >= 0 ? m.on_true : m.on_false;
@@ -67684,10 +67696,10 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     // Quads (corners in pixels 0..16, uv in pixels with v down) into one mesh per picture.
     function quadsInto(group, quads) {
       var by = {};
-      quads.forEach(function (q) { (by[q.tex] = by[q.tex] || []).push(q); });
-      Object.keys(by).forEach(function (texName) {
-        var t = picture(texName); if (!t) return; var pos = [], uv = [], idx = [];
-        by[texName].forEach(function (q) {
+      quads.forEach(function (q) { var key = q.tex + '|' + (q.tint || ''); (by[key] = by[key] || []).push(q); });
+      Object.keys(by).forEach(function (key) {
+        var texName = by[key][0].tex, tint = by[key][0].tint, t = picture(texName); if (!t) return; var pos = [], uv = [], idx = [];
+        by[key].forEach(function (q) {
           var n = pos.length / 3, u = [[q.uv[0], q.uv[1]], [q.uv[2], q.uv[1]], [q.uv[2], q.uv[3]], [q.uv[0], q.uv[3]]];
           for (var r = 0; r < (q.rot || 0); r++) u.push(u.shift());
           for (var c = 0; c < 4; c++) { pos.push(q.c[c][0] / 16, q.c[c][1] / 16, q.c[c][2] / 16); uv.push(u[c][0] / 16, 1 - u[c][1] / 16); }
@@ -67695,7 +67707,8 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
           idx.push(n, n + 3, n + 2, n, n + 2, n + 1);
         });
         var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
-        group.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.1 })));
+        var mat = new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.1 }); if (tint) mat.color.setHex(tint);
+        group.add(new THREE.Mesh(g, mat));
       });
     }
     var pixelsOf = {};
@@ -67709,7 +67722,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       };
       img.src = tex.map[texName];
     }
-    function buildItem(group, m) {
+    function buildItem(group, m, tint) {
       var quads = [];
       if (m.generated) {
         for (var L = 0; L < 5; L++) {
@@ -67731,7 +67744,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
         if (!el.from || !el.to || !el.faces) return;
         Object.keys(el.faces).forEach(function (dir) {
           var face = el.faces[dir], texName = m.tex(face.texture); if (!texName || !DIRS[dir]) return;
-          quads.push({ c: corners(dir, el.from, el.to).map(function (c) { return spin(c, el.rotation); }), uv: face.uv || uvOf(dir, el.from, el.to), rot: (face.rotation || 0) / 90 & 3, tex: texName });
+          quads.push({ c: corners(dir, el.from, el.to).map(function (c) { return spin(c, el.rotation); }), uv: face.uv || uvOf(dir, el.from, el.to), rot: (face.rotation || 0) / 90 & 3, tex: texName, tint: face.tintindex !== undefined ? tint : undefined });
         });
       });
       quadsInto(group, quads);
@@ -67751,14 +67764,19 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       if (name && (!MC.ready || !tex.ready)) { if (!MC.ready) loadModels(); if (!tex.ready) loadTextures(); return true; }
       while (hand.children.length) hand.remove(hand.children[0]); owner[slot] = want; if (!name) return true;
       var ref = MC.items ? itemRef(name, ticks) : null; if (!ref) return false;
-      if (typeof ref === 'object') { askGame(); if (!GAME || !TEXNAMES) { owner[slot] = ''; return true; } if (!GAME[ref.special[0]] || !TEXNAMES[ref.special[1]]) return false; }
+      if (typeof ref === 'object' && ref.special) { askGame(); if (!GAME || !TEXNAMES) { owner[slot] = ''; return true; } if (!GAME[ref.special[0]] || !TEXNAMES[ref.special[1]]) return false; }
       var m = itemModel(typeof ref === 'object' ? ref.base : ref); if (!m.display || (typeof ref !== 'object' && !m.generated && !m.elements.length)) return false;
       var d = (left && m.display.thirdperson_lefthand) || m.display.thirdperson_righthand, tr = d.translation || [0, 0, 0], ro = d.rotation || [0, 0, 0], sc = d.scale || [1, 1, 1], R = Math.PI / 180;
       var clamp = function (v, most) { return Math.max(-most, Math.min(most, v)); };
       var place = new THREE.Group(); place.position.set(clamp(tr[0] / 16, 5) * (left ? -1 : 1), clamp(tr[1] / 16, 5), clamp(tr[2] / 16, 5));
       place.rotation.set(ro[0] * R, ro[1] * R * (left ? -1 : 1), ro[2] * R * (left ? -1 : 1), 'XYZ'); place.scale.set(clamp(sc[0], 4), clamp(sc[1], 4), clamp(sc[2], 4));
       var centre = new THREE.Group(); centre.position.set(-0.5, -0.5, -0.5); place.add(centre); hand.add(place);
-      if (typeof ref === 'object') {
+      if (typeof ref === 'object' && ref.block) {
+        var mb = itemModel(ref.block.model), k = Math.max(0.25, Math.min(2, ref.size || 1)), sized = new THREE.Group();
+        // (the item's own size (a banner is held at two thirds), around the middle of its foot, as the game turns it)
+        sized.position.set(0.5 * (1 - k), 0, 0.5 * (1 - k)); sized.scale.set(k, k, k); centre.add(sized);
+        buildItem(sized, mb, ref.block.tint);
+      } else if (typeof ref === 'object') {
         var turn = new THREE.Group(); turn.scale.set(ref.flip[0], ref.flip[1], ref.flip[2]); centre.add(turn);
         turn.add(gamePart(ref.special[0], GAME[ref.special[0]].r, gameMat(ref.special[1], null, false), {}));
       } else buildItem(centre, m);
@@ -68055,7 +68073,10 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     var TRANSLUCENT = /(^water$|^bubble_column$|ice$|stained_glass|^slime_block$|^honey_block$|^nether_portal$|^tinted_glass$)/;
     // Colours the game puts on grey textures (its own defaults for a temperate land: plains and forest).
     var GRASS = 0x91bd59, FOLIAGE = 0x77ab2f, DRY = 0xa2804a, WATER = 0x3f76e4;
+    // ((3.1.6) The dyes' colours, for banners and shulker boxes: BlueMap's models of them are one white picture, tinted.)
+    var DYE = { white: 0xf9fffe, orange: 0xf9801d, magenta: 0xc74ebd, light_blue: 0x3ab3da, yellow: 0xfed83d, lime: 0x80c71f, pink: 0xf38baa, gray: 0x474f52, light_gray: 0x9d9d97, cyan: 0x169c9c, purple: 0x8932b8, blue: 0x3c44aa, brown: 0x835432, green: 0x5e7c16, red: 0xb02e26, black: 0x1d1d21 };
     function tintOf(name) {
+      var dyed = /^(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black)_(banner|wall_banner|shulker_box)$/.exec(name); if (dyed) return DYE[dyed[1]];
       if (/^(grass_block|short_grass|tall_grass|fern|large_fern|potted_fern|sugar_cane|bush|pink_petals|wildflowers)$/.test(name)) return GRASS;
       if (name === 'birch_leaves') return 0x80a755; if (name === 'spruce_leaves') return 0x619961; if (name === 'leaf_litter') return DRY;
       if (/leaves$|^vine$|attached_.*stem|^melon_stem$|^pumpkin_stem$/.test(name)) return FOLIAGE;
@@ -68069,11 +68090,15 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
         .catch(function () { MC.ready = true; blockCache = {}; rebuildAll(); });
     }
     // ---- one texture sheet for every block texture in sight (16 x 16 each; a moving texture shows its first frame)
-    var SHEET = { cells: 128, cell: 16, canvas: null, ctx: null, tex: null, at: {}, next: 0, waiting: {} };
-    (function () {
-      var c = document.createElement('canvas'); c.width = c.height = SHEET.cells * SHEET.cell; SHEET.canvas = c; SHEET.ctx = c.getContext('2d');
-      var t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.flipY = false; if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; SHEET.tex = t;
-    })();
+    // (Block pictures are 16 x 16. (3.1.6) Chests, banners, heads and shulker boxes use the game's 64 x 64 entity
+    //  pictures: a sheet of their own, so their small parts (a chest's lock) keep their pixels.)
+    function makeSheet(cells, cell) {
+      var sheet = { cells: cells, cell: cell, canvas: null, ctx: null, tex: null, at: {}, next: 0, waiting: {} };
+      var c = document.createElement('canvas'); c.width = c.height = cells * cell; sheet.canvas = c; sheet.ctx = c.getContext('2d');
+      var t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.flipY = false; if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; sheet.tex = t;
+      return sheet;
+    }
+    var SHEET = makeSheet(128, 16), BIG = makeSheet(16, 64);
     var tex = { ready: false, loading: false, map: {} };
     function loadTextures() {
       if (tex.loading) return; tex.loading = true;
@@ -68084,15 +68109,17 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     }
     // The place of a texture in the sheet (u0, v0, u1, v1 with v down), or null while it loads (a piece waiting for it is built again).
     function cellOf(name, piece) {
-      var have = SHEET.at[name]; if (have) return have.ready ? have : (piece !== undefined && have.waiting.push(piece), null);
-      if (!tex.map[name] || SHEET.next >= SHEET.cells * SHEET.cells) return (SHEET.at[name] = { ready: true, missing: true, u0: 0, v0: 0, u1: 0, v1: 0 });
-      var n = SHEET.next++, cx = n % SHEET.cells, cy = Math.floor(n / SHEET.cells), S = SHEET.cells * SHEET.cell;
-      var cell = SHEET.at[name] = { ready: false, waiting: piece !== undefined ? [piece] : [], u0: cx * SHEET.cell / S, v0: cy * SHEET.cell / S, u1: (cx + 1) * SHEET.cell / S, v1: (cy + 1) * SHEET.cell / S };
+      var SH = /^entity\\//.test(name) && BIG.next < BIG.cells * BIG.cells ? BIG : SHEET;
+      var have = BIG.at[name] || SHEET.at[name]; if (have) return have.ready ? have : (piece !== undefined && have.waiting.push(piece), null);
+      if (!tex.map[name] || SH.next >= SH.cells * SH.cells) return (SH.at[name] = { ready: true, missing: true, u0: 0, v0: 0, u1: 0, v1: 0 });
+      var n = SH.next++, cx = n % SH.cells, cy = Math.floor(n / SH.cells), S = SH.cells * SH.cell;
+      var cell = SH.at[name] = { ready: false, big: SH === BIG, waiting: piece !== undefined ? [piece] : [], u0: cx * SH.cell / S, v0: cy * SH.cell / S, u1: (cx + 1) * SH.cell / S, v1: (cy + 1) * SH.cell / S };
       var img = new Image();
       img.onload = function () {
-        var w = img.width; SHEET.ctx.clearRect(cx * SHEET.cell, cy * SHEET.cell, SHEET.cell, SHEET.cell);
-        SHEET.ctx.drawImage(img, 0, 0, w, w, cx * SHEET.cell, cy * SHEET.cell, SHEET.cell, SHEET.cell);
-        SHEET.tex.needsUpdate = true; cell.ready = true; var again = cell.waiting; cell.waiting = []; for (var i = 0; i < again.length; i++) dirty[again[i]] = 1; viewer.redraw();
+        // (a tall picture is an animation: its first frame; a wide one (a skull's 64 x 32) is taken whole)
+        var w = img.width, h = Math.min(img.width, img.height); SH.ctx.clearRect(cx * SH.cell, cy * SH.cell, SH.cell, SH.cell);
+        SH.ctx.drawImage(img, 0, 0, w, h, cx * SH.cell, cy * SH.cell, SH.cell, SH.cell);
+        SH.tex.needsUpdate = true; cell.ready = true; var again = cell.waiting; cell.waiting = []; for (var i = 0; i < again.length; i++) dirty[again[i]] = 1; viewer.redraw();
       };
       img.onerror = function () { cell.ready = true; cell.missing = true; };
       img.src = tex.map[name];
@@ -68143,8 +68170,13 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     }
     var DIRS = { north: [0, 0, -1], south: [0, 0, 1], west: [-1, 0, 0], east: [1, 0, 0], up: [0, 1, 0], down: [0, -1, 0] };
     function turn(v, x, y) {
-      // The game's model rotation: x first, then y, around the block's middle (steps of 90 degrees).
+      // The game's model rotation: x first, then y, around the block's middle (steps of 90 degrees; BlueMap's models of
+      // banners and heads also turn by 22.5: those the long way).
       var p = [v[0] - 8, v[1] - 8, v[2] - 8], k;
+      if ((x || 0) % 90 || (y || 0) % 90) {
+        var ax = -(x || 0) * Math.PI / 180, ay = -(y || 0) * Math.PI / 180, c = Math.cos(ax), s = Math.sin(ax), y1 = p[1] * c - p[2] * s, z1 = p[1] * s + p[2] * c;
+        c = Math.cos(ay); s = Math.sin(ay); return [p[0] * c + z1 * s + 8, y1 + 8, -p[0] * s + z1 * c + 8];
+      }
       for (k = 0; k < ((x || 0) / 90 & 3); k++) { var yy = p[1]; p[1] = p[2]; p[2] = -yy; }
       for (k = 0; k < ((y || 0) / 90 & 3); k++) { var xx = p[0]; p[0] = -p[2]; p[2] = xx; }
       return [p[0] + 8, p[1] + 8, p[2] + 8];
@@ -68184,7 +68216,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
             var p = []; for (var i = 0; i < 4; i++) p.push(cs[i][0] / 16, cs[i][1] / 16, cs[i][2] / 16);
             var uv = face.uv || uvOf(dir, el.from, el.to);
             out.quads.push({ p: p, uv: [uv[0], uv[1], uv[2], uv[3], (face.rotation || 0) / 90 & 3], tex: texName, tint: face.tintindex !== undefined ? tint : 0xffffff,
-              cull: face.cullface && DIRS[face.cullface] ? turnDir(DIRS[face.cullface], v.x, v.y) : null, n: n, shade: el.shade !== false });
+              cull: face.cullface && DIRS[face.cullface] && !((v.x || 0) % 90) && !((v.y || 0) % 90) ? turnDir(DIRS[face.cullface], v.x, v.y) : null, n: n, shade: el.shade !== false });
           });
         });
       }); } catch (e) { // (a model this viewer cannot read: a plain box in its colour, never a hole in the map)
@@ -68197,6 +68229,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     var cube = { w: null, x: 0, y: 0, z: 0, s: 0, names: null, light: null, cut: 9999, playerId: null, cutAt: 0 };
     var PIECE = 16, pieces = {}, dirty = {}, built = {};
     var matSolid = new THREE.MeshBasicMaterial({ map: SHEET.tex, vertexColors: true, alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
+    var matBig = new THREE.MeshBasicMaterial({ map: BIG.tex, vertexColors: true, alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
     var matGlass = new THREE.MeshBasicMaterial({ map: SHEET.tex, vertexColors: true, transparent: true, depthWrite: false, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
     function idx(x, y, z) { return (y * cube.s + z) * cube.s + x; }
     function nameAt(x, y, z) { if (x < 0 || y < 0 || z < 0 || x >= cube.s || y >= cube.s || z >= cube.s) return null; return cube.names[idx(x, y, z)]; }
@@ -68229,9 +68262,9 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     }
     var TMP = new THREE.Color();
     function buildPiece(key) {
-      var old = pieces[key]; if (old) { if (old.solid) { root.remove(old.solid); old.solid.geometry.dispose(); } if (old.glass) { root.remove(old.glass); old.glass.geometry.dispose(); } }
+      var old = pieces[key]; if (old) dropPiece(old);
       delete pieces[key]; if (!cube.names) return;
-      var part = key.split(','), px = +part[0], py = +part[1], pz = +part[2], S = cube.s, out = { solid: [[], [], [], []], glass: [[], [], [], []] };
+      var part = key.split(','), px = +part[0], py = +part[1], pz = +part[2], S = cube.s, out = { solid: [[], [], [], []], glass: [[], [], [], []], big: [[], [], [], []] };
       for (var y = py; y < Math.min(S, py + PIECE); y++) {
         if (y >= cube.cut) break;
         for (var z = pz; z < Math.min(S, pz + PIECE); z++) for (var x = px; x < Math.min(S, px + PIECE); x++) {
@@ -68248,13 +68281,14 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
             var l = Q.cull ? lightAt(x + Q.cull[0], y + Q.cull[1], z + Q.cull[2]) : Math.max(lightAt(x, y, z), lightAt(x, y + 1, z));
             var shade = !Q.shade ? 1 : Q.n[1] > 0.5 ? 1 : Q.n[1] < -0.5 ? 0.5 : Math.abs(Q.n[2]) > Math.abs(Q.n[0]) ? 0.8 : 0.6;
             TMP.setHex(Q.tint); var k = shade * bright(l);
-            quad(b.glass ? out.glass : out.solid, Q, cell, wx, wy, wz, TMP.r * k, TMP.g * k, TMP.b * k);
+            quad(cell.big ? out.big : b.glass ? out.glass : out.solid, Q, cell, wx, wy, wz, TMP.r * k, TMP.g * k, TMP.b * k);
           }
         }
       }
       var made = pieces[key] = {};
       if (out.solid[0].length) { made.solid = meshOf(out.solid, matSolid); root.add(made.solid); }
       if (out.glass[0].length) { made.glass = meshOf(out.glass, matGlass); made.glass.renderOrder = 2; root.add(made.glass); }
+      if (out.big[0].length) { made.big = meshOf(out.big, matBig); root.add(made.big); }
     }
     function quad(o, Q, cell, wx, wy, wz, r, g, b) {
       var base = o[0].length / 3, P = Q.p, du = cell.u1 - cell.u0, dv = cell.v1 - cell.v0;
@@ -68289,7 +68323,8 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       g.setAttribute('color', new THREE.Float32BufferAttribute(o[2], 3)); g.setIndex(o[0].length / 3 > 65535 ? new THREE.Uint32BufferAttribute(o[3], 1) : new THREE.Uint16BufferAttribute(o[3], 1));
       g.computeBoundingSphere(); var m = new THREE.Mesh(g, mat); m.matrixAutoUpdate = false; return m;
     }
-    function clearPieces() { for (var k in pieces) { var p = pieces[k]; if (p.solid) { root.remove(p.solid); p.solid.geometry.dispose(); } if (p.glass) { root.remove(p.glass); p.glass.geometry.dispose(); } } pieces = {}; dirty = {}; }
+    function dropPiece(p) { ['solid', 'glass', 'big'].forEach(function (k) { if (p[k]) { root.remove(p[k]); p[k].geometry.dispose(); } }); }
+    function clearPieces() { for (var k in pieces) dropPiece(pieces[k]); pieces = {}; dirty = {}; }
     function rebuildAll() {
       clearPieces(); if (!cube.names || mode === 'free' || !tex.ready || !MC.ready) { caveView(false); viewer.redraw(); return; }
       for (var y = 0; y < cube.s; y += PIECE) for (var z = 0; z < cube.s; z += PIECE) for (var x = 0; x < cube.s; x += PIECE) dirty[x + ',' + y + ',' + z] = 1;
@@ -68774,6 +68809,151 @@ async function readBlockModels(jar) {
     });
   }), { v: 1, states, models, items };
 }
+async function packFormat(jar) {
+  let text5 = await readEntry5(jar, "version.json", 65536).catch(() => {
+  });
+  if (text5)
+    try {
+      let v = JSON.parse(text5.toString("utf8")).pack_version, n = typeof v == "number" ? v : v && typeof v == "object" ? v.resource_major ?? v.resource : void 0;
+      return Number.isInteger(n) ? n : void 0;
+    } catch {
+      return;
+    }
+}
+function readEntry5(zipFile, name, max) {
+  return new Promise((resolve, reject) => {
+    let opened = (error62, zip) => {
+      if (error62 || !zip) {
+        reject(error62 ?? new Error("The file could not be opened."));
+        return;
+      }
+      let found2 = !1;
+      zip.on("error", reject), zip.on("end", () => {
+        found2 || resolve(void 0);
+      }), zip.on("entry", (entry) => {
+        if (entry.fileName !== name) {
+          zip.readEntry();
+          return;
+        }
+        if (found2 = !0, entry.uncompressedSize > max) {
+          zip.close(), resolve(void 0);
+          return;
+        }
+        zip.openReadStream(entry, (failed, stream2) => {
+          if (failed || !stream2) {
+            resolve(void 0);
+            return;
+          }
+          let parts = [];
+          stream2.on("data", (chunk) => parts.push(chunk)), stream2.on("error", () => resolve(void 0)), stream2.on("end", () => {
+            zip.close(), resolve(Buffer.concat(parts));
+          });
+        });
+      }), zip.readEntry();
+    };
+    typeof zipFile == "string" ? import_yauzl13.default.open(zipFile, { lazyEntries: !0, autoClose: !0 }, opened) : import_yauzl13.default.fromBuffer(zipFile, { lazyEntries: !0 }, opened);
+  });
+}
+function formatFits(formats, format) {
+  if (Number.isInteger(formats)) return formats === format;
+  if (Array.isArray(formats) && formats.length === 2 && formats.every((n) => Number.isInteger(n))) return format >= formats[0] && format <= formats[1];
+  if (formats && typeof formats == "object") {
+    let f3 = formats;
+    return (!Number.isInteger(f3.min_inclusive) || format >= f3.min_inclusive) && (!Number.isInteger(f3.max_inclusive) || format <= f3.max_inclusive);
+  }
+  return !1;
+}
+async function bluemapExtensions(folder, format) {
+  let dir = import_node_path53.default.join(folder, "plugins"), jar = (await (0, import_promises66.readdir)(dir).catch(() => [])).filter((name) => /bluemap[\w.-]*\.jar$/i.test(name)).sort()[0];
+  if (!jar) return;
+  let pack = await readEntry5(import_node_path53.default.join(dir, jar), "de/bluecolored/bluemap/resourceExtensions.zip", 4 * 1024 * 1024).catch(() => {
+  });
+  if (!pack) return;
+  let files = /* @__PURE__ */ new Map(), total = 0;
+  await new Promise((resolve, reject) => import_yauzl13.default.fromBuffer(pack, { lazyEntries: !0 }, (error62, zip) => {
+    if (error62 || !zip) {
+      reject(error62 ?? new Error("BlueMap's models could not be opened."));
+      return;
+    }
+    zip.on("error", reject), zip.on("end", () => resolve()), zip.on("entry", (entry) => {
+      if (!/^(?:[a-z0-9_]{1,32}\/)?(?:pack\.mcmeta|assets\/minecraft\/(?:blockstates|models)\/[a-z0-9_/]{1,80}\.json)$/.test(entry.fileName) || entry.uncompressedSize > 256 * 1024 || total + entry.uncompressedSize > MAX_TOTAL) {
+        zip.readEntry();
+        return;
+      }
+      zip.openReadStream(entry, (failed, stream2) => {
+        if (failed || !stream2) {
+          zip.readEntry();
+          return;
+        }
+        let parts = [];
+        stream2.on("data", (chunk) => parts.push(chunk)), stream2.on("error", () => zip.readEntry()), stream2.on("end", () => {
+          let data = Buffer.concat(parts);
+          total += data.length, files.set(entry.fileName, data), zip.readEntry();
+        });
+      });
+    }), zip.readEntry();
+  }));
+  let layers = [""];
+  try {
+    let meta3 = JSON.parse(files.get("pack.mcmeta")?.toString("utf8") ?? "{}");
+    for (let entry of meta3.overlays?.entries ?? []) typeof entry.directory == "string" && /^[a-z0-9_]{1,32}$/.test(entry.directory) && formatFits(entry.formats, format) && layers.push(`${entry.directory}/`);
+  } catch {
+  }
+  let states = {}, models = {};
+  for (let layer of layers) for (let [name, data] of files) {
+    if (!name.startsWith(layer) || layer === "" && /^[a-z0-9_]{1,32}\/assets\//.test(name)) continue;
+    let m2 = /^assets\/minecraft\/(blockstates|models)\/([a-z0-9_/]{1,80})\.json$/.exec(name.slice(layer.length));
+    if (m2)
+      try {
+        let json2 = JSON.parse(data.toString("utf8"));
+        m2[1] === "blockstates" ? states[m2[2]] = json2 : models[m2[2]] = json2;
+      } catch {
+      }
+  }
+  return { states, models };
+}
+function stateModels(state) {
+  let out = [], take = (v) => {
+    for (let one of Array.isArray(v) ? v : [v]) {
+      let model = one?.model;
+      typeof model == "string" && out.push(model.replace(/^minecraft:/, ""));
+    }
+  }, s3 = state;
+  if (s3?.variants && typeof s3.variants == "object") for (let v of Object.values(s3.variants)) take(v);
+  if (Array.isArray(s3?.multipart)) for (let part of s3.multipart) take(part?.apply);
+  return out;
+}
+function hasShapes(models, name) {
+  let m2 = models[name], depth = 0;
+  for (; m2 && depth++ < 16; ) {
+    if (Array.isArray(m2.elements) && m2.elements.length) return !0;
+    if (typeof m2.parent != "string") return !1;
+    m2 = models[m2.parent.replace(/^minecraft:/, "")];
+  }
+  return !1;
+}
+function withExtensions(all, ext) {
+  let taken = [], lookup = { ...all.models, ...ext.models };
+  for (let [name, state] of Object.entries(ext.states)) {
+    let mine = all.states[name];
+    if (mine && stateModels(mine).some((model) => hasShapes(all.models, model))) continue;
+    let need = stateModels(state);
+    if (!(!need.length || !need.some((model) => hasShapes(lookup, model)))) {
+      for (let start of need) {
+        let model = start, depth = 0;
+        for (; model && depth++ < 16; ) {
+          let theirs = ext.models[model];
+          if (!theirs) break;
+          model in all.models || (all.models[model] = theirs);
+          let parent = theirs.parent;
+          model = typeof parent == "string" ? parent.replace(/^minecraft:/, "") : "";
+        }
+      }
+      all.states[name] = state, taken.push(name);
+    }
+  }
+  return taken;
+}
 async function readEntityTextures(jar) {
   let out = /* @__PURE__ */ new Map(), total = 0;
   return await new Promise((resolve, reject) => {
@@ -68834,12 +69014,17 @@ var BlockModels = class {
   async gz() {
     let jar = await clientJarIn(this.folder);
     if (!jar) return;
-    let at = (await (0, import_promises66.stat)(jar).catch(() => {
-    }))?.mtimeMs ?? 0;
-    return this.made && this.made.jar === jar && this.made.at === at ? this.made.body : (this.making ??= readBlockModels(jar).then((all) => {
+    let blue = (await (0, import_promises66.readdir)(import_node_path53.default.join(this.folder, "plugins")).catch(() => [])).filter((name) => /bluemap[\w.-]*\.jar$/i.test(name)).sort()[0], at = ((await (0, import_promises66.stat)(jar).catch(() => {
+    }))?.mtimeMs ?? 0) + (blue ? (await (0, import_promises66.stat)(import_node_path53.default.join(this.folder, "plugins", blue)).catch(() => {
+    }))?.mtimeMs ?? 0 : 0) / 1e3;
+    return this.made && this.made.jar === jar && this.made.at === at ? this.made.body : (this.making ??= (async () => {
+      let all = await readBlockModels(jar), format = await packFormat(jar).catch(() => {
+      }), ext = format !== void 0 ? await bluemapExtensions(this.folder, format).catch(() => {
+      }) : void 0;
+      ext && withExtensions(all, ext);
       let body = (0, import_node_zlib6.gzipSync)(JSON.stringify(all), { level: 6 });
       return this.made = { jar, at, body }, body;
-    }, () => {
+    })().catch(() => {
     }).finally(() => {
       this.making = void 0;
     }), this.making);
