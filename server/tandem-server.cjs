@@ -1,4 +1,4 @@
-// Tandem Server 3.0.24. All rights reserved.
+// Tandem Server 3.0.25. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -29,9 +29,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 )), __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: !0 }), mod);
 
-// ../../../../../../home/claude/t/node_modules/reflect-metadata/Reflect.js
+// ../t/node_modules/reflect-metadata/Reflect.js
 var require_Reflect = __commonJS({
-  "../../../../../../home/claude/t/node_modules/reflect-metadata/Reflect.js"() {
+  "../t/node_modules/reflect-metadata/Reflect.js"() {
     var Reflect2;
     (function(Reflect3) {
       (function(factory) {
@@ -848,7 +848,7 @@ var require_Reflect = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tslib/tslib.es6.mjs
+// ../t/node_modules/tslib/tslib.es6.mjs
 var tslib_es6_exports = {};
 __export(tslib_es6_exports, {
   __addDisposableResource: () => __addDisposableResource,
@@ -1229,13 +1229,13 @@ function __disposeResources(env) {
   }
   return next();
 }
-function __rewriteRelativeImportExtension(path56, preserveJsx) {
-  return typeof path56 == "string" && /^\.\.?\//.test(path56) ? path56.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m2, tsx, d, ext, cm) {
+function __rewriteRelativeImportExtension(path57, preserveJsx) {
+  return typeof path57 == "string" && /^\.\.?\//.test(path57) ? path57.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m2, tsx, d, ext, cm) {
     return tsx ? preserveJsx ? ".jsx" : ".js" : d && (!ext || !cm) ? m2 : d + ext + "." + cm.toLowerCase() + "js";
-  }) : path56;
+  }) : path57;
 }
 var extendStatics, __assign, __createBinding, __setModuleDefault, ownKeys, _SuppressedError, tslib_es6_default, init_tslib_es6 = __esm({
-  "../../../../../../home/claude/t/node_modules/tslib/tslib.es6.mjs"() {
+  "../t/node_modules/tslib/tslib.es6.mjs"() {
     extendStatics = function(d, b) {
       return extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
         d2.__proto__ = b2;
@@ -1313,9 +1313,9 @@ var extendStatics, __assign, __createBinding, __setModuleDefault, ownKeys, _Supp
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/pvtsutils/build/index.js
+// ../t/node_modules/pvtsutils/build/index.js
 var require_build = __commonJS({
-  "../../../../../../home/claude/t/node_modules/pvtsutils/build/index.js"(exports2) {
+  "../t/node_modules/pvtsutils/build/index.js"(exports2) {
     "use strict";
     var ARRAY_BUFFER_NAME = "[object ArrayBuffer]", BufferSourceConverter = class _BufferSourceConverter {
       static isArrayBuffer(data) {
@@ -1591,9 +1591,9 @@ var require_build = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/pvutils/build/utils.js
+// ../t/node_modules/pvutils/build/utils.js
 var require_utils = __commonJS({
-  "../../../../../../home/claude/t/node_modules/pvutils/build/utils.js"(exports2) {
+  "../t/node_modules/pvutils/build/utils.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     function getUTCDate(date5) {
@@ -1809,9 +1809,9 @@ var require_utils = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/asn1js/build/index.js
+// ../t/node_modules/asn1js/build/index.js
 var require_build2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/asn1js/build/index.js"(exports2) {
+  "../t/node_modules/asn1js/build/index.js"(exports2) {
     "use strict";
     var pvtsutils = require_build(), pvutils = require_utils();
     function _interopNamespaceDefault(e2) {
@@ -4233,9 +4233,9 @@ ${values.join(`
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/buffer-source.js
+// ../t/node_modules/@peculiar/utils/build/cjs/bytes/buffer-source.js
 var require_buffer_source = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/buffer-source.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/bytes/buffer-source.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isArrayBuffer = isArrayBuffer;
@@ -4321,9 +4321,9 @@ var require_buffer_source = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/concat.js
+// ../t/node_modules/@peculiar/utils/build/cjs/bytes/concat.js
 var require_concat = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/concat.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/bytes/concat.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.concatToUint8Array = concatToUint8Array;
@@ -4349,9 +4349,9 @@ var require_concat = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/equal.js
+// ../t/node_modules/@peculiar/utils/build/cjs/bytes/equal.js
 var require_equal = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/equal.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/bytes/equal.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.equal = equal;
@@ -4368,9 +4368,9 @@ var require_equal = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/sequence.js
+// ../t/node_modules/@peculiar/utils/build/cjs/bytes/sequence.js
 var require_sequence = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/sequence.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/bytes/sequence.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.indexOf = indexOf;
@@ -4476,9 +4476,9 @@ var require_sequence = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/index.js
+// ../t/node_modules/@peculiar/utils/build/cjs/bytes/index.js
 var require_bytes = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/bytes/index.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/bytes/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.tail = exports2.startsWith = exports2.slice = exports2.lastIndexOf = exports2.indexOf = exports2.includes = exports2.endsWith = exports2.copy = exports2.compare = exports2.equal = exports2.concatToUint8Array = exports2.concat = exports2.toViewCopy = exports2.toView = exports2.toUint8ArrayCopy = exports2.toUint8Array = exports2.toArrayBufferLike = exports2.toArrayBuffer = exports2.isSharedArrayBuffer = exports2.isBufferSource = exports2.isArrayBufferView = exports2.isArrayBufferLike = exports2.isArrayBuffer = exports2.assertBufferSource = void 0;
@@ -4561,9 +4561,9 @@ var require_bytes = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/binary.js
+// ../t/node_modules/@peculiar/utils/build/cjs/encoding/binary.js
 var require_binary = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/binary.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/encoding/binary.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.binary = void 0;
@@ -4590,9 +4590,9 @@ var require_binary = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/hex.js
+// ../t/node_modules/@peculiar/utils/build/cjs/encoding/hex.js
 var require_hex = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/hex.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/encoding/hex.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.hex = exports2.formats = void 0;
@@ -4761,9 +4761,9 @@ var require_hex = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/utf8.js
+// ../t/node_modules/@peculiar/utils/build/cjs/encoding/utf8.js
 var require_utf8 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/utf8.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/encoding/utf8.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.utf8 = void 0;
@@ -4780,9 +4780,9 @@ var require_utf8 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/utf16.js
+// ../t/node_modules/@peculiar/utils/build/cjs/encoding/utf16.js
 var require_utf16 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/utf16.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/encoding/utf16.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.utf16 = void 0;
@@ -4805,9 +4805,9 @@ var require_utf16 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/base64.js
+// ../t/node_modules/@peculiar/utils/build/cjs/encoding/base64.js
 var require_base64 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/base64.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/encoding/base64.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.base64 = void 0;
@@ -4848,9 +4848,9 @@ var require_base64 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/base64url.js
+// ../t/node_modules/@peculiar/utils/build/cjs/encoding/base64url.js
 var require_base64url = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/base64url.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/encoding/base64url.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.base64url = void 0;
@@ -4878,9 +4878,9 @@ var require_base64url = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/index.js
+// ../t/node_modules/@peculiar/utils/build/cjs/encoding/index.js
 var require_encoding = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/encoding/index.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/encoding/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.base64url = exports2.base64 = exports2.utf16 = exports2.utf8 = exports2.hex = exports2.binary = void 0;
@@ -4894,9 +4894,9 @@ var require_encoding = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/pem/pem.js
+// ../t/node_modules/@peculiar/utils/build/cjs/pem/pem.js
 var require_pem = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/pem/pem.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/pem/pem.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.pemConverter = exports2.pem = void 0;
@@ -5022,9 +5022,9 @@ var require_pem = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/pem/index.js
+// ../t/node_modules/@peculiar/utils/build/cjs/pem/index.js
 var require_pem2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/pem/index.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/pem/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.pemConverter = exports2.pem = exports2.parse = exports2.format = exports2.findAll = exports2.find = exports2.encodeMany = exports2.encode = exports2.decodeFirst = exports2.decode = void 0;
@@ -5062,9 +5062,9 @@ var require_pem2 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/registry.js
+// ../t/node_modules/@peculiar/utils/build/cjs/converters/registry.js
 var require_registry = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/registry.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/converters/registry.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.createConverterRegistry = createConverterRegistry;
@@ -5203,9 +5203,9 @@ var require_registry = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/defaults.js
+// ../t/node_modules/@peculiar/utils/build/cjs/converters/defaults.js
 var require_defaults = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/defaults.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/converters/defaults.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.defaultConverterRegistry = exports2.defaultConverters = exports2.utf16leConverter = exports2.utf16beConverter = exports2.utf8Converter = exports2.base64urlConverter = exports2.base64Converter = exports2.hexConverter = exports2.binaryConverter = exports2.pemConverter = void 0;
@@ -5281,9 +5281,9 @@ var require_defaults = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/convert.js
+// ../t/node_modules/@peculiar/utils/build/cjs/converters/convert.js
 var require_convert = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/convert.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/converters/convert.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.convert = void 0;
@@ -5356,9 +5356,9 @@ var require_convert = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/index.js
+// ../t/node_modules/@peculiar/utils/build/cjs/converters/index.js
 var require_converters = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/converters/index.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/converters/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.convert = exports2.utf8Converter = exports2.utf16leConverter = exports2.utf16beConverter = exports2.pemConverter = exports2.hexConverter = exports2.defaultConverters = exports2.defaultConverterRegistry = exports2.binaryConverter = exports2.base64urlConverter = exports2.base64Converter = exports2.createConverterRegistry = void 0;
@@ -5404,9 +5404,9 @@ var require_converters = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/buffer-source-converter.js
+// ../t/node_modules/@peculiar/utils/build/cjs/legacy/buffer-source-converter.js
 var require_buffer_source_converter = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/buffer-source-converter.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/legacy/buffer-source-converter.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.BufferSourceConverter = void 0;
@@ -5443,9 +5443,9 @@ var require_buffer_source_converter = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/convert.js
+// ../t/node_modules/@peculiar/utils/build/cjs/legacy/convert.js
 var require_convert2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/convert.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/legacy/convert.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Convert = void 0;
@@ -5518,9 +5518,9 @@ var require_convert2 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/functions.js
+// ../t/node_modules/@peculiar/utils/build/cjs/legacy/functions.js
 var require_functions = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/functions.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/legacy/functions.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.assign = assign;
@@ -5543,9 +5543,9 @@ var require_functions = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/index.js
+// ../t/node_modules/@peculiar/utils/build/cjs/legacy/index.js
 var require_legacy = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/legacy/index.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/legacy/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isEqual = exports2.combine = exports2.assign = exports2.Convert = exports2.BufferSourceConverter = void 0;
@@ -5570,9 +5570,9 @@ var require_legacy = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/index.js
+// ../t/node_modules/@peculiar/utils/build/cjs/index.js
 var require_cjs = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/utils/build/cjs/index.js"(exports2) {
+  "../t/node_modules/@peculiar/utils/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.bytes = void 0;
@@ -5586,9 +5586,9 @@ var require_cjs = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/enums.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/enums.js
 var require_enums = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/enums.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/enums.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnPropTypes = exports2.AsnTypeTypes = void 0;
@@ -5603,9 +5603,9 @@ var require_enums = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/types/bit_string.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/types/bit_string.js
 var require_bit_string = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/types/bit_string.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/types/bit_string.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.BitString = void 0;
@@ -5656,9 +5656,9 @@ var require_bit_string = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/types/octet_string.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/types/octet_string.js
 var require_octet_string = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/types/octet_string.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/types/octet_string.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.OctetString = void 0;
@@ -5689,9 +5689,9 @@ var require_octet_string = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/types/index.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/types/index.js
 var require_types = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/types/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/types/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -5700,9 +5700,9 @@ var require_types = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/converters.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/converters.js
 var require_converters2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/converters.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/converters.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnNullConverter = exports2.AsnGeneralizedTimeConverter = exports2.AsnUTCTimeConverter = exports2.AsnCharacterStringConverter = exports2.AsnGeneralStringConverter = exports2.AsnVisibleStringConverter = exports2.AsnGraphicStringConverter = exports2.AsnIA5StringConverter = exports2.AsnVideotexStringConverter = exports2.AsnTeletexStringConverter = exports2.AsnPrintableStringConverter = exports2.AsnNumericStringConverter = exports2.AsnUniversalStringConverter = exports2.AsnBmpStringConverter = exports2.AsnUtf8StringConverter = exports2.AsnConstructedOctetStringConverter = exports2.AsnOctetStringConverter = exports2.AsnBooleanConverter = exports2.AsnRelativeObjectIdentifierConverter = exports2.AsnObjectIdentifierConverter = exports2.AsnBitStringConverter = exports2.AsnIntegerBigIntConverter = exports2.AsnIntegerArrayBufferConverter = exports2.AsnEnumeratedConverter = exports2.AsnIntegerConverter = exports2.AsnAnyConverter = void 0;
@@ -5844,9 +5844,9 @@ var require_converters2 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/helper.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/helper.js
 var require_helper = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/helper.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/helper.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isConvertible = isConvertible;
@@ -5874,9 +5874,9 @@ var require_helper = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/schema.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/schema.js
 var require_schema = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/schema.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/schema.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnSchemaStorage = void 0;
@@ -5997,9 +5997,9 @@ var require_schema = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/storage.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/storage.js
 var require_storage = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/storage.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/storage.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.schemaStorage = void 0;
@@ -6008,9 +6008,9 @@ var require_storage = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/decorators.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/decorators.js
 var require_decorators = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/decorators.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/decorators.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnProp = exports2.AsnSequenceType = exports2.AsnSetType = exports2.AsnChoiceType = exports2.AsnType = void 0;
@@ -6047,9 +6047,9 @@ var require_decorators = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/errors/schema_validation.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/errors/schema_validation.js
 var require_schema_validation = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/errors/schema_validation.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/errors/schema_validation.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnSchemaValidationError = void 0;
@@ -6060,9 +6060,9 @@ var require_schema_validation = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/errors/index.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/errors/index.js
 var require_errors = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/errors/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/errors/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -6070,9 +6070,9 @@ var require_errors = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/parser.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/parser.js
 var require_parser = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/parser.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/parser.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnParser = void 0;
@@ -6290,9 +6290,9 @@ var require_parser = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/serializer.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/serializer.js
 var require_serializer = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/serializer.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/serializer.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnSerializer = void 0;
@@ -6399,9 +6399,9 @@ var require_serializer = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/objects.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/objects.js
 var require_objects = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/objects.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/objects.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnArray = void 0;
@@ -6420,9 +6420,9 @@ var require_objects = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/convert.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/convert.js
 var require_convert3 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/convert.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/convert.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnConvert = void 0;
@@ -6444,9 +6444,9 @@ var require_convert3 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/index.js
+// ../t/node_modules/@peculiar/asn1-schema/build/cjs/index.js
 var require_cjs2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-schema/build/cjs/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-schema/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AsnSerializer = exports2.AsnParser = exports2.AsnPropTypes = exports2.AsnTypeTypes = exports2.AsnSetType = exports2.AsnSequenceType = exports2.AsnChoiceType = exports2.AsnType = exports2.AsnProp = void 0;
@@ -6490,9 +6490,9 @@ var require_cjs2 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/ip_converter.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/ip_converter.js
 var require_ip_converter = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/ip_converter.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/ip_converter.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.IpConverter = void 0;
@@ -6600,9 +6600,9 @@ var require_ip_converter = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/name.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/name.js
 var require_name = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/name.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/name.js"(exports2) {
     "use strict";
     var RelativeDistinguishedName_1, RDNSequence_1, Name_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -6709,9 +6709,9 @@ var require_name = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/general_name.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/general_name.js
 var require_general_name = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/general_name.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/general_name.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.GeneralName = exports2.EDIPartyName = exports2.OtherName = exports2.AsnIpConverter = void 0;
@@ -6844,9 +6844,9 @@ var require_general_name = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/object_identifiers.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/object_identifiers.js
 var require_object_identifiers = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/object_identifiers.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/object_identifiers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_alg_unsigned = exports2.id_ce = exports2.id_ad_caRepository = exports2.id_ad_timeStamping = exports2.id_ad_caIssuers = exports2.id_ad_ocsp = exports2.id_qt_unotice = exports2.id_qt_csp = exports2.id_ad = exports2.id_kp = exports2.id_qt = exports2.id_pe = exports2.id_pkix = void 0;
@@ -6866,9 +6866,9 @@ var require_object_identifiers = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_information_access.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_information_access.js
 var require_authority_information_access = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_information_access.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_information_access.js"(exports2) {
     "use strict";
     var AuthorityInfoAccessSyntax_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -6904,9 +6904,9 @@ var require_authority_information_access = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_key_identifier.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_key_identifier.js
 var require_authority_key_identifier = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_key_identifier.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/authority_key_identifier.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AuthorityKeyIdentifier = exports2.KeyIdentifier = exports2.id_ce_authorityKeyIdentifier = void 0;
@@ -6953,9 +6953,9 @@ var require_authority_key_identifier = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/basic_constraints.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/basic_constraints.js
 var require_basic_constraints = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/basic_constraints.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/basic_constraints.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.BasicConstraints = exports2.id_ce_basicConstraints = void 0;
@@ -6984,9 +6984,9 @@ var require_basic_constraints = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/general_names.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/general_names.js
 var require_general_names = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/general_names.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/general_names.js"(exports2) {
     "use strict";
     var GeneralNames_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7006,9 +7006,9 @@ var require_general_names = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_issuer.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_issuer.js
 var require_certificate_issuer = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_issuer.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_issuer.js"(exports2) {
     "use strict";
     var CertificateIssuer_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7027,9 +7027,9 @@ var require_certificate_issuer = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_policies.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_policies.js
 var require_certificate_policies = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_policies.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/certificate_policies.js"(exports2) {
     "use strict";
     var CertificatePolicies_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7166,9 +7166,9 @@ var require_certificate_policies = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_number.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_number.js
 var require_crl_number = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_number.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_number.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.CRLNumber = exports2.id_ce_cRLNumber = void 0;
@@ -7190,9 +7190,9 @@ var require_crl_number = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_delta_indicator.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_delta_indicator.js
 var require_crl_delta_indicator = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_delta_indicator.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_delta_indicator.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.BaseCRLNumber = exports2.id_ce_deltaCRLIndicator = void 0;
@@ -7207,9 +7207,9 @@ var require_crl_delta_indicator = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_distribution_points.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_distribution_points.js
 var require_crl_distribution_points = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_distribution_points.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_distribution_points.js"(exports2) {
     "use strict";
     var CRLDistributionPoints_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7304,9 +7304,9 @@ var require_crl_distribution_points = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_freshest.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_freshest.js
 var require_crl_freshest = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_freshest.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_freshest.js"(exports2) {
     "use strict";
     var FreshestCRL_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7328,9 +7328,9 @@ var require_crl_freshest = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_issuing_distribution_point.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_issuing_distribution_point.js
 var require_crl_issuing_distribution_point = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_issuing_distribution_point.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_issuing_distribution_point.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.IssuingDistributionPoint = exports2.id_ce_issuingDistributionPoint = void 0;
@@ -7399,9 +7399,9 @@ var require_crl_issuing_distribution_point = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_reason.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_reason.js
 var require_crl_reason = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_reason.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/crl_reason.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.CRLReason = exports2.CRLReasons = exports2.id_ce_cRLReasons = void 0;
@@ -7433,9 +7433,9 @@ var require_crl_reason = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/extended_key_usage.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/extended_key_usage.js
 var require_extended_key_usage = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/extended_key_usage.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/extended_key_usage.js"(exports2) {
     "use strict";
     var ExtendedKeyUsage_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7464,9 +7464,9 @@ var require_extended_key_usage = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/inhibit_any_policy.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/inhibit_any_policy.js
 var require_inhibit_any_policy = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/inhibit_any_policy.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/inhibit_any_policy.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.InhibitAnyPolicy = exports2.id_ce_inhibitAnyPolicy = void 0;
@@ -7491,9 +7491,9 @@ var require_inhibit_any_policy = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/invalidity_date.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/invalidity_date.js
 var require_invalidity_date = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/invalidity_date.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/invalidity_date.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.InvalidityDate = exports2.id_ce_invalidityDate = void 0;
@@ -7515,9 +7515,9 @@ var require_invalidity_date = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/issuer_alternative_name.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/issuer_alternative_name.js
 var require_issuer_alternative_name = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/issuer_alternative_name.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/issuer_alternative_name.js"(exports2) {
     "use strict";
     var IssueAlternativeName_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7536,9 +7536,9 @@ var require_issuer_alternative_name = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/key_usage.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/key_usage.js
 var require_key_usage = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/key_usage.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/key_usage.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.KeyUsage = exports2.KeyUsageFlags = exports2.id_ce_keyUsage = void 0;
@@ -7561,9 +7561,9 @@ var require_key_usage = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/name_constraints.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/name_constraints.js
 var require_name_constraints = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/name_constraints.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/name_constraints.js"(exports2) {
     "use strict";
     var GeneralSubtrees_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7637,9 +7637,9 @@ var require_name_constraints = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_constraints.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_constraints.js
 var require_policy_constraints = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_constraints.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_constraints.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.PolicyConstraints = exports2.id_ce_policyConstraints = void 0;
@@ -7674,9 +7674,9 @@ var require_policy_constraints = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_mappings.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_mappings.js
 var require_policy_mappings = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_mappings.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/policy_mappings.js"(exports2) {
     "use strict";
     var PolicyMappings_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7712,9 +7712,9 @@ var require_policy_mappings = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_alternative_name.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_alternative_name.js
 var require_subject_alternative_name = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_alternative_name.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_alternative_name.js"(exports2) {
     "use strict";
     var SubjectAlternativeName_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7733,9 +7733,9 @@ var require_subject_alternative_name = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/attribute.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/attribute.js
 var require_attribute = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/attribute.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/attribute.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Attribute = void 0;
@@ -7759,9 +7759,9 @@ var require_attribute = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_directory_attributes.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_directory_attributes.js
 var require_subject_directory_attributes = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_directory_attributes.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_directory_attributes.js"(exports2) {
     "use strict";
     var SubjectDirectoryAttributes_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7783,9 +7783,9 @@ var require_subject_directory_attributes = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_key_identifier.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_key_identifier.js
 var require_subject_key_identifier = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_key_identifier.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_key_identifier.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SubjectKeyIdentifier = exports2.id_ce_subjectKeyIdentifier = void 0;
@@ -7797,9 +7797,9 @@ var require_subject_key_identifier = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/private_key_usage_period.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/private_key_usage_period.js
 var require_private_key_usage_period = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/private_key_usage_period.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/private_key_usage_period.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.PrivateKeyUsagePeriod = exports2.id_ce_privateKeyUsagePeriod = void 0;
@@ -7832,9 +7832,9 @@ var require_private_key_usage_period = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/entrust_version_info.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/entrust_version_info.js
 var require_entrust_version_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/entrust_version_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/entrust_version_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.EntrustVersionInfo = exports2.EntrustInfo = exports2.EntrustInfoFlags = exports2.id_entrust_entrustVersInfo = void 0;
@@ -7871,9 +7871,9 @@ var require_entrust_version_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_info_access.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_info_access.js
 var require_subject_info_access = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_info_access.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/subject_info_access.js"(exports2) {
     "use strict";
     var SubjectInfoAccessSyntax_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -7895,9 +7895,9 @@ var require_subject_info_access = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/index.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/index.js
 var require_extensions = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extensions/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -7929,9 +7929,9 @@ var require_extensions = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/algorithm_identifier.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/algorithm_identifier.js
 var require_algorithm_identifier = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/algorithm_identifier.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/algorithm_identifier.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AlgorithmIdentifier = void 0;
@@ -7958,9 +7958,9 @@ var require_algorithm_identifier = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/subject_public_key_info.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/subject_public_key_info.js
 var require_subject_public_key_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/subject_public_key_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/subject_public_key_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SubjectPublicKeyInfo = void 0;
@@ -7981,9 +7981,9 @@ var require_subject_public_key_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/time.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/time.js
 var require_time = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/time.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/time.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Time = void 0;
@@ -8018,9 +8018,9 @@ var require_time = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/validity.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/validity.js
 var require_validity = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/validity.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/validity.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Validity = void 0;
@@ -8041,9 +8041,9 @@ var require_validity = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extension.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/extension.js
 var require_extension = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/extension.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/extension.js"(exports2) {
     "use strict";
     var Extensions_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -8085,9 +8085,9 @@ var require_extension = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/types.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/types.js
 var require_types2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/types.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/types.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Version = void 0;
@@ -8098,9 +8098,9 @@ var require_types2 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_certificate.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_certificate.js
 var require_tbs_certificate = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_certificate.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_certificate.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.TBSCertificate = void 0;
@@ -8174,9 +8174,9 @@ var require_tbs_certificate = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/certificate.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/certificate.js
 var require_certificate = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/certificate.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/certificate.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Certificate = void 0;
@@ -8205,9 +8205,9 @@ var require_certificate = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_cert_list.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_cert_list.js
 var require_tbs_cert_list = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_cert_list.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/tbs_cert_list.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.TBSCertList = exports2.RevokedCertificate = void 0;
@@ -8288,9 +8288,9 @@ var require_tbs_cert_list = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/certificate_list.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/certificate_list.js
 var require_certificate_list = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/certificate_list.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/certificate_list.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.CertificateList = void 0;
@@ -8319,9 +8319,9 @@ var require_certificate_list = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/index.js
+// ../t/node_modules/@peculiar/asn1-x509/build/cjs/index.js
 var require_cjs3 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509/build/cjs/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -8344,9 +8344,9 @@ var require_cjs3 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/issuer_and_serial_number.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/issuer_and_serial_number.js
 var require_issuer_and_serial_number = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/issuer_and_serial_number.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/issuer_and_serial_number.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.IssuerAndSerialNumber = void 0;
@@ -8370,9 +8370,9 @@ var require_issuer_and_serial_number = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/signer_identifier.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/signer_identifier.js
 var require_signer_identifier = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/signer_identifier.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/signer_identifier.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SignerIdentifier = void 0;
@@ -8400,9 +8400,9 @@ var require_signer_identifier = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/types.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/types.js
 var require_types3 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/types.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/types.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.KeyDerivationAlgorithmIdentifier = exports2.MessageAuthenticationCodeAlgorithm = exports2.ContentEncryptionAlgorithmIdentifier = exports2.KeyEncryptionAlgorithmIdentifier = exports2.SignatureAlgorithmIdentifier = exports2.DigestAlgorithmIdentifier = exports2.CMSVersion = void 0;
@@ -8449,9 +8449,9 @@ var require_types3 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attribute.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/attribute.js
 var require_attribute2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attribute.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/attribute.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Attribute = void 0;
@@ -8475,9 +8475,9 @@ var require_attribute2 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/signer_info.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/signer_info.js
 var require_signer_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/signer_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/signer_info.js"(exports2) {
     "use strict";
     var SignerInfos_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -8545,9 +8545,9 @@ var require_signer_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/counter_signature.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/counter_signature.js
 var require_counter_signature = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/counter_signature.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/counter_signature.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.CounterSignature = exports2.id_counterSignature = void 0;
@@ -8562,9 +8562,9 @@ var require_counter_signature = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/message_digest.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/message_digest.js
 var require_message_digest = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/message_digest.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/message_digest.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.MessageDigest = exports2.id_messageDigest = void 0;
@@ -8576,9 +8576,9 @@ var require_message_digest = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/signing_time.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/signing_time.js
 var require_signing_time = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/signing_time.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/signing_time.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SigningTime = exports2.id_signingTime = void 0;
@@ -8593,9 +8593,9 @@ var require_signing_time = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/index.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/index.js
 var require_attributes = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/attributes/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_contentType = void 0;
@@ -8607,9 +8607,9 @@ var require_attributes = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_clear_attrs.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_clear_attrs.js
 var require_aa_clear_attrs = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_clear_attrs.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_clear_attrs.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ACClearAttrs = void 0;
@@ -8637,9 +8637,9 @@ var require_aa_clear_attrs = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_spec.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_spec.js
 var require_attr_spec = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_spec.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_spec.js"(exports2) {
     "use strict";
     var AttrSpec_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -8659,9 +8659,9 @@ var require_attr_spec = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_controls.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_controls.js
 var require_aa_controls = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_controls.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/aa_controls.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AAControls = void 0;
@@ -8706,9 +8706,9 @@ var require_aa_controls = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/issuer_serial.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/issuer_serial.js
 var require_issuer_serial = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/issuer_serial.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/issuer_serial.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.IssuerSerial = void 0;
@@ -8739,9 +8739,9 @@ var require_issuer_serial = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_digest_info.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_digest_info.js
 var require_object_digest_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_digest_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_digest_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ObjectDigestInfo = exports2.DigestedObjectType = void 0;
@@ -8777,9 +8777,9 @@ var require_object_digest_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/v2_form.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/v2_form.js
 var require_v2_form = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/v2_form.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/v2_form.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.V2Form = void 0;
@@ -8817,9 +8817,9 @@ var require_v2_form = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_issuer.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_issuer.js
 var require_attr_cert_issuer = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_issuer.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_issuer.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AttCertIssuer = void 0;
@@ -8850,9 +8850,9 @@ var require_attr_cert_issuer = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_validity_period.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_validity_period.js
 var require_attr_cert_validity_period = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_validity_period.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attr_cert_validity_period.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AttCertValidityPeriod = void 0;
@@ -8873,9 +8873,9 @@ var require_attr_cert_validity_period = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/holder.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/holder.js
 var require_holder = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/holder.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/holder.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Holder = void 0;
@@ -8915,9 +8915,9 @@ var require_holder = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate_info.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate_info.js
 var require_attribute_certificate_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AttributeCertificateInfo = exports2.AttCertVersion = void 0;
@@ -8982,9 +8982,9 @@ var require_attribute_certificate_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate.js
 var require_attribute_certificate = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/attribute_certificate.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.AttributeCertificate = void 0;
@@ -9009,9 +9009,9 @@ var require_attribute_certificate = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/class_list.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/class_list.js
 var require_class_list = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/class_list.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/class_list.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ClassList = exports2.ClassListFlags = void 0;
@@ -9025,9 +9025,9 @@ var require_class_list = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/security_category.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/security_category.js
 var require_security_category = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/security_category.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/security_category.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SecurityCategory = void 0;
@@ -9056,9 +9056,9 @@ var require_security_category = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/clearance.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/clearance.js
 var require_clearance = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/clearance.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/clearance.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.Clearance = void 0;
@@ -9089,9 +9089,9 @@ var require_clearance = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/ietf_attr_syntax.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/ietf_attr_syntax.js
 var require_ietf_attr_syntax = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/ietf_attr_syntax.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/ietf_attr_syntax.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.IetfAttrSyntax = exports2.IetfAttrSyntaxValueChoices = void 0;
@@ -9138,9 +9138,9 @@ var require_ietf_attr_syntax = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_identifiers.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_identifiers.js
 var require_object_identifiers2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_identifiers.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/object_identifiers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_at_clearance = exports2.id_at_role = exports2.id_at = exports2.id_aca_encAttrs = exports2.id_aca_group = exports2.id_aca_chargingIdentity = exports2.id_aca_accessIdentity = exports2.id_aca_authenticationInfo = exports2.id_aca = exports2.id_ce_targetInformation = exports2.id_pe_ac_proxying = exports2.id_pe_aaControls = exports2.id_pe_ac_auditIdentity = void 0;
@@ -9161,9 +9161,9 @@ var require_object_identifiers2 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/target.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/target.js
 var require_target = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/target.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/target.js"(exports2) {
     "use strict";
     var Targets_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -9240,9 +9240,9 @@ var require_target = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/proxy_info.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/proxy_info.js
 var require_proxy_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/proxy_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/proxy_info.js"(exports2) {
     "use strict";
     var ProxyInfo_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -9262,9 +9262,9 @@ var require_proxy_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/role_syntax.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/role_syntax.js
 var require_role_syntax = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/role_syntax.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/role_syntax.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.RoleSyntax = void 0;
@@ -9294,9 +9294,9 @@ var require_role_syntax = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/svce_auth_info.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/svce_auth_info.js
 var require_svce_auth_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/svce_auth_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/svce_auth_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SvceAuthInfo = void 0;
@@ -9324,9 +9324,9 @@ var require_svce_auth_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/index.js
+// ../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/index.js
 var require_cjs4 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-x509-attr/build/cjs/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-x509-attr/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -9353,9 +9353,9 @@ var require_cjs4 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/certificate_choices.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/certificate_choices.js
 var require_certificate_choices = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/certificate_choices.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/certificate_choices.js"(exports2) {
     "use strict";
     var CertificateSet_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -9418,9 +9418,9 @@ var require_certificate_choices = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/content_info.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/content_info.js
 var require_content_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/content_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/content_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ContentInfo = void 0;
@@ -9444,9 +9444,9 @@ var require_content_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/encapsulated_content_info.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/encapsulated_content_info.js
 var require_encapsulated_content_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/encapsulated_content_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/encapsulated_content_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.EncapsulatedContentInfo = exports2.EncapsulatedContent = void 0;
@@ -9488,9 +9488,9 @@ var require_encapsulated_content_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/encrypted_content_info.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/encrypted_content_info.js
 var require_encrypted_content_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/encrypted_content_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/encrypted_content_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.EncryptedContentInfo = exports2.EncryptedContent = void 0;
@@ -9547,9 +9547,9 @@ var require_encrypted_content_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/other_key_attribute.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/other_key_attribute.js
 var require_other_key_attribute = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/other_key_attribute.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/other_key_attribute.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.OtherKeyAttribute = void 0;
@@ -9573,9 +9573,9 @@ var require_other_key_attribute = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/key_agree_recipient_info.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/key_agree_recipient_info.js
 var require_key_agree_recipient_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/key_agree_recipient_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/key_agree_recipient_info.js"(exports2) {
     "use strict";
     var RecipientEncryptedKeys_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -9739,9 +9739,9 @@ var require_key_agree_recipient_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/key_trans_recipient_info.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/key_trans_recipient_info.js
 var require_key_trans_recipient_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/key_trans_recipient_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/key_trans_recipient_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.KeyTransRecipientInfo = exports2.RecipientIdentifier = void 0;
@@ -9791,9 +9791,9 @@ var require_key_trans_recipient_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/kek_recipient_info.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/kek_recipient_info.js
 var require_kek_recipient_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/kek_recipient_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/kek_recipient_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.KEKRecipientInfo = exports2.KEKIdentifier = void 0;
@@ -9846,9 +9846,9 @@ var require_kek_recipient_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/password_recipient_info.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/password_recipient_info.js
 var require_password_recipient_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/password_recipient_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/password_recipient_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.PasswordRecipientInfo = void 0;
@@ -9881,9 +9881,9 @@ var require_password_recipient_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_info.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_info.js
 var require_recipient_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.RecipientInfo = exports2.OtherRecipientInfo = void 0;
@@ -9956,9 +9956,9 @@ var require_recipient_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_infos.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_infos.js
 var require_recipient_infos = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_infos.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/recipient_infos.js"(exports2) {
     "use strict";
     var RecipientInfos_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -9978,9 +9978,9 @@ var require_recipient_infos = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/revocation_info_choice.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/revocation_info_choice.js
 var require_revocation_info_choice = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/revocation_info_choice.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/revocation_info_choice.js"(exports2) {
     "use strict";
     var RevocationInfoChoices_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -10035,9 +10035,9 @@ var require_revocation_info_choice = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/originator_info.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/originator_info.js
 var require_originator_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/originator_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/originator_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.OriginatorInfo = void 0;
@@ -10068,9 +10068,9 @@ var require_originator_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/enveloped_data.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/enveloped_data.js
 var require_enveloped_data = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/enveloped_data.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/enveloped_data.js"(exports2) {
     "use strict";
     var UnprotectedAttributes_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -10126,9 +10126,9 @@ var require_enveloped_data = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/object_identifiers.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/object_identifiers.js
 var require_object_identifiers3 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/object_identifiers.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/object_identifiers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_authData = exports2.id_encryptedData = exports2.id_digestedData = exports2.id_envelopedData = exports2.id_signedData = exports2.id_data = exports2.id_ct_contentInfo = void 0;
@@ -10142,9 +10142,9 @@ var require_object_identifiers3 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/signed_data.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/signed_data.js
 var require_signed_data = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/signed_data.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/signed_data.js"(exports2) {
     "use strict";
     var DigestAlgorithmIdentifiers_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -10204,9 +10204,9 @@ var require_signed_data = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/index.js
+// ../t/node_modules/@peculiar/asn1-cms/build/cjs/index.js
 var require_cjs5 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-cms/build/cjs/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-cms/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -10234,9 +10234,9 @@ var require_cjs5 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/object_identifiers.js
+// ../t/node_modules/@peculiar/asn1-ecc/build/cjs/object_identifiers.js
 var require_object_identifiers4 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/object_identifiers.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-ecc/build/cjs/object_identifiers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_sect571r1 = exports2.id_sect571k1 = exports2.id_secp521r1 = exports2.id_sect409r1 = exports2.id_sect409k1 = exports2.id_secp384r1 = exports2.id_sect283r1 = exports2.id_sect283k1 = exports2.id_secp256r1 = exports2.id_sect233r1 = exports2.id_sect233k1 = exports2.id_secp224r1 = exports2.id_sect163r2 = exports2.id_sect163k1 = exports2.id_secp192r1 = exports2.id_ecdsaWithSHA512 = exports2.id_ecdsaWithSHA384 = exports2.id_ecdsaWithSHA256 = exports2.id_ecdsaWithSHA224 = exports2.id_ecdsaWithSHA1 = exports2.id_ecMQV = exports2.id_ecDH = exports2.id_ecPublicKey = void 0;
@@ -10266,9 +10266,9 @@ var require_object_identifiers4 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/algorithms.js
+// ../t/node_modules/@peculiar/asn1-ecc/build/cjs/algorithms.js
 var require_algorithms = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/algorithms.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-ecc/build/cjs/algorithms.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ecdsaWithSHA512 = exports2.ecdsaWithSHA384 = exports2.ecdsaWithSHA256 = exports2.ecdsaWithSHA224 = exports2.ecdsaWithSHA1 = void 0;
@@ -10284,9 +10284,9 @@ var require_algorithms = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/rfc3279.js
+// ../t/node_modules/@peculiar/asn1-ecc/build/cjs/rfc3279.js
 var require_rfc3279 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/rfc3279.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-ecc/build/cjs/rfc3279.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SpecifiedECDomain = exports2.ECPVer = exports2.Curve = exports2.FieldElement = exports2.ECPoint = exports2.FieldID = void 0;
@@ -10383,9 +10383,9 @@ var require_rfc3279 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_parameters.js
+// ../t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_parameters.js
 var require_ec_parameters = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_parameters.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_parameters.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ECParameters = void 0;
@@ -10413,9 +10413,9 @@ var require_ec_parameters = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_private_key.js
+// ../t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_private_key.js
 var require_ec_private_key = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_private_key.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_private_key.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ECPrivateKey = void 0;
@@ -10452,9 +10452,9 @@ var require_ec_private_key = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_signature_value.js
+// ../t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_signature_value.js
 var require_ec_signature_value = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_signature_value.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-ecc/build/cjs/ec_signature_value.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.ECDSASigValue = void 0;
@@ -10481,9 +10481,9 @@ var require_ec_signature_value = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/index.js
+// ../t/node_modules/@peculiar/asn1-ecc/build/cjs/index.js
 var require_cjs6 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-ecc/build/cjs/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-ecc/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -10496,9 +10496,9 @@ var require_cjs6 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/object_identifiers.js
+// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/object_identifiers.js
 var require_object_identifiers5 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/object_identifiers.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/object_identifiers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_mgf1 = exports2.id_md5 = exports2.id_md2 = exports2.id_sha512_256 = exports2.id_sha512_224 = exports2.id_sha512 = exports2.id_sha384 = exports2.id_sha256 = exports2.id_sha224 = exports2.id_sha1 = exports2.id_sha512_256WithRSAEncryption = exports2.id_sha512_224WithRSAEncryption = exports2.id_sha512WithRSAEncryption = exports2.id_sha384WithRSAEncryption = exports2.id_sha256WithRSAEncryption = exports2.id_ssha224WithRSAEncryption = exports2.id_sha224WithRSAEncryption = exports2.id_sha1WithRSAEncryption = exports2.id_md5WithRSAEncryption = exports2.id_md2WithRSAEncryption = exports2.id_RSASSA_PSS = exports2.id_pSpecified = exports2.id_RSAES_OAEP = exports2.id_rsaEncryption = exports2.id_pkcs_1 = void 0;
@@ -10530,9 +10530,9 @@ var require_object_identifiers5 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/algorithms.js
+// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/algorithms.js
 var require_algorithms2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/algorithms.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/algorithms.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.sha512_256WithRSAEncryption = exports2.sha512_224WithRSAEncryption = exports2.sha512WithRSAEncryption = exports2.sha384WithRSAEncryption = exports2.sha256WithRSAEncryption = exports2.sha224WithRSAEncryption = exports2.sha1WithRSAEncryption = exports2.md5WithRSAEncryption = exports2.md2WithRSAEncryption = exports2.rsaEncryption = exports2.pSpecifiedEmpty = exports2.mgf1SHA1 = exports2.sha512_256 = exports2.sha512_224 = exports2.sha512 = exports2.sha384 = exports2.sha256 = exports2.sha224 = exports2.sha1 = exports2.md4 = exports2.md2 = void 0;
@@ -10573,9 +10573,9 @@ var require_algorithms2 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsaes_oaep.js
+// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsaes_oaep.js
 var require_rsaes_oaep = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsaes_oaep.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsaes_oaep.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.RSAES_OAEP = exports2.RsaEsOaepParams = void 0;
@@ -10619,9 +10619,9 @@ var require_rsaes_oaep = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pss.js
+// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pss.js
 var require_rsassa_pss = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pss.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pss.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.RSASSA_PSS = exports2.RsaSaPssParams = void 0;
@@ -10673,9 +10673,9 @@ var require_rsassa_pss = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pkcs1_v1_5.js
+// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pkcs1_v1_5.js
 var require_rsassa_pkcs1_v1_5 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pkcs1_v1_5.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/rsassa_pkcs1_v1_5.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.DigestInfo = void 0;
@@ -10696,9 +10696,9 @@ var require_rsassa_pkcs1_v1_5 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/index.js
+// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/index.js
 var require_parameters = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/parameters/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -10708,9 +10708,9 @@ var require_parameters = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/other_prime_info.js
+// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/other_prime_info.js
 var require_other_prime_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/other_prime_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/other_prime_info.js"(exports2) {
     "use strict";
     var OtherPrimeInfos_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -10757,9 +10757,9 @@ var require_other_prime_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_private_key.js
+// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_private_key.js
 var require_rsa_private_key = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_private_key.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_private_key.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.RSAPrivateKey = void 0;
@@ -10839,9 +10839,9 @@ var require_rsa_private_key = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_public_key.js
+// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_public_key.js
 var require_rsa_public_key = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_public_key.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/rsa_public_key.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.RSAPublicKey = void 0;
@@ -10868,9 +10868,9 @@ var require_rsa_public_key = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/index.js
+// ../t/node_modules/@peculiar/asn1-rsa/build/cjs/index.js
 var require_cjs7 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-rsa/build/cjs/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-rsa/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -10883,7 +10883,7 @@ var require_cjs7 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/node_modules/tslib/tslib.es6.js
+// ../t/node_modules/tsyringe/node_modules/tslib/tslib.es6.js
 var tslib_es6_exports2 = {};
 __export(tslib_es6_exports2, {
   __assign: () => __assign2,
@@ -11162,7 +11162,7 @@ function __classPrivateFieldSet2(receiver, privateMap, value2) {
   return privateMap.set(receiver, value2), value2;
 }
 var extendStatics2, __assign2, init_tslib_es62 = __esm({
-  "../../../../../../home/claude/t/node_modules/tsyringe/node_modules/tslib/tslib.es6.js"() {
+  "../t/node_modules/tsyringe/node_modules/tslib/tslib.es6.js"() {
     extendStatics2 = function(d, b) {
       return extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
         d2.__proto__ = b2;
@@ -11182,9 +11182,9 @@ var extendStatics2, __assign2, init_tslib_es62 = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/types/lifecycle.js
+// ../t/node_modules/tsyringe/dist/cjs/types/lifecycle.js
 var require_lifecycle = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/types/lifecycle.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/types/lifecycle.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var Lifecycle;
@@ -11195,9 +11195,9 @@ var require_lifecycle = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/types/index.js
+// ../t/node_modules/tsyringe/dist/cjs/types/index.js
 var require_types4 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/types/index.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/types/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var lifecycle_1 = require_lifecycle();
@@ -11207,9 +11207,9 @@ var require_types4 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/reflection-helpers.js
+// ../t/node_modules/tsyringe/dist/cjs/reflection-helpers.js
 var require_reflection_helpers = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/reflection-helpers.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/reflection-helpers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.defineInjectionTokenMetadata = exports2.getParamInfo = exports2.INJECTION_TOKEN_METADATA_KEY = void 0;
@@ -11235,9 +11235,9 @@ var require_reflection_helpers = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/class-provider.js
+// ../t/node_modules/tsyringe/dist/cjs/providers/class-provider.js
 var require_class_provider = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/class-provider.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/providers/class-provider.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isClassProvider = void 0;
@@ -11248,9 +11248,9 @@ var require_class_provider = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/factory-provider.js
+// ../t/node_modules/tsyringe/dist/cjs/providers/factory-provider.js
 var require_factory_provider = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/factory-provider.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/providers/factory-provider.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isFactoryProvider = void 0;
@@ -11261,9 +11261,9 @@ var require_factory_provider = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/lazy-helpers.js
+// ../t/node_modules/tsyringe/dist/cjs/lazy-helpers.js
 var require_lazy_helpers = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/lazy-helpers.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/lazy-helpers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.delay = exports2.DelayedConstructor = void 0;
@@ -11308,9 +11308,9 @@ var require_lazy_helpers = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/injection-token.js
+// ../t/node_modules/tsyringe/dist/cjs/providers/injection-token.js
 var require_injection_token = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/injection-token.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/providers/injection-token.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isConstructorToken = exports2.isTransformDescriptor = exports2.isTokenDescriptor = exports2.isNormalToken = void 0;
@@ -11334,9 +11334,9 @@ var require_injection_token = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/token-provider.js
+// ../t/node_modules/tsyringe/dist/cjs/providers/token-provider.js
 var require_token_provider = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/token-provider.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/providers/token-provider.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isTokenProvider = void 0;
@@ -11347,9 +11347,9 @@ var require_token_provider = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/value-provider.js
+// ../t/node_modules/tsyringe/dist/cjs/providers/value-provider.js
 var require_value_provider = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/value-provider.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/providers/value-provider.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isValueProvider = void 0;
@@ -11360,9 +11360,9 @@ var require_value_provider = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/index.js
+// ../t/node_modules/tsyringe/dist/cjs/providers/index.js
 var require_providers = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/index.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/providers/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var class_provider_1 = require_class_provider();
@@ -11388,9 +11388,9 @@ var require_providers = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/provider.js
+// ../t/node_modules/tsyringe/dist/cjs/providers/provider.js
 var require_provider = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/providers/provider.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/providers/provider.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isProvider = void 0;
@@ -11402,9 +11402,9 @@ var require_provider = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/registry-base.js
+// ../t/node_modules/tsyringe/dist/cjs/registry-base.js
 var require_registry_base = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/registry-base.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/registry-base.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var RegistryBase = class {
@@ -11442,9 +11442,9 @@ var require_registry_base = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/registry.js
+// ../t/node_modules/tsyringe/dist/cjs/registry.js
 var require_registry2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/registry.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/registry.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var registry_base_1 = require_registry_base(), Registry = class extends registry_base_1.default {
@@ -11453,9 +11453,9 @@ var require_registry2 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/resolution-context.js
+// ../t/node_modules/tsyringe/dist/cjs/resolution-context.js
 var require_resolution_context = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/resolution-context.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/resolution-context.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var ResolutionContext = class {
@@ -11467,9 +11467,9 @@ var require_resolution_context = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/error-helpers.js
+// ../t/node_modules/tsyringe/dist/cjs/error-helpers.js
 var require_error_helpers = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/error-helpers.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/error-helpers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.formatErrorCtor = void 0;
@@ -11489,9 +11489,9 @@ var require_error_helpers = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/types/disposable.js
+// ../t/node_modules/tsyringe/dist/cjs/types/disposable.js
 var require_disposable = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/types/disposable.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/types/disposable.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.isDisposable = void 0;
@@ -11502,9 +11502,9 @@ var require_disposable = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/interceptors.js
+// ../t/node_modules/tsyringe/dist/cjs/interceptors.js
 var require_interceptors = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/interceptors.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/interceptors.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.PostResolutionInterceptors = exports2.PreResolutionInterceptors = void 0;
@@ -11523,9 +11523,9 @@ var require_interceptors = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/dependency-container.js
+// ../t/node_modules/tsyringe/dist/cjs/dependency-container.js
 var require_dependency_container = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/dependency-container.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/dependency-container.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.instance = exports2.typeInfo = void 0;
@@ -11539,12 +11539,12 @@ var require_dependency_container = __commonJS({
         this.ensureNotDisposed();
         let provider;
         if (provider_1.isProvider(providerOrConstructor) ? provider = providerOrConstructor : provider = { useClass: providerOrConstructor }, providers_1.isTokenProvider(provider)) {
-          let path56 = [token], tokenProvider = provider;
+          let path57 = [token], tokenProvider = provider;
           for (; tokenProvider != null; ) {
             let currentToken = tokenProvider.useToken;
-            if (path56.includes(currentToken))
-              throw new Error(`Token registration cycle detected! ${[...path56, currentToken].join(" -> ")}`);
-            path56.push(currentToken);
+            if (path57.includes(currentToken))
+              throw new Error(`Token registration cycle detected! ${[...path57, currentToken].join(" -> ")}`);
+            path57.push(currentToken);
             let registration = this._registry.get(currentToken);
             registration && providers_1.isTokenProvider(registration.provider) ? tokenProvider = registration.provider : tokenProvider = null;
           }
@@ -11720,9 +11720,9 @@ var require_dependency_container = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/auto-injectable.js
+// ../t/node_modules/tsyringe/dist/cjs/decorators/auto-injectable.js
 var require_auto_injectable = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/auto-injectable.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/decorators/auto-injectable.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var reflection_helpers_1 = require_reflection_helpers(), dependency_container_1 = require_dependency_container(), injection_token_1 = require_injection_token(), error_helpers_1 = require_error_helpers();
@@ -11747,9 +11747,9 @@ var require_auto_injectable = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject.js
+// ../t/node_modules/tsyringe/dist/cjs/decorators/inject.js
 var require_inject = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/decorators/inject.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var reflection_helpers_1 = require_reflection_helpers();
@@ -11765,9 +11765,9 @@ var require_inject = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/injectable.js
+// ../t/node_modules/tsyringe/dist/cjs/decorators/injectable.js
 var require_injectable = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/injectable.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/decorators/injectable.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var reflection_helpers_1 = require_reflection_helpers(), dependency_container_1 = require_dependency_container(), dependency_container_2 = require_dependency_container();
@@ -11782,9 +11782,9 @@ var require_injectable = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/registry.js
+// ../t/node_modules/tsyringe/dist/cjs/decorators/registry.js
 var require_registry3 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/registry.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/decorators/registry.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es62(), __toCommonJS(tslib_es6_exports2)), dependency_container_1 = require_dependency_container();
@@ -11800,9 +11800,9 @@ var require_registry3 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/singleton.js
+// ../t/node_modules/tsyringe/dist/cjs/decorators/singleton.js
 var require_singleton = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/singleton.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/decorators/singleton.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var injectable_1 = require_injectable(), dependency_container_1 = require_dependency_container();
@@ -11815,9 +11815,9 @@ var require_singleton = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject-all.js
+// ../t/node_modules/tsyringe/dist/cjs/decorators/inject-all.js
 var require_inject_all = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject-all.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/decorators/inject-all.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var reflection_helpers_1 = require_reflection_helpers();
@@ -11833,9 +11833,9 @@ var require_inject_all = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject-all-with-transform.js
+// ../t/node_modules/tsyringe/dist/cjs/decorators/inject-all-with-transform.js
 var require_inject_all_with_transform = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject-all-with-transform.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/decorators/inject-all-with-transform.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var reflection_helpers_1 = require_reflection_helpers();
@@ -11852,9 +11852,9 @@ var require_inject_all_with_transform = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject-with-transform.js
+// ../t/node_modules/tsyringe/dist/cjs/decorators/inject-with-transform.js
 var require_inject_with_transform = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/inject-with-transform.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/decorators/inject-with-transform.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var reflection_helpers_1 = require_reflection_helpers();
@@ -11868,9 +11868,9 @@ var require_inject_with_transform = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/scoped.js
+// ../t/node_modules/tsyringe/dist/cjs/decorators/scoped.js
 var require_scoped = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/scoped.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/decorators/scoped.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var injectable_1 = require_injectable(), dependency_container_1 = require_dependency_container();
@@ -11885,9 +11885,9 @@ var require_scoped = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/index.js
+// ../t/node_modules/tsyringe/dist/cjs/decorators/index.js
 var require_decorators2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/decorators/index.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/decorators/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var auto_injectable_1 = require_auto_injectable();
@@ -11929,9 +11929,9 @@ var require_decorators2 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/instance-caching-factory.js
+// ../t/node_modules/tsyringe/dist/cjs/factories/instance-caching-factory.js
 var require_instance_caching_factory = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/instance-caching-factory.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/factories/instance-caching-factory.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     function instanceCachingFactory(factoryFunc) {
@@ -11942,9 +11942,9 @@ var require_instance_caching_factory = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/instance-per-container-caching-factory.js
+// ../t/node_modules/tsyringe/dist/cjs/factories/instance-per-container-caching-factory.js
 var require_instance_per_container_caching_factory = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/instance-per-container-caching-factory.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/factories/instance-per-container-caching-factory.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     function instancePerContainerCachingFactory(factoryFunc) {
@@ -11958,9 +11958,9 @@ var require_instance_per_container_caching_factory = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/predicate-aware-class-factory.js
+// ../t/node_modules/tsyringe/dist/cjs/factories/predicate-aware-class-factory.js
 var require_predicate_aware_class_factory = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/predicate-aware-class-factory.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/factories/predicate-aware-class-factory.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     function predicateAwareClassFactory(predicate, trueConstructor, falseConstructor, useCaching = !0) {
@@ -11974,9 +11974,9 @@ var require_predicate_aware_class_factory = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/index.js
+// ../t/node_modules/tsyringe/dist/cjs/factories/index.js
 var require_factories = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/factories/index.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/factories/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var instance_caching_factory_1 = require_instance_caching_factory();
@@ -11994,9 +11994,9 @@ var require_factories = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/index.js
+// ../t/node_modules/tsyringe/dist/cjs/index.js
 var require_cjs8 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/tsyringe/dist/cjs/index.js"(exports2) {
+  "../t/node_modules/tsyringe/dist/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es62(), __toCommonJS(tslib_es6_exports2));
@@ -12020,9 +12020,9 @@ var require_cjs8 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/attribute.js
+// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/attribute.js
 var require_attribute3 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/attribute.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/attribute.js"(exports2) {
     "use strict";
     var PKCS12AttrSet_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -12059,9 +12059,9 @@ var require_attribute3 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/authenticated_safe.js
+// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/authenticated_safe.js
 var require_authenticated_safe = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/authenticated_safe.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/authenticated_safe.js"(exports2) {
     "use strict";
     var AuthenticatedSafe_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -12081,9 +12081,9 @@ var require_authenticated_safe = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/object_identifiers.js
+// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/object_identifiers.js
 var require_object_identifiers6 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/object_identifiers.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/object_identifiers.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_bagtypes = exports2.id_pbewithSHAAnd40BitRC2_CBC = exports2.id_pbeWithSHAAnd128BitRC2_CBC = exports2.id_pbeWithSHAAnd2_KeyTripleDES_CBC = exports2.id_pbeWithSHAAnd3_KeyTripleDES_CBC = exports2.id_pbeWithSHAAnd40BitRC4 = exports2.id_pbeWithSHAAnd128BitRC4 = exports2.id_pkcs_12PbeIds = exports2.id_pkcs_12 = exports2.id_pkcs = exports2.id_rsadsi = void 0;
@@ -12101,9 +12101,9 @@ var require_object_identifiers6 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/types.js
+// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/types.js
 var require_types5 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/types.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/types.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_pkcs_9 = exports2.id_SafeContents = exports2.id_SecretBag = exports2.id_CRLBag = exports2.id_certBag = exports2.id_pkcs8ShroudedKeyBag = exports2.id_keyBag = void 0;
@@ -12118,9 +12118,9 @@ var require_types5 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/cert_bag.js
+// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/cert_bag.js
 var require_cert_bag = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/cert_bag.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/cert_bag.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_sdsiCertificate = exports2.id_x509Certificate = exports2.id_certTypes = exports2.CertBag = void 0;
@@ -12147,9 +12147,9 @@ var require_cert_bag = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/crl_bag.js
+// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/crl_bag.js
 var require_crl_bag = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/crl_bag.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/crl_bag.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.id_x509CRL = exports2.id_crlTypes = exports2.CRLBag = void 0;
@@ -12175,9 +12175,9 @@ var require_crl_bag = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs8/build/cjs/encrypted_private_key_info.js
+// ../t/node_modules/@peculiar/asn1-pkcs8/build/cjs/encrypted_private_key_info.js
 var require_encrypted_private_key_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs8/build/cjs/encrypted_private_key_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pkcs8/build/cjs/encrypted_private_key_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.EncryptedPrivateKeyInfo = exports2.EncryptedData = void 0;
@@ -12201,9 +12201,9 @@ var require_encrypted_private_key_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs8/build/cjs/private_key_info.js
+// ../t/node_modules/@peculiar/asn1-pkcs8/build/cjs/private_key_info.js
 var require_private_key_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs8/build/cjs/private_key_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pkcs8/build/cjs/private_key_info.js"(exports2) {
     "use strict";
     var Attributes_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -12257,9 +12257,9 @@ var require_private_key_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs8/build/cjs/index.js
+// ../t/node_modules/@peculiar/asn1-pkcs8/build/cjs/index.js
 var require_cjs9 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs8/build/cjs/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pkcs8/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -12268,9 +12268,9 @@ var require_cjs9 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/key_bag.js
+// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/key_bag.js
 var require_key_bag = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/key_bag.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/key_bag.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.KeyBag = void 0;
@@ -12283,9 +12283,9 @@ var require_key_bag = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/pkcs8_shrouded_key_bag.js
+// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/pkcs8_shrouded_key_bag.js
 var require_pkcs8_shrouded_key_bag = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/pkcs8_shrouded_key_bag.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/pkcs8_shrouded_key_bag.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.PKCS8ShroudedKeyBag = void 0;
@@ -12298,9 +12298,9 @@ var require_pkcs8_shrouded_key_bag = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/secret_bag.js
+// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/secret_bag.js
 var require_secret_bag = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/secret_bag.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/secret_bag.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.SecretBag = void 0;
@@ -12324,9 +12324,9 @@ var require_secret_bag = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/index.js
+// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/index.js
 var require_bags = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/bags/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -12339,9 +12339,9 @@ var require_bags = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/mac_data.js
+// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/mac_data.js
 var require_mac_data = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/mac_data.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/mac_data.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.MacData = void 0;
@@ -12369,9 +12369,9 @@ var require_mac_data = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/pfx.js
+// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/pfx.js
 var require_pfx = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/pfx.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/pfx.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.PFX = void 0;
@@ -12399,9 +12399,9 @@ var require_pfx = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/safe_bag.js
+// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/safe_bag.js
 var require_safe_bag = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/safe_bag.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/safe_bag.js"(exports2) {
     "use strict";
     var SafeContents_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -12446,9 +12446,9 @@ var require_safe_bag = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/index.js
+// ../t/node_modules/@peculiar/asn1-pfx/build/cjs/index.js
 var require_cjs10 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pfx/build/cjs/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pfx/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -12462,9 +12462,9 @@ var require_cjs10 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs9/build/cjs/index.js
+// ../t/node_modules/@peculiar/asn1-pkcs9/build/cjs/index.js
 var require_cjs11 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-pkcs9/build/cjs/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-pkcs9/build/cjs/index.js"(exports2) {
     "use strict";
     var ExtensionRequest_1, ExtendedCertificateAttributes_1, SMIMECapabilities_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -12758,9 +12758,9 @@ var require_cjs11 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/attributes.js
+// ../t/node_modules/@peculiar/asn1-csr/build/cjs/attributes.js
 var require_attributes2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/attributes.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-csr/build/cjs/attributes.js"(exports2) {
     "use strict";
     var Attributes_1;
     Object.defineProperty(exports2, "__esModule", { value: !0 });
@@ -12780,9 +12780,9 @@ var require_attributes2 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request_info.js
+// ../t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request_info.js
 var require_certification_request_info = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request_info.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request_info.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.CertificationRequestInfo = void 0;
@@ -12816,9 +12816,9 @@ var require_certification_request_info = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request.js
+// ../t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request.js
 var require_certification_request = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-csr/build/cjs/certification_request.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     exports2.CertificationRequest = void 0;
@@ -12847,9 +12847,9 @@ var require_certification_request = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/index.js
+// ../t/node_modules/@peculiar/asn1-csr/build/cjs/index.js
 var require_cjs12 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/asn1-csr/build/cjs/index.js"(exports2) {
+  "../t/node_modules/@peculiar/asn1-csr/build/cjs/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: !0 });
     var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
@@ -12859,9 +12859,9 @@ var require_cjs12 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@peculiar/x509/build/x509.cjs.js
+// ../t/node_modules/@peculiar/x509/build/x509.cjs.js
 var require_x509_cjs = __commonJS({
-  "../../../../../../home/claude/t/node_modules/@peculiar/x509/build/x509.cjs.js"(exports2) {
+  "../t/node_modules/@peculiar/x509/build/x509.cjs.js"(exports2) {
     "use strict";
     require_Reflect();
     var asn1Schema = require_cjs2(), asn1X509 = require_cjs3(), pvtsutils = require_build(), tslib = (init_tslib_es6(), __toCommonJS(tslib_es6_exports)), asn1Cms = require_cjs5(), asn1Ecc = require_cjs6(), asn1Rsa = require_cjs7(), tsyringe = require_cjs8(), asnPkcs9 = require_cjs11(), asn1Csr = require_cjs12();
@@ -15216,9 +15216,9 @@ var require_x509_cjs = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/selfsigned/index.js
+// ../t/node_modules/selfsigned/index.js
 var require_selfsigned = __commonJS({
-  "../../../../../../home/claude/t/node_modules/selfsigned/index.js"(exports2) {
+  "../t/node_modules/selfsigned/index.js"(exports2) {
     var { X509CertificateGenerator, X509Certificate: X509Certificate6, cryptoProvider, X509ChainBuilder, BasicConstraintsExtension, KeyUsagesExtension, KeyUsageFlags, ExtendedKeyUsageExtension, ExtendedKeyUsage, SubjectAlternativeNameExtension, GeneralName } = require_x509_cjs(), nodeCrypto = require("crypto"), crypto2 = nodeCrypto.webcrypto;
     cryptoProvider.set(crypto2);
     function toPositiveHex(hexString) {
@@ -15523,9 +15523,9 @@ var require_selfsigned = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/ws/lib/constants.js
+// ../t/node_modules/ws/lib/constants.js
 var require_constants = __commonJS({
-  "../../../../../../home/claude/t/node_modules/ws/lib/constants.js"(exports2, module2) {
+  "../t/node_modules/ws/lib/constants.js"(exports2, module2) {
     "use strict";
     var BINARY_TYPES = ["nodebuffer", "arraybuffer", "fragments"], hasBlob = typeof Blob < "u";
     hasBlob && BINARY_TYPES.push("blob");
@@ -15545,9 +15545,9 @@ var require_constants = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/ws/lib/buffer-util.js
+// ../t/node_modules/ws/lib/buffer-util.js
 var require_buffer_util = __commonJS({
-  "../../../../../../home/claude/t/node_modules/ws/lib/buffer-util.js"(exports2, module2) {
+  "../t/node_modules/ws/lib/buffer-util.js"(exports2, module2) {
     "use strict";
     var { EMPTY_BUFFER } = require_constants(), FastBuffer = Buffer[Symbol.species];
     function concat(list2, totalLength) {
@@ -15596,9 +15596,9 @@ var require_buffer_util = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/ws/lib/limiter.js
+// ../t/node_modules/ws/lib/limiter.js
 var require_limiter = __commonJS({
-  "../../../../../../home/claude/t/node_modules/ws/lib/limiter.js"(exports2, module2) {
+  "../t/node_modules/ws/lib/limiter.js"(exports2, module2) {
     "use strict";
     var kDone = Symbol("kDone"), kRun = Symbol("kRun"), Limiter = class {
       /**
@@ -15637,9 +15637,9 @@ var require_limiter = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/ws/lib/permessage-deflate.js
+// ../t/node_modules/ws/lib/permessage-deflate.js
 var require_permessage_deflate = __commonJS({
-  "../../../../../../home/claude/t/node_modules/ws/lib/permessage-deflate.js"(exports2, module2) {
+  "../t/node_modules/ws/lib/permessage-deflate.js"(exports2, module2) {
     "use strict";
     var zlib3 = require("zlib"), bufferUtil = require_buffer_util(), Limiter = require_limiter(), { kStatusCode } = require_constants(), FastBuffer = Buffer[Symbol.species], TRAILER = Buffer.from([0, 0, 255, 255]), kPerMessageDeflate = Symbol("permessage-deflate"), kTotalLength = Symbol("total-length"), kCallback = Symbol("callback"), kBuffers = Symbol("buffers"), kError = Symbol("error"), zlibLimiter, PerMessageDeflate2 = class {
       /**
@@ -15897,9 +15897,9 @@ var require_permessage_deflate = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/ws/lib/validation.js
+// ../t/node_modules/ws/lib/validation.js
 var require_validation = __commonJS({
-  "../../../../../../home/claude/t/node_modules/ws/lib/validation.js"(exports2, module2) {
+  "../t/node_modules/ws/lib/validation.js"(exports2, module2) {
     "use strict";
     var { isUtf8 } = require("buffer"), { hasBlob } = require_constants(), tokenChars = [
       0,
@@ -16089,9 +16089,9 @@ var require_validation = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/ws/lib/receiver.js
+// ../t/node_modules/ws/lib/receiver.js
 var require_receiver = __commonJS({
-  "../../../../../../home/claude/t/node_modules/ws/lib/receiver.js"(exports2, module2) {
+  "../t/node_modules/ws/lib/receiver.js"(exports2, module2) {
     "use strict";
     var { Writable } = require("stream"), PerMessageDeflate2 = require_permessage_deflate(), {
       BINARY_TYPES,
@@ -16590,9 +16590,9 @@ var require_receiver = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/ws/lib/sender.js
+// ../t/node_modules/ws/lib/sender.js
 var require_sender = __commonJS({
-  "../../../../../../home/claude/t/node_modules/ws/lib/sender.js"(exports2, module2) {
+  "../t/node_modules/ws/lib/sender.js"(exports2, module2) {
     "use strict";
     var { Duplex: Duplex2 } = require("stream"), { randomFillSync } = require("crypto"), {
       types: { isUint8Array }
@@ -16884,9 +16884,9 @@ var require_sender = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/ws/lib/event-target.js
+// ../t/node_modules/ws/lib/event-target.js
 var require_event_target = __commonJS({
-  "../../../../../../home/claude/t/node_modules/ws/lib/event-target.js"(exports2, module2) {
+  "../t/node_modules/ws/lib/event-target.js"(exports2, module2) {
     "use strict";
     var { kForOnEventAttribute, kListener } = require_constants(), kCode = Symbol("kCode"), kData = Symbol("kData"), kError = Symbol("kError"), kMessage = Symbol("kMessage"), kReason = Symbol("kReason"), kTarget = Symbol("kTarget"), kType = Symbol("kType"), kWasClean = Symbol("kWasClean"), Event = class {
       /**
@@ -17079,9 +17079,9 @@ var require_event_target = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/ws/lib/extension.js
+// ../t/node_modules/ws/lib/extension.js
 var require_extension2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/ws/lib/extension.js"(exports2, module2) {
+  "../t/node_modules/ws/lib/extension.js"(exports2, module2) {
     "use strict";
     var { tokenChars } = require_validation();
     function push(dest, name, elem) {
@@ -17164,9 +17164,9 @@ var require_extension2 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/ws/lib/websocket.js
+// ../t/node_modules/ws/lib/websocket.js
 var require_websocket = __commonJS({
-  "../../../../../../home/claude/t/node_modules/ws/lib/websocket.js"(exports2, module2) {
+  "../t/node_modules/ws/lib/websocket.js"(exports2, module2) {
     "use strict";
     var EventEmitter8 = require("events"), https10 = require("https"), http9 = require("http"), net12 = require("net"), tls2 = require("tls"), { randomBytes: randomBytes25, createHash: createHash34 } = require("crypto"), { Duplex: Duplex2, Readable: Readable4 } = require("stream"), { URL: URL2 } = require("url"), PerMessageDeflate2 = require_permessage_deflate(), Receiver2 = require_receiver(), Sender2 = require_sender(), { isBlob: isBlob2 } = require_validation(), {
       BINARY_TYPES,
@@ -17764,9 +17764,9 @@ var require_websocket = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/ws/lib/stream.js
+// ../t/node_modules/ws/lib/stream.js
 var require_stream = __commonJS({
-  "../../../../../../home/claude/t/node_modules/ws/lib/stream.js"(exports2, module2) {
+  "../t/node_modules/ws/lib/stream.js"(exports2, module2) {
     "use strict";
     var WebSocket2 = require_websocket(), { Duplex: Duplex2 } = require("stream");
     function emitClose(stream2) {
@@ -17830,9 +17830,9 @@ var require_stream = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/ws/lib/subprotocol.js
+// ../t/node_modules/ws/lib/subprotocol.js
 var require_subprotocol = __commonJS({
-  "../../../../../../home/claude/t/node_modules/ws/lib/subprotocol.js"(exports2, module2) {
+  "../t/node_modules/ws/lib/subprotocol.js"(exports2, module2) {
     "use strict";
     var { tokenChars } = require_validation();
     function parse3(header2) {
@@ -17865,9 +17865,9 @@ var require_subprotocol = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/ws/lib/websocket-server.js
+// ../t/node_modules/ws/lib/websocket-server.js
 var require_websocket_server = __commonJS({
-  "../../../../../../home/claude/t/node_modules/ws/lib/websocket-server.js"(exports2, module2) {
+  "../t/node_modules/ws/lib/websocket-server.js"(exports2, module2) {
     "use strict";
     var EventEmitter8 = require("events"), http9 = require("http"), { Duplex: Duplex2 } = require("stream"), { createHash: createHash34 } = require("crypto"), extension2 = require_extension2(), PerMessageDeflate2 = require_permessage_deflate(), subprotocol2 = require_subprotocol(), WebSocket2 = require_websocket(), { CLOSE_TIMEOUT, GUID, kWebSocket } = require_constants(), keyRegex = /^[+/0-9A-Za-z]{22}==$/, RUNNING = 0, CLOSING = 1, CLOSED = 2, WebSocketServer2 = class extends EventEmitter8 {
       /**
@@ -18179,9 +18179,9 @@ var require_websocket_server = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/pend/index.js
+// ../t/node_modules/pend/index.js
 var require_pend = __commonJS({
-  "../../../../../../home/claude/t/node_modules/pend/index.js"(exports2, module2) {
+  "../t/node_modules/pend/index.js"(exports2, module2) {
     module2.exports = Pend;
     function Pend() {
       this.pending = 0, this.max = 1 / 0, this.listeners = [], this.waiting = [], this.error = null;
@@ -18218,9 +18218,9 @@ var require_pend = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/yauzl/fd-slicer.js
+// ../t/node_modules/yauzl/fd-slicer.js
 var require_fd_slicer = __commonJS({
-  "../../../../../../home/claude/t/node_modules/yauzl/fd-slicer.js"(exports2) {
+  "../t/node_modules/yauzl/fd-slicer.js"(exports2) {
     var fs2 = require("fs"), util = require("util"), stream2 = require("stream"), Readable4 = stream2.Readable, PassThrough3 = stream2.PassThrough, Pend = require_pend(), EventEmitter8 = require("events").EventEmitter;
     exports2.BufferSlicer = BufferSlicer;
     exports2.FdSlicer = FdSlicer;
@@ -18315,9 +18315,9 @@ var require_fd_slicer = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/yauzl/crc32.js
+// ../t/node_modules/yauzl/crc32.js
 var require_crc32 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/yauzl/crc32.js"(exports2, module2) {
+  "../t/node_modules/yauzl/crc32.js"(exports2, module2) {
     var CRC_TABLE2 = new Int32Array([
       0,
       1996959894,
@@ -18586,9 +18586,9 @@ var require_crc32 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/yauzl/index.js
+// ../t/node_modules/yauzl/index.js
 var require_yauzl = __commonJS({
-  "../../../../../../home/claude/t/node_modules/yauzl/index.js"(exports2) {
+  "../t/node_modules/yauzl/index.js"(exports2) {
     var fs2 = require("fs"), zlib3 = require("zlib"), fd_slicer = require_fd_slicer(), util = require("util"), EventEmitter8 = require("events").EventEmitter, Transform3 = require("stream").Transform, PassThrough3 = require("stream").PassThrough, Writable = require("stream").Writable, crc322 = typeof zlib3.crc32 == "function" ? zlib3.crc32 : require_crc32();
     exports2.open = open14;
     exports2.fromFd = fromFd;
@@ -18606,9 +18606,9 @@ var require_yauzl = __commonJS({
     exports2.Entry = Entry;
     exports2.LocalFileHeader = LocalFileHeader;
     exports2.RandomAccessReader = RandomAccessReader;
-    function openPromise(path56, options2) {
+    function openPromise(path57, options2) {
       return new Promise((resolve, reject) => {
-        open14(path56, { ...options2, lazyEntries: !0 }, function(err, zipfile) {
+        open14(path57, { ...options2, lazyEntries: !0 }, function(err, zipfile) {
           if (err) return reject(err);
           resolve(zipfile);
         });
@@ -18638,8 +18638,8 @@ var require_yauzl = __commonJS({
         });
       });
     }
-    function open14(path56, options2, callback) {
-      typeof options2 == "function" && (callback = options2, options2 = null), options2 == null && (options2 = {}), options2.autoClose == null && (options2.autoClose = !0), options2.lazyEntries == null && (options2.lazyEntries = !1), options2.decodeStrings == null && (options2.decodeStrings = !0), options2.validateEntrySizes == null && (options2.validateEntrySizes = !0), options2.strictFileNames == null && (options2.strictFileNames = !1), callback == null && (callback = defaultCallback), fs2.open(path56, "r", function(err, fd) {
+    function open14(path57, options2, callback) {
+      typeof options2 == "function" && (callback = options2, options2 = null), options2 == null && (options2 = {}), options2.autoClose == null && (options2.autoClose = !0), options2.lazyEntries == null && (options2.lazyEntries = !1), options2.decodeStrings == null && (options2.decodeStrings = !0), options2.validateEntrySizes == null && (options2.validateEntrySizes = !0), options2.strictFileNames == null && (options2.strictFileNames = !1), callback == null && (callback = defaultCallback), fs2.open(path57, "r", function(err, fd) {
         if (err) return callback(err);
         fromFd(fd, options2, function(err2, zipfile) {
           err2 && fs2.close(fd, defaultCallback), callback(err2, zipfile);
@@ -19158,9 +19158,9 @@ var require_yauzl = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/buffer-crc32/dist/index.cjs
+// ../t/node_modules/buffer-crc32/dist/index.cjs
 var require_dist = __commonJS({
-  "../../../../../../home/claude/t/node_modules/buffer-crc32/dist/index.cjs"(exports2, module2) {
+  "../t/node_modules/buffer-crc32/dist/index.cjs"(exports2, module2) {
     "use strict";
     function getDefaultExportFromCjs(x2) {
       return x2 && x2.__esModule && Object.prototype.hasOwnProperty.call(x2, "default") ? x2.default : x2;
@@ -19457,9 +19457,9 @@ var require_dist = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/yazl/index.js
+// ../t/node_modules/yazl/index.js
 var require_yazl = __commonJS({
-  "../../../../../../home/claude/t/node_modules/yazl/index.js"(exports2) {
+  "../t/node_modules/yazl/index.js"(exports2) {
     var fs2 = require("fs"), Transform3 = require("stream").Transform, PassThrough3 = require("stream").PassThrough, zlib3 = require("zlib"), util = require("util"), EventEmitter8 = require("events").EventEmitter, errorMonitor = require("events").errorMonitor, crc322 = require_dist();
     exports2.ZipFile = ZipFile;
     exports2.dateToDosDateTime = dateToDosDateTime;
@@ -19806,9 +19806,9 @@ var require_yazl = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/unordered-array-remove/index.js
+// ../t/node_modules/unordered-array-remove/index.js
 var require_unordered_array_remove = __commonJS({
-  "../../../../../../home/claude/t/node_modules/unordered-array-remove/index.js"(exports2, module2) {
+  "../t/node_modules/unordered-array-remove/index.js"(exports2, module2) {
     module2.exports = remove;
     function remove(arr, i2) {
       if (!(i2 >= arr.length || i2 < 0)) {
@@ -19823,85 +19823,85 @@ var require_unordered_array_remove = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/isexe/windows.js
+// ../t/node_modules/isexe/windows.js
 var require_windows = __commonJS({
-  "../../../../../../home/claude/t/node_modules/isexe/windows.js"(exports2, module2) {
+  "../t/node_modules/isexe/windows.js"(exports2, module2) {
     module2.exports = isexe;
     isexe.sync = sync2;
     var fs2 = require("fs");
-    function checkPathExt(path56, options2) {
+    function checkPathExt(path57, options2) {
       var pathext = options2.pathExt !== void 0 ? options2.pathExt : process.env.PATHEXT;
       if (!pathext || (pathext = pathext.split(";"), pathext.indexOf("") !== -1))
         return !0;
       for (var i2 = 0; i2 < pathext.length; i2++) {
         var p = pathext[i2].toLowerCase();
-        if (p && path56.substr(-p.length).toLowerCase() === p)
+        if (p && path57.substr(-p.length).toLowerCase() === p)
           return !0;
       }
       return !1;
     }
-    function checkStat(stat35, path56, options2) {
-      return !stat35.isSymbolicLink() && !stat35.isFile() ? !1 : checkPathExt(path56, options2);
+    function checkStat(stat36, path57, options2) {
+      return !stat36.isSymbolicLink() && !stat36.isFile() ? !1 : checkPathExt(path57, options2);
     }
-    function isexe(path56, options2, cb) {
-      fs2.stat(path56, function(er, stat35) {
-        cb(er, er ? !1 : checkStat(stat35, path56, options2));
+    function isexe(path57, options2, cb) {
+      fs2.stat(path57, function(er, stat36) {
+        cb(er, er ? !1 : checkStat(stat36, path57, options2));
       });
     }
-    function sync2(path56, options2) {
-      return checkStat(fs2.statSync(path56), path56, options2);
+    function sync2(path57, options2) {
+      return checkStat(fs2.statSync(path57), path57, options2);
     }
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/isexe/mode.js
+// ../t/node_modules/isexe/mode.js
 var require_mode = __commonJS({
-  "../../../../../../home/claude/t/node_modules/isexe/mode.js"(exports2, module2) {
+  "../t/node_modules/isexe/mode.js"(exports2, module2) {
     module2.exports = isexe;
     isexe.sync = sync2;
     var fs2 = require("fs");
-    function isexe(path56, options2, cb) {
-      fs2.stat(path56, function(er, stat35) {
-        cb(er, er ? !1 : checkStat(stat35, options2));
+    function isexe(path57, options2, cb) {
+      fs2.stat(path57, function(er, stat36) {
+        cb(er, er ? !1 : checkStat(stat36, options2));
       });
     }
-    function sync2(path56, options2) {
-      return checkStat(fs2.statSync(path56), options2);
+    function sync2(path57, options2) {
+      return checkStat(fs2.statSync(path57), options2);
     }
-    function checkStat(stat35, options2) {
-      return stat35.isFile() && checkMode(stat35, options2);
+    function checkStat(stat36, options2) {
+      return stat36.isFile() && checkMode(stat36, options2);
     }
-    function checkMode(stat35, options2) {
-      var mod = stat35.mode, uid = stat35.uid, gid = stat35.gid, myUid = options2.uid !== void 0 ? options2.uid : process.getuid && process.getuid(), myGid = options2.gid !== void 0 ? options2.gid : process.getgid && process.getgid(), u = parseInt("100", 8), g = parseInt("010", 8), o = parseInt("001", 8), ug = u | g, ret = mod & o || mod & g && gid === myGid || mod & u && uid === myUid || mod & ug && myUid === 0;
+    function checkMode(stat36, options2) {
+      var mod = stat36.mode, uid = stat36.uid, gid = stat36.gid, myUid = options2.uid !== void 0 ? options2.uid : process.getuid && process.getuid(), myGid = options2.gid !== void 0 ? options2.gid : process.getgid && process.getgid(), u = parseInt("100", 8), g = parseInt("010", 8), o = parseInt("001", 8), ug = u | g, ret = mod & o || mod & g && gid === myGid || mod & u && uid === myUid || mod & ug && myUid === 0;
       return ret;
     }
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/isexe/index.js
+// ../t/node_modules/isexe/index.js
 var require_isexe = __commonJS({
-  "../../../../../../home/claude/t/node_modules/isexe/index.js"(exports2, module2) {
+  "../t/node_modules/isexe/index.js"(exports2, module2) {
     var fs2 = require("fs"), core;
     process.platform === "win32" || global.TESTING_WINDOWS ? core = require_windows() : core = require_mode();
     module2.exports = isexe;
     isexe.sync = sync2;
-    function isexe(path56, options2, cb) {
+    function isexe(path57, options2, cb) {
       if (typeof options2 == "function" && (cb = options2, options2 = {}), !cb) {
         if (typeof Promise != "function")
           throw new TypeError("callback not provided");
         return new Promise(function(resolve, reject) {
-          isexe(path56, options2 || {}, function(er, is) {
+          isexe(path57, options2 || {}, function(er, is) {
             er ? reject(er) : resolve(is);
           });
         });
       }
-      core(path56, options2 || {}, function(er, is) {
+      core(path57, options2 || {}, function(er, is) {
         er && (er.code === "EACCES" || options2 && options2.ignoreErrors) && (er = null, is = !1), cb(er, is);
       });
     }
-    function sync2(path56, options2) {
+    function sync2(path57, options2) {
       try {
-        return core.sync(path56, options2 || {});
+        return core.sync(path57, options2 || {});
       } catch (er) {
         if (options2 && options2.ignoreErrors || er.code === "EACCES")
           return !1;
@@ -19911,10 +19911,10 @@ var require_isexe = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/which/which.js
+// ../t/node_modules/which/which.js
 var require_which = __commonJS({
-  "../../../../../../home/claude/t/node_modules/which/which.js"(exports2, module2) {
-    var isWindows = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys", path56 = require("path"), COLON2 = isWindows ? ";" : ":", isexe = require_isexe(), getNotFoundError = (cmd) => Object.assign(new Error(`not found: ${cmd}`), { code: "ENOENT" }), getPathInfo = (cmd, opt) => {
+  "../t/node_modules/which/which.js"(exports2, module2) {
+    var isWindows = process.platform === "win32" || process.env.OSTYPE === "cygwin" || process.env.OSTYPE === "msys", path57 = require("path"), COLON2 = isWindows ? ";" : ":", isexe = require_isexe(), getNotFoundError = (cmd) => Object.assign(new Error(`not found: ${cmd}`), { code: "ENOENT" }), getPathInfo = (cmd, opt) => {
       let colon = opt.colon || COLON2, pathEnv = cmd.match(/\//) || isWindows && cmd.match(/\\/) ? [""] : [
         // windows always checks the cwd first
         ...isWindows ? [process.cwd()] : [],
@@ -19931,7 +19931,7 @@ var require_which = __commonJS({
       let { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt), found2 = [], step = (i2) => new Promise((resolve, reject) => {
         if (i2 === pathEnv.length)
           return opt.all && found2.length ? resolve(found2) : reject(getNotFoundError(cmd));
-        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path56.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
+        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path57.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
         resolve(subStep(p, i2, 0));
       }), subStep = (p, i2, ii) => new Promise((resolve, reject) => {
         if (ii === pathExt.length)
@@ -19951,7 +19951,7 @@ var require_which = __commonJS({
       opt = opt || {};
       let { pathEnv, pathExt, pathExtExe } = getPathInfo(cmd, opt), found2 = [];
       for (let i2 = 0; i2 < pathEnv.length; i2++) {
-        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path56.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
+        let ppRaw = pathEnv[i2], pathPart = /^".*"$/.test(ppRaw) ? ppRaw.slice(1, -1) : ppRaw, pCmd = path57.join(pathPart, cmd), p = !pathPart && /^\.[\\\/]/.test(cmd) ? cmd.slice(0, 2) + pCmd : pCmd;
         for (let j = 0; j < pathExt.length; j++) {
           let cur = p + pathExt[j];
           try {
@@ -19975,9 +19975,9 @@ var require_which = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/path-key/index.js
+// ../t/node_modules/path-key/index.js
 var require_path_key = __commonJS({
-  "../../../../../../home/claude/t/node_modules/path-key/index.js"(exports2, module2) {
+  "../t/node_modules/path-key/index.js"(exports2, module2) {
     "use strict";
     var pathKey2 = (options2 = {}) => {
       let environment = options2.env || process.env;
@@ -19988,11 +19988,11 @@ var require_path_key = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/cross-spawn/lib/util/resolveCommand.js
+// ../t/node_modules/cross-spawn/lib/util/resolveCommand.js
 var require_resolveCommand = __commonJS({
-  "../../../../../../home/claude/t/node_modules/cross-spawn/lib/util/resolveCommand.js"(exports2, module2) {
+  "../t/node_modules/cross-spawn/lib/util/resolveCommand.js"(exports2, module2) {
     "use strict";
-    var path56 = require("path"), which = require_which(), getPathKey = require_path_key();
+    var path57 = require("path"), which = require_which(), getPathKey = require_path_key();
     function resolveCommandAttempt(parsed, withoutPathExt) {
       let env = parsed.options.env || process.env, cwd = process.cwd(), hasCustomCwd = parsed.options.cwd != null, shouldSwitchCwd = hasCustomCwd && process.chdir !== void 0 && !process.chdir.disabled;
       if (shouldSwitchCwd)
@@ -20004,13 +20004,13 @@ var require_resolveCommand = __commonJS({
       try {
         resolved = which.sync(parsed.command, {
           path: env[getPathKey({ env })],
-          pathExt: withoutPathExt ? path56.delimiter : void 0
+          pathExt: withoutPathExt ? path57.delimiter : void 0
         });
       } catch {
       } finally {
         shouldSwitchCwd && process.chdir(cwd);
       }
-      return resolved && (resolved = path56.resolve(hasCustomCwd ? parsed.options.cwd : "", resolved)), resolved;
+      return resolved && (resolved = path57.resolve(hasCustomCwd ? parsed.options.cwd : "", resolved)), resolved;
     }
     function resolveCommand(parsed) {
       return resolveCommandAttempt(parsed) || resolveCommandAttempt(parsed, !0);
@@ -20019,9 +20019,9 @@ var require_resolveCommand = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/cross-spawn/lib/util/escape.js
+// ../t/node_modules/cross-spawn/lib/util/escape.js
 var require_escape = __commonJS({
-  "../../../../../../home/claude/t/node_modules/cross-spawn/lib/util/escape.js"(exports2, module2) {
+  "../t/node_modules/cross-spawn/lib/util/escape.js"(exports2, module2) {
     "use strict";
     var metaCharsRegExp = /([()\][%!^"`<>&|;, *?])/g;
     function escapeCommand(arg) {
@@ -20035,32 +20035,32 @@ var require_escape = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/shebang-regex/index.js
+// ../t/node_modules/shebang-regex/index.js
 var require_shebang_regex = __commonJS({
-  "../../../../../../home/claude/t/node_modules/shebang-regex/index.js"(exports2, module2) {
+  "../t/node_modules/shebang-regex/index.js"(exports2, module2) {
     "use strict";
     module2.exports = /^#!(.*)/;
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/shebang-command/index.js
+// ../t/node_modules/shebang-command/index.js
 var require_shebang_command = __commonJS({
-  "../../../../../../home/claude/t/node_modules/shebang-command/index.js"(exports2, module2) {
+  "../t/node_modules/shebang-command/index.js"(exports2, module2) {
     "use strict";
     var shebangRegex = require_shebang_regex();
     module2.exports = (string4 = "") => {
       let match = string4.match(shebangRegex);
       if (!match)
         return null;
-      let [path56, argument] = match[0].replace(/#! ?/, "").split(" "), binary = path56.split("/").pop();
+      let [path57, argument] = match[0].replace(/#! ?/, "").split(" "), binary = path57.split("/").pop();
       return binary === "env" ? argument : argument ? `${binary} ${argument}` : binary;
     };
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/cross-spawn/lib/util/readShebang.js
+// ../t/node_modules/cross-spawn/lib/util/readShebang.js
 var require_readShebang = __commonJS({
-  "../../../../../../home/claude/t/node_modules/cross-spawn/lib/util/readShebang.js"(exports2, module2) {
+  "../t/node_modules/cross-spawn/lib/util/readShebang.js"(exports2, module2) {
     "use strict";
     var fs2 = require("fs"), shebangCommand = require_shebang_command();
     function readShebang(command) {
@@ -20075,11 +20075,11 @@ var require_readShebang = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/cross-spawn/lib/parse.js
+// ../t/node_modules/cross-spawn/lib/parse.js
 var require_parse = __commonJS({
-  "../../../../../../home/claude/t/node_modules/cross-spawn/lib/parse.js"(exports2, module2) {
+  "../t/node_modules/cross-spawn/lib/parse.js"(exports2, module2) {
     "use strict";
-    var path56 = require("path"), resolveCommand = require_resolveCommand(), escape3 = require_escape(), readShebang = require_readShebang(), isWin = process.platform === "win32", isExecutableRegExp = /\.(?:com|exe)$/i, isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
+    var path57 = require("path"), resolveCommand = require_resolveCommand(), escape3 = require_escape(), readShebang = require_readShebang(), isWin = process.platform === "win32", isExecutableRegExp = /\.(?:com|exe)$/i, isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
     function detectShebang(parsed) {
       parsed.file = resolveCommand(parsed);
       let shebang = parsed.file && readShebang(parsed.file);
@@ -20091,7 +20091,7 @@ var require_parse = __commonJS({
       let commandFile = detectShebang(parsed), needsShell = !isExecutableRegExp.test(commandFile);
       if (parsed.options.forceShell || needsShell) {
         let needsDoubleEscapeMetaChars = isCmdShimRegExp.test(commandFile);
-        parsed.command = path56.normalize(parsed.command), parsed.command = escape3.command(parsed.command), parsed.args = parsed.args.map((arg) => escape3.argument(arg, needsDoubleEscapeMetaChars));
+        parsed.command = path57.normalize(parsed.command), parsed.command = escape3.command(parsed.command), parsed.args = parsed.args.map((arg) => escape3.argument(arg, needsDoubleEscapeMetaChars));
         let shellCommand = [parsed.command].concat(parsed.args).join(" ");
         parsed.args = ["/d", "/s", "/c", `"${shellCommand}"`], parsed.command = process.env.comspec || "cmd.exe", parsed.options.windowsVerbatimArguments = !0;
       }
@@ -20115,9 +20115,9 @@ var require_parse = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/cross-spawn/lib/enoent.js
+// ../t/node_modules/cross-spawn/lib/enoent.js
 var require_enoent = __commonJS({
-  "../../../../../../home/claude/t/node_modules/cross-spawn/lib/enoent.js"(exports2, module2) {
+  "../t/node_modules/cross-spawn/lib/enoent.js"(exports2, module2) {
     "use strict";
     var isWin = process.platform === "win32";
     function notFoundError(original, syscall) {
@@ -20157,9 +20157,9 @@ var require_enoent = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/cross-spawn/index.js
+// ../t/node_modules/cross-spawn/index.js
 var require_cross_spawn = __commonJS({
-  "../../../../../../home/claude/t/node_modules/cross-spawn/index.js"(exports2, module2) {
+  "../t/node_modules/cross-spawn/index.js"(exports2, module2) {
     "use strict";
     var cp4 = require("child_process"), parse3 = require_parse(), enoent = require_enoent();
     function spawn19(command, args2, options2) {
@@ -20178,18 +20178,18 @@ var require_cross_spawn = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/strip-final-newline/index.js
+// ../t/node_modules/strip-final-newline/index.js
 function stripFinalNewline(input2) {
   let LF2 = typeof input2 == "string" ? `
 ` : 10, CR2 = typeof input2 == "string" ? "\r" : 13;
   return input2[input2.length - 1] === LF2 && (input2 = input2.slice(0, -1)), input2[input2.length - 1] === CR2 && (input2 = input2.slice(0, -1)), input2;
 }
 var init_strip_final_newline = __esm({
-  "../../../../../../home/claude/t/node_modules/strip-final-newline/index.js"() {
+  "../t/node_modules/strip-final-newline/index.js"() {
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/npm-run-path/node_modules/path-key/index.js
+// ../t/node_modules/npm-run-path/node_modules/path-key/index.js
 function pathKey(options2 = {}) {
   let {
     env = process.env,
@@ -20198,13 +20198,13 @@ function pathKey(options2 = {}) {
   return platform2 !== "win32" ? "PATH" : Object.keys(env).reverse().find((key) => key.toUpperCase() === "PATH") || "Path";
 }
 var init_path_key = __esm({
-  "../../../../../../home/claude/t/node_modules/npm-run-path/node_modules/path-key/index.js"() {
+  "../t/node_modules/npm-run-path/node_modules/path-key/index.js"() {
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/npm-run-path/index.js
+// ../t/node_modules/npm-run-path/index.js
 var import_node_process, import_node_path5, import_node_url, npmRunPath, applyPreferLocal, applyExecPath, npmRunPathEnv, init_npm_run_path = __esm({
-  "../../../../../../home/claude/t/node_modules/npm-run-path/index.js"() {
+  "../t/node_modules/npm-run-path/index.js"() {
     import_node_process = __toESM(require("node:process"), 1), import_node_path5 = __toESM(require("node:path"), 1), import_node_url = require("node:url");
     init_path_key();
     npmRunPath = ({
@@ -20231,7 +20231,7 @@ var import_node_process, import_node_path5, import_node_url, npmRunPath, applyPr
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/mimic-fn/index.js
+// ../t/node_modules/mimic-fn/index.js
 function mimicFunction(to, from, { ignoreNonConfigurable = !1 } = {}) {
   let { name } = to;
   for (let property of Reflect.ownKeys(from))
@@ -20239,7 +20239,7 @@ function mimicFunction(to, from, { ignoreNonConfigurable = !1 } = {}) {
   return changePrototype(to, from), changeToString(to, from, name), to;
 }
 var copyProperty, canCopyProperty, changePrototype, wrappedToString, toStringDescriptor, toStringName, changeToString, init_mimic_fn = __esm({
-  "../../../../../../home/claude/t/node_modules/mimic-fn/index.js"() {
+  "../t/node_modules/mimic-fn/index.js"() {
     copyProperty = (to, from, property, ignoreNonConfigurable) => {
       if (property === "length" || property === "prototype" || property === "arguments" || property === "caller")
         return;
@@ -20258,9 +20258,9 @@ ${fromBody}`, toStringDescriptor = Object.getOwnPropertyDescriptor(Function.prot
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/onetime/index.js
+// ../t/node_modules/onetime/index.js
 var calledFunctions, onetime, onetime_default, init_onetime = __esm({
-  "../../../../../../home/claude/t/node_modules/onetime/index.js"() {
+  "../t/node_modules/onetime/index.js"() {
     init_mimic_fn();
     calledFunctions = /* @__PURE__ */ new WeakMap(), onetime = (function_, options2 = {}) => {
       if (typeof function_ != "function")
@@ -20283,9 +20283,9 @@ var calledFunctions, onetime, onetime_default, init_onetime = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/human-signals/build/src/realtime.js
+// ../t/node_modules/human-signals/build/src/realtime.js
 var getRealtimeSignals, getRealtimeSignal, SIGRTMIN, SIGRTMAX, init_realtime = __esm({
-  "../../../../../../home/claude/t/node_modules/human-signals/build/src/realtime.js"() {
+  "../t/node_modules/human-signals/build/src/realtime.js"() {
     getRealtimeSignals = () => {
       let length = SIGRTMAX - SIGRTMIN + 1;
       return Array.from({ length }, getRealtimeSignal);
@@ -20299,9 +20299,9 @@ var getRealtimeSignals, getRealtimeSignal, SIGRTMIN, SIGRTMAX, init_realtime = _
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/human-signals/build/src/core.js
+// ../t/node_modules/human-signals/build/src/core.js
 var SIGNALS, init_core = __esm({
-  "../../../../../../home/claude/t/node_modules/human-signals/build/src/core.js"() {
+  "../t/node_modules/human-signals/build/src/core.js"() {
     SIGNALS = [
       {
         name: "SIGHUP",
@@ -20576,9 +20576,9 @@ var SIGNALS, init_core = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/human-signals/build/src/signals.js
+// ../t/node_modules/human-signals/build/src/signals.js
 var import_node_os, getSignals, normalizeSignal, init_signals = __esm({
-  "../../../../../../home/claude/t/node_modules/human-signals/build/src/signals.js"() {
+  "../t/node_modules/human-signals/build/src/signals.js"() {
     import_node_os = require("node:os");
     init_core();
     init_realtime();
@@ -20601,9 +20601,9 @@ var import_node_os, getSignals, normalizeSignal, init_signals = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/human-signals/build/src/main.js
+// ../t/node_modules/human-signals/build/src/main.js
 var import_node_os2, getSignalsByName, getSignalByName, signalsByName, getSignalsByNumber, getSignalByNumber, findSignalByNumber, signalsByNumber, init_main = __esm({
-  "../../../../../../home/claude/t/node_modules/human-signals/build/src/main.js"() {
+  "../t/node_modules/human-signals/build/src/main.js"() {
     import_node_os2 = require("node:os");
     init_signals();
     getSignalsByName = () => {
@@ -20643,9 +20643,9 @@ var import_node_os2, getSignalsByName, getSignalByName, signalsByName, getSignal
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/execa/lib/error.js
+// ../t/node_modules/execa/lib/error.js
 var import_node_process2, getErrorPrefix, makeError, init_error = __esm({
-  "../../../../../../home/claude/t/node_modules/execa/lib/error.js"() {
+  "../t/node_modules/execa/lib/error.js"() {
     import_node_process2 = __toESM(require("node:process"), 1);
     init_main();
     getErrorPrefix = ({ timedOut, timeout, errorCode: errorCode2, signal, signalDescription, exitCode, isCanceled }) => timedOut ? `timed out after ${timeout} milliseconds` : isCanceled ? "was canceled" : errorCode2 !== void 0 ? `failed with ${errorCode2}` : signal !== void 0 ? `was killed with ${signal} (${signalDescription})` : exitCode !== void 0 ? `failed with exit code ${exitCode}` : "failed", makeError = ({
@@ -20671,9 +20671,9 @@ ${error62.message}` : execaMessage, message = [shortMessage, stderr, stdout].fil
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/execa/lib/stdio.js
+// ../t/node_modules/execa/lib/stdio.js
 var aliases, hasAlias, normalizeStdio, init_stdio = __esm({
-  "../../../../../../home/claude/t/node_modules/execa/lib/stdio.js"() {
+  "../t/node_modules/execa/lib/stdio.js"() {
     aliases = ["stdin", "stdout", "stderr"], hasAlias = (options2) => aliases.some((alias) => options2[alias] !== void 0), normalizeStdio = (options2) => {
       if (!options2)
         return;
@@ -20692,9 +20692,9 @@ var aliases, hasAlias, normalizeStdio, init_stdio = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/signal-exit/signals.js
+// ../t/node_modules/signal-exit/signals.js
 var require_signals = __commonJS({
-  "../../../../../../home/claude/t/node_modules/signal-exit/signals.js"(exports2, module2) {
+  "../t/node_modules/signal-exit/signals.js"(exports2, module2) {
     module2.exports = [
       "SIGABRT",
       "SIGALRM",
@@ -20725,9 +20725,9 @@ var require_signals = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/signal-exit/index.js
+// ../t/node_modules/signal-exit/index.js
 var require_signal_exit = __commonJS({
-  "../../../../../../home/claude/t/node_modules/signal-exit/index.js"(exports2, module2) {
+  "../t/node_modules/signal-exit/index.js"(exports2, module2) {
     var process6 = global.process, processOk = function(process7) {
       return process7 && typeof process7 == "object" && typeof process7.removeListener == "function" && typeof process7.emit == "function" && typeof process7.reallyExit == "function" && typeof process7.listeners == "function" && typeof process7.kill == "function" && typeof process7.pid == "number" && typeof process7.on == "function";
     };
@@ -20786,9 +20786,9 @@ var require_signal_exit = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/execa/lib/kill.js
+// ../t/node_modules/execa/lib/kill.js
 var import_node_os3, import_signal_exit, DEFAULT_FORCE_KILL_TIMEOUT, spawnedKill, setKillTimeout, shouldForceKill, isSigterm, getForceKillAfterTimeout, spawnedCancel, timeoutKill, setupTimeout, validateTimeout, setExitHandler, init_kill = __esm({
-  "../../../../../../home/claude/t/node_modules/execa/lib/kill.js"() {
+  "../t/node_modules/execa/lib/kill.js"() {
     import_node_os3 = __toESM(require("node:os"), 1), import_signal_exit = __toESM(require_signal_exit(), 1), DEFAULT_FORCE_KILL_TIMEOUT = 1e3 * 5, spawnedKill = (kill, signal = "SIGTERM", options2 = {}) => {
       let killResult = kill(signal);
       return setKillTimeout(kill, signal, options2, killResult), killResult;
@@ -20836,7 +20836,7 @@ var import_node_os3, import_signal_exit, DEFAULT_FORCE_KILL_TIMEOUT, spawnedKill
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/is-stream/index.js
+// ../t/node_modules/is-stream/index.js
 function isStream(stream2) {
   return stream2 !== null && typeof stream2 == "object" && typeof stream2.pipe == "function";
 }
@@ -20844,13 +20844,13 @@ function isWritableStream(stream2) {
   return isStream(stream2) && stream2.writable !== !1 && typeof stream2._write == "function" && typeof stream2._writableState == "object";
 }
 var init_is_stream = __esm({
-  "../../../../../../home/claude/t/node_modules/is-stream/index.js"() {
+  "../t/node_modules/is-stream/index.js"() {
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/execa/lib/pipe.js
+// ../t/node_modules/execa/lib/pipe.js
 var import_node_fs3, import_node_child_process, isExecaChildProcess, pipeToTarget, addPipeMethods, init_pipe = __esm({
-  "../../../../../../home/claude/t/node_modules/execa/lib/pipe.js"() {
+  "../t/node_modules/execa/lib/pipe.js"() {
     import_node_fs3 = require("node:fs"), import_node_child_process = require("node:child_process");
     init_is_stream();
     isExecaChildProcess = (target) => target instanceof import_node_child_process.ChildProcess && typeof target.then == "function", pipeToTarget = (spawned, streamName, target) => {
@@ -20869,9 +20869,9 @@ var import_node_fs3, import_node_child_process, isExecaChildProcess, pipeToTarge
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/get-stream/buffer-stream.js
+// ../t/node_modules/get-stream/buffer-stream.js
 var require_buffer_stream = __commonJS({
-  "../../../../../../home/claude/t/node_modules/get-stream/buffer-stream.js"(exports2, module2) {
+  "../t/node_modules/get-stream/buffer-stream.js"(exports2, module2) {
     "use strict";
     var { PassThrough: PassThroughStream } = require("stream");
     module2.exports = (options2) => {
@@ -20888,9 +20888,9 @@ var require_buffer_stream = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/get-stream/index.js
+// ../t/node_modules/get-stream/index.js
 var require_get_stream = __commonJS({
-  "../../../../../../home/claude/t/node_modules/get-stream/index.js"(exports2, module2) {
+  "../t/node_modules/get-stream/index.js"(exports2, module2) {
     "use strict";
     var { constants: BufferConstants } = require("buffer"), stream2 = require("stream"), { promisify: promisify9 } = require("util"), bufferStream = require_buffer_stream(), streamPipelinePromisified = promisify9(stream2.pipeline), MaxBufferError = class extends Error {
       constructor() {
@@ -20927,9 +20927,9 @@ var require_get_stream = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/merge-stream/index.js
+// ../t/node_modules/merge-stream/index.js
 var require_merge_stream = __commonJS({
-  "../../../../../../home/claude/t/node_modules/merge-stream/index.js"(exports2, module2) {
+  "../t/node_modules/merge-stream/index.js"(exports2, module2) {
     "use strict";
     var { PassThrough: PassThrough3 } = require("stream");
     module2.exports = function() {
@@ -20950,9 +20950,9 @@ var require_merge_stream = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/execa/lib/stream.js
+// ../t/node_modules/execa/lib/stream.js
 var import_node_fs4, import_get_stream, import_merge_stream, validateInputOptions, getInputSync, handleInputSync, getInput, handleInput, makeAllStream, getBufferedData, getStreamPromise, getSpawnedResult, init_stream = __esm({
-  "../../../../../../home/claude/t/node_modules/execa/lib/stream.js"() {
+  "../t/node_modules/execa/lib/stream.js"() {
     import_node_fs4 = require("node:fs");
     init_is_stream();
     import_get_stream = __toESM(require_get_stream(), 1), import_merge_stream = __toESM(require_merge_stream(), 1), validateInputOptions = (input2) => {
@@ -20999,9 +20999,9 @@ var import_node_fs4, import_get_stream, import_merge_stream, validateInputOption
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/execa/lib/promise.js
+// ../t/node_modules/execa/lib/promise.js
 var nativePromisePrototype, descriptors, mergePromise, getSpawnedPromise, init_promise = __esm({
-  "../../../../../../home/claude/t/node_modules/execa/lib/promise.js"() {
+  "../t/node_modules/execa/lib/promise.js"() {
     nativePromisePrototype = (async () => {
     })().constructor.prototype, descriptors = ["then", "catch", "finally"].map((property) => [
       property,
@@ -21023,9 +21023,9 @@ var nativePromisePrototype, descriptors, mergePromise, getSpawnedPromise, init_p
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/execa/lib/command.js
+// ../t/node_modules/execa/lib/command.js
 var import_node_buffer, import_node_child_process2, normalizeArgs, NO_ESCAPE_REGEXP, DOUBLE_QUOTES_REGEXP, escapeArg, joinCommand, getEscapedCommand, SPACES_REGEXP, parseExpression, concatTokens, parseTemplate, parseTemplates, init_command = __esm({
-  "../../../../../../home/claude/t/node_modules/execa/lib/command.js"() {
+  "../t/node_modules/execa/lib/command.js"() {
     import_node_buffer = require("node:buffer"), import_node_child_process2 = require("node:child_process"), normalizeArgs = (file2, args2 = []) => Array.isArray(args2) ? [file2, ...args2] : [file2], NO_ESCAPE_REGEXP = /^[\w.-]+$/, DOUBLE_QUOTES_REGEXP = /"/g, escapeArg = (arg) => typeof arg != "string" || NO_ESCAPE_REGEXP.test(arg) ? arg : `"${arg.replace(DOUBLE_QUOTES_REGEXP, '\\"')}"`, joinCommand = (file2, args2) => normalizeArgs(file2, args2).join(" "), getEscapedCommand = (file2, args2) => normalizeArgs(file2, args2).map((arg) => escapeArg(arg)).join(" "), SPACES_REGEXP = / +/g, parseExpression = (expression) => {
       let typeOfExpression = typeof expression;
       if (typeOfExpression === "string")
@@ -21068,9 +21068,9 @@ var import_node_buffer, import_node_child_process2, normalizeArgs, NO_ESCAPE_REG
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/execa/lib/verbose.js
+// ../t/node_modules/execa/lib/verbose.js
 var import_node_util, import_node_process3, verboseDefault, padField, getTimestamp, logCommand, init_verbose = __esm({
-  "../../../../../../home/claude/t/node_modules/execa/lib/verbose.js"() {
+  "../t/node_modules/execa/lib/verbose.js"() {
     import_node_util = require("node:util"), import_node_process3 = __toESM(require("node:process"), 1), verboseDefault = (0, import_node_util.debuglog)("execa").enabled, padField = (field, padding) => String(field).padStart(padding, "0"), getTimestamp = () => {
       let date5 = /* @__PURE__ */ new Date();
       return `${padField(date5.getHours(), 2)}:${padField(date5.getMinutes(), 2)}:${padField(date5.getSeconds(), 2)}.${padField(date5.getMilliseconds(), 3)}`;
@@ -21081,7 +21081,7 @@ var import_node_util, import_node_process3, verboseDefault, padField, getTimesta
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/execa/index.js
+// ../t/node_modules/execa/index.js
 function execa(file2, args2, options2) {
   let parsed = handleArguments(file2, args2, options2), command = joinCommand(file2, args2), escapedCommand = getEscapedCommand(file2, args2);
   logCommand(escapedCommand, parsed.options), validateTimeout(parsed.options);
@@ -21207,7 +21207,7 @@ function create$(options2) {
   }, $2;
 }
 var import_node_buffer2, import_node_path6, import_node_child_process3, import_node_process4, import_cross_spawn, DEFAULT_MAX_BUFFER, getEnv, handleArguments, handleOutput, normalizeScriptStdin, normalizeScriptOptions, $, init_execa = __esm({
-  "../../../../../../home/claude/t/node_modules/execa/index.js"() {
+  "../t/node_modules/execa/index.js"() {
     import_node_buffer2 = require("node:buffer"), import_node_path6 = __toESM(require("node:path"), 1), import_node_child_process3 = __toESM(require("node:child_process"), 1), import_node_process4 = __toESM(require("node:process"), 1), import_cross_spawn = __toESM(require_cross_spawn(), 1);
     init_strip_final_newline();
     init_npm_run_path();
@@ -21251,9 +21251,9 @@ var import_node_buffer2, import_node_path6, import_node_child_process3, import_n
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/default-gateway/index.js
+// ../t/node_modules/default-gateway/index.js
 var import_node_net4, import_node_os4, plat, dests, promise2, sync, gateway4sync, init_default_gateway = __esm({
-  "../../../../../../home/claude/t/node_modules/default-gateway/index.js"() {
+  "../t/node_modules/default-gateway/index.js"() {
     import_node_net4 = require("node:net");
     init_execa();
     import_node_os4 = require("node:os"), plat = (0, import_node_os4.platform)(), dests = /* @__PURE__ */ new Set(["default", "0.0.0.0", "0.0.0.0/0", "::", "::/0"]);
@@ -21437,9 +21437,9 @@ var import_node_net4, import_node_os4, plat, dests, promise2, sync, gateway4sync
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/ms/index.js
+// ../t/node_modules/ms/index.js
 var require_ms = __commonJS({
-  "../../../../../../home/claude/t/node_modules/ms/index.js"(exports2, module2) {
+  "../t/node_modules/ms/index.js"(exports2, module2) {
     var s3 = 1e3, m2 = s3 * 60, h2 = m2 * 60, d = h2 * 24, w = d * 7, y = d * 365.25;
     module2.exports = function(val, options2) {
       options2 = options2 || {};
@@ -21519,9 +21519,9 @@ var require_ms = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/debug/src/common.js
+// ../t/node_modules/debug/src/common.js
 var require_common = __commonJS({
-  "../../../../../../home/claude/t/node_modules/debug/src/common.js"(exports2, module2) {
+  "../t/node_modules/debug/src/common.js"(exports2, module2) {
     function setup(env) {
       createDebug.debug = createDebug, createDebug.default = createDebug, createDebug.coerce = coerce, createDebug.disable = disable, createDebug.enable = enable, createDebug.enabled = enabled, createDebug.humanize = require_ms(), createDebug.destroy = destroy, Object.keys(env).forEach((key) => {
         createDebug[key] = env[key];
@@ -21613,9 +21613,9 @@ var require_common = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/debug/src/browser.js
+// ../t/node_modules/debug/src/browser.js
 var require_browser = __commonJS({
-  "../../../../../../home/claude/t/node_modules/debug/src/browser.js"(exports2, module2) {
+  "../t/node_modules/debug/src/browser.js"(exports2, module2) {
     exports2.formatArgs = formatArgs;
     exports2.save = save;
     exports2.load = load;
@@ -21761,9 +21761,9 @@ var require_browser = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/has-flag/index.js
+// ../t/node_modules/has-flag/index.js
 var require_has_flag = __commonJS({
-  "../../../../../../home/claude/t/node_modules/has-flag/index.js"(exports2, module2) {
+  "../t/node_modules/has-flag/index.js"(exports2, module2) {
     "use strict";
     module2.exports = (flag3, argv = process.argv) => {
       let prefix = flag3.startsWith("-") ? "" : flag3.length === 1 ? "-" : "--", position = argv.indexOf(prefix + flag3), terminatorPosition = argv.indexOf("--");
@@ -21772,9 +21772,9 @@ var require_has_flag = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/supports-color/index.js
+// ../t/node_modules/supports-color/index.js
 var require_supports_color = __commonJS({
-  "../../../../../../home/claude/t/node_modules/supports-color/index.js"(exports2, module2) {
+  "../t/node_modules/supports-color/index.js"(exports2, module2) {
     "use strict";
     var os9 = require("os"), tty = require("tty"), hasFlag = require_has_flag(), { env } = process, forceColor;
     hasFlag("no-color") || hasFlag("no-colors") || hasFlag("color=false") || hasFlag("color=never") ? forceColor = 0 : (hasFlag("color") || hasFlag("colors") || hasFlag("color=true") || hasFlag("color=always")) && (forceColor = 1);
@@ -21832,9 +21832,9 @@ var require_supports_color = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/debug/src/node.js
+// ../t/node_modules/debug/src/node.js
 var require_node = __commonJS({
-  "../../../../../../home/claude/t/node_modules/debug/src/node.js"(exports2, module2) {
+  "../t/node_modules/debug/src/node.js"(exports2, module2) {
     var tty = require("tty"), util = require("util");
     exports2.init = init;
     exports2.log = log2;
@@ -21978,14 +21978,14 @@ var require_node = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/debug/src/index.js
+// ../t/node_modules/debug/src/index.js
 var require_src = __commonJS({
-  "../../../../../../home/claude/t/node_modules/debug/src/index.js"(exports2, module2) {
+  "../t/node_modules/debug/src/index.js"(exports2, module2) {
     typeof process > "u" || process.type === "renderer" || process.browser === !0 || process.__nwjs ? module2.exports = require_browser() : module2.exports = require_node();
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/data-uri-to-buffer/dist/index.js
+// ../t/node_modules/data-uri-to-buffer/dist/index.js
 function dataUriToBuffer(uri) {
   if (!/^data:/i.test(uri))
     throw new TypeError('`uri` does not appear to be a Data URI (must begin with "data:")');
@@ -22001,14 +22001,14 @@ function dataUriToBuffer(uri) {
   return buffer.type = type2, buffer.typeFull = typeFull, buffer.charset = charset, buffer;
 }
 var dist_default, init_dist = __esm({
-  "../../../../../../home/claude/t/node_modules/data-uri-to-buffer/dist/index.js"() {
+  "../t/node_modules/data-uri-to-buffer/dist/index.js"() {
     dist_default = dataUriToBuffer;
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/web-streams-polyfill/dist/ponyfill.es2018.js
+// ../t/node_modules/web-streams-polyfill/dist/ponyfill.es2018.js
 var require_ponyfill_es2018 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/web-streams-polyfill/dist/ponyfill.es2018.js"(exports2, module2) {
+  "../t/node_modules/web-streams-polyfill/dist/ponyfill.es2018.js"(exports2, module2) {
     (function(global2, factory) {
       typeof exports2 == "object" && typeof module2 < "u" ? factory(exports2) : typeof define == "function" && define.amd ? define(["exports"], factory) : (global2 = typeof globalThis < "u" ? globalThis : global2 || self, factory(global2.WebStreamsPolyfill = {}));
     })(exports2, (function(exports3) {
@@ -24652,9 +24652,9 @@ var require_ponyfill_es2018 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/fetch-blob/streams.cjs
+// ../t/node_modules/fetch-blob/streams.cjs
 var require_streams = __commonJS({
-  "../../../../../../home/claude/t/node_modules/fetch-blob/streams.cjs"() {
+  "../t/node_modules/fetch-blob/streams.cjs"() {
     if (!globalThis.ReadableStream)
       try {
         let process6 = require("node:process"), { emitWarning } = process6;
@@ -24684,7 +24684,7 @@ var require_streams = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/fetch-blob/index.js
+// ../t/node_modules/fetch-blob/index.js
 async function* toIterator(parts, clone3 = !0) {
   for (let part of parts)
     if ("stream" in part)
@@ -24713,7 +24713,7 @@ async function* toIterator(parts, clone3 = !0) {
     }
 }
 var import_streams, POOL_SIZE, _Blob, Blob3, fetch_blob_default, init_fetch_blob = __esm({
-  "../../../../../../home/claude/t/node_modules/fetch-blob/index.js"() {
+  "../t/node_modules/fetch-blob/index.js"() {
     import_streams = __toESM(require_streams(), 1);
     POOL_SIZE = 65536;
     _Blob = class Blob2 {
@@ -24841,9 +24841,9 @@ var import_streams, POOL_SIZE, _Blob, Blob3, fetch_blob_default, init_fetch_blob
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/fetch-blob/file.js
+// ../t/node_modules/fetch-blob/file.js
 var _File, File3, file_default, init_file = __esm({
-  "../../../../../../home/claude/t/node_modules/fetch-blob/file.js"() {
+  "../t/node_modules/fetch-blob/file.js"() {
     init_fetch_blob();
     _File = class extends fetch_blob_default {
       #lastModified = 0;
@@ -24877,7 +24877,7 @@ var _File, File3, file_default, init_file = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/formdata-polyfill/esm.min.js
+// ../t/node_modules/formdata-polyfill/esm.min.js
 function formDataToBlob(F2, B = fetch_blob_default) {
   var b = `${r()}${r()}`.replace(/\./g, "").slice(-28).padStart(32, "-"), c = [], p = `--${b}\r
 Content-Disposition: form-data; name="`;
@@ -24892,7 +24892,7 @@ Content-Type: ${v.type || "application/octet-stream"}\r
 `)), c.push(`--${b}--`), new B(c, { type: "multipart/form-data; boundary=" + b });
 }
 var t, i, h, r, m, f, e, x, FormData, init_esm_min = __esm({
-  "../../../../../../home/claude/t/node_modules/formdata-polyfill/esm.min.js"() {
+  "../t/node_modules/formdata-polyfill/esm.min.js"() {
     init_fetch_blob();
     init_file();
     ({ toStringTag: t, iterator: i, hasInstance: h } = Symbol), r = Math.random, m = "append,set,get,getAll,delete,keys,values,entries,forEach,constructor".split(","), f = (a, b, c) => (a += "", /^(Blob|File)$/.test(b && b[t]) ? [(c = c !== void 0 ? c + "" : b[t] == "File" ? b.name : "blob", a), b.name !== c || b[t] == "blob" ? new file_default([b], c, b) : b] : [a, b + ""]), e = (c, f3) => (f3 ? c : c.replace(/\r?\n|\r/g, `\r
@@ -24954,9 +24954,9 @@ var t, i, h, r, m, f, e, x, FormData, init_esm_min = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/node-fetch/src/errors/base.js
+// ../t/node_modules/node-fetch/src/errors/base.js
 var FetchBaseError, init_base = __esm({
-  "../../../../../../home/claude/t/node_modules/node-fetch/src/errors/base.js"() {
+  "../t/node_modules/node-fetch/src/errors/base.js"() {
     FetchBaseError = class extends Error {
       constructor(message, type2) {
         super(message), Error.captureStackTrace(this, this.constructor), this.type = type2;
@@ -24971,9 +24971,9 @@ var FetchBaseError, init_base = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/node-fetch/src/errors/fetch-error.js
+// ../t/node_modules/node-fetch/src/errors/fetch-error.js
 var FetchError, init_fetch_error = __esm({
-  "../../../../../../home/claude/t/node_modules/node-fetch/src/errors/fetch-error.js"() {
+  "../t/node_modules/node-fetch/src/errors/fetch-error.js"() {
     init_base();
     FetchError = class extends FetchBaseError {
       /**
@@ -24988,9 +24988,9 @@ var FetchError, init_fetch_error = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/node-fetch/src/utils/is.js
+// ../t/node_modules/node-fetch/src/utils/is.js
 var NAME, isURLSearchParameters, isBlob, isAbortSignal, isDomainOrSubdomain, isSameProtocol, init_is = __esm({
-  "../../../../../../home/claude/t/node_modules/node-fetch/src/utils/is.js"() {
+  "../t/node_modules/node-fetch/src/utils/is.js"() {
     NAME = Symbol.toStringTag, isURLSearchParameters = (object2) => typeof object2 == "object" && typeof object2.append == "function" && typeof object2.delete == "function" && typeof object2.get == "function" && typeof object2.getAll == "function" && typeof object2.has == "function" && typeof object2.set == "function" && typeof object2.sort == "function" && object2[NAME] === "URLSearchParams", isBlob = (object2) => object2 && typeof object2 == "object" && typeof object2.arrayBuffer == "function" && typeof object2.type == "string" && typeof object2.stream == "function" && typeof object2.constructor == "function" && /^(Blob|File)$/.test(object2[NAME]), isAbortSignal = (object2) => typeof object2 == "object" && (object2[NAME] === "AbortSignal" || object2[NAME] === "EventTarget"), isDomainOrSubdomain = (destination, original) => {
       let orig = new URL(original).hostname, dest = new URL(destination).hostname;
       return orig === dest || orig.endsWith(`.${dest}`);
@@ -25001,9 +25001,9 @@ var NAME, isURLSearchParameters, isBlob, isAbortSignal, isDomainOrSubdomain, isS
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/node-domexception/index.js
+// ../t/node_modules/node-domexception/index.js
 var require_node_domexception = __commonJS({
-  "../../../../../../home/claude/t/node_modules/node-domexception/index.js"(exports2, module2) {
+  "../t/node_modules/node-domexception/index.js"(exports2, module2) {
     if (!globalThis.DOMException)
       try {
         let { MessageChannel } = require("worker_threads"), port = new MessageChannel().port1, ab = new ArrayBuffer();
@@ -25015,9 +25015,9 @@ var require_node_domexception = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/fetch-blob/from.js
+// ../t/node_modules/fetch-blob/from.js
 var import_node_fs5, import_node_domexception, stat4, init_from = __esm({
-  "../../../../../../home/claude/t/node_modules/fetch-blob/from.js"() {
+  "../t/node_modules/fetch-blob/from.js"() {
     import_node_fs5 = require("node:fs"), import_node_domexception = __toESM(require_node_domexception(), 1);
     init_file();
     init_fetch_blob();
@@ -25025,7 +25025,7 @@ var import_node_fs5, import_node_domexception, stat4, init_from = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/node-fetch/src/utils/multipart-parser.js
+// ../t/node_modules/node-fetch/src/utils/multipart-parser.js
 var multipart_parser_exports = {};
 __export(multipart_parser_exports, {
   toFormData: () => toFormData
@@ -25071,7 +25071,7 @@ async function toFormData(Body2, ct) {
   return parser.end(), formData;
 }
 var s2, S, f2, F, LF, CR, SPACE, HYPHEN, COLON, A, Z, lower, noop, MultipartParser, init_multipart_parser = __esm({
-  "../../../../../../home/claude/t/node_modules/node-fetch/src/utils/multipart-parser.js"() {
+  "../t/node_modules/node-fetch/src/utils/multipart-parser.js"() {
     init_from();
     init_esm_min();
     s2 = 0, S = {
@@ -25217,7 +25217,7 @@ var s2, S, f2, F, LF, CR, SPACE, HYPHEN, COLON, A, Z, lower, noop, MultipartPars
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/node-fetch/src/body.js
+// ../t/node_modules/node-fetch/src/body.js
 async function consumeBody(data) {
   if (data[INTERNALS].disturbed)
     throw new TypeError(`body used already for: ${data.url}`);
@@ -25250,7 +25250,7 @@ async function consumeBody(data) {
     throw new FetchError(`Premature close of server response while trying to fetch ${data.url}`);
 }
 var import_node_stream, import_node_util2, import_node_buffer3, pipeline3, INTERNALS, Body, clone2, getNonSpecFormDataBoundary, extractContentType, getTotalBytes, writeToStream, init_body = __esm({
-  "../../../../../../home/claude/t/node_modules/node-fetch/src/body.js"() {
+  "../t/node_modules/node-fetch/src/body.js"() {
     import_node_stream = __toESM(require("node:stream"), 1), import_node_util2 = require("node:util"), import_node_buffer3 = require("node:buffer");
     init_fetch_blob();
     init_esm_min();
@@ -25372,7 +25372,7 @@ var import_node_stream, import_node_util2, import_node_buffer3, pipeline3, INTER
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/node-fetch/src/headers.js
+// ../t/node_modules/node-fetch/src/headers.js
 function fromRawHeaders(headers = []) {
   return new Headers(
     headers.reduce((result, value2, index, array2) => (index % 2 === 0 && result.push(array2.slice(index, index + 2)), result), []).filter(([name, value2]) => {
@@ -25385,7 +25385,7 @@ function fromRawHeaders(headers = []) {
   );
 }
 var import_node_util3, import_node_http, validateHeaderName, validateHeaderValue, Headers, init_headers = __esm({
-  "../../../../../../home/claude/t/node_modules/node-fetch/src/headers.js"() {
+  "../t/node_modules/node-fetch/src/headers.js"() {
     import_node_util3 = require("node:util"), import_node_http = __toESM(require("node:http"), 1), validateHeaderName = typeof import_node_http.default.validateHeaderName == "function" ? import_node_http.default.validateHeaderName : (name) => {
       if (!/^[\^`\-\w!#$%&'*+.|~]+$/.test(name)) {
         let error62 = new TypeError(`Header name must be a valid HTTP token [${name}]`);
@@ -25510,16 +25510,16 @@ var import_node_util3, import_node_http, validateHeaderName, validateHeaderValue
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/node-fetch/src/utils/is-redirect.js
+// ../t/node_modules/node-fetch/src/utils/is-redirect.js
 var redirectStatus, isRedirect, init_is_redirect = __esm({
-  "../../../../../../home/claude/t/node_modules/node-fetch/src/utils/is-redirect.js"() {
+  "../t/node_modules/node-fetch/src/utils/is-redirect.js"() {
     redirectStatus = /* @__PURE__ */ new Set([301, 302, 303, 307, 308]), isRedirect = (code) => redirectStatus.has(code);
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/node-fetch/src/response.js
+// ../t/node_modules/node-fetch/src/response.js
 var INTERNALS2, Response, init_response = __esm({
-  "../../../../../../home/claude/t/node_modules/node-fetch/src/response.js"() {
+  "../t/node_modules/node-fetch/src/response.js"() {
     init_headers();
     init_body();
     init_is_redirect();
@@ -25632,9 +25632,9 @@ var INTERNALS2, Response, init_response = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/node-fetch/src/utils/get-search.js
+// ../t/node_modules/node-fetch/src/utils/get-search.js
 var getSearch, init_get_search = __esm({
-  "../../../../../../home/claude/t/node_modules/node-fetch/src/utils/get-search.js"() {
+  "../t/node_modules/node-fetch/src/utils/get-search.js"() {
     getSearch = (parsedURL) => {
       if (parsedURL.search)
         return parsedURL.search;
@@ -25644,7 +25644,7 @@ var getSearch, init_get_search = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/node-fetch/src/utils/referrer.js
+// ../t/node_modules/node-fetch/src/utils/referrer.js
 function stripURLForUseAsAReferrer(url2, originOnly = !1) {
   return url2 == null || (url2 = new URL(url2), /^(about|blob|data):$/.test(url2.protocol)) ? "no-referrer" : (url2.username = "", url2.password = "", url2.hash = "", originOnly && (url2.pathname = "", url2.search = ""), url2);
 }
@@ -25699,7 +25699,7 @@ function parseReferrerPolicyFromHeader(headers) {
   return policy;
 }
 var import_node_net5, ReferrerPolicy, DEFAULT_REFERRER_POLICY, init_referrer = __esm({
-  "../../../../../../home/claude/t/node_modules/node-fetch/src/utils/referrer.js"() {
+  "../t/node_modules/node-fetch/src/utils/referrer.js"() {
     import_node_net5 = require("node:net");
     ReferrerPolicy = /* @__PURE__ */ new Set([
       "",
@@ -25715,9 +25715,9 @@ var import_node_net5, ReferrerPolicy, DEFAULT_REFERRER_POLICY, init_referrer = _
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/node-fetch/src/request.js
+// ../t/node_modules/node-fetch/src/request.js
 var import_node_url2, import_node_util4, INTERNALS3, isRequest, doBadDataWarn, Request, getNodeRequestOptions, init_request = __esm({
-  "../../../../../../home/claude/t/node_modules/node-fetch/src/request.js"() {
+  "../t/node_modules/node-fetch/src/request.js"() {
     import_node_url2 = require("node:url"), import_node_util4 = require("node:util");
     init_headers();
     init_body();
@@ -25851,9 +25851,9 @@ var import_node_url2, import_node_util4, INTERNALS3, isRequest, doBadDataWarn, R
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/node-fetch/src/errors/abort-error.js
+// ../t/node_modules/node-fetch/src/errors/abort-error.js
 var AbortError, init_abort_error = __esm({
-  "../../../../../../home/claude/t/node_modules/node-fetch/src/errors/abort-error.js"() {
+  "../t/node_modules/node-fetch/src/errors/abort-error.js"() {
     init_base();
     AbortError = class extends FetchBaseError {
       constructor(message, type2 = "aborted") {
@@ -25863,7 +25863,7 @@ var AbortError, init_abort_error = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/node-fetch/src/index.js
+// ../t/node_modules/node-fetch/src/index.js
 async function fetch2(url2, options_) {
   return new Promise((resolve, reject) => {
     let request = new Request(url2, options_), { parsedURL, options: options2 } = getNodeRequestOptions(request);
@@ -26035,7 +26035,7 @@ function fixResponseChunkedTransferBadEnding(request, errorCallback) {
   });
 }
 var import_node_http2, import_node_https2, import_node_zlib, import_node_stream2, import_node_buffer4, supportedSchemas, init_src = __esm({
-  "../../../../../../home/claude/t/node_modules/node-fetch/src/index.js"() {
+  "../t/node_modules/node-fetch/src/index.js"() {
     import_node_http2 = __toESM(require("node:http"), 1), import_node_https2 = __toESM(require("node:https"), 1), import_node_zlib = __toESM(require("node:zlib"), 1), import_node_stream2 = __toESM(require("node:stream"), 1), import_node_buffer4 = require("node:buffer");
     init_dist();
     init_body();
@@ -26053,17 +26053,17 @@ var import_node_http2, import_node_https2, import_node_zlib, import_node_stream2
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/cross-fetch-ponyfill/_node.js
+// ../t/node_modules/cross-fetch-ponyfill/_node.js
 var fetch3, node_default, Blob4, File4, FormData3, Headers2, Request2, Response2, AbortController2, AbortSignal2, init_node = __esm({
-  "../../../../../../home/claude/t/node_modules/cross-fetch-ponyfill/_node.js"() {
+  "../t/node_modules/cross-fetch-ponyfill/_node.js"() {
     init_src();
     fetch3 = global.fetch || fetch2, node_default = fetch3, Blob4 = global.Blob || fetch_blob_default, File4 = global.File || file_default, FormData3 = global.FormData || FormData, Headers2 = global.Headers || Headers, Request2 = global.Request || Request, Response2 = global.Response || Response, AbortController2 = global.AbortController, AbortSignal2 = global.AbortSignal;
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xml2js/lib/defaults.js
+// ../t/node_modules/xml2js/lib/defaults.js
 var require_defaults2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xml2js/lib/defaults.js"(exports2) {
+  "../t/node_modules/xml2js/lib/defaults.js"(exports2) {
     (function() {
       exports2.defaults = {
         "0.1": {
@@ -26138,9 +26138,9 @@ var require_defaults2 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/Utility.js
+// ../t/node_modules/xmlbuilder/lib/Utility.js
 var require_Utility = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/Utility.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/Utility.js"(exports2, module2) {
     (function() {
       var assign, getValue, isArray, isEmpty, isFunction, isObject2, isPlainObject2, slice = [].slice, hasProp = {}.hasOwnProperty;
       assign = function() {
@@ -26178,9 +26178,9 @@ var require_Utility = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMImplementation.js
+// ../t/node_modules/xmlbuilder/lib/XMLDOMImplementation.js
 var require_XMLDOMImplementation = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMImplementation.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLDOMImplementation.js"(exports2, module2) {
     (function() {
       var XMLDOMImplementation;
       module2.exports = XMLDOMImplementation = (function() {
@@ -26202,9 +26202,9 @@ var require_XMLDOMImplementation = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMErrorHandler.js
+// ../t/node_modules/xmlbuilder/lib/XMLDOMErrorHandler.js
 var require_XMLDOMErrorHandler = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMErrorHandler.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLDOMErrorHandler.js"(exports2, module2) {
     (function() {
       var XMLDOMErrorHandler;
       module2.exports = XMLDOMErrorHandler = (function() {
@@ -26218,9 +26218,9 @@ var require_XMLDOMErrorHandler = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMStringList.js
+// ../t/node_modules/xmlbuilder/lib/XMLDOMStringList.js
 var require_XMLDOMStringList = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMStringList.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLDOMStringList.js"(exports2, module2) {
     (function() {
       var XMLDOMStringList;
       module2.exports = XMLDOMStringList = (function() {
@@ -26241,9 +26241,9 @@ var require_XMLDOMStringList = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMConfiguration.js
+// ../t/node_modules/xmlbuilder/lib/XMLDOMConfiguration.js
 var require_XMLDOMConfiguration = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDOMConfiguration.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLDOMConfiguration.js"(exports2, module2) {
     (function() {
       var XMLDOMConfiguration, XMLDOMErrorHandler, XMLDOMStringList;
       XMLDOMErrorHandler = require_XMLDOMErrorHandler(), XMLDOMStringList = require_XMLDOMStringList(), module2.exports = XMLDOMConfiguration = (function() {
@@ -26285,9 +26285,9 @@ var require_XMLDOMConfiguration = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/NodeType.js
+// ../t/node_modules/xmlbuilder/lib/NodeType.js
 var require_NodeType = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/NodeType.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/NodeType.js"(exports2, module2) {
     (function() {
       module2.exports = {
         Element: 1,
@@ -26312,9 +26312,9 @@ var require_NodeType = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLAttribute.js
+// ../t/node_modules/xmlbuilder/lib/XMLAttribute.js
 var require_XMLAttribute = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLAttribute.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLAttribute.js"(exports2, module2) {
     (function() {
       var NodeType, XMLAttribute, XMLNode;
       NodeType = require_NodeType(), XMLNode = require_XMLNode(), module2.exports = XMLAttribute = (function() {
@@ -26368,9 +26368,9 @@ var require_XMLAttribute = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLNamedNodeMap.js
+// ../t/node_modules/xmlbuilder/lib/XMLNamedNodeMap.js
 var require_XMLNamedNodeMap = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLNamedNodeMap.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLNamedNodeMap.js"(exports2, module2) {
     (function() {
       var XMLNamedNodeMap;
       module2.exports = XMLNamedNodeMap = (function() {
@@ -26405,9 +26405,9 @@ var require_XMLNamedNodeMap = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLElement.js
+// ../t/node_modules/xmlbuilder/lib/XMLElement.js
 var require_XMLElement = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLElement.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLElement.js"(exports2, module2) {
     (function() {
       var NodeType, XMLAttribute, XMLElement, XMLNamedNodeMap, XMLNode, getValue, isFunction, isObject2, ref, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26550,9 +26550,9 @@ var require_XMLElement = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLCharacterData.js
+// ../t/node_modules/xmlbuilder/lib/XMLCharacterData.js
 var require_XMLCharacterData = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLCharacterData.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLCharacterData.js"(exports2, module2) {
     (function() {
       var XMLCharacterData, XMLNode, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26605,9 +26605,9 @@ var require_XMLCharacterData = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLCData.js
+// ../t/node_modules/xmlbuilder/lib/XMLCData.js
 var require_XMLCData = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLCData.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLCData.js"(exports2, module2) {
     (function() {
       var NodeType, XMLCData, XMLCharacterData, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26634,9 +26634,9 @@ var require_XMLCData = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLComment.js
+// ../t/node_modules/xmlbuilder/lib/XMLComment.js
 var require_XMLComment = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLComment.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLComment.js"(exports2, module2) {
     (function() {
       var NodeType, XMLCharacterData, XMLComment, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26663,9 +26663,9 @@ var require_XMLComment = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDeclaration.js
+// ../t/node_modules/xmlbuilder/lib/XMLDeclaration.js
 var require_XMLDeclaration = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDeclaration.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLDeclaration.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDeclaration, XMLNode, isObject2, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26689,9 +26689,9 @@ var require_XMLDeclaration = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDAttList.js
+// ../t/node_modules/xmlbuilder/lib/XMLDTDAttList.js
 var require_XMLDTDAttList = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDAttList.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLDTDAttList.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDTDAttList, XMLNode, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26726,9 +26726,9 @@ var require_XMLDTDAttList = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDEntity.js
+// ../t/node_modules/xmlbuilder/lib/XMLDTDEntity.js
 var require_XMLDTDEntity = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDEntity.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLDTDEntity.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDTDEntity, XMLNode, isObject2, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26788,9 +26788,9 @@ var require_XMLDTDEntity = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDElement.js
+// ../t/node_modules/xmlbuilder/lib/XMLDTDElement.js
 var require_XMLDTDElement = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDElement.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLDTDElement.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDTDElement, XMLNode, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26815,9 +26815,9 @@ var require_XMLDTDElement = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDNotation.js
+// ../t/node_modules/xmlbuilder/lib/XMLDTDNotation.js
 var require_XMLDTDNotation = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDTDNotation.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLDTDNotation.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDTDNotation, XMLNode, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26852,9 +26852,9 @@ var require_XMLDTDNotation = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDocType.js
+// ../t/node_modules/xmlbuilder/lib/XMLDocType.js
 var require_XMLDocType = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDocType.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLDocType.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDTDAttList, XMLDTDElement, XMLDTDEntity, XMLDTDNotation, XMLDocType, XMLNamedNodeMap, XMLNode, isObject2, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26940,9 +26940,9 @@ var require_XMLDocType = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLRaw.js
+// ../t/node_modules/xmlbuilder/lib/XMLRaw.js
 var require_XMLRaw = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLRaw.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLRaw.js"(exports2, module2) {
     (function() {
       var NodeType, XMLNode, XMLRaw, extend2 = function(child, parent) {
         for (var key in parent)
@@ -26969,9 +26969,9 @@ var require_XMLRaw = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLText.js
+// ../t/node_modules/xmlbuilder/lib/XMLText.js
 var require_XMLText = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLText.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLText.js"(exports2, module2) {
     (function() {
       var NodeType, XMLCharacterData, XMLText, extend2 = function(child, parent) {
         for (var key in parent)
@@ -27015,9 +27015,9 @@ var require_XMLText = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLProcessingInstruction.js
+// ../t/node_modules/xmlbuilder/lib/XMLProcessingInstruction.js
 var require_XMLProcessingInstruction = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLProcessingInstruction.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLProcessingInstruction.js"(exports2, module2) {
     (function() {
       var NodeType, XMLCharacterData, XMLProcessingInstruction, extend2 = function(child, parent) {
         for (var key in parent)
@@ -27046,9 +27046,9 @@ var require_XMLProcessingInstruction = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDummy.js
+// ../t/node_modules/xmlbuilder/lib/XMLDummy.js
 var require_XMLDummy = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDummy.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLDummy.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDummy, XMLNode, extend2 = function(child, parent) {
         for (var key in parent)
@@ -27073,9 +27073,9 @@ var require_XMLDummy = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLNodeList.js
+// ../t/node_modules/xmlbuilder/lib/XMLNodeList.js
 var require_XMLNodeList = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLNodeList.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLNodeList.js"(exports2, module2) {
     (function() {
       var XMLNodeList;
       module2.exports = XMLNodeList = (function() {
@@ -27096,9 +27096,9 @@ var require_XMLNodeList = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/DocumentPosition.js
+// ../t/node_modules/xmlbuilder/lib/DocumentPosition.js
 var require_DocumentPosition = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/DocumentPosition.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/DocumentPosition.js"(exports2, module2) {
     (function() {
       module2.exports = {
         Disconnected: 1,
@@ -27112,9 +27112,9 @@ var require_DocumentPosition = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLNode.js
+// ../t/node_modules/xmlbuilder/lib/XMLNode.js
 var require_XMLNode = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLNode.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLNode.js"(exports2, module2) {
     (function() {
       var DocumentPosition, NodeType, XMLCData, XMLComment, XMLDeclaration, XMLDocType, XMLDummy, XMLElement, XMLNamedNodeMap, XMLNode, XMLNodeList, XMLProcessingInstruction, XMLRaw, XMLText, getValue, isEmpty, isFunction, isObject2, ref1, hasProp = {}.hasOwnProperty;
       ref1 = require_Utility(), isObject2 = ref1.isObject, isFunction = ref1.isFunction, isEmpty = ref1.isEmpty, getValue = ref1.getValue, XMLElement = null, XMLCData = null, XMLComment = null, XMLDeclaration = null, XMLDocType = null, XMLRaw = null, XMLText = null, XMLProcessingInstruction = null, XMLDummy = null, NodeType = null, XMLNodeList = null, XMLNamedNodeMap = null, DocumentPosition = null, module2.exports = XMLNode = (function() {
@@ -27426,9 +27426,9 @@ var require_XMLNode = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLStringifier.js
+// ../t/node_modules/xmlbuilder/lib/XMLStringifier.js
 var require_XMLStringifier = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLStringifier.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLStringifier.js"(exports2, module2) {
     (function() {
       var XMLStringifier, bind = function(fn, me) {
         return function() {
@@ -27524,9 +27524,9 @@ var require_XMLStringifier = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/WriterState.js
+// ../t/node_modules/xmlbuilder/lib/WriterState.js
 var require_WriterState = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/WriterState.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/WriterState.js"(exports2, module2) {
     (function() {
       module2.exports = {
         None: 0,
@@ -27538,9 +27538,9 @@ var require_WriterState = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLWriterBase.js
+// ../t/node_modules/xmlbuilder/lib/XMLWriterBase.js
 var require_XMLWriterBase = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLWriterBase.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLWriterBase.js"(exports2, module2) {
     (function() {
       var NodeType, WriterState, XMLCData, XMLComment, XMLDTDAttList, XMLDTDElement, XMLDTDEntity, XMLDTDNotation, XMLDeclaration, XMLDocType, XMLDummy, XMLElement, XMLProcessingInstruction, XMLRaw, XMLText, XMLWriterBase, assign, hasProp = {}.hasOwnProperty;
       assign = require_Utility().assign, NodeType = require_NodeType(), XMLDeclaration = require_XMLDeclaration(), XMLDocType = require_XMLDocType(), XMLCData = require_XMLCData(), XMLComment = require_XMLComment(), XMLElement = require_XMLElement(), XMLRaw = require_XMLRaw(), XMLText = require_XMLText(), XMLProcessingInstruction = require_XMLProcessingInstruction(), XMLDummy = require_XMLDummy(), XMLDTDAttList = require_XMLDTDAttList(), XMLDTDElement = require_XMLDTDElement(), XMLDTDEntity = require_XMLDTDEntity(), XMLDTDNotation = require_XMLDTDNotation(), WriterState = require_WriterState(), module2.exports = XMLWriterBase = (function() {
@@ -27667,9 +27667,9 @@ var require_XMLWriterBase = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLStringWriter.js
+// ../t/node_modules/xmlbuilder/lib/XMLStringWriter.js
 var require_XMLStringWriter = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLStringWriter.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLStringWriter.js"(exports2, module2) {
     (function() {
       var XMLStringWriter, XMLWriterBase, extend2 = function(child, parent) {
         for (var key in parent)
@@ -27695,9 +27695,9 @@ var require_XMLStringWriter = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDocument.js
+// ../t/node_modules/xmlbuilder/lib/XMLDocument.js
 var require_XMLDocument = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDocument.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLDocument.js"(exports2, module2) {
     (function() {
       var NodeType, XMLDOMConfiguration, XMLDOMImplementation, XMLDocument, XMLNode, XMLStringWriter, XMLStringifier, isPlainObject2, extend2 = function(child, parent) {
         for (var key in parent)
@@ -27821,9 +27821,9 @@ var require_XMLDocument = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDocumentCB.js
+// ../t/node_modules/xmlbuilder/lib/XMLDocumentCB.js
 var require_XMLDocumentCB = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLDocumentCB.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLDocumentCB.js"(exports2, module2) {
     (function() {
       var NodeType, WriterState, XMLAttribute, XMLCData, XMLComment, XMLDTDAttList, XMLDTDElement, XMLDTDEntity, XMLDTDNotation, XMLDeclaration, XMLDocType, XMLDocument, XMLDocumentCB, XMLElement, XMLProcessingInstruction, XMLRaw, XMLStringWriter, XMLStringifier, XMLText, getValue, isFunction, isObject2, isPlainObject2, ref, hasProp = {}.hasOwnProperty;
       ref = require_Utility(), isObject2 = ref.isObject, isFunction = ref.isFunction, isPlainObject2 = ref.isPlainObject, getValue = ref.getValue, NodeType = require_NodeType(), XMLDocument = require_XMLDocument(), XMLElement = require_XMLElement(), XMLCData = require_XMLCData(), XMLComment = require_XMLComment(), XMLRaw = require_XMLRaw(), XMLText = require_XMLText(), XMLProcessingInstruction = require_XMLProcessingInstruction(), XMLDeclaration = require_XMLDeclaration(), XMLDocType = require_XMLDocType(), XMLDTDAttList = require_XMLDTDAttList(), XMLDTDEntity = require_XMLDTDEntity(), XMLDTDElement = require_XMLDTDElement(), XMLDTDNotation = require_XMLDTDNotation(), XMLAttribute = require_XMLAttribute(), XMLStringifier = require_XMLStringifier(), XMLStringWriter = require_XMLStringWriter(), WriterState = require_WriterState(), module2.exports = XMLDocumentCB = (function() {
@@ -28023,9 +28023,9 @@ var require_XMLDocumentCB = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLStreamWriter.js
+// ../t/node_modules/xmlbuilder/lib/XMLStreamWriter.js
 var require_XMLStreamWriter = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/XMLStreamWriter.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/XMLStreamWriter.js"(exports2, module2) {
     (function() {
       var NodeType, WriterState, XMLStreamWriter, XMLWriterBase, extend2 = function(child, parent) {
         for (var key in parent)
@@ -28102,9 +28102,9 @@ var require_XMLStreamWriter = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xmlbuilder/lib/index.js
+// ../t/node_modules/xmlbuilder/lib/index.js
 var require_lib = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xmlbuilder/lib/index.js"(exports2, module2) {
+  "../t/node_modules/xmlbuilder/lib/index.js"(exports2, module2) {
     (function() {
       var NodeType, WriterState, XMLDOMImplementation, XMLDocument, XMLDocumentCB, XMLStreamWriter, XMLStringWriter, assign, isFunction, ref;
       ref = require_Utility(), assign = ref.assign, isFunction = ref.isFunction, XMLDOMImplementation = require_XMLDOMImplementation(), XMLDocument = require_XMLDocument(), XMLDocumentCB = require_XMLDocumentCB(), XMLStringWriter = require_XMLStringWriter(), XMLStreamWriter = require_XMLStreamWriter(), NodeType = require_NodeType(), WriterState = require_WriterState(), module2.exports.create = function(name, xmldec, doctype, options2) {
@@ -28124,9 +28124,9 @@ var require_lib = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xml2js/lib/builder.js
+// ../t/node_modules/xml2js/lib/builder.js
 var require_builder = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xml2js/lib/builder.js"(exports2) {
+  "../t/node_modules/xml2js/lib/builder.js"(exports2) {
     (function() {
       "use strict";
       var builder, defaults, escapeCDATA, requiresCDATA, wrapCDATA, hasProp = {}.hasOwnProperty;
@@ -28184,9 +28184,9 @@ var require_builder = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/sax/lib/sax.js
+// ../t/node_modules/sax/lib/sax.js
 var require_sax = __commonJS({
-  "../../../../../../home/claude/t/node_modules/sax/lib/sax.js"(exports2) {
+  "../t/node_modules/sax/lib/sax.js"(exports2) {
     (function(sax) {
       sax.parser = function(strict, opt) {
         return new SAXParser(strict, opt);
@@ -29142,9 +29142,9 @@ Actual: ` + parser.attribValue
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xml2js/lib/bom.js
+// ../t/node_modules/xml2js/lib/bom.js
 var require_bom = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xml2js/lib/bom.js"(exports2) {
+  "../t/node_modules/xml2js/lib/bom.js"(exports2) {
     (function() {
       "use strict";
       exports2.stripBOM = function(str) {
@@ -29154,9 +29154,9 @@ var require_bom = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xml2js/lib/processors.js
+// ../t/node_modules/xml2js/lib/processors.js
 var require_processors = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xml2js/lib/processors.js"(exports2) {
+  "../t/node_modules/xml2js/lib/processors.js"(exports2) {
     (function() {
       "use strict";
       var prefixMatch;
@@ -29175,9 +29175,9 @@ var require_processors = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xml2js/lib/parser.js
+// ../t/node_modules/xml2js/lib/parser.js
 var require_parser2 = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xml2js/lib/parser.js"(exports2) {
+  "../t/node_modules/xml2js/lib/parser.js"(exports2) {
     (function() {
       "use strict";
       var bom, defaults, defineProperty, events, isEmpty, processItem, processors, sax, setImmediate2, bind = function(fn, me) {
@@ -29332,9 +29332,9 @@ var require_parser2 = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/xml2js/lib/xml2js.js
+// ../t/node_modules/xml2js/lib/xml2js.js
 var require_xml2js = __commonJS({
-  "../../../../../../home/claude/t/node_modules/xml2js/lib/xml2js.js"(exports2) {
+  "../t/node_modules/xml2js/lib/xml2js.js"(exports2) {
     (function() {
       "use strict";
       var builder, defaults, parser, processors, extend2 = function(child, parent) {
@@ -29356,9 +29356,9 @@ var require_xml2js = __commonJS({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/upnp/device.js
+// ../t/node_modules/@silentbot1/nat-api/lib/upnp/device.js
 var import_xml2js, ERROR_MESSAGES, Device, init_device = __esm({
-  "../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/upnp/device.js"() {
+  "../t/node_modules/@silentbot1/nat-api/lib/upnp/device.js"() {
     init_node();
     import_xml2js = __toESM(require_xml2js(), 1), ERROR_MESSAGES = {
       606: "Action not authorized",
@@ -29452,9 +29452,9 @@ var import_xml2js, ERROR_MESSAGES, Device, init_device = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/upnp/ssdp.js
+// ../t/node_modules/@silentbot1/nat-api/lib/upnp/ssdp.js
 var import_dgram, import_os, import_events, MULTICAST_IP_ADDRESS, MULTICAST_PORT, Ssdp, init_ssdp = __esm({
-  "../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/upnp/ssdp.js"() {
+  "../t/node_modules/@silentbot1/nat-api/lib/upnp/ssdp.js"() {
     import_dgram = __toESM(require("dgram"), 1), import_os = __toESM(require("os"), 1);
     init_device();
     import_events = require("events"), MULTICAST_IP_ADDRESS = "239.255.255.250", MULTICAST_PORT = 1900, Ssdp = class extends import_events.EventEmitter {
@@ -29557,9 +29557,9 @@ ST: ` + device + `\r
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/upnp/index.js
+// ../t/node_modules/@silentbot1/nat-api/lib/upnp/index.js
 var Client, init_upnp = __esm({
-  "../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/upnp/index.js"() {
+  "../t/node_modules/@silentbot1/nat-api/lib/upnp/index.js"() {
     init_ssdp();
     Client = class {
       constructor(opts = {}) {
@@ -29649,9 +29649,9 @@ var Client, init_upnp = __esm({
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/pmp/index.js
+// ../t/node_modules/@silentbot1/nat-api/lib/pmp/index.js
 var import_dgram2, import_debug, import_events2, debug, CLIENT_PORT, SERVER_PORT, OP_EXTERNAL_IP, OP_MAP_UDP, OP_MAP_TCP, SERVER_DELTA, RESULT_CODES, Client2, init_pmp = __esm({
-  "../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/lib/pmp/index.js"() {
+  "../t/node_modules/@silentbot1/nat-api/lib/pmp/index.js"() {
     import_dgram2 = __toESM(require("dgram"), 1), import_debug = __toESM(require_src(), 1), import_events2 = require("events"), debug = (0, import_debug.default)("nat-pmp"), CLIENT_PORT = 5350, SERVER_PORT = 5351, OP_EXTERNAL_IP = 0, OP_MAP_UDP = 1, OP_MAP_TCP = 2, SERVER_DELTA = 128, RESULT_CODES = {
       0: "Success",
       1: "Unsupported Version",
@@ -29792,13 +29792,13 @@ var import_dgram2, import_debug, import_events2, debug, CLIENT_PORT, SERVER_PORT
   }
 });
 
-// ../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/index.js
+// ../t/node_modules/@silentbot1/nat-api/index.js
 var nat_api_exports = {};
 __export(nat_api_exports, {
   default: () => NatAPI
 });
 var import_unordered_array_remove, import_debug2, debug2, NatAPI, init_nat_api = __esm({
-  "../../../../../../home/claude/t/node_modules/@silentbot1/nat-api/index.js"() {
+  "../t/node_modules/@silentbot1/nat-api/index.js"() {
     import_unordered_array_remove = __toESM(require_unordered_array_remove(), 1);
     init_default_gateway();
     import_debug2 = __toESM(require_src(), 1);
@@ -30154,12 +30154,12 @@ function withoutFolders(text5) {
 }
 
 // src/server/main.ts
-var import_node_https9 = __toESM(require("node:https"), 1), import_node_os13 = __toESM(require("node:os"), 1), import_node_path56 = __toESM(require("node:path"), 1), import_node_crypto50 = require("node:crypto"), import_promises70 = require("node:fs/promises"), import_selfsigned5 = __toESM(require_selfsigned(), 1);
+var import_node_https9 = __toESM(require("node:https"), 1), import_node_os13 = __toESM(require("node:os"), 1), import_node_path57 = __toESM(require("node:path"), 1), import_node_crypto50 = require("node:crypto"), import_promises71 = require("node:fs/promises"), import_selfsigned5 = __toESM(require_selfsigned(), 1);
 
 // src/main/cloud.ts
 var import_node_crypto = require("node:crypto"), import_node_events = require("node:events");
 
-// ../../../../../../home/claude/t/node_modules/ws/wrapper.mjs
+// ../t/node_modules/ws/wrapper.mjs
 var import_stream = __toESM(require_stream(), 1), import_extension = __toESM(require_extension2(), 1), import_permessage_deflate = __toESM(require_permessage_deflate(), 1), import_receiver = __toESM(require_receiver(), 1), import_sender = __toESM(require_sender(), 1), import_subprotocol = __toESM(require_subprotocol(), 1), import_websocket = __toESM(require_websocket(), 1), import_websocket_server = __toESM(require_websocket_server(), 1);
 var wrapper_default = import_websocket.default;
 
@@ -31114,10 +31114,10 @@ function cleanClaimCode(input2) {
     return `${plain4.slice(0, 4)}-${plain4.slice(4, 8)}-${plain4.slice(8, 12)}`;
 }
 var codeMatches = (code, fingerprint) => code.slice(-4) === fingerprintPart(fingerprint), bodyHash = (body) => (0, import_node_crypto3.createHash)("sha256").update(body, "utf8").digest("hex");
-function requestText(method, path56, time3, nonce2, body) {
+function requestText(method, path57, time3, nonce2, body) {
   return `tandem-server-v1
 ${method.toUpperCase()}
-${path56}
+${path57}
 ${time3}
 ${nonce2}
 ${bodyHash(body)}`;
@@ -31996,7 +31996,7 @@ function scheduleDue(schedule, now, done, playersOn, lastSaid) {
 }
 var nextEvent = (schedule, now) => schedule?.events.find((event) => event.at > now - 2 * 36e5);
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/classic/external.js
+// ../t/node_modules/zod/v4/classic/external.js
 var external_exports = {};
 __export(external_exports, {
   $brand: () => $brand,
@@ -32259,7 +32259,7 @@ __export(external_exports, {
   xor: () => xor
 });
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/index.js
+// ../t/node_modules/zod/v4/core/index.js
 var core_exports2 = {};
 __export(core_exports2, {
   $ZodAny: () => $ZodAny,
@@ -32576,7 +32576,7 @@ __export(core_exports2, {
   withParser: () => withParser
 });
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/util.js
+// ../t/node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES,
@@ -32780,8 +32780,8 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path56) {
-  return path56 ? path56.reduce((acc, key) => acc?.[key], obj) : obj;
+function getElementAtPath(obj, path57) {
+  return path57 ? path57.reduce((acc, key) => acc?.[key], obj) : obj;
 }
 function promiseAllObject(promisesObj) {
   let keys = Object.keys(promisesObj), promises = keys.map((key) => promisesObj[key]);
@@ -33019,10 +33019,10 @@ function explicitlyAborted(x2, startIndex = 0) {
       return !0;
   return !1;
 }
-function prefixIssues(path56, issues) {
+function prefixIssues(path57, issues) {
   return issues.map((iss) => {
     var _a3;
-    return (_a3 = iss).path ?? (_a3.path = []), iss.path.unshift(path56), iss;
+    return (_a3 = iss).path ?? (_a3.path = []), iss.path.unshift(path57), iss;
   });
 }
 function unwrapMessage(message) {
@@ -33226,7 +33226,7 @@ function constantCatch(value2) {
   return fn[CONSTANT_CATCH] = !0, fn;
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/core.js
+// ../t/node_modules/zod/v4/core/core.js
 var _a, NEVER = /* @__PURE__ */ Object.freeze({
   status: "aborted"
 }), _zodDesc = { value: void 0, enumerable: !1 }, _E = "captureStackTrace" in Error ? Error : null;
@@ -33315,7 +33315,7 @@ function config(newConfig) {
   return newConfig && Object.assign(globalConfig, newConfig), globalConfig;
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/errors.js
+// ../t/node_modules/zod/v4/core/errors.js
 function _getMessage() {
   let internals = this._zod;
   return internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2)), internals.message;
@@ -33355,16 +33355,16 @@ function flattenError(error62, mapper = (issue2) => issue2.message) {
   return { formErrors, fieldErrors };
 }
 function formatError(error62, mapper = (issue2) => issue2.message) {
-  let fieldErrors = { _errors: [] }, processError = (error63, path56 = []) => {
+  let fieldErrors = { _errors: [] }, processError = (error63, path57 = []) => {
     for (let issue2 of error63.issues)
       if (issue2.code === "invalid_union" && issue2.errors.length)
-        issue2.errors.map((issues) => processError({ issues }, [...path56, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path57, ...issue2.path]));
       else if (issue2.code === "invalid_key")
-        processError({ issues: issue2.issues }, [...path56, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path57, ...issue2.path]);
       else if (issue2.code === "invalid_element")
-        processError({ issues: issue2.issues }, [...path56, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path57, ...issue2.path]);
       else {
-        let fullpath = [...path56, ...issue2.path];
+        let fullpath = [...path57, ...issue2.path];
         if (fullpath.length === 0)
           fieldErrors._errors.push(mapper(issue2));
         else {
@@ -33390,17 +33390,17 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
   return processError(error62), fieldErrors;
 }
 function treeifyError(error62, mapper = (issue2) => issue2.message) {
-  let result = { errors: [] }, processError = (error63, path56 = []) => {
+  let result = { errors: [] }, processError = (error63, path57 = []) => {
     var _a3;
     for (let issue2 of error63.issues)
       if (issue2.code === "invalid_union" && issue2.errors.length)
-        issue2.errors.map((issues) => processError({ issues }, [...path56, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path57, ...issue2.path]));
       else if (issue2.code === "invalid_key")
-        processError({ issues: issue2.issues }, [...path56, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path57, ...issue2.path]);
       else if (issue2.code === "invalid_element")
-        processError({ issues: issue2.issues }, [...path56, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path57, ...issue2.path]);
       else {
-        let fullpath = [...path56, ...issue2.path];
+        let fullpath = [...path57, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -33420,8 +33420,8 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
   return processError(error62), result;
 }
 function toDotPath(_path) {
-  let segs = [], path56 = _path.map((seg) => typeof seg == "object" ? seg.key : seg);
-  for (let seg of path56)
+  let segs = [], path57 = _path.map((seg) => typeof seg == "object" ? seg.key : seg);
+  for (let seg of path57)
     typeof seg == "number" ? segs.push(`[${seg}]`) : typeof seg == "symbol" ? segs.push(`[${JSON.stringify(String(seg))}]`) : /[^\w$]/.test(seg) ? segs.push(`[${JSON.stringify(seg)}]`) : (segs.length && segs.push("."), segs.push(seg));
   return segs.join("");
 }
@@ -33433,7 +33433,7 @@ function prettifyError(error62) {
 `);
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/parse.js
+// ../t/node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -33525,7 +33525,7 @@ var validateAsync = async (schema, value2, _ctx) => {
   return _safeParseAsync(_Err)(schema, value2, ctx);
 }, safeEncodeAsync = /* @__PURE__ */ _safeEncodeAsync($ZodRealError), _safeDecodeAsync = (_Err) => async (schema, value2, _ctx) => _safeParseAsync(_Err)(schema, value2, _ctx), safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync($ZodRealError);
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/regexes.js
+// ../t/node_modules/zod/v4/core/regexes.js
 var regexes_exports = {};
 __export(regexes_exports, {
   anyString: () => anyString,
@@ -33636,7 +33636,7 @@ function fixedBase64url(length) {
 }
 var md5_hex = /^[0-9a-fA-F]{32}$/, md5_base64 = /* @__PURE__ */ fixedBase64(22, "=="), md5_base64url = /* @__PURE__ */ fixedBase64url(22), sha1_hex = /^[0-9a-fA-F]{40}$/, sha1_base64 = /* @__PURE__ */ fixedBase64(27, "="), sha1_base64url = /* @__PURE__ */ fixedBase64url(27), sha256_hex = /^[0-9a-fA-F]{64}$/, sha256_base64 = /* @__PURE__ */ fixedBase64(43, "="), sha256_base64url = /* @__PURE__ */ fixedBase64url(43), sha384_hex = /^[0-9a-fA-F]{96}$/, sha384_base64 = /* @__PURE__ */ fixedBase64(64, ""), sha384_base64url = /* @__PURE__ */ fixedBase64url(64), sha512_hex = /^[0-9a-fA-F]{128}$/, sha512_base64 = /* @__PURE__ */ fixedBase64(86, "=="), sha512_base64url = /* @__PURE__ */ fixedBase64url(86);
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/checks.js
+// ../t/node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a3;
   inst._zod ?? (inst._zod = {}), inst._zod.def = def, (_a3 = inst._zod).onattach ?? (_a3.onattach = []);
@@ -33995,7 +33995,7 @@ var $ZodCheckProperty = /* @__PURE__ */ $constructor("$ZodCheckProperty", (inst,
   };
 });
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/doc.js
+// ../t/node_modules/zod/v4/core/doc.js
 var Doc = class {
   constructor(args2 = [], closed = {}) {
     this.content = [], this.indent = 0, this.args = args2, this.closed = closed;
@@ -34028,14 +34028,14 @@ ${content.join(`
   }
 };
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/versions.js
+// ../t/node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 6,
   patch: 7
 };
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/schemas.js
+// ../t/node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a3;
   inst ?? (inst = {}), inst._zod.def = def, inst._zod.bag = inst._zod.bag || {}, inst._zod.version = version;
@@ -35618,7 +35618,7 @@ function handleRefineResult(result, payload, input2, inst) {
   }
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/memoizer.js
+// ../t/node_modules/zod/v4/core/memoizer.js
 var $ZodCyclicError = class extends Error {
   constructor() {
     super("Cannot parse a reference cycle that closes through a transform"), this.name = "ZodCyclicError";
@@ -35816,7 +35816,7 @@ function isBackEdge(ctx, value2) {
   return backEdges !== void 0 && isRef(value2) && backEdges.has(value2);
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/index.js
+// ../t/node_modules/zod/v4/locales/index.js
 var locales_exports = {};
 __export(locales_exports, {
   ar: () => ar_default,
@@ -35884,7 +35884,7 @@ __export(locales_exports, {
   zhTW: () => zh_TW_default
 });
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ar.js
+// ../t/node_modules/zod/v4/locales/ar.js
 var error = () => {
   let Sizable = {
     string: { unit: "\u062D\u0631\u0641", verb: "\u0623\u0646 \u064A\u062D\u0648\u064A" },
@@ -35973,7 +35973,7 @@ function ar_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/az.js
+// ../t/node_modules/zod/v4/locales/az.js
 var error2 = () => {
   let Sizable = {
     string: { unit: "simvol", verb: "olmal\u0131d\u0131r" },
@@ -36062,7 +36062,7 @@ function az_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/be.js
+// ../t/node_modules/zod/v4/locales/be.js
 function getBelarusianPlural(count2, one, few, many) {
   let absCount = Math.abs(count2), lastDigit = absCount % 10, lastTwoDigits = absCount % 100;
   return lastTwoDigits >= 11 && lastTwoDigits <= 19 ? many : lastDigit === 1 ? one : lastDigit >= 2 && lastDigit <= 4 ? few : many;
@@ -36200,7 +36200,7 @@ function be_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/bg.js
+// ../t/node_modules/zod/v4/locales/bg.js
 var error4 = () => {
   let Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0430", verb: "\u0434\u0430 \u0441\u044A\u0434\u044A\u0440\u0436\u0430" },
@@ -36300,7 +36300,7 @@ function bg_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/bn.js
+// ../t/node_modules/zod/v4/locales/bn.js
 var error5 = () => {
   let Sizable = {
     string: { unit: "\u0985\u0995\u09CD\u09B7\u09B0", verb: "\u09A5\u09BE\u0995\u09A4\u09C7 \u09B9\u09AC\u09C7" },
@@ -36389,7 +36389,7 @@ function bn_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ca.js
+// ../t/node_modules/zod/v4/locales/ca.js
 var error6 = () => {
   let Sizable = {
     string: { unit: "car\xE0cters", verb: "contenir" },
@@ -36479,7 +36479,7 @@ function ca_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ckb.js
+// ../t/node_modules/zod/v4/locales/ckb.js
 var error7 = () => {
   let Sizable = {
     string: { unit: "\u067E\u06CC\u062A", verb: "\u0628\u06CE\u062A" },
@@ -36586,7 +36586,7 @@ function ckb_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/cs.js
+// ../t/node_modules/zod/v4/locales/cs.js
 var error8 = () => {
   let Sizable = {
     string: { unit: "znak\u016F", verb: "m\xEDt" },
@@ -36679,7 +36679,7 @@ function cs_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/da.js
+// ../t/node_modules/zod/v4/locales/da.js
 var error9 = () => {
   let Sizable = {
     string: { unit: "tegn", verb: "havde" },
@@ -36775,7 +36775,7 @@ function da_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/de.js
+// ../t/node_modules/zod/v4/locales/de.js
 var error10 = () => {
   let Sizable = {
     string: { unit: "Zeichen", verb: "zu haben" },
@@ -36866,7 +36866,7 @@ function de_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/el.js
+// ../t/node_modules/zod/v4/locales/el.js
 var error11 = () => {
   let Sizable = {
     string: { unit: "\u03C7\u03B1\u03C1\u03B1\u03BA\u03C4\u03AE\u03C1\u03B5\u03C2", verb: "\u03BD\u03B1 \u03AD\u03C7\u03B5\u03B9" },
@@ -36955,7 +36955,7 @@ function el_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/en.js
+// ../t/node_modules/zod/v4/locales/en.js
 var error12 = () => {
   let Sizable = {
     string: { unit: "characters", verb: "to have" },
@@ -37049,7 +37049,7 @@ function en_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/eo.js
+// ../t/node_modules/zod/v4/locales/eo.js
 var error13 = () => {
   let Sizable = {
     string: { unit: "karaktrojn", verb: "havi" },
@@ -37141,7 +37141,7 @@ function eo_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/es.js
+// ../t/node_modules/zod/v4/locales/es.js
 var error14 = () => {
   let Sizable = {
     string: { unit: "caracteres", verb: "tener" },
@@ -37253,7 +37253,7 @@ function es_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/fa.js
+// ../t/node_modules/zod/v4/locales/fa.js
 var error15 = () => {
   let Sizable = {
     string: { unit: "\u06A9\u0627\u0631\u0627\u06A9\u062A\u0631", verb: "\u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F" },
@@ -37344,7 +37344,7 @@ function fa_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/fi.js
+// ../t/node_modules/zod/v4/locales/fi.js
 var error16 = () => {
   let Sizable = {
     string: { unit: "merkki\xE4", subject: "merkkijonon" },
@@ -37437,7 +37437,7 @@ function fi_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/fr.js
+// ../t/node_modules/zod/v4/locales/fr.js
 var error17 = () => {
   let Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -37545,7 +37545,7 @@ function fr_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/fr-CA.js
+// ../t/node_modules/zod/v4/locales/fr-CA.js
 var error18 = () => {
   let Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -37634,7 +37634,7 @@ function fr_CA_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/gu.js
+// ../t/node_modules/zod/v4/locales/gu.js
 var error19 = () => {
   let Sizable = {
     string: { unit: "\u0A85\u0A95\u0ACD\u0AB7\u0AB0", verb: "\u0AB9\u0ACB\u0AB5\u0ABE \u0A9C\u0ACB\u0A88\u0A8F" },
@@ -37723,7 +37723,7 @@ function gu_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/he.js
+// ../t/node_modules/zod/v4/locales/he.js
 var error20 = () => {
   let TypeNames = {
     string: { label: "\u05DE\u05D7\u05E8\u05D5\u05D6\u05EA", gender: "f" },
@@ -37879,7 +37879,7 @@ function he_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/hi.js
+// ../t/node_modules/zod/v4/locales/hi.js
 var error21 = () => {
   let Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0930\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F" },
@@ -37968,7 +37968,7 @@ function hi_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/hr.js
+// ../t/node_modules/zod/v4/locales/hr.js
 var error22 = () => {
   let Sizable = {
     string: { unit: "znakova", verb: "imati" },
@@ -38070,7 +38070,7 @@ function hr_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/hu.js
+// ../t/node_modules/zod/v4/locales/hu.js
 var error23 = () => {
   let Sizable = {
     string: { unit: "karakter", verb: "legyen" },
@@ -38161,7 +38161,7 @@ function hu_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/hy.js
+// ../t/node_modules/zod/v4/locales/hy.js
 function getArmenianPlural(count2, one, many) {
   return Math.abs(count2) === 1 ? one : many;
 }
@@ -38299,7 +38299,7 @@ function hy_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/id.js
+// ../t/node_modules/zod/v4/locales/id.js
 var error25 = () => {
   let Sizable = {
     string: { unit: "karakter", verb: "memiliki" },
@@ -38388,7 +38388,7 @@ function id_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/is.js
+// ../t/node_modules/zod/v4/locales/is.js
 var error26 = () => {
   let Sizable = {
     string: { unit: "stafi", verb: "a\xF0 hafa" },
@@ -38479,7 +38479,7 @@ function is_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/it.js
+// ../t/node_modules/zod/v4/locales/it.js
 var error27 = () => {
   let Sizable = {
     string: { unit: "caratteri", verb: "avere" },
@@ -38570,7 +38570,7 @@ function it_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ja.js
+// ../t/node_modules/zod/v4/locales/ja.js
 var error28 = () => {
   let Sizable = {
     string: { unit: "\u6587\u5B57", verb: "\u3067\u3042\u308B" },
@@ -38661,7 +38661,7 @@ function ja_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ka.js
+// ../t/node_modules/zod/v4/locales/ka.js
 var error29 = () => {
   let Sizable = {
     string: { unit: "\u10E1\u10D8\u10DB\u10D1\u10DD\u10DA\u10DD", verb: "\u10E3\u10DC\u10D3\u10D0 \u10E8\u10D4\u10D8\u10EA\u10D0\u10D5\u10D3\u10D4\u10E1" },
@@ -38755,7 +38755,7 @@ function ka_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/km.js
+// ../t/node_modules/zod/v4/locales/km.js
 var error30 = () => {
   let Sizable = {
     string: { unit: "\u178F\u17BD\u17A2\u1780\u17D2\u179F\u179A", verb: "\u1782\u17BD\u179A\u1798\u17B6\u1793" },
@@ -38847,12 +38847,12 @@ function km_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/kh.js
+// ../t/node_modules/zod/v4/locales/kh.js
 function kh_default() {
   return km_default();
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/kn.js
+// ../t/node_modules/zod/v4/locales/kn.js
 var error31 = () => {
   let Sizable = {
     string: { unit: "\u0C85\u0C95\u0CCD\u0CB7\u0CB0\u0C97\u0CB3\u0CC1", verb: "\u0CB9\u0CCA\u0C82\u0CA6\u0CB2\u0CC1" },
@@ -38943,7 +38943,7 @@ function kn_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ko.js
+// ../t/node_modules/zod/v4/locales/ko.js
 var error32 = () => {
   let Sizable = {
     string: { unit: "\uBB38\uC790", verb: "to have" },
@@ -39032,7 +39032,7 @@ function ko_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/lt.js
+// ../t/node_modules/zod/v4/locales/lt.js
 var capitalizeFirstCharacter = (text5) => text5.charAt(0).toUpperCase() + text5.slice(1);
 function getUnitTypeFromNumber(number5) {
   let abs = Math.abs(number5), last = abs % 10, last2 = abs % 100;
@@ -39211,7 +39211,7 @@ function lt_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/mk.js
+// ../t/node_modules/zod/v4/locales/mk.js
 var error34 = () => {
   let Sizable = {
     string: { unit: "\u0437\u043D\u0430\u0446\u0438", verb: "\u0434\u0430 \u0438\u043C\u0430\u0430\u0442" },
@@ -39302,7 +39302,7 @@ function mk_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ms.js
+// ../t/node_modules/zod/v4/locales/ms.js
 var error35 = () => {
   let Sizable = {
     string: { unit: "aksara", verb: "mempunyai" },
@@ -39392,7 +39392,7 @@ function ms_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ne.js
+// ../t/node_modules/zod/v4/locales/ne.js
 var error36 = () => {
   let Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0939\u0941\u0928\u0941\u092A\u0930\u094D\u091B" },
@@ -39481,7 +39481,7 @@ function ne_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/nl.js
+// ../t/node_modules/zod/v4/locales/nl.js
 var error37 = () => {
   let Sizable = {
     string: { unit: "tekens", verb: "heeft" },
@@ -39571,7 +39571,7 @@ function nl_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/nn.js
+// ../t/node_modules/zod/v4/locales/nn.js
 var error38 = () => {
   let Sizable = {
     string: { unit: "teikn", verb: "\xE5 ha" },
@@ -39662,7 +39662,7 @@ function nn_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/no.js
+// ../t/node_modules/zod/v4/locales/no.js
 var error39 = () => {
   let Sizable = {
     string: { unit: "tegn", verb: "\xE5 ha" },
@@ -39753,7 +39753,7 @@ function no_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ota.js
+// ../t/node_modules/zod/v4/locales/ota.js
 var error40 = () => {
   let Sizable = {
     string: { unit: "harf", verb: "olmal\u0131d\u0131r" },
@@ -39845,7 +39845,7 @@ function ota_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ps.js
+// ../t/node_modules/zod/v4/locales/ps.js
 var error41 = () => {
   let Sizable = {
     string: { unit: "\u062A\u0648\u06A9\u064A", verb: "\u0648\u0644\u0631\u064A" },
@@ -39936,7 +39936,7 @@ function ps_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/pl.js
+// ../t/node_modules/zod/v4/locales/pl.js
 var error42 = () => {
   let Sizable = {
     string: { unit: "znak\xF3w", verb: "mie\u0107" },
@@ -40027,7 +40027,7 @@ function pl_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/pt.js
+// ../t/node_modules/zod/v4/locales/pt.js
 var error43 = () => {
   let Sizable = {
     string: { unit: "caracteres" },
@@ -40146,7 +40146,7 @@ function pt_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/pt-BR.js
+// ../t/node_modules/zod/v4/locales/pt-BR.js
 var error44 = () => {
   let Sizable = {
     string: { unit: "caracteres" },
@@ -40265,7 +40265,7 @@ function pt_BR_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ro.js
+// ../t/node_modules/zod/v4/locales/ro.js
 var error45 = () => {
   let Sizable = {
     string: { unit: "caractere", verb: "s\u0103 aib\u0103" },
@@ -40367,7 +40367,7 @@ function ro_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ru.js
+// ../t/node_modules/zod/v4/locales/ru.js
 function getRussianPlural(count2, one, few, many) {
   let absCount = Math.abs(count2), lastDigit = absCount % 10, lastTwoDigits = absCount % 100;
   return lastTwoDigits >= 11 && lastTwoDigits <= 19 ? many : lastDigit === 1 ? one : lastDigit >= 2 && lastDigit <= 4 ? few : many;
@@ -40505,7 +40505,7 @@ function ru_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/sk.js
+// ../t/node_modules/zod/v4/locales/sk.js
 var error47 = () => {
   let Sizable = {
     string: { unit: "znakov", verb: "ma\u0165" },
@@ -40598,7 +40598,7 @@ function sk_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/sl.js
+// ../t/node_modules/zod/v4/locales/sl.js
 var error48 = () => {
   let Sizable = {
     string: { unit: "znakov", verb: "imeti" },
@@ -40689,7 +40689,7 @@ function sl_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/sv.js
+// ../t/node_modules/zod/v4/locales/sv.js
 var error49 = () => {
   let Sizable = {
     string: { unit: "tecken", verb: "att ha" },
@@ -40780,7 +40780,7 @@ function sv_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ta.js
+// ../t/node_modules/zod/v4/locales/ta.js
 var error50 = () => {
   let Sizable = {
     string: { unit: "\u0B8E\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BCD\u0B95\u0BB3\u0BCD", verb: "\u0B95\u0BCA\u0BA3\u0BCD\u0B9F\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD" },
@@ -40872,7 +40872,7 @@ function ta_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/tg.js
+// ../t/node_modules/zod/v4/locales/tg.js
 var error51 = () => {
   let Sizable = {
     string: { unit: "\u0430\u043B\u043E\u043C\u0430\u0442", verb: "\u0434\u043E\u0448\u0442\u0430 \u0431\u043E\u0448\u0430\u0434" },
@@ -40966,7 +40966,7 @@ function tg_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/th.js
+// ../t/node_modules/zod/v4/locales/th.js
 var error52 = () => {
   let Sizable = {
     string: { unit: "\u0E15\u0E31\u0E27\u0E2D\u0E31\u0E01\u0E29\u0E23", verb: "\u0E04\u0E27\u0E23\u0E21\u0E35" },
@@ -41058,7 +41058,7 @@ function th_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/tk.js
+// ../t/node_modules/zod/v4/locales/tk.js
 var error53 = () => {
   let Sizable = {
     string: { unit: "simwol", verb: "bolmaly" },
@@ -41147,7 +41147,7 @@ function tk_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/tr.js
+// ../t/node_modules/zod/v4/locales/tr.js
 var error54 = () => {
   let Sizable = {
     string: { unit: "karakter", verb: "olmal\u0131" },
@@ -41236,7 +41236,7 @@ function tr_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/uk.js
+// ../t/node_modules/zod/v4/locales/uk.js
 var error55 = () => {
   let Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0456\u0432", verb: "\u043C\u0430\u0442\u0438\u043C\u0435" },
@@ -41327,12 +41327,12 @@ function uk_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ua.js
+// ../t/node_modules/zod/v4/locales/ua.js
 function ua_default() {
   return uk_default();
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/ur.js
+// ../t/node_modules/zod/v4/locales/ur.js
 var error56 = () => {
   let Sizable = {
     string: { unit: "\u062D\u0631\u0648\u0641", verb: "\u06C1\u0648\u0646\u0627" },
@@ -41424,7 +41424,7 @@ function ur_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/uz.js
+// ../t/node_modules/zod/v4/locales/uz.js
 var error57 = () => {
   let Sizable = {
     string: { unit: "belgi", verb: "bo\u2018lishi kerak" },
@@ -41515,7 +41515,7 @@ function uz_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/vi.js
+// ../t/node_modules/zod/v4/locales/vi.js
 var error58 = () => {
   let Sizable = {
     string: { unit: "k\xFD t\u1EF1", verb: "c\xF3" },
@@ -41606,7 +41606,7 @@ function vi_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/zh-CN.js
+// ../t/node_modules/zod/v4/locales/zh-CN.js
 var error59 = () => {
   let Sizable = {
     string: { unit: "\u5B57\u7B26", verb: "\u5305\u542B" },
@@ -41698,7 +41698,7 @@ function zh_CN_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/zh-TW.js
+// ../t/node_modules/zod/v4/locales/zh-TW.js
 var error60 = () => {
   let Sizable = {
     string: { unit: "\u5B57\u5143", verb: "\u64C1\u6709" },
@@ -41787,7 +41787,7 @@ function zh_TW_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/locales/yo.js
+// ../t/node_modules/zod/v4/locales/yo.js
 var error61 = () => {
   let Sizable = {
     string: { unit: "\xE0mi", verb: "n\xED" },
@@ -41878,7 +41878,7 @@ function yo_default() {
   };
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/registries.js
+// ../t/node_modules/zod/v4/core/registries.js
 var _a2, $output = /* @__PURE__ */ Symbol("ZodOutput"), $input = /* @__PURE__ */ Symbol("ZodInput"), $ZodRegistry = class {
   constructor() {
     this._map = /* @__PURE__ */ new WeakMap(), this._idmap = /* @__PURE__ */ new Map();
@@ -41914,7 +41914,7 @@ function registry() {
 (_a2 = globalThis).__zod_globalRegistry ?? (_a2.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/compile.js
+// ../t/node_modules/zod/v4/core/compile.js
 var INVALID = Symbol.for("zod.compile.invalid"), FALLBACK_FLAG = Symbol.for("zod.compile.fallback"), ZodCompileAsyncError = class extends Error {
   constructor(message = "z.compile does not support async refinements, transforms, or checks") {
     super(message), this.name = "ZodCompileAsyncError";
@@ -43098,7 +43098,7 @@ function generateTransformCheck(doc, ctx, schema, accessor) {
   return accessor;
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/api.js
+// ../t/node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   return def.checks && (def.checks = [...def.checks]), def;
 }
@@ -44099,7 +44099,7 @@ function _stringFormat(Class2, format, fnOrRegex, _params = {}) {
   return fnOrRegex instanceof RegExp && (def.pattern = fnOrRegex), new Class2(def);
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/to-json-schema.js
+// ../t/node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (let source of sources)
     for (let key of Reflect.ownKeys(source))
@@ -44467,7 +44467,7 @@ var createToJSONSchemaMethod = (schema, processors = {}) => (params) => {
   return processSchema(schema, ctx), extractDefs(ctx, schema), finalize(ctx, schema);
 };
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/json-schema-processors.js
+// ../t/node_modules/zod/v4/core/json-schema-processors.js
 var narrowMin = (agg, key, value2) => {
   (agg[key] === void 0 || value2 > agg[key]) && (agg[key] = value2);
 }, narrowMax = (agg, key, value2) => {
@@ -44901,7 +44901,7 @@ function toJSONSchema(input2, params) {
   return processSchema(input2, ctx), extractDefs(ctx, input2), finalize(ctx, input2);
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/json-schema-generator.js
+// ../t/node_modules/zod/v4/core/json-schema-generator.js
 var JSONSchemaGenerator = class {
   /** @deprecated Access via ctx instead */
   get metadataRegistry() {
@@ -44964,10 +44964,10 @@ var JSONSchemaGenerator = class {
   }
 };
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/json-schema.js
+// ../t/node_modules/zod/v4/core/json-schema.js
 var json_schema_exports = {};
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/classic/schemas.js
+// ../t/node_modules/zod/v4/classic/schemas.js
 var schemas_exports2 = {};
 __export(schemas_exports2, {
   ZodAny: () => ZodAny,
@@ -45148,7 +45148,7 @@ __export(schemas_exports2, {
   xor: () => xor
 });
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/classic/checks.js
+// ../t/node_modules/zod/v4/classic/checks.js
 var checks_exports2 = {};
 __export(checks_exports2, {
   endsWith: () => _endsWith,
@@ -45183,7 +45183,7 @@ __export(checks_exports2, {
   uppercase: () => _uppercase
 });
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/classic/errors.js
+// ../t/node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
 function _lazyMethod(proto, key, make) {
   Object.defineProperty(proto, key, {
@@ -45216,10 +45216,10 @@ var initializer2 = (inst, issues) => {
   Parent: Error
 });
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/classic/parse.js
+// ../t/node_modules/zod/v4/classic/parse.js
 var parse2 = /* @__PURE__ */ _parse(ZodRealError), parseAsync2 = /* @__PURE__ */ _parseAsync(ZodRealError), safeParse2 = /* @__PURE__ */ _safeParse(ZodRealError), safeParseAsync2 = /* @__PURE__ */ _safeParseAsync(ZodRealError), encode3 = /* @__PURE__ */ _encode(ZodRealError), decode2 = /* @__PURE__ */ _decode(ZodRealError), encodeAsync2 = /* @__PURE__ */ _encodeAsync(ZodRealError), decodeAsync2 = /* @__PURE__ */ _decodeAsync(ZodRealError), safeEncode2 = /* @__PURE__ */ _safeEncode(ZodRealError), safeDecode2 = /* @__PURE__ */ _safeDecode(ZodRealError), safeEncodeAsync2 = /* @__PURE__ */ _safeEncodeAsync(ZodRealError), safeDecodeAsync2 = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/classic/schemas.js
+// ../t/node_modules/zod/v4/classic/schemas.js
 function _ensureDefaultLocale() {
   globalConfig.localeError || config(en_default());
 }
@@ -46466,7 +46466,7 @@ function preprocess(fn, schema) {
   });
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/classic/compat.js
+// ../t/node_modules/zod/v4/classic/compat.js
 var ZodIssueCode = {
   invalid_type: "invalid_type",
   too_big: "too_big",
@@ -46491,7 +46491,7 @@ function getErrorMap() {
 var ZodFirstPartyTypeKind;
 ZodFirstPartyTypeKind || (ZodFirstPartyTypeKind = {});
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/classic/iso.js
+// ../t/node_modules/zod/v4/classic/iso.js
 var iso_exports = {};
 __export(iso_exports, {
   ZodISODate: () => ZodISODate,
@@ -46516,7 +46516,7 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/classic/from-json-schema.js
+// ../t/node_modules/zod/v4/classic/from-json-schema.js
 var z = {
   ...schemas_exports2,
   ...checks_exports2,
@@ -46605,12 +46605,12 @@ function decodeJSONPointerSegment(segment) {
 function resolveRef(ref, ctx) {
   if (!ref.startsWith("#"))
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
-  let path56 = ref.slice(1).split("/").filter(Boolean);
-  if (path56.length === 0)
+  let path57 = ref.slice(1).split("/").filter(Boolean);
+  if (path57.length === 0)
     return ctx.rootSchema;
   let defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path56[0] === defsKey) {
-    let key = path56[1] === void 0 ? void 0 : decodeJSONPointerSegment(path56[1]);
+  if (path57[0] === defsKey) {
+    let key = path57[1] === void 0 ? void 0 : decodeJSONPointerSegment(path57[1]);
     if (!key || !ctx.defs[key])
       throw new Error(`Reference not found: ${ref}`);
     return ctx.defs[key];
@@ -46991,7 +46991,7 @@ function fromJSONSchema(schema, params) {
   return convertSchema(normalized, ctx);
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/core/visit.js
+// ../t/node_modules/zod/v4/core/visit.js
 var RESOLVING = Symbol("z.visit/resolving");
 function visit(schema, fnOrHandlers) {
   let fn = typeof fnOrHandlers == "function" ? fnOrHandlers : (node2, rewritten) => {
@@ -47111,7 +47111,7 @@ function visit(schema, fnOrHandlers) {
   return run5(schema);
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/classic/deep-partial.js
+// ../t/node_modules/zod/v4/classic/deep-partial.js
 function deepPartial(schema) {
   return visit(schema, {
     object: (s3) => s3.partial(),
@@ -47123,7 +47123,7 @@ function deepPartial(schema) {
   });
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/classic/in-out.js
+// ../t/node_modules/zod/v4/classic/in-out.js
 function withChecks(side, checks) {
   if (!checks?.length)
     return side;
@@ -47153,7 +47153,7 @@ function output(schema) {
   });
 }
 
-// ../../../../../../home/claude/t/node_modules/zod/v4/classic/coerce.js
+// ../t/node_modules/zod/v4/classic/coerce.js
 var coerce_exports = {};
 __export(coerce_exports, {
   bigint: () => bigint3,
@@ -49295,28 +49295,28 @@ var header = (req, name) => {
     };
   }
   async handle(req) {
-    let path56 = req.path.split("?")[0];
-    if (req.method === "GET" && path56 === "/v1/info") return { status: 200, json: this.info() };
-    if (req.method === "POST" && path56 === "/v1/claim") return this.claim(req);
-    if (req.method === "GET" && path56 === "/v1/photo") {
+    let path57 = req.path.split("?")[0];
+    if (req.method === "GET" && path57 === "/v1/info") return { status: 200, json: this.info() };
+    if (req.method === "POST" && path57 === "/v1/claim") return this.claim(req);
+    if (req.method === "GET" && path57 === "/v1/photo") {
       let photo = this.game.photo();
       return photo ? { status: 200, json: null, raw: photo } : { status: 404, json: { error: "No photo." } };
     }
-    let who = this.signedBy(req, path56);
+    let who = this.signedBy(req, path57);
     if (!who.ok) return { status: who.status, json: { error: who.error } };
     let me = who.device;
     if (!me) return { status: 403, json: { error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } };
-    let reply = await this.signed(req, path56, me);
+    let reply = await this.signed(req, path57, me);
     return me.role === "owner" && reply.status === 200 ? { ...reply, byOwner: !0 } : reply;
   }
   /** A request signed by one of the server's devices. */
-  async signed(req, path56, me) {
+  async signed(req, path57, me) {
     let moved = this.state.move?.moved;
     if (moved) return { status: 410, json: { error: "This server moved to another machine. Tandem follows it by itself.", moved: { host: moved.host, port: moved.port } } };
-    if (me.used = this.now(), me.kind === "card" && path56 !== "/v1/devices/add") return { status: 403, json: { error: "A recovery card can only add a device. Use it in Tandem: My servers > Add a server > Use a recovery card." } };
-    if ((OWNER_ONLY.includes(path56) || path56.startsWith("/v1/fs/")) && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } };
+    if (me.used = this.now(), me.kind === "card" && path57 !== "/v1/devices/add") return { status: 403, json: { error: "A recovery card can only add a device. Use it in Tandem: My servers > Add a server > Use a recovery card." } };
+    if ((OWNER_ONLY.includes(path57) || path57.startsWith("/v1/fs/")) && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } };
     let admin = () => this.admin(me);
-    if (req.method === "GET" && path56 === "/v1/admin") return { status: 200, json: admin() };
+    if (req.method === "GET" && path57 === "/v1/admin") return { status: 200, json: admin() };
     let body;
     try {
       body = req.body ? JSON.parse(req.body) : {};
@@ -49324,7 +49324,7 @@ var header = (req, name) => {
       return { status: 400, json: { error: "That request could not be read." } };
     }
     if (!body || typeof body != "object" || Array.isArray(body)) return { status: 400, json: { error: "That request could not be read." } };
-    if (req.method === "POST" && path56 === "/v1/config") {
+    if (req.method === "POST" && path57 === "/v1/config") {
       let parsed = serverConfigSchema.safeParse(body.config);
       if (!parsed.success) return { status: 400, json: { error: settingsProblem(parsed.error.issues) } };
       let config2 = body.full === !0 ? parsed.data : keepNewer(this.state.config, parsed.data);
@@ -49351,7 +49351,7 @@ var header = (req, name) => {
         }
       return parts.length && (this.note(me, "settings", { parts }), this.state.undo = [...this.state.undo ?? [], { at: this.now(), by: me.name, config: this.state.config, plan: this.state.plan }].slice(-10)), this.state.config = config2, this.state.plan = plan, await this.save(this.state), parts.length && parts.every((part) => LIGHT_PARTS.includes(part)) && this.game.settingsSaved ? this.game.settingsSaved() : await this.game.apply(config2, me.role === "owner" ? "The owner changed the settings." : `${me.name} (a helper) changed the settings.`), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path56 === "/v1/versions") {
+    if (req.method === "POST" && path57 === "/v1/versions") {
       if (!this.game.versions) return { status: 404, json: { error: "This game has no version list." } };
       try {
         return { status: 200, json: { versions: await this.game.versions(this.state.config, body.fresh === !0) } };
@@ -49359,36 +49359,36 @@ var header = (req, name) => {
         return { status: 409, json: { error: error62.message } };
       }
     }
-    if (req.method === "POST" && path56 === "/v1/update-game") {
+    if (req.method === "POST" && path57 === "/v1/update-game") {
       let when = body.when === "empty" ? "empty" : "now";
       if (!this.updateGame) return { status: 404, json: { error: "This server cannot take a game update from here." } };
       let said = await this.updateGame(when, me.name);
       return "error" in said ? { status: 409, json: { error: said.error } } : (this.note(me, "settings", { parts: ["version"] }), { status: 200, json: { ...admin(), said: said.text } });
     }
-    if (req.method === "POST" && path56 === "/v1/check-update") {
+    if (req.method === "POST" && path57 === "/v1/check-update") {
       if (!this.checkUpdateNow) return { status: 404, json: { error: "This server cannot look for a game update." } };
       let waiting = await this.checkUpdateNow();
       return { status: 200, json: { ...admin(), waiting: waiting ?? null } };
     }
-    if (req.method === "POST" && path56 === "/v1/clan-picture/remove") {
+    if (req.method === "POST" && path57 === "/v1/clan-picture/remove") {
       let clan = typeof body.clan == "string" ? body.clan.slice(0, 64) : "";
       return !this.game.removeClanPicture || !await this.game.removeClanPicture(clan) ? { status: 404, json: { error: "That clan has no picture on the map any more." } } : { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path56 === "/v1/kick") {
+    if (req.method === "POST" && path57 === "/v1/kick") {
       let id3 = typeof body.playerId == "string" ? body.playerId : "", out = this.game.kick(id3, body.ban === !0);
       return out ? (this.note(me, body.ban === !0 ? "ban" : "kick", { about: out.name }), body.ban === !0 && out.key && !this.state.bans.some((ban) => ban.key === out.key) && (this.state.bans = [...this.state.bans, { key: out.key, name: out.name.slice(0, 32), at: this.now(), ...out.mc ? { mc: out.mc } : {} }].slice(-500)), await this.save(this.state), { status: 200, json: admin() }) : { status: 404, json: { error: "That player is not on the server any more." } };
     }
-    if (req.method === "POST" && path56 === "/v1/unban") {
+    if (req.method === "POST" && path57 === "/v1/unban") {
       let key = typeof body.key == "string" ? body.key : "", was = this.state.bans.find((ban) => ban.key === key);
       return was && (this.note(me, "unban", { about: was.name }), this.game.unban?.(was)), this.state.bans = this.state.bans.filter((ban) => ban.key !== key), await this.save(this.state), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path56 === "/v1/mapvote") {
+    if (req.method === "POST" && path57 === "/v1/mapvote") {
       let problem = this.game.voteNow ? this.game.voteNow() : "This server cannot hold a map vote.";
       return problem ? { status: 409, json: { error: problem } } : (this.note(me, "vote"), { status: 200, json: admin() });
     }
-    if (req.method === "POST" && path56 === "/v1/restart")
+    if (req.method === "POST" && path57 === "/v1/restart")
       return this.note(me, "restart"), await this.save(this.state), await this.game.apply(this.state.config, me.role === "owner" ? "The owner restarted the server." : `${me.name} (a helper) restarted the server.`), { status: 200, json: admin() };
-    if (req.method === "POST" && path56 === "/v1/photo") {
+    if (req.method === "POST" && path57 === "/v1/photo") {
       if (body.data === void 0 && typeof body.icon == "string") {
         let icon = body.icon.length < 9e4 ? Buffer.from(body.icon, "base64") : void 0;
         return !this.game.photo() || !icon || !isMcIcon(icon) || !this.game.setIcon ? { status: 400, json: { error: "That picture is not a 64 x 64 PNG." } } : (await this.game.setIcon(icon), { status: 200, json: admin() });
@@ -49403,28 +49403,28 @@ var header = (req, name) => {
       }
       return this.note(me, "photo"), { status: 200, json: admin() };
     }
-    if (req.method === "POST" && path56.startsWith("/v1/mods/")) {
+    if (req.method === "POST" && path57.startsWith("/v1/mods/")) {
       let sha256 = typeof body.sha256 == "string" && /^[a-f0-9]{64}$/.test(body.sha256) ? body.sha256 : void 0;
       if (!sha256) return { status: 400, json: { error: "That mod cannot be read." } };
       try {
-        if (path56 === "/v1/mods/begin") {
+        if (path57 === "/v1/mods/begin") {
           let size = typeof body.size == "number" && Number.isSafeInteger(body.size) ? body.size : -1;
           if (size <= 0 || size > SERVER_MODS.MAX_BYTES) return { status: 400, json: { error: "A mod can be at most 8 GB." } };
           let name = typeof body.name == "string" ? body.name : "", begun = await this.game.modBegin({ sha256, size, name, lua: body.lua === !0 });
           return begun.have < size && (this.sending.set(sha256, name.slice(0, 120)), this.sending.size > 300 && this.sending.delete(this.sending.keys().next().value)), { status: 200, json: begun };
         }
-        if (path56 === "/v1/mods/get") {
+        if (path57 === "/v1/mods/get") {
           if (me.role !== "owner" || me.kind !== "pc" || !this.game.modPieceOut) return { status: 403, json: { error: "Mods are read from the server by an owner\u2019s PC." } };
           let at = typeof body.at == "number" && Number.isSafeInteger(body.at) && body.at >= 0 ? body.at : -1, piece = await this.game.modPieceOut(sha256, at);
           return { status: 200, json: { size: piece.size, data: piece.data.toString("base64") } };
         }
-        if (path56 === "/v1/mods/piece") {
+        if (path57 === "/v1/mods/piece") {
           let at = typeof body.at == "number" && Number.isSafeInteger(body.at) && body.at >= 0 ? body.at : -1, data = typeof body.data == "string" && body.data.length <= Math.ceil(SERVER_MODS.PIECE / 3) * 4 + 4 ? Buffer.from(body.data, "base64") : void 0;
           if (at < 0 || !data || !data.length) return { status: 400, json: { error: "That piece cannot be read." } };
           let result = await this.game.modPiece(sha256, at, data);
           return result.done && (this.note(me, "mod-add", { about: (this.sending.get(sha256) || this.game.mods().list.find((mod) => mod.sha256 === sha256)?.name || sha256.slice(0, 12)).replace(/\.zip$/i, "") }), this.sending.delete(sha256)), { status: 200, json: { ...result, ...result.done ? { admin: admin() } : {} } };
         }
-        if (path56 === "/v1/mods/remove") {
+        if (path57 === "/v1/mods/remove") {
           if (this.state.config.beamng?.map.mod === sha256) return { status: 409, json: { error: "This mod holds the server\u2019s map. Pick another map and save first." } };
           let name = this.game.mods().list.find((mod) => mod.sha256 === sha256)?.name;
           return this.game.backupNow && await this.game.backupNow("before", "mods", me.name).catch(() => {
@@ -49435,10 +49435,10 @@ var header = (req, name) => {
       }
       return { status: 404, json: { error: "Not found." } };
     }
-    if (req.method === "POST" && (path56 === "/v1/command" || path56 === "/v1/newworld" || path56 === "/v1/newnether" || path56 === "/v1/newend")) {
+    if (req.method === "POST" && (path57 === "/v1/command" || path57 === "/v1/newworld" || path57 === "/v1/newnether" || path57 === "/v1/newend")) {
       if (this.state.config.game !== "minecraft") return { status: 400, json: { error: "That is for Minecraft servers." } };
-      if (path56 === "/v1/newnether" || path56 === "/v1/newend") {
-        let end = path56 === "/v1/newend", place3 = end ? "End" : "Nether", reset = end ? this.game.resetEnd : this.game.resetNether;
+      if (path57 === "/v1/newnether" || path57 === "/v1/newend") {
+        let end = path57 === "/v1/newend", place3 = end ? "End" : "Nether", reset = end ? this.game.resetEnd : this.game.resetNether;
         if (!reset) return { status: 404, json: { error: `Update the server first: this server cannot make a new ${place3} yet.` } };
         if (this.worldWork?.busy) return { status: 409, json: { error: "A new world is being made already." } };
         this.worldWork = { busy: !0, text: `Making a new ${place3}: the world is backed up first.`, at: this.now() };
@@ -49452,7 +49452,7 @@ var header = (req, name) => {
           }
         })(), { status: 200, json: admin() };
       }
-      if (path56 === "/v1/newworld") {
+      if (path57 === "/v1/newworld") {
         if (this.worldWork?.busy) return { status: 409, json: { error: "A new world is being made already." } };
         this.worldWork = { busy: !0, text: "Making a new world: the old one is backed up first.", at: this.now() };
         let work = this.worldWork;
@@ -49484,12 +49484,12 @@ var header = (req, name) => {
       }
       return !line6.trim() || line6.length > 200 || /[\u0000-\u001f]/.test(line6) ? { status: 400, json: { error: "Type one command (at most 200 letters)." } } : this.game.command(line6) ? (this.note(me, "command", { about: line6 }), { status: 200, json: admin() }) : { status: 409, json: { error: "Minecraft is not running right now. Try again when it is." } };
     }
-    if (req.method === "POST" && path56.startsWith("/v1/fs/")) {
+    if (req.method === "POST" && path57.startsWith("/v1/fs/")) {
       let fs2 = this.game.fsDesk?.();
       if (!fs2) return { status: 404, json: { error: "This server has no files to show." } };
       let { desk, place: place3, running } = fs2, who = { by: me.name, device: me.id };
       try {
-        switch (path56) {
+        switch (path57) {
           case "/v1/fs/list":
             return { status: 200, json: await desk.list(place3, body.path ?? "", typeof body.page == "number" ? body.page : 0) };
           case "/v1/fs/read":
@@ -49576,20 +49576,20 @@ var header = (req, name) => {
         return { status: 409, json: { error: code === "ENOSPC" ? "The server\u2019s disk is full." : code === "EACCES" || code === "EPERM" ? "The server may not change that file (it belongs to the system)." : code === "ENOTEMPTY" || code === "EEXIST" ? "Something with that name is already there." : `That did not work: ${error62.message.replace(/\/[^\s]*\//g, "")}` } };
       }
     }
-    if (req.method === "POST" && (path56 === "/v1/files/get" || path56 === "/v1/files/put" || path56 === "/v1/files/undo")) {
+    if (req.method === "POST" && (path57 === "/v1/files/get" || path57 === "/v1/files/put" || path57 === "/v1/files/undo")) {
       let name = typeof body.name == "string" ? body.name : "";
       if (!this.game.files || !this.game.files().includes(name)) return { status: 404, json: { error: "This server has no such file." } };
       try {
-        if (path56 === "/v1/files/get") return { status: 200, json: { file: await this.game.fileGet(name) } };
-        let text5 = path56 === "/v1/files/undo" ? await this.game.fileBefore(name) : typeof body.text == "string" ? body.text : void 0;
-        if (text5 === void 0) return { status: 400, json: { error: path56 === "/v1/files/undo" ? "There is no earlier version of this file." : "That request could not be read." } };
-        let saved = await this.saveSettingsFile(me, name, text5, path56 === "/v1/files/undo");
+        if (path57 === "/v1/files/get") return { status: 200, json: { file: await this.game.fileGet(name) } };
+        let text5 = path57 === "/v1/files/undo" ? await this.game.fileBefore(name) : typeof body.text == "string" ? body.text : void 0;
+        if (text5 === void 0) return { status: 400, json: { error: path57 === "/v1/files/undo" ? "There is no earlier version of this file." : "That request could not be read." } };
+        let saved = await this.saveSettingsFile(me, name, text5, path57 === "/v1/files/undo");
         return saved || { status: 200, json: { ...admin(), file: await this.game.fileGet(name) } };
       } catch (error62) {
         return { status: 409, json: { error: error62.message } };
       }
     }
-    if (req.method === "POST" && path56 === "/v1/update") {
+    if (req.method === "POST" && path57 === "/v1/update") {
       let latest = this.game.latest();
       if (this.updateWork?.busy) return { status: 200, json: { updating: this.updateWork.version } };
       if (!latest) {
@@ -49610,16 +49610,16 @@ var header = (req, name) => {
         }
       })(), { status: 200, json: { updating: latest } };
     }
-    if (req.method === "POST" && path56 === "/v1/release")
+    if (req.method === "POST" && path57 === "/v1/release")
       return this.ownersLeft(me.id) === 0 ? (await this.resetOwner(), { status: 200, json: { released: !0 } }) : (this.state.devices = this.devices.filter((device) => device.id !== me.id), this.note(me, "leave"), this.keepOwner(), await this.save(this.state), this.game.dropped?.(me.id), { status: 200, json: { released: !0 } });
-    if (path56.startsWith("/v1/devices/") && req.method === "POST") return this.deviceRequest(path56, body, me);
-    if (path56.startsWith("/v1/pc/") && req.method === "POST") return this.pcRequest(path56, body, me);
-    if (path56.startsWith("/v1/backups/") && req.method === "POST") return this.backupRequest(path56, body, me);
-    if (path56.startsWith("/v1/move/") && req.method === "POST") return this.moveRequest(path56, body, me);
-    if (req.method === "POST" && (path56 === "/v1/push/on" || path56 === "/v1/push/off")) {
+    if (path57.startsWith("/v1/devices/") && req.method === "POST") return this.deviceRequest(path57, body, me);
+    if (path57.startsWith("/v1/pc/") && req.method === "POST") return this.pcRequest(path57, body, me);
+    if (path57.startsWith("/v1/backups/") && req.method === "POST") return this.backupRequest(path57, body, me);
+    if (path57.startsWith("/v1/move/") && req.method === "POST") return this.moveRequest(path57, body, me);
+    if (req.method === "POST" && (path57 === "/v1/push/on" || path57 === "/v1/push/off")) {
       if (me.kind !== "phone") return { status: 403, json: { error: "Alerts are for phones." } };
       let others = (this.state.push ?? []).filter((sub) => sub.device !== me.id);
-      if (path56 === "/v1/push/on") {
+      if (path57 === "/v1/push/on") {
         let sub = cleanSub(body, me.id, this.now(), this.game.pushHostOk?.bind(this.game));
         if (!sub) return { status: 400, json: { error: "This browser\u2019s alerts cannot be used here." } };
         this.state.push = [...others, sub].slice(-DEVICES.MAX);
@@ -49633,10 +49633,10 @@ var header = (req, name) => {
    * backup's settings, bans, world and mods come back), undo the last change of the settings, and a piece of one to
    * download. Read docs/SERVERS.md "Backups".
    */
-  async backupRequest(path56, body, me) {
+  async backupRequest(path57, body, me) {
     let id3 = typeof body.id == "string" && /^[a-z0-9-]{8,40}$/.test(body.id) ? body.id : void 0;
     try {
-      if (path56 === "/v1/backups/make") {
+      if (path57 === "/v1/backups/make") {
         if (!this.game.backupNow) return { status: 404, json: { error: "Not found." } };
         if (this.backupWork?.busy) return { status: 200, json: { ...this.admin(me), backingUp: !0 } };
         let work = this.backupWork = { busy: !0, text: "Making a backup.", at: this.now() }, made = this.game.backupNow("manual", "asked", me.name, (done2, total) => {
@@ -49650,9 +49650,9 @@ var header = (req, name) => {
         return (body.wait === !0 ? await made : await Promise.race([made, new Promise((resolve) => setTimeout(() => resolve(!1), BACKUP_ANSWER.ms))])) ? { status: 200, json: this.admin(me) } : (made.catch(() => {
         }), { status: 200, json: { ...this.admin(me), backingUp: !0 } });
       }
-      if (path56 === "/v1/backups/restore")
+      if (path57 === "/v1/backups/restore")
         return me.role !== "owner" ? { status: 403, json: { error: "Only an owner of this server can do that. Helpers can change the map, cars, mods, settings of the game and players." } } : !this.game.restoreBackup || !id3 ? { status: 400, json: { error: "Choose a backup." } } : await this.putBack(id3, me, "put a backup back");
-      if (path56 === "/v1/backups/undo") {
+      if (path57 === "/v1/backups/undo") {
         let last = this.state.undo?.at(-1);
         if (!last) return { status: 409, json: { error: "There is no change to undo." } };
         if (me.role !== "owner") {
@@ -49663,10 +49663,10 @@ var header = (req, name) => {
         let parts = changedParts(this.state.config, last.config);
         return last.plan !== this.state.plan && parts.push("plan"), this.state.config = last.config, this.state.plan = last.plan, this.note(me, "undo", { parts }), await this.save(this.state), await this.game.apply(this.state.config, `${me.name} undid the last change.`), { status: 200, json: this.admin(me) };
       }
-      if (path56 === "/v1/backups/receive" || path56 === "/v1/backups/receive-piece") {
+      if (path57 === "/v1/backups/receive" || path57 === "/v1/backups/receive-piece") {
         if (me.role !== "owner" || me.kind !== "pc") return { status: 403, json: { error: "Backups are sent from an owner\u2019s PC." } };
         if (!this.game.receiveBegin || !this.game.receivePiece) return { status: 404, json: { error: "Not found." } };
-        if (path56 === "/v1/backups/receive") {
+        if (path57 === "/v1/backups/receive") {
           let size = typeof body.size == "number" ? body.size : -1, token = typeof body.token == "string" ? body.token : "";
           return { status: 200, json: await this.game.receiveBegin(size, token, me.name) };
         }
@@ -49675,7 +49675,7 @@ var header = (req, name) => {
         let got = await this.game.receivePiece(at, data, typeof body.sha256 == "string" ? body.sha256 : void 0);
         return { status: 200, json: { have: got.have, ...got.done ? { done: got.done, admin: this.admin(me) } : {} } };
       }
-      if (path56 === "/v1/backups/piece") {
+      if (path57 === "/v1/backups/piece") {
         if (me.role !== "owner" || me.kind === "phone") return { status: 403, json: { error: "Backups are downloaded to an owner\u2019s PC." } };
         let at = typeof body.at == "number" ? body.at : -1;
         if (!this.game.backupPiece || !id3) return { status: 400, json: { error: "Choose a backup." } };
@@ -49724,20 +49724,20 @@ var header = (req, name) => {
    *   `resume` (the move was given up: the game runs again).
    * Backups travel with `/v1/backups/receive*` and `/v1/backups/piece`; the PC can read nothing of the identity.
    */
-  async moveRequest(path56, body, me) {
+  async moveRequest(path57, body, me) {
     if (me.role !== "owner" || me.kind !== "pc") return { status: 403, json: { error: "A server is moved from an owner\u2019s PC." } };
     if (!this.game.exportIdentity || !this.game.importIdentity || !this.game.backupNow || !this.game.restoreBackup) return { status: 404, json: { error: "Not found." } };
     let move = this.state.move ?? {};
     try {
-      if (path56 === "/v1/move/key")
+      if (path57 === "/v1/move/key")
         return this.devices.length !== 1 || move.leaving ? { status: 409, json: { error: "That machine already runs a server with other devices. Move onto a new machine (install Tandem Server on it first)." } } : { status: 200, json: { key: await this.moveKey.open() } };
-      if (path56 === "/v1/move/out") {
+      if (path57 === "/v1/move/out") {
         let to = typeof body.to == "string" && /^[A-Za-z0-9_-]{80,100}$/.test(body.to) ? body.to : void 0;
         if (!to) return { status: 400, json: { error: "The new machine\u2019s key cannot be read." } };
         let backup = await this.game.backupNow("before", "move", me.name), sealed = await sealIdentity({ v: 1, ...await this.game.exportIdentity(), devices: this.devices.map((device) => ({ ...device })), changes: [...this.state.changes ?? []], subs: [...this.state.push ?? []] }, to);
         return this.note(me, "move"), await this.save(this.state), { status: 200, json: { backup, sealed } };
       }
-      if (path56 === "/v1/move/in") {
+      if (path57 === "/v1/move/in") {
         let id3 = typeof body.backup == "string" && /^[a-z0-9-]{8,40}$/.test(body.backup) ? body.backup : void 0;
         if (!id3) return { status: 400, json: { error: "Choose a backup." } };
         if (body.sealed !== void 0) {
@@ -49748,15 +49748,15 @@ var header = (req, name) => {
         } else if (!move.standby) return { status: 409, json: { error: "This machine is not waiting for a move." } };
         return await this.putBack(id3, me, "moved the server here");
       }
-      if (path56 === "/v1/move/forget")
+      if (path57 === "/v1/move/forget")
         return !move.standby || !this.game.forgetIdentity ? { status: 409, json: { error: "This machine is not waiting for a move." } } : (this.fingerprint = await this.game.forgetIdentity(), delete this.state.move, await this.resetOwner(), this.game.moving?.(), { status: 200, json: { forgotten: !0 } });
-      if (path56 === "/v1/move/live")
+      if (path57 === "/v1/move/live")
         return move.standby ? (delete this.state.move, this.note(me, "move", { about: "live" }), await this.save(this.state), this.game.moving?.("The move is finished: this machine is the server now."), { status: 200, json: this.admin(me) }) : { status: 409, json: { error: "This machine is not waiting for a move." } };
-      if (path56 === "/v1/move/stop")
+      if (path57 === "/v1/move/stop")
         return move.standby ? { status: 409, json: { error: "This is the new machine." } } : (this.state.move = { leaving: { at: this.now() } }, await this.save(this.state), await this.game.apply(this.state.config, "The server stopped for the last copy of a move."), this.game.moving?.(), { status: 200, json: { backup: await this.game.backupNow("before", "move", me.name) } });
-      if (path56 === "/v1/move/resume")
+      if (path57 === "/v1/move/resume")
         return move.leaving ? (delete this.state.move, await this.save(this.state), this.game.moving?.(), await this.game.apply(this.state.config, "The move was given up: the server runs here again."), { status: 200, json: this.admin(me) }) : { status: 200, json: this.admin(me) };
-      if (path56 === "/v1/move/done") {
+      if (path57 === "/v1/move/done") {
         let host = typeof body.host == "string" && body.host.length <= 64 && /^[0-9a-fA-F.:]+$/.test(body.host) ? body.host : void 0, port = typeof body.port == "number" && Number.isInteger(body.port) && body.port > 0 && body.port < 65536 ? body.port : void 0;
         return !move.leaving || !host || !port ? { status: 409, json: { error: "Stop the server for its last copy first." } } : (this.note(me, "move", { about: "done" }), this.state.move = { moved: { host, port, at: this.now() } }, await this.save(this.state), this.game.moving?.(), await this.game.apply(this.state.config, "The server moved to another machine. This machine runs nothing now; its backups stay here."), { status: 200, json: { moved: { host, port } } });
       }
@@ -49770,11 +49770,11 @@ var header = (req, name) => {
    * name and size: only what its owner's Tandem lists as shareable); a phone (or any device) asks that PC for some
    * (`/v1/pc/ask`); the PC reads what it was asked (`/v1/pc/inbox`) and sends them the usual way. The phone sends no file.
    */
-  async pcRequest(path56, body, me) {
-    if (path56 === "/v1/pc/pic" || path56 === "/v1/pc/pic-get") {
+  async pcRequest(path57, body, me) {
+    if (path57 === "/v1/pc/pic" || path57 === "/v1/pc/pic-get") {
       let pics = this.game.modPics?.(), sha256 = typeof body.sha256 == "string" && /^[a-f0-9]{64}$/.test(body.sha256) ? body.sha256 : void 0;
       if (!pics || !sha256) return { status: 400, json: { error: "That picture cannot be read." } };
-      if (path56 === "/v1/pc/pic-get") {
+      if (path57 === "/v1/pc/pic-get") {
         let pic = await pics.get(sha256);
         return pic ? { status: 200, json: null, raw: pic } : { status: 404, json: { error: "No picture." } };
       }
@@ -49782,7 +49782,7 @@ var header = (req, name) => {
       let known = this.pcLists.get(me.id)?.mods.some((mod) => mod.sha256 === sha256) || this.game.mods().list.some((mod) => mod.sha256 === sha256), data = typeof body.data == "string" && body.data.length <= 9e4 ? Buffer.from(body.data, "base64") : void 0;
       return !known || !data || !await pics.put(sha256, data) ? { status: 400, json: { error: "That picture is not kept here (a JPEG, PNG or WebP of a mod this server knows, 64 KB at most)." } } : { status: 200, json: { kept: !0 } };
     }
-    if (path56 === "/v1/pc/mods") {
+    if (path57 === "/v1/pc/mods") {
       if (me.kind !== "pc") return { status: 403, json: { error: "Only a PC can offer its mods." } };
       let mods = (Array.isArray(body.mods) ? body.mods : []).slice(0, SERVER_MODS.MAX_MODS).flatMap((item) => {
         let mod = item;
@@ -49790,7 +49790,7 @@ var header = (req, name) => {
       });
       return this.pcLists.set(me.id, { at: this.now(), mods }), { status: 200, json: { ok: !0 } };
     }
-    if (path56 === "/v1/pc/ask") {
+    if (path57 === "/v1/pc/ask") {
       let pc = typeof body.pc == "string" ? body.pc : "", list2 = this.pcLists.get(pc);
       if (!list2 || !this.devices.some((device) => device.id === pc && device.kind === "pc")) return { status: 404, json: { error: "That PC has not told the server its mods. Open Tandem on it." } };
       let known = new Set(list2.mods.map((mod) => mod.sha256)), mods = [...new Set((Array.isArray(body.mods) ? body.mods : []).filter((sha) => typeof sha == "string" && known.has(sha)))].slice(0, 64);
@@ -49798,7 +49798,7 @@ var header = (req, name) => {
       let waiting = [...this.pcAsks.get(pc) ?? [], { at: this.now(), by: me.name, mods }].slice(-10);
       return this.pcAsks.set(pc, waiting), { status: 200, json: { ok: !0, waiting: waiting.length } };
     }
-    if (path56 === "/v1/pc/inbox") {
+    if (path57 === "/v1/pc/inbox") {
       if (me.kind !== "pc") return { status: 403, json: { error: "Only a PC has an inbox." } };
       let asks = this.pcAsks.get(me.id) ?? [];
       return this.pcAsks.delete(me.id), { status: 200, json: { asks } };
@@ -49806,9 +49806,9 @@ var header = (req, name) => {
     return { status: 404, json: { error: "Not found." } };
   }
   /** (3.0.0) The device list: codes that add a device, removing one, its role, its name, the recovery card. */
-  async deviceRequest(path56, body, me) {
+  async deviceRequest(path57, body, me) {
     let name = (value2, fallback) => typeof value2 == "string" && value2.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 32) || fallback, target = typeof body.id == "string" ? this.devices.find((device) => device.id === body.id) : void 0;
-    if (path56 === "/v1/devices/add") {
+    if (path57 === "/v1/devices/add") {
       let role = body.role === "helper" ? "helper" : body.role === "owner" ? "owner" : void 0;
       if (!role) return { status: 400, json: { error: "Choose owner or helper." } };
       if (this.devices.length >= DEVICES.MAX) return { status: 409, json: { error: `A server keeps ${DEVICES.MAX} devices at most. Remove one first.` } };
@@ -49818,19 +49818,19 @@ var header = (req, name) => {
       let code = makeClaimCode((0, import_node_crypto6.randomBytes)(16), this.fingerprint), until = now + DEVICE_CODE.LIFE_MS;
       return this.adding.set(code, { role, name: name(body.name, role === "owner" ? "Owner" : "Helper"), by: me.name, until }), me.kind === "card" && this.note(me, "card-used"), await this.save(this.state), { status: 200, json: { code, until, role } };
     }
-    if (path56 === "/v1/devices/name") {
+    if (path57 === "/v1/devices/name") {
       if (!target) return { status: 404, json: { error: "That device is not on the server\u2019s list." } };
       if (target.id !== me.id && me.role !== "owner") return { status: 403, json: { error: "Only an owner of this server can do that." } };
       let was = target.name;
       return target.name = name(body.name, target.name), was !== target.name && this.note(me, "device-name", { about: `${was} \u2192 ${target.name}` }), this.keepOwner(), await this.save(this.state), { status: 200, json: this.admin(me) };
     }
-    if (path56 === "/v1/devices/remove")
+    if (path57 === "/v1/devices/remove")
       return target ? target.role === "owner" && target.kind !== "card" && this.ownersLeft(target.id) === 0 ? { status: 409, json: { error: "This is the server\u2019s last owner. Make another device an owner first." } } : (this.state.devices = this.devices.filter((device) => device.id !== target.id), this.state.push = (this.state.push ?? []).filter((sub) => sub.device !== target.id), this.note(me, "device-remove", { about: target.name }), this.keepOwner(), await this.save(this.state), this.game.dropped?.(target.id), this.game.pushChanged?.(), { status: 200, json: this.devices.some((device) => device.id === me.id) ? this.admin(me) : { removed: !0 } }) : { status: 404, json: { error: "That device is not on the server\u2019s list." } };
-    if (path56 === "/v1/devices/role") {
+    if (path57 === "/v1/devices/role") {
       let role = body.role === "helper" ? "helper" : body.role === "owner" ? "owner" : void 0;
       return !target || !role ? { status: 400, json: { error: "Choose a device and owner or helper." } } : target.kind === "card" ? { status: 400, json: { error: "A recovery card is always an owner\u2019s." } } : target.role === "owner" && role === "helper" && this.ownersLeft(target.id) === 0 ? { status: 409, json: { error: "This is the server\u2019s last owner. Make another device an owner first." } } : (target.role !== role && (target.role = role, this.note(me, "device-role", { about: target.name }), this.keepOwner(), await this.save(this.state)), { status: 200, json: this.admin(me) });
     }
-    if (path56 === "/v1/devices/card") {
+    if (path57 === "/v1/devices/card") {
       let card = typeof body.card == "string" && DEVICE_KEY.test(body.card) && body.card.length === 43 ? body.card : void 0;
       if (!card || !verifyDevice(card, body.proof, cardProofText(this.fingerprint, card))) return { status: 400, json: { error: "That recovery card could not be read. Make a new one." } };
       let others = this.devices.filter((device) => device.kind !== "card" && device.id !== card);
@@ -49896,7 +49896,7 @@ var header = (req, name) => {
     return device.used = now, this.note({ ...device, name: waiting.by, role: "owner" }, "device-add", { about: device.name }), this.keepOwner(), await this.save(this.state), { status: 200, json: this.admin(device), ...device.role === "owner" ? { byOwner: !0 } : {} };
   }
   /** The request is signed by one of the server's devices (or, for a claim, by any key: it becomes a device). */
-  signedBy(req, path56) {
+  signedBy(req, path57) {
     let id3 = header(req, "x-tandem-id"), sig = header(req, "x-tandem-sig"), nonce2 = header(req, "x-tandem-nonce"), time3 = Number(header(req, "x-tandem-time"));
     if (!id3 || !DEVICE_KEY.test(id3) || !sig || !nonce2 || !NONCE.test(nonce2) || !Number.isFinite(time3)) return { ok: !1, status: 401, error: "Only the owner\u2019s Tandem can do that." };
     let now = this.now();
@@ -49905,10 +49905,10 @@ var header = (req, name) => {
     if (this.seen.has(nonce2)) return { ok: !1, status: 401, error: "That request was already used." };
     let bound = header(req, "x-tandem-for");
     if ((req.via === "relay" || bound !== void 0) && (!this.relayId || bound !== this.relayId)) return { ok: !1, status: 401, error: "That request is not for this server." };
-    if (!verifyDevice(id3, sig, `${requestText(req.method, path56, time3, nonce2, req.body ?? "")}${bound !== void 0 ? `
+    if (!verifyDevice(id3, sig, `${requestText(req.method, path57, time3, nonce2, req.body ?? "")}${bound !== void 0 ? `
 for:${bound}` : ""}`)) return { ok: !1, status: 401, error: "Only the owner\u2019s Tandem can do that." };
     let device = this.devices.find((item) => item.id === id3);
-    return path56 !== "/v1/claim" && !device ? { ok: !1, status: 403, error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } : (this.seen.set(nonce2, now), { ok: !0, id: id3, ...device ? { device } : {} });
+    return path57 !== "/v1/claim" && !device ? { ok: !1, status: 403, error: this.devices.length ? NOT_A_DEVICE : "Only the owner\u2019s Tandem can do that." } : (this.seen.set(nonce2, now), { ok: !0, id: id3, ...device ? { device } : {} });
   }
 };
 function settingsProblem(issues) {
@@ -52275,7 +52275,7 @@ async function moveInto(from, to) {
 
 // src/server/runtime.ts
 var import_node_path11 = __toESM(require("node:path"), 1), import_node_crypto14 = require("node:crypto"), import_promises13 = require("node:fs/promises");
-var VERSION = "3.0.24", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.25", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path11.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -57146,12 +57146,12 @@ var id = external_exports.string().regex(AC_ID), shortText = external_exports.st
   headers(extra = {}) {
     return { Authorization: `Bearer ${this.target.secret}`, ...this.pass ? { "X-AC-Pass": this.pass } : {}, Connection: "close", ...extra };
   }
-  call(method, path56, body, timeout = 1e4, signal, extra = {}) {
+  call(method, path57, body, timeout = 1e4, signal, extra = {}) {
     return new Promise((resolve, reject) => {
       let text5 = body === void 0 ? void 0 : JSON.stringify(body), request = import_node_https5.default.request({
         host: this.target.host,
         port: this.target.port,
-        path: path56,
+        path: path57,
         method,
         agent: this.agent(timeout),
         timeout,
@@ -64260,7 +64260,7 @@ var GMOD_DIR = import_node_path44.default.join(DATA, "gmod"), SERVER_DIR9 = impo
 };
 
 // src/server/packs/minecraft.ts
-var import_node_os12 = __toESM(require("node:os"), 1), import_node_path55 = __toESM(require("node:path"), 1), import_node_crypto49 = require("node:crypto"), import_promises69 = require("node:fs/promises"), import_node_fs19 = require("node:fs"), import_node_child_process24 = require("node:child_process");
+var import_node_os12 = __toESM(require("node:os"), 1), import_node_path56 = __toESM(require("node:path"), 1), import_node_crypto49 = require("node:crypto"), import_promises70 = require("node:fs/promises"), import_node_fs19 = require("node:fs"), import_node_child_process25 = require("node:child_process");
 
 // src/main/minecraft/host.ts
 var import_node_https8 = __toESM(require("node:https"), 1), import_node_net19 = __toESM(require("node:net"), 1), import_node_os11 = require("node:os"), import_node_crypto38 = require("node:crypto");
@@ -66515,14 +66515,14 @@ var ClanMap = class {
 };
 
 // src/server/mc-map3d.ts
-var import_node_http8 = __toESM(require("node:http"), 1), import_node_crypto47 = require("node:crypto"), import_promises67 = require("node:fs/promises"), import_node_path54 = __toESM(require("node:path"), 1), import_node_crypto48 = require("node:crypto"), import_promises68 = require("node:fs/promises");
+var import_node_http8 = __toESM(require("node:http"), 1), import_node_crypto47 = require("node:crypto"), import_promises68 = require("node:fs/promises"), import_node_path55 = __toESM(require("node:path"), 1), import_node_crypto48 = require("node:crypto"), import_promises69 = require("node:fs/promises");
 
 // src/server/map-jar.ts
 var MAP_PLUGIN = {
-  version: "1.2.0",
-  sha256: "fea4c41f00ec54af466927ec46ce4264a847edf2adc830d4c45bb40e381fe2b2",
-  size: 29517,
-  jar: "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"
+  version: "1.3.0",
+  sha256: "2f7a82d66bfaca219c39f0352fe9bf54fc5b58032e7f6b801972b54e01fb421e",
+  size: 35490,
+  jar: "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"
 };
 
 // src/server/mc-claims.ts
@@ -66729,20 +66729,23 @@ function markersFor(world, claims, clans, pictures) {
 
 // src/server/mc-live.ts
 var import_node_net20 = __toESM(require("node:net"), 1), import_node_crypto46 = require("node:crypto"), import_promises65 = require("node:fs/promises"), import_node_path52 = __toESM(require("node:path"), 1);
-var FIGHT = { MS: 2e4, NEAR: 48 }, LIVE = { MAX_VIEWERS: 60, MAX_PER_ADDRESS: 4, SLOW_BYTES: 192 * 1024, LINE_MAX: 8 * 1024 * 1024, VIEWER_MAX: 4096, ASKS_PER_SECOND: 20, MOB_RADIUS: 64, BLOCK_RADIUS: 32, BLOCK_REACH: 44 }, FLAG = { SNEAK: 1, SPRINT: 2, SWIM: 4, GLIDE: 8, SLEEP: 16, FIRE: 32, RIDE: 64, FLY: 128, HURT: 256, UNDER: 512 }, ID7 = /^[0-9a-f]{32}$/, NAME3 = /^[a-z0-9_.:-]{1,64}(?:\[[a-z0-9_=,]{1,240}\])?$/, int2 = (value2, limit = 2 ** 40) => typeof value2 == "number" && Number.isInteger(value2) && Math.abs(value2) <= limit ? value2 : void 0, whole7 = (value2, most) => typeof value2 == "number" && Number.isInteger(value2) && value2 >= 0 && value2 <= most ? value2 : void 0, text4 = (value2, most = 64) => typeof value2 == "string" && value2.length <= most ? value2 : void 0;
+var FIGHT = { MS: 2e4, NEAR: 48 }, LIVE = { MAX_VIEWERS: 60, MAX_PER_ADDRESS: 4, SLOW_BYTES: 192 * 1024, LINE_MAX: 8 * 1024 * 1024, VIEWER_MAX: 4096, ASKS_PER_SECOND: 20, MOB_RADIUS: 64, BLOCK_RADIUS: 32, BLOCK_REACH: 44 }, FLAG = { SNEAK: 1, SPRINT: 2, SWIM: 4, GLIDE: 8, SLEEP: 16, FIRE: 32, RIDE: 64, FLY: 128, HURT: 256, UNDER: 512, BABY: 1024 }, ID7 = /^[0-9a-f]{32}$/, NAME3 = /^[a-z0-9_.:-]{1,64}(?:\[[a-z0-9_=,]{1,240}\])?$/, int2 = (value2, limit = 2 ** 40) => typeof value2 == "number" && Number.isInteger(value2) && Math.abs(value2) <= limit ? value2 : void 0, whole7 = (value2, most) => typeof value2 == "number" && Number.isInteger(value2) && value2 >= 0 && value2 <= most ? value2 : void 0, text4 = (value2, most = 64) => typeof value2 == "string" && value2.length <= most ? value2 : void 0, GEAR = /^(?:[a-z0-9_]{0,40}(?:#[0-9a-f]{6})?)(?:,[a-z0-9_]{0,40}(?:#[0-9a-f]{6})?){0,5}$/, gearOf = (value2) => {
+  let a = text4(value2, 300);
+  return a && GEAR.test(a) ? { a } : {};
+};
 function cleanMover(value2) {
   if (!value2 || typeof value2 != "object") return;
   let v = value2, id3 = text4(v.id), n = text4(v.n), w = text4(v.w), x2 = int2(v.x), y = int2(v.y), z2 = int2(v.z), yaw = whole7(v.yaw, 359), pi = int2(v.pi, 90), f3 = whole7(v.f, 65535), h2 = whole7(v.h, 40);
   if (!id3 || !ID7.test(id3) || n === void 0 || !w || x2 === void 0 || y === void 0 || z2 === void 0 || yaw === void 0 || pi === void 0 || f3 === void 0 || h2 === void 0) return;
-  let i2 = text4(v.i);
-  return { id: id3, n, w, x: x2, y, z: z2, yaw, pi, f: f3, h: h2, ...i2 && NAME3.test(i2) ? { i: i2 } : {} };
+  let i2 = text4(v.i), u = text4(v.u, 24);
+  return { id: id3, n, w, x: x2, y, z: z2, yaw, pi, f: f3, h: h2, ...i2 && NAME3.test(i2) ? { i: i2 } : {}, ...gearOf(v.a), ...u && /^[mo-]\d{0,5}(?:\.(?:l|cm|co)){0,3}$/.test(u) ? { u } : {} };
 }
 function cleanMob(value2) {
   if (!value2 || typeof value2 != "object") return;
   let v = value2, e2 = int2(v.e, 2 ** 31), k = text4(v.k), w = text4(v.w), x2 = int2(v.x), y = int2(v.y), z2 = int2(v.z), yaw = whole7(v.yaw, 359), f3 = whole7(v.f, 65535);
   if (e2 === void 0 || !k || !NAME3.test(k) || !w || x2 === void 0 || y === void 0 || z2 === void 0 || yaw === void 0 || f3 === void 0) return;
-  let look = text4(v.v, 24);
-  return { e: e2, k, w, x: x2, y, z: z2, yaw, f: f3, ...look && /^[a-z_]{1,24}$/.test(look) ? { v: look } : {} };
+  let look = text4(v.v, 49);
+  return { e: e2, k, w, x: x2, y, z: z2, yaw, f: f3, ...look && /^[a-z0-9_]{1,24}(?:\.[a-z0-9_]{1,24})?$/.test(look) ? { v: look } : {}, ...gearOf(v.a) };
 }
 function maySee(viewer, mover, rules) {
   if (viewer.role === "owner") return !0;
@@ -67319,6 +67322,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     }
     // The player's right hand is on -x (they face +z).
     function makePlayer(p) {
+      askGame(); var gp = GAME && TEXNAMES && !(skins[p.id] && skins[p.id].legacy) ? makeGamePlayer(p) : null; if (gp) return gp;
       var shirt = new THREE.Color().setHSL(hue(p.id) / 360, 0.55, 0.5).getHex(), skin = 0xd7a27c, pants = 0x2f3b73;
       var g = new THREE.Group(); var body = new THREE.Group(); g.add(body);
       var parts = {
@@ -67331,6 +67335,37 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       var tag = label(p.n, p.id === me ? 'me' : ''); g.add(tag); root.add(g);
       var made = { g: g, body: body, parts: parts, held: held, heldName: '', tag: tag, states: [], walk: 0, swingAt: 0, hurtAt: 0, deadAt: 0, skinned: false };
       if (skins[p.id]) applySkin(made, skins[p.id]);
+      return made;
+    }
+    // ((3.1.5) A player's figure taken off the map with its name tag (BlueMap's tag elements stay unless taken out).)
+    function dropPlayer(id) {
+      var p = players[id]; if (!p) return; root.remove(p.g);
+      var el = p.tag && p.tag.element; if (el && el.parentNode) el.parentNode.removeChild(el);
+      delete players[id];
+    }
+    // ((3.1.5) A player as the game builds one (player or player_slim: the head with its hat, the body with its jacket,
+    //  arms and legs with their sleeves and trousers), with their skin, else the game's Steve until it comes. The pose code
+    //  below turns the same six parts as before (the game's x turns are ours: half a turn around x keeps them).)
+    function makeGamePlayer(p) {
+      var skin = skins[p.id], slim = !!(skin && skin.slim), layer = slim ? 'player_slim#main' : 'player#main';
+      if (!GAME[layer]) return null;
+      var steve = slim && TEXNAMES['player/slim/steve'] ? 'player/slim/steve' : 'player/wide/steve';
+      var mat = new THREE.MeshBasicMaterial({ map: TEXNAMES[steve] ? mobTexture(steve) : null, color: 0xffffff, alphaTest: 0.1, side: THREE.DoubleSide });
+      var g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+      var model = new THREE.Group(); model.rotation.x = Math.PI; model.position.y = 1.501; body.add(model);
+      var named = {}; model.add(gamePart(layer, GAME[layer].r, mat, named));
+      var pick = function (n) {
+        var part = (named[n] || [])[0] || new THREE.Group(), mesh = null;
+        for (var c = 0; c < part.children.length; c++) if (part.children[c].isMesh) { mesh = part.children[c]; break; }
+        part.userData.mesh = mesh || { material: mat }; part.userData.base = 0xffffff; return part;
+      };
+      var parts = { head: pick('head'), torso: pick('body'), armR: pick('right_arm'), armL: pick('left_arm'), legR: pick('right_leg'), legL: pick('left_leg') };
+      // (What they hold, at the end of the right arm: the game's arm space is upside down, so the hand is turned back.)
+      var hand = new THREE.Group(); hand.position.set(-1 / 16, 0.62, -0.08); parts.armR.add(hand);
+      var held = new THREE.Group(); held.rotation.x = Math.PI; hand.add(held);
+      var tag = label(p.n, p.id === me ? 'me' : ''); g.add(tag); root.add(g);
+      var made = { g: g, body: body, parts: parts, held: held, heldName: '', tag: tag, states: [], walk: 0, swingAt: 0, hurtAt: 0, deadAt: 0, skinned: false, game: true, slim: slim, mat: mat };
+      if (skin) applySkin(made, skin);
       return made;
     }
     // Skins: Minecraft's own layout (64 x 64, or the old 64 x 32), each box's six faces cut from it.
@@ -67349,7 +67384,12 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     function applySkin(p, s) {
       var url = 'tandem/skin/' + s.h + '.png';
       var use = function (tex) {
-        if (p.skinned) return; var height = tex.image && tex.image.height === 32 ? 32 : 64; p.skinned = true;
+        if (p.skinned) return;
+        if (p.game) {
+          // (An old 64 x 32 skin has no left arm and leg of its own: that player keeps the simple figure.)
+          if (tex.image && tex.image.height === 32) { s.legacy = true; for (var id in players) if (players[id] === p) dropPlayer(id); return; }
+          p.skinned = true; p.mat.map = tex; p.mat.needsUpdate = true; viewer.redraw(); return;
+        } var height = tex.image && tex.image.height === 32 ? 32 : 64; p.skinned = true;
         for (var k in p.parts) {
           var rect = SKIN[k].slice(); if (height === 32 && k === 'armL') rect = SKIN.armR.slice(); if (height === 32 && k === 'legL') rect = SKIN.legR.slice();
           var size = p.parts[k].userData.size.slice(); if (s.slim && (k === 'armR' || k === 'armL')) { rect[2] = 3; size[0] = 0.1875; }
@@ -67450,6 +67490,274 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     MODELS.cave_spider = { tex: 'spider/cave_spider', w: 64, h: 32, scale: 0.7, parts: MODELS.spider.parts };
     MODELS.mooshroom = { tex: 'cow/mooshroom_red', w: 64, h: 64, parts: MODELS.cow.parts };
     MODELS.zombie_villager = { tex: 'zombie_villager/zombie_villager', w: 64, h: 64, parts: MODELS.villager.parts };
+
+    // ((3.1.5) his words of 10 Dec: "will all mobs... show like zombies", "literally everything") The game's own models, read
+    // by the server from its Minecraft client file (tandem/mc/models.json: every model layer as the game bakes it), with the
+    // names of the game's own pictures (tandem/mc/entity/index.json). Until they arrive, or on a server that cannot read
+    // them, the shapes above. LOOK: each mob's model layer and picture (a % part is filled with its kind, from the game).
+    var GAME = null, TEXNAMES = null, gameAsked = false, partGeo = {};
+    function askGame() {
+      if (gameAsked || !window.fetch) return; gameAsked = true;
+      var get = function (url) { return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+      Promise.all([get('tandem/mc/models.json'), get('tandem/mc/entity/index.json')]).then(function (got) {
+        if (!got[0] || !got[0].layers || !got[1] || !got[1].names) return;
+        TEXNAMES = {}; got[1].names.forEach(function (n) { TEXNAMES[n] = 1; }); GAME = got[0].layers; clearMobs();
+        for (var id in players) dropPlayer(id); viewer.redraw();
+      });
+    }
+    // [layer, picture, scale, extra layers [[layer part, picture]], arms held out]
+    var LOOK = {
+      allay: ['allay', 'allay/allay'], armadillo: ['armadillo', 'armadillo/armadillo'], axolotl: ['axolotl', 'axolotl/axolotl_%'], bat: ['bat', 'bat/bat'], bee: ['bee', 'bee/bee'],
+      blaze: ['blaze', 'blaze/blaze'], bogged: ['bogged', 'skeleton/bogged', 1, [['outer', 'skeleton/bogged_overlay']]], breeze: ['breeze', 'breeze/breeze'], camel: ['camel', 'camel/camel'],
+      cat: ['cat', 'cat/cat_%'], cave_spider: ['cave_spider', 'spider/cave_spider'], chicken: ['chicken', 'chicken/chicken_%'], cod: ['cod', 'fish/cod'], copper_golem: ['copper_golem', 'copper_golem/copper_golem'],
+      cow: ['cow', 'cow/cow_%'], creaking: ['creaking', 'creaking/creaking'], creeper: ['creeper', 'creeper/creeper'], dolphin: ['dolphin', 'dolphin/dolphin'], donkey: ['donkey', 'horse/donkey'],
+      drowned: ['drowned', 'zombie/drowned', 1, [['outer', 'zombie/drowned_outer_layer']], 1], elder_guardian: ['elder_guardian', 'guardian/guardian_elder', 2.35],
+      ender_dragon: ['ender_dragon', 'enderdragon/dragon'], enderman: ['enderman', 'enderman/enderman'], endermite: ['endermite', 'endermite/endermite'], evoker: ['evoker', 'illager/evoker'],
+      fox: ['fox', 'fox/fox'], frog: ['frog', 'frog/frog_%'], ghast: ['ghast', 'ghast/ghast', 4.5], giant: ['giant', 'zombie/zombie', 6, 0, 1], glow_squid: ['glow_squid', 'squid/glow_squid'],
+      goat: ['goat', 'goat/goat'], guardian: ['guardian', 'guardian/guardian'], happy_ghast: ['happy_ghast', 'ghast/happy_ghast'], hoglin: ['hoglin', 'hoglin/hoglin'], horse: ['horse', 'horse/horse_%'],
+      husk: ['husk', 'zombie/husk', 1, 0, 1], illusioner: ['illusioner', 'illager/illusioner'], iron_golem: ['iron_golem', 'iron_golem/iron_golem'], llama: ['llama', 'llama/llama_%'],
+      magma_cube: ['magma_cube', 'slime/magmacube'], mooshroom: ['mooshroom', 'cow/mooshroom_%'], mule: ['mule', 'horse/mule'], ocelot: ['ocelot', 'cat/ocelot'], panda: ['panda', 'panda/panda'],
+      parrot: ['parrot', 'parrot/parrot_%'], phantom: ['phantom', 'phantom/phantom'], pig: ['pig', 'pig/pig_%'], piglin: ['piglin', 'piglin/piglin'], piglin_brute: ['piglin_brute', 'piglin/piglin_brute'],
+      pillager: ['pillager', 'illager/pillager'], polar_bear: ['polar_bear', 'bear/polarbear'], pufferfish: ['pufferfish_big', 'fish/pufferfish'], rabbit: ['rabbit', 'rabbit/rabbit_%'],
+      ravager: ['ravager', 'illager/ravager'], salmon: ['salmon', 'fish/salmon'], sheep: ['sheep', 'sheep/sheep'], silverfish: ['silverfish', 'silverfish/silverfish'], skeleton: ['skeleton', 'skeleton/skeleton'],
+      skeleton_horse: ['skeleton_horse', 'horse/horse_skeleton'], slime: ['slime', 'slime/slime', 1, [['outer', 'slime/slime']]], sniffer: ['sniffer', 'sniffer/sniffer'], snow_golem: ['snow_golem', 'snow_golem/snow_golem'],
+      spider: ['spider', 'spider/spider'], squid: ['squid', 'squid/squid'], stray: ['stray', 'skeleton/stray', 1, [['outer', 'skeleton/stray_overlay']]], strider: ['strider', 'strider/strider'],
+      tadpole: ['tadpole', 'tadpole/tadpole'], trader_llama: ['trader_llama', 'llama/llama_%'], tropical_fish: ['tropical_fish_small', 'fish/tropical_a'], turtle: ['turtle', 'turtle/turtle'],
+      vex: ['vex', 'illager/vex'], villager: ['villager', 'villager/villager'], vindicator: ['vindicator', 'illager/vindicator'], wandering_trader: ['wandering_trader', 'wandering_trader/wandering_trader'],
+      warden: ['warden', 'warden/warden'], witch: ['witch', 'witch/witch'], wither: ['wither', 'wither/wither'], wither_skeleton: ['wither_skeleton', 'skeleton/wither_skeleton', 1.2],
+      wolf: ['wolf', 'wolf/wolf'], zoglin: ['zoglin', 'hoglin/zoglin'], zombie: ['zombie', 'zombie/zombie', 1, 0, 1], zombie_horse: ['zombie_horse', 'horse/horse_zombie'],
+      zombie_villager: ['zombie_villager', 'zombie_villager/zombie_villager', 1, 0, 1], zombified_piglin: ['zombified_piglin', 'piglin/zombified_piglin', 1, 0, 1]
+    };
+    // A kind as the game names it (from the server) -> the word in the picture's name.
+    var KIND = {
+      axolotl: { def: 'lucy' }, cat: { def: 'tabby' }, chicken: { def: 'temperate' }, cow: { def: 'temperate' }, pig: { def: 'temperate' }, frog: { def: 'temperate' }, mooshroom: { def: 'red' },
+      horse: { def: 'brown', map: { dark_brown: 'darkbrown' } }, llama: { def: 'creamy' }, trader_llama: { def: 'creamy' },
+      rabbit: { def: 'brown', map: { black_and_white: 'white_splotched', salt_and_pepper: 'salt', the_killer_bunny: 'caerbannog' } },
+      parrot: { def: 'red_blue', map: { red: 'red_blue', cyan: 'yellow_blue', gray: 'grey' } }
+    };
+    function gameLook(m) {
+      var L = LOOK[m.k]; if (!L || !GAME || !TEXNAMES) return null;
+      var v = m.v || '', layer = L[0], tex = L[1], scale = L[2] || 1, extra = (L[3] || []).slice(), tint = null, k = KIND[m.k];
+      if (k) { var word = v && /^[a-z_]+$/.test(v) ? (k.map && k.map[v]) || v : k.def; tex = tex.replace('%', word); if (!TEXNAMES[tex]) tex = L[1].replace('%', k.def); }
+      // (The cold and warm cow, pig and chicken have models of their own.)
+      if (/^(cow|pig|chicken)$/.test(m.k) && /^(cold|warm)$/.test(v) && GAME[v + '_' + m.k + '#main']) layer = v + '_' + m.k;
+      if (m.k === 'fox' && v === 'snow') tex = 'fox/fox_snow';
+      if (m.k === 'panda' && v && v !== 'normal' && TEXNAMES['panda/panda_' + v]) tex = 'panda/panda_' + v;
+      if (m.k === 'wolf' && v && v !== 'pale' && TEXNAMES['wolf/wolf_' + v]) tex = 'wolf/wolf_' + v;
+      if (m.k === 'sheep' && v !== 'sheared') { extra.push(['wool', 'sheep/sheep_wool']); tint = DYES[v] !== undefined ? DYES[v] : 0xffffff; }
+      if ((m.k === 'slime' || m.k === 'magma_cube') && /^size_\\d+$/.test(v)) scale *= Math.min(16, +v.slice(5));
+      // (A villager: its land's clothes, then its work's, drawn over its body.)
+      if (m.k === 'villager' && v) { var vw = v.split('.'); if (TEXNAMES['villager/type/' + vw[0]]) extra.push(['main', 'villager/type/' + vw[0]]); if (vw[1] && vw[1] !== 'none' && TEXNAMES['villager/profession/' + vw[1]]) extra.push(['main', 'villager/profession/' + vw[1]]); }
+      if (m.f & 1024) {
+        if (GAME[layer + '_baby#main']) { layer += '_baby'; if (TEXNAMES[tex + '_baby']) tex += '_baby'; extra = extra.map(function (x) { return [x[0], TEXNAMES[x[1] + '_baby'] ? x[1] + '_baby' : x[1]]; }); }
+        else scale *= 0.5;
+      }
+      if (!GAME[layer + '#main'] || !TEXNAMES[tex]) return null;
+      return { layer: layer, tex: tex, scale: scale, extra: extra, tint: tint, armsOut: !!L[4] };
+    }
+    function partGeometry(key, faces) {
+      if (partGeo[key]) return partGeo[key];
+      var pos = [], uv = [], idx = [];
+      for (var f = 0; f < faces.length; f++) {
+        var q = faces[f], n = pos.length / 3; if (q.length !== 20) continue;
+        for (var c = 0; c < 4; c++) { pos.push(q[c * 5] / 16, q[c * 5 + 1] / 16, q[c * 5 + 2] / 16); uv.push(q[c * 5 + 3], 1 - q[c * 5 + 4]); }
+        idx.push(n, n + 1, n + 2, n, n + 2, n + 3);
+      }
+      var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+      return (partGeo[key] = g);
+    }
+    // One part of a game model as the game poses it (its place in pixels, turned z then y then x), with its children.
+    function gamePart(key, def, mat, named, name) {
+      var g = new THREE.Group(), p = def.p || [0, 0, 0, 0, 0, 0];
+      g.position.set(p[0] / 16, p[1] / 16, p[2] / 16); g.rotation.set(p[3], p[4], p[5], 'ZYX'); if (def.s) g.scale.set(def.s[0], def.s[1], def.s[2]); if (def.h) g.visible = false;
+      if (def.c && def.c.length) g.add(new THREE.Mesh(partGeometry(key, def.c), mat));
+      g.userData.base = [p[3], p[4], p[5]]; if (name) (named[name] = named[name] || []).push(g);
+      if (def.k) for (var child in def.k) g.add(gamePart(key + '/' + child, def.k[child], mat, named, child));
+      return g;
+    }
+    var gameMats = {};
+    function gameMat(tex, tint, over) {
+      var k = tex + '|' + (tint === null ? '' : tint) + '|' + (over ? 1 : 0); if (gameMats[k]) return gameMats[k];
+      return (gameMats[k] = new THREE.MeshBasicMaterial({ map: mobTexture(tex), alphaTest: 0.1, side: THREE.DoubleSide, color: tint === null ? 0xffffff : tint,
+        polygonOffset: !!over, polygonOffsetFactor: over ? -1 : 0, polygonOffsetUnits: over ? -1 : 0 }));
+    }
+    function makeGameMob(m, look) {
+      var g = new THREE.Group(), named = {};
+      // Minecraft's model space turned to ours, as for the shapes above: half a turn around x, 1.501 up, then its size.
+      var model = new THREE.Group(); model.rotation.x = Math.PI; model.position.y = 1.501 * look.scale; model.scale.setScalar(look.scale); g.add(model);
+      model.add(gamePart(look.layer + '#main', GAME[look.layer + '#main'].r, gameMat(look.tex, null, false), named));
+      look.extra.forEach(function (x) {
+        var name = look.layer + '#' + x[0]; if (!GAME[name] || !TEXNAMES[x[1]]) return;
+        model.add(gamePart(name, GAME[name].r, gameMat(x[1], x[0] === 'wool' ? look.tint : null, x[0] === 'main'), named));
+      });
+      root.add(g); return { g: g, states: [], parts: named, walk: 0, game: true, armsOut: look.armsOut, flap: 0, layer: look.layer };
+    }
+    // ((3.1.5) his words of 10 Dec "even armors tools... what they are holding") Armour as the game draws it: each piece's
+    // own model layer for that body (player, zombie, skeleton...; a baby's for a baby), its parts put on the body's parts
+    // so they move with them, the picture of its material (leather in its dye, with its overlay on top).
+    var ARMOR = [['helmet', 'humanoid'], ['chestplate', 'humanoid'], ['leggings', 'humanoid_leggings'], ['boots', 'humanoid']];
+    function armorMaterial(item) { var m = /^([a-z_]+?)_(helmet|chestplate|leggings|boots)$/.exec(item || ''); if (!m) return null; return m[1] === 'golden' ? 'gold' : m[1] === 'turtle' ? 'turtle_scute' : m[1]; }
+    function walkParts(def, key, fn, name) { if (name) fn(name, key, def); if (def.k) for (var c in def.k) walkParts(def.k[c], key + '/' + c, fn, c); }
+    function wear(fig, base, gear, attach) {
+      if (fig.gearSeen === gear) return; if (!GAME || !TEXNAMES) return; fig.gearSeen = gear;
+      (fig.armor || []).forEach(function (m) { if (m.parent) m.parent.remove(m); }); fig.armor = [];
+      var slots = (gear || '').split(','), baby = /_baby$/.test(base);
+      ARMOR.forEach(function (a, n) {
+        var item = (slots[n] || '').split('#'), mat = armorMaterial(item[0]), layer = base + '#' + a[0]; if (!mat || !GAME[layer]) return;
+        var kind = baby && TEXNAMES['equipment/humanoid_baby/' + mat] ? 'humanoid_baby' : a[1], tex = 'equipment/' + kind + '/' + mat; if (!TEXNAMES[tex]) return;
+        var put = function (name, color, over) {
+          var material = new THREE.MeshBasicMaterial({ map: mobTexture(name), alphaTest: 0.1, side: THREE.DoubleSide, color: color === null ? 0xffffff : color, polygonOffset: over, polygonOffsetFactor: over ? -1 : 0, polygonOffsetUnits: over ? -1 : 0 });
+          walkParts(GAME[layer].r, layer, function (part, key, def) {
+            var target = attach(part); if (!target || !def.c || !def.c.length) return;
+            var mesh = new THREE.Mesh(partGeometry(key, def.c), material); target.add(mesh); fig.armor.push(mesh);
+          });
+        };
+        put(tex, item[1] ? parseInt(item[1], 16) : null, false);
+        if (mat === 'leather' && TEXNAMES['equipment/' + kind + '/leather_overlay']) put('equipment/' + kind + '/leather_overlay', null, true);
+      });
+    }
+    // What a hand holds (the same drawing as a player's main hand), at the end of an arm of a game model.
+    function hand(armPart, left) {
+      if (!armPart) return null; if (armPart.userData.hand) return armPart.userData.hand;
+      var at = new THREE.Group(); at.position.set(left ? 1 / 16 : -1 / 16, 0.62, -0.08); armPart.add(at);
+      var held = new THREE.Group(); held.rotation.x = Math.PI; if (left) held.scale.x = -1; at.add(held);
+      return (armPart.userData.hand = held);
+    }
+    // ((3.1.5) his words of 10 Dec: "make sure this never happens, everything should be held perfectly") What a hand holds, as
+    // the game holds it, step by step as its code for 26.x does it (read from the client file's classes, not guessed):
+    // HumanoidModel/PlayerModel.translateToHand (the arm's own place and turn; a slim arm half a pixel over), then
+    // ItemInHandLayer (turn x -90 degrees, then y 180, then 1/16 to the side, 2/16 along the arm, 10/16 forward), then the
+    // item model's own "thirdperson" display (ItemTransform.apply: the left hand mirrored), then the model itself centred.
+    // The model is the game's: items/<id>.json picks it (a bow being drawn picks its pulling model by how long), its parents
+    // give the display, and a flat item is pressed into a slab one pixel thick with a side on every edge of its picture,
+    // as ItemModelGenerator makes it (7.5 to 8.5 deep, each side cut from its own pixel).
+    function itemRef(name, ticks) {
+      var def = MC.items && MC.items[name], m = def && def.model, n = 0;
+      while (m && n++ < 10) {
+        var type = String(m.type || '').replace(/^minecraft:/, '');
+        if (type === 'model') return String(m.model || '').replace(/^minecraft:/, '');
+        if (type === 'condition') m = /using_item/.test(String(m.property)) && ticks >= 0 ? m.on_true : m.on_false;
+        else if (type === 'range_dispatch') {
+          var value = /use_duration/.test(String(m.property)) && ticks >= 0 ? ticks * (m.scale || 1) : -1, pick = m.fallback;
+          (m.entries || []).forEach(function (e) { if (e && value >= e.threshold) pick = e.model; }); m = pick;
+        } else if (type === 'select') m = m.fallback || (m.cases && m.cases[0] && m.cases[0].model);
+        else if (type === 'composite') m = m.models && m.models[0];
+        else return null;
+      }
+      return null;
+    }
+    function itemModel(ref) {
+      var chain = [], m = MC.models && MC.models[ref], depth = 0, root = ref;
+      while (m && depth++ < 16) { chain.push(m); if (!m.parent) break; root = String(m.parent).replace(/^minecraft:/, ''); m = MC.models[root]; }
+      var textures = {}, elements = null, display = null;
+      for (var i = chain.length - 1; i >= 0; i--) if (chain[i].textures) for (var t in chain[i].textures) textures[t] = chain[i].textures[t];
+      for (var j = 0; j < chain.length; j++) { if (!elements && chain[j].elements) elements = chain[j].elements; if (!display && chain[j].display && chain[j].display.thirdperson_righthand) display = chain[j].display; }
+      var resolve = function (r) { var k = 0; while (k++ < 12) { if (r && typeof r === 'object') r = r.sprite; if (typeof r !== 'string' || r.charAt(0) !== '#') break; r = textures[r.slice(1)]; } return typeof r === 'string' && r ? r.replace(/^minecraft:/, '') : null; };
+      return { generated: !elements && root === 'builtin/generated', elements: elements || [], textures: textures, tex: resolve, display: display };
+    }
+    // Quads (corners in pixels 0..16, uv in pixels with v down) into one mesh per picture.
+    function quadsInto(group, quads) {
+      var by = {};
+      quads.forEach(function (q) { (by[q.tex] = by[q.tex] || []).push(q); });
+      Object.keys(by).forEach(function (texName) {
+        var t = picture(texName); if (!t) return; var pos = [], uv = [], idx = [];
+        by[texName].forEach(function (q) {
+          var n = pos.length / 3, u = [[q.uv[0], q.uv[1]], [q.uv[2], q.uv[1]], [q.uv[2], q.uv[3]], [q.uv[0], q.uv[3]]];
+          for (var r = 0; r < (q.rot || 0); r++) u.push(u.shift());
+          for (var c = 0; c < 4; c++) { pos.push(q.c[c][0] / 16, q.c[c][1] / 16, q.c[c][2] / 16); uv.push(u[c][0] / 16, 1 - u[c][1] / 16); }
+          idx.push(n, n + 1, n + 2, n, n + 2, n + 3);
+        });
+        var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+        group.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.1, side: THREE.DoubleSide })));
+      });
+    }
+    var pixelsOf = {};
+    function sidesOf(texName, done) {
+      if (pixelsOf[texName]) { if (pixelsOf[texName].a) done(pixelsOf[texName]); else pixelsOf[texName].waiting.push(done); return; }
+      var job = pixelsOf[texName] = { a: null, w: 0, h: 0, waiting: [done] }, img = new Image();
+      img.onload = function () {
+        var w = img.width, h = Math.min(img.height, img.width), c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.drawImage(img, 0, 0);
+        var d = x.getImageData(0, 0, w, h).data, a = new Uint8Array(w * h); for (var i = 0; i < w * h; i++) a[i] = d[i * 4 + 3];
+        job.a = a; job.w = w; job.h = h; job.waiting.forEach(function (f) { f(job); }); job.waiting = [];
+      };
+      img.src = tex.map[texName];
+    }
+    function buildItem(group, m) {
+      var quads = [];
+      if (m.generated) {
+        for (var L = 0; L < 5; L++) {
+          var texName = m.tex(m.textures['layer' + L] || ''); if (!texName) continue;
+          ['north', 'south'].forEach(function (dir) { quads.push({ c: corners(dir, [0, 0, 7.5], [16, 16, 8.5]), uv: uvOf(dir, [0, 0, 7.5], [16, 16, 8.5]), tex: texName }); });
+          (function (texName) {
+            sidesOf(texName, function (px) {
+              var side = [], k = 16 / px.w, open = function (x, y) { return x < 0 || y < 0 || x >= px.w || y >= px.h || px.a[y * px.w + x] === 0; };
+              for (var y = 0; y < px.h; y++) for (var x = 0; x < px.w; x++) {
+                if (open(x, y)) continue; var from = [x * k, 16 - (y + 1) * k, 7.5], to = [(x + 1) * k, 16 - y * k, 8.5], uv = [x * k + 0.1 * k, y * k + 0.1 * k, (x + 1) * k - 0.1 * k, (y + 1) * k - 0.1 * k];
+                if (open(x, y - 1)) side.push({ c: corners('up', from, to), uv: uv, tex: texName }); if (open(x, y + 1)) side.push({ c: corners('down', from, to), uv: uv, tex: texName });
+                if (open(x - 1, y)) side.push({ c: corners('west', from, to), uv: uv, tex: texName }); if (open(x + 1, y)) side.push({ c: corners('east', from, to), uv: uv, tex: texName });
+              }
+              quadsInto(group, side); viewer.redraw();
+            });
+          })(texName);
+        }
+      } else m.elements.forEach(function (el) {
+        if (!el.from || !el.to || !el.faces) return;
+        Object.keys(el.faces).forEach(function (dir) {
+          var face = el.faces[dir], texName = m.tex(face.texture); if (!texName || !DIRS[dir]) return;
+          quads.push({ c: corners(dir, el.from, el.to).map(function (c) { return spin(c, el.rotation); }), uv: face.uv || uvOf(dir, el.from, el.to), rot: (face.rotation || 0) / 90 & 3, tex: texName });
+        });
+      });
+      quadsInto(group, quads);
+    }
+    // The hand of a game figure's arm (HumanoidModel/PlayerModel.translateToHand + ItemInHandLayer), built once per arm.
+    function gameHand(armPart, left, slim) {
+      var key = left ? 'gameL' : 'gameR'; if (armPart.userData[key]) return armPart.userData[key];
+      var a = new THREE.Group(); a.position.x = slim ? (left ? -0.5 : 0.5) / 16 : 0;
+      var b = new THREE.Group(); b.rotation.set(-Math.PI / 2, Math.PI, 0, 'XYZ'); a.add(b);
+      var c = new THREE.Group(); c.position.set((left ? -1 : 1) / 16, 2 / 16, -10 / 16); b.add(c);
+      armPart.add(a); return (armPart.userData[key] = c);
+    }
+    // What one hand holds, drawn again only when the item (or its pulling model) changes. False: not drawn this way (yet).
+    function holdGame(owner, slot, hand, name, left, ticks) {
+      if (!hand) return true; var want = (name || '') + '|' + ticks;
+      if (owner[slot] === want) return true;
+      if (name && (!MC.ready || !tex.ready)) { if (!MC.ready) loadModels(); if (!tex.ready) loadTextures(); return true; }
+      while (hand.children.length) hand.remove(hand.children[0]); owner[slot] = want; if (!name) return true;
+      var ref = MC.items ? itemRef(name, ticks) : null; if (!ref) return false;
+      var m = itemModel(ref); if (!m.display || (!m.generated && !m.elements.length)) return false;
+      var d = (left && m.display.thirdperson_lefthand) || m.display.thirdperson_righthand, tr = d.translation || [0, 0, 0], ro = d.rotation || [0, 0, 0], sc = d.scale || [1, 1, 1], R = Math.PI / 180;
+      var clamp = function (v, most) { return Math.max(-most, Math.min(most, v)); };
+      var place = new THREE.Group(); place.position.set(clamp(tr[0] / 16, 5) * (left ? -1 : 1), clamp(tr[1] / 16, 5), clamp(tr[2] / 16, 5));
+      place.rotation.set(ro[0] * R, ro[1] * R * (left ? -1 : 1), ro[2] * R * (left ? -1 : 1), 'XYZ'); place.scale.set(clamp(sc[0], 4), clamp(sc[1], 4), clamp(sc[2], 4));
+      var centre = new THREE.Group(); centre.position.set(-0.5, -0.5, -0.5); place.add(centre); hand.add(place);
+      buildItem(centre, m); viewer.redraw(); return true;
+    }
+    // ((3.1.5) The plugin's use state: which hand is in use (m, o or -) and for how many ticks, left-handed (.l), a loaded
+    //  crossbow in a hand (.cm, .co).)
+    function useOf(u) {
+      var m = /^([mo-])(\\d{0,5})((?:\\.(?:l|cm|co)){0,3})$/.exec(u || '-'); if (!m) return { hand: '-', ticks: -1, left: false, cm: false, co: false };
+      return { hand: m[1], ticks: m[1] === '-' ? -1 : +(m[2] || 0), left: /\\.l/.test(m[3]), cm: /\\.cm/.test(m[3]), co: /\\.co/.test(m[3]) };
+    }
+    function holdInto(owner, slot, group, name) { if (!group) return; var w = { held: group, heldName: owner[slot] || '' }; heldShape(w, name || ''); owner[slot] = w.heldName; }
+    // Legs swing as they walk (the game's own part names), arms the other way; zombies hold theirs out; wings beat.
+    var SWING_A = ['right_leg', 'right_hind_leg', 'left_front_leg', 'left_arm', 'right_middle_front_leg', 'left_middle_hind_leg'];
+    var SWING_B = ['left_leg', 'left_hind_leg', 'right_front_leg', 'right_arm', 'left_middle_front_leg', 'right_middle_hind_leg'];
+    function poseGame(mob, s, dt) {
+      var speed = Math.sqrt((s.vx || 0) * (s.vx || 0) + (s.vz || 0) * (s.vz || 0)); mob.walk += dt * Math.min(speed, 6) * 3;
+      var swing = Math.sin(mob.walk) * Math.min(1, speed / 2) * 0.8;
+      var set = function (names, by) { names.forEach(function (k) { (mob.parts[k] || []).forEach(function (p) { p.rotation.x = p.userData.base[0] + by; }); }); };
+      set(SWING_A, swing); set(SWING_B, -swing);
+      if (mob.armsOut) set(['right_arm', 'left_arm'], -Math.PI / 2);
+      var pick = function (n) { return (mob.parts[n] || [])[0]; }, slots = (s.a || '').split(',');
+      if (s.a !== mob.gearLast) { mob.gearLast = s.a; wear(mob, mob.layer, s.a || '', pick); }
+      // (A mob's hands: the game's way where its model has arms, else the simple drawing.)
+      if (pick('right_arm') && !holdGame(mob, 'gameMain', gameHand(pick('right_arm'), false, false), slots[5], false, -1)) holdInto(mob, 'mainName', hand(pick('right_arm'), false), slots[5]);
+      if (pick('left_arm') && !holdGame(mob, 'gameOff', gameHand(pick('left_arm'), true, false), slots[4], true, -1)) holdInto(mob, 'offName', hand(pick('left_arm'), true), slots[4]);
+      if (mob.parts.right_wing || mob.parts.left_wing) {
+        mob.flap += dt * 14; var beat = Math.sin(mob.flap) * 0.5;
+        (mob.parts.right_wing || []).forEach(function (p) { p.rotation.z = p.userData.base[2] + beat; }); (mob.parts.left_wing || []).forEach(function (p) { p.rotation.z = p.userData.base[2] - beat; });
+      }
+    }
     var mobTextures = {};
     function mobTexture(name) {
       if (mobTextures[name]) return mobTextures[name];
@@ -67477,6 +67785,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       return tex;
     }
     function makeMob(m) {
+      askGame(); var look = gameLook(m); if (look) return makeGameMob(m, look);
       var def = MODELS[m.k], g = new THREE.Group();
       if (!def) {
         var s = MOBS[m.k] || [0.8, 0.9, 0x8a8a8a, 0];
@@ -67508,7 +67817,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     function clearMobs() { for (var e in mobs) root.remove(mobs[e].g); mobs = {}; }
 
     // ------------------------------------------------------------------ smooth movement: drawn DELAY behind the newest state
-    function push(thing, s, at) { thing.states.push({ t: at, w: s.w, x: s.x / 32, y: s.y / 32, z: s.z / 32, yaw: s.yaw, pi: s.pi || 0, f: s.f, h: s.h, i: s.i }); if (thing.states.length > 12) thing.states.shift(); }
+    function push(thing, s, at) { thing.states.push({ t: at, w: s.w, x: s.x / 32, y: s.y / 32, z: s.z / 32, yaw: s.yaw, pi: s.pi || 0, f: s.f, h: s.h, i: s.i, a: s.a, u: s.u }); if (thing.states.length > 12) thing.states.shift(); }
     function angleLerp(a, b, k) { var d = ((b - a + 540) % 360) - 180; return a + d * k; }
     function sample(thing, now) {
       var st = thing.states; if (!st.length) return null; var t = now - DELAY;
@@ -67517,7 +67826,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
         var a = st[i - 1], b = st[i];
         if (t >= a.t && t <= b.t) {
           var k = b.t === a.t ? 1 : (t - a.t) / (b.t - a.t); if (a.w !== b.w) return b; var span = Math.max(0.05, (b.t - a.t) / 1000);
-          return { w: b.w, x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k, yaw: angleLerp(a.yaw, b.yaw, k), pi: a.pi + (b.pi - a.pi) * k, f: b.f, h: b.h, i: b.i, vx: (b.x - a.x) / span, vy: (b.y - a.y) / span, vz: (b.z - a.z) / span };
+          return { w: b.w, x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k, yaw: angleLerp(a.yaw, b.yaw, k), pi: a.pi + (b.pi - a.pi) * k, f: b.f, h: b.h, i: b.i, a: b.a, u: b.u, vx: (b.x - a.x) / span, vy: (b.y - a.y) / span, vz: (b.z - a.z) / span };
         }
       }
       return st[st.length - 1];
@@ -67543,7 +67852,14 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       if (s.f & FLAG.RIDE) { P.legL.rotation.x = P.legR.rotation.x = -1.4; }
       if (s.i) P.armR.rotation.x += -0.3; // holding something: the arm a little forward, as in the game
       var since = now - p.swingAt; if (since < 300) P.armR.rotation.x = -2.0 * Math.sin(Math.PI * since / 300) - 0.3;
-      heldShape(p, s.i || '');
+      // ((3.1.5) The game figure: both hands hold as the game holds (a bow being drawn, by how long: \`u\`), its armour.)
+      var use = useOf(s.u);
+      if (p.game) {
+        var gs = s.a || '', off = gs.split(',')[4] || '';
+        if (holdGame(p, 'gameMain', gameHand(P.armR, false, p.slim), s.i, false, use.hand === 'm' ? use.ticks : -1)) heldShape(p, ''); else heldShape(p, s.i || '');
+        if (!holdGame(p, 'gameOff', gameHand(P.armL, true, p.slim), off, true, use.hand === 'o' ? use.ticks : -1)) holdInto(p, 'offName', hand(P.armL, true), off); else holdInto(p, 'offName', hand(P.armL, true), '');
+        if (gs !== p.gearLast) { p.gearLast = gs; wear(p, p.slim ? 'player_slim' : 'player', gs, function (n) { return { head: P.head, hat: P.head, body: P.torso, right_arm: P.armR, left_arm: P.armL, right_leg: P.legR, left_leg: P.legL }[n]; }); }
+      } else heldShape(p, s.i || '');
       var hurt = now - p.hurtAt < 300 || (s.f & FLAG.FIRE);
       for (var k in P) { var c = P[k].userData.mesh.material.color; if (hurt) c.copy(RED); else c.set(P[k].userData.base); }
       if (p.deadAt) { var d = Math.min(1, (now - p.deadAt) / 600); g.rotation.z = d * Math.PI / 2; if (now - p.deadAt > 1500) p.deadAt = 0; } else g.rotation.z = 0;
@@ -67578,7 +67894,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     var MC = { states: null, models: null, ready: false, loading: false };
     function loadModels() {
       if (MC.loading) return; MC.loading = true;
-      fetch('tandem/mc/blocks.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.states && j.models) { MC.states = j.states; MC.models = j.models; } MC.ready = true; blockCache = {}; modelCache = {}; rebuildAll(); })
+      fetch('tandem/mc/blocks.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.states && j.models) { MC.states = j.states; MC.models = j.models; MC.items = j.items || null; } MC.ready = true; blockCache = {}; modelCache = {}; rebuildAll(); })
         .catch(function () { MC.ready = true; blockCache = {}; rebuildAll(); });
     }
     // ---- one texture sheet for every block texture in sight (16 x 16 each; a moving texture shows its first frame)
@@ -67963,7 +68279,11 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
         if (role === 'player' && !panel.querySelector('.tl-clan')) { var a = document.createElement('a'); a.className = 'tl-clan'; a.href = 'tandem/picture.html'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = say('picture'); panel.appendChild(a); }
       }
       else if (m.t === 'full') { note.textContent = say('full'); closedByUs = true; }
-      else if (m.t === 'skin') { skins[m.id] = { h: m.h, slim: !!m.slim }; if (players[m.id]) applySkin(players[m.id], skins[m.id]); }
+      else if (m.t === 'skin') {
+        skins[m.id] = { h: m.h, slim: !!m.slim }; var sp = players[m.id];
+        // ((3.1.5) A game figure built wide for a slim skin, or the other way: built again on the next frame.)
+        if (sp && sp.game && sp.slim !== !!m.slim) dropPlayer(m.id); else if (sp) applySkin(sp, skins[m.id]);
+      }
       else if (m.t === 'p') {
         var seen = {};
         for (var i = 0; i < m.l.length; i++) {
@@ -67972,7 +68292,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
           if (p.last && p.last.h !== s.h) listDirty = true;
           push(p, s, now); p.last = { y: s.y / 32, h: s.h, f: s.f };
         }
-        for (var id in players) if (!seen[id]) { root.remove(players[id].g); delete players[id]; listDirty = true; if (id === target) { target = null; setMode('free'); } }
+        for (var id in players) if (!seen[id]) { dropPlayer(id); listDirty = true; if (id === target) { target = null; setMode('free'); } }
         game = true;
       } else if (m.t === 'm') {
         if (quality === 'low') return; var seenM = {};
@@ -68000,7 +68320,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       }
       var watchY = target && players[target] && players[target].shown ? players[target].shown.y : null;
       for (var e in mobs) {
-        var mob = mobs[e], t = sample(mob, now); if (!t) continue; mob.g.position.set(t.x, t.y, t.z); mob.g.rotation.y = -t.yaw * Math.PI / 180; poseMob(mob, t, dt);
+        var mob = mobs[e], t = sample(mob, now); if (!t) continue; mob.g.position.set(t.x, t.y, t.z); mob.g.rotation.y = -t.yaw * Math.PI / 180; if (mob.game) poseGame(mob, t, dt); else poseMob(mob, t, dt);
         // (Underground only the mobs near the player's own height: the ones up on the land would float in the dark.)
         mob.g.visible = t.w === world() && !(caveOn && watchY !== null && (Math.abs(t.y - watchY) > 20 || t.y > cube.y + cube.cut)); moved = true;
       }
@@ -68170,7 +68490,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
 ` } } };
 
 // src/server/mc-blockmodels.ts
-var import_node_zlib6 = require("node:zlib"), import_promises66 = require("node:fs/promises"), import_node_path53 = __toESM(require("node:path"), 1), import_yauzl13 = __toESM(require_yauzl(), 1), WANTED2 = /^assets\/minecraft\/(blockstates|models\/block)\/([a-z0-9_/]{1,80})\.json$/, ENTITY = /^assets\/minecraft\/textures\/entity\/([a-z0-9_/]{1,80})\.png$/, MAX_TOTAL = 24 * 1024 * 1024;
+var import_node_zlib6 = require("node:zlib"), import_promises66 = require("node:fs/promises"), import_node_path53 = __toESM(require("node:path"), 1), import_yauzl13 = __toESM(require_yauzl(), 1), WANTED2 = /^assets\/minecraft\/(blockstates|models\/block|items|models\/item)\/([a-z0-9_/]{1,80})\.json$/, ENTITY = /^assets\/minecraft\/textures\/entity\/([a-z0-9_/]{1,80})\.png$/, MAX_TOTAL = 24 * 1024 * 1024;
 async function clientJarIn(folder) {
   let dir = import_node_path53.default.join(folder, "bluemap"), jars = (await (0, import_promises66.readdir)(dir).catch(() => [])).filter((name) => /^minecraft-client-[\w.-]{1,40}\.jar$/.test(name)), best;
   for (let name of jars) {
@@ -68181,7 +68501,7 @@ async function clientJarIn(folder) {
   return best?.file;
 }
 async function readBlockModels(jar) {
-  let states = {}, models = {}, total = 0;
+  let states = {}, models = {}, items = {}, total = 0;
   return await new Promise((resolve, reject) => {
     import_yauzl13.default.open(jar, { lazyEntries: !0, autoClose: !0 }, (error62, zip) => {
       if (error62 || !zip) {
@@ -68205,7 +68525,7 @@ async function readBlockModels(jar) {
             total += text5.length;
             try {
               let json2 = JSON.parse(text5);
-              match[1] === "blockstates" ? states[match[2]] = json2 : models[`block/${match[2]}`] = json2;
+              match[1] === "blockstates" ? states[match[2]] = json2 : match[1] === "items" ? items[match[2]] = json2 : models[`${match[1] === "models/item" ? "item" : "block"}/${match[2]}`] = json2;
             } catch {
             }
             zip.readEntry();
@@ -68213,7 +68533,7 @@ async function readBlockModels(jar) {
         });
       }), zip.readEntry();
     });
-  }), { v: 1, states, models };
+  }), { v: 1, states, models, items };
 }
 async function readEntityTextures(jar) {
   let out = /* @__PURE__ */ new Map(), total = 0;
@@ -68254,7 +68574,15 @@ var BlockModels = class {
   picturing;
   /** An animal's or monster's picture (path under textures/entity, without .png). */
   async entity(name) {
-    if (!/^[a-z0-9_]{1,40}(?:\/[a-z0-9_]{1,40}){0,3}$/.test(name)) return;
+    if (/^[a-z0-9_]{1,40}(?:\/[a-z0-9_]{1,40}){0,3}$/.test(name))
+      return (await this.entityPictures())?.get(name);
+  }
+  /** (3.1.5) The names of every entity picture the client file has (the viewer picks a baby's or a kind's picture only when it is there). */
+  async entityNames() {
+    let all = await this.entityPictures();
+    return all ? [...all.keys()].sort() : void 0;
+  }
+  async entityPictures() {
     let jar = await clientJarIn(this.folder);
     if (!jar) return;
     let at = (await (0, import_promises66.stat)(jar).catch(() => {
@@ -68262,7 +68590,7 @@ var BlockModels = class {
     return (!this.pictures || this.pictures.jar !== jar || this.pictures.at !== at) && (this.picturing ??= readEntityTextures(jar).then((all) => (this.pictures = { jar, at, all }, all), () => {
     }).finally(() => {
       this.picturing = void 0;
-    }), await this.picturing), this.pictures?.all.get(name);
+    }), await this.picturing), this.pictures?.all;
   }
   async gz() {
     let jar = await clientJarIn(this.folder);
@@ -68276,6 +68604,95 @@ var BlockModels = class {
     }).finally(() => {
       this.making = void 0;
     }), this.making);
+  }
+};
+
+// src/server/mc-entitymodels.ts
+var import_node_child_process24 = require("node:child_process"), import_node_zlib7 = require("node:zlib"), import_promises67 = require("node:fs/promises"), import_node_path54 = __toESM(require("node:path"), 1);
+var MODELS_RUN = { MS: 12e4, HEAP_MB: 384, MAX_BYTES: 24 * 1024 * 1024, RETRY_MS: 10 * 6e4, MAX_LIBS: 600 }, LAYER = /^[a-z0-9_/]{1,64}#[a-z0-9_]{1,32}$/;
+function cleanModels(text5) {
+  let parsed;
+  try {
+    parsed = JSON.parse(text5);
+  } catch {
+    return;
+  }
+  let layers = parsed?.layers;
+  if (parsed?.v !== 1 || !layers || typeof layers != "object" || Array.isArray(layers)) return;
+  let out = {};
+  for (let [name, layer] of Object.entries(layers)) {
+    let t2 = layer?.t, r2 = layer?.r;
+    !LAYER.test(name) || !Array.isArray(t2) || t2.length !== 2 || !t2.every((n) => Number.isInteger(n) && n > 0 && n <= 4096) || !r2 || typeof r2 != "object" || (out[name] = layer);
+  }
+  return Object.keys(out).length >= 10 ? { v: 1, layers: out } : void 0;
+}
+async function libraryJars(folder) {
+  let found2 = [], root = import_node_path54.default.join(folder, "libraries"), walk2 = async (dir, depth) => {
+    if (!(depth > 12 || found2.length >= MODELS_RUN.MAX_LIBS))
+      for (let entry of await (0, import_promises67.readdir)(dir, { withFileTypes: !0 }).catch(() => [])) {
+        let full = import_node_path54.default.join(dir, entry.name);
+        if (entry.isDirectory()) await walk2(full, depth + 1);
+        else if (entry.isFile() && entry.name.endsWith(".jar")) {
+          let rel = import_node_path54.default.relative(root, full).split(import_node_path54.default.sep).join("/");
+          /^(io\/papermc|net\/minecraft|com\/destroystokyo|org\/spigotmc|org\/bukkit)\//.test(rel) || found2.push(full);
+        }
+      }
+  };
+  return await walk2(root, 0), found2.sort();
+}
+var EntityModels = class {
+  constructor(folder, options2) {
+    this.folder = folder;
+    this.options = options2;
+  }
+  made;
+  making;
+  failed;
+  /** The models as gzip JSON, read once per client file (kept on disk), or nothing (no client file yet, no Java, refused). */
+  async gz() {
+    let jar = await clientJarIn(this.folder);
+    if (!jar) return;
+    let info = await (0, import_promises67.stat)(jar).catch(() => {
+    });
+    if (!info) return;
+    let key = `${import_node_path54.default.basename(jar, ".jar")}-${info.size}-${Math.floor(info.mtimeMs)}`.replace(/[^\w.-]/g, "_");
+    if (this.made?.key === key) return this.made.body;
+    if (!(this.failed?.key === key && Date.now() - this.failed.at < MODELS_RUN.RETRY_MS))
+      return this.making ??= this.make(jar, key).finally(() => {
+        this.making = void 0;
+      }), this.making;
+  }
+  async make(jar, key) {
+    let kept2 = import_node_path54.default.join(this.options.keep, `${key}.json.gz`), old = await (0, import_promises67.readFile)(kept2).catch(() => {
+    });
+    if (old)
+      return this.made = { key, body: old }, old;
+    let bin = this.options.java(), plugin = import_node_path54.default.join(this.folder, "plugins", "tandem-map.jar");
+    if (!bin || !await (0, import_promises67.stat)(plugin).catch(() => {
+    })) return;
+    await (0, import_promises67.mkdir)(this.options.keep, { recursive: !0 });
+    let out = import_node_path54.default.join(this.options.keep, `${key}.part.json`);
+    try {
+      let classPath = [plugin, jar, ...await libraryJars(this.folder)].join(import_node_path54.default.delimiter);
+      await (this.options.run ?? ((file2, args2, opts) => new Promise((resolve, reject) => {
+        (0, import_node_child_process24.execFile)(file2, args2, { ...opts, windowsHide: !0 }, (error62) => error62 ? reject(error62) : resolve());
+      })))(bin, [`-Xmx${MODELS_RUN.HEAP_MB}m`, "-Djava.awt.headless=true", "-cp", classPath, "tandem.map.Models", out], { timeout: MODELS_RUN.MS, maxBuffer: 1024 * 1024 });
+      let size = (await (0, import_promises67.stat)(out)).size;
+      if (size > MODELS_RUN.MAX_BYTES) throw new Error(`too big (${size} bytes)`);
+      let models = cleanModels(await (0, import_promises67.readFile)(out, "utf8"));
+      if (!models) throw new Error("not models");
+      let body = (0, import_node_zlib7.gzipSync)(JSON.stringify(models), { level: 9 });
+      await (0, import_promises67.writeFile)(kept2, body), this.made = { key, body };
+      for (let name of await (0, import_promises67.readdir)(this.options.keep).catch(() => [])) name !== import_node_path54.default.basename(kept2) && await (0, import_promises67.rm)(import_node_path54.default.join(this.options.keep, name), { force: !0 });
+      return this.options.log?.(`The live map has the game's own models (${Object.keys(models.layers).length} of them, from the server's Minecraft client file).`), body;
+    } catch (error62) {
+      this.failed = { key, at: Date.now() }, this.options.log?.(`The live map could not read the game's own models (${String(error62.message).split(`
+`)[0].slice(0, 160)}): mobs are drawn as simple shapes until it can.`);
+      return;
+    } finally {
+      await (0, import_promises67.rm)(out, { force: !0 }).catch(() => {
+      });
+    }
   }
 };
 
@@ -68296,25 +68713,25 @@ function setConf(text5, keys) {
   return out;
 }
 async function bluemapConfig(folder, options2) {
-  let dir = import_node_path54.default.join(folder, "plugins", "BlueMap");
-  await (0, import_promises67.mkdir)(dir, { recursive: !0 });
+  let dir = import_node_path55.default.join(folder, "plugins", "BlueMap");
+  await (0, import_promises68.mkdir)(dir, { recursive: !0 });
   let edit = async (name, keys) => {
-    let file2 = import_node_path54.default.join(dir, name), before = await (0, import_promises67.readFile)(file2, "utf8").catch(() => ""), after = setConf(before, keys);
-    after !== before && await (0, import_promises67.writeFile)(file2, after);
+    let file2 = import_node_path55.default.join(dir, name), before = await (0, import_promises68.readFile)(file2, "utf8").catch(() => ""), after = setConf(before, keys);
+    after !== before && await (0, import_promises68.writeFile)(file2, after);
   };
   await edit("core.conf", { "accept-download": options2.agreed ? "true" : "false", metrics: "false", "render-thread-count": String(Math.max(1, Math.min(8, options2.threads))) }), await edit("webserver.conf", { ip: '"127.0.0.1"', port: String(BLUEMAP_INNER_PORT) }), await edit("plugin.conf", { "live-player-markers": "false" });
 }
 async function placeMapPlugin(folder, on) {
-  let jar = import_node_path54.default.join(folder, "plugins", "tandem-map.jar");
+  let jar = import_node_path55.default.join(folder, "plugins", "tandem-map.jar");
   if (!on)
-    return await (0, import_promises68.rm)(jar, { force: !0 }), !1;
-  await (0, import_promises67.mkdir)(import_node_path54.default.join(folder, "plugins", "TandemMap"), { recursive: !0 });
-  let have = await (0, import_promises67.readFile)(jar).catch(() => {
+    return await (0, import_promises69.rm)(jar, { force: !0 }), !1;
+  await (0, import_promises68.mkdir)(import_node_path55.default.join(folder, "plugins", "TandemMap"), { recursive: !0 });
+  let have = await (0, import_promises68.readFile)(jar).catch(() => {
   });
   if (!have || (0, import_node_crypto48.createHash)("sha256").update(have).digest("hex") !== MAP_PLUGIN.sha256) {
     let data = Buffer.from(MAP_PLUGIN.jar, "base64");
     if ((0, import_node_crypto48.createHash)("sha256").update(data).digest("hex") !== MAP_PLUGIN.sha256) throw new Error("The live map plugin inside this server program is damaged. Update the server program.");
-    await (0, import_promises67.writeFile)(`${jar}.part`, data), await (0, import_promises68.rm)(jar, { force: !0 }), await (0, import_promises67.writeFile)(jar, data), await (0, import_promises68.rm)(`${jar}.part`, { force: !0 });
+    await (0, import_promises68.writeFile)(`${jar}.part`, data), await (0, import_promises69.rm)(jar, { force: !0 }), await (0, import_promises68.writeFile)(jar, data), await (0, import_promises69.rm)(`${jar}.part`, { force: !0 });
   }
   return !0;
 }
@@ -68346,12 +68763,13 @@ function whoIs(pathname, secret) {
 var PASS = ["content-type", "content-encoding", "cache-control", "last-modified", "etag", "content-length"], Map3D = class {
   constructor(options2) {
     this.options = options2;
-    options2.serverFolder && (this.blockModels = new BlockModels(options2.serverFolder)), options2.picturesFile && (this.pictures = new ClanPictures(options2.picturesFile)), options2.claimsDir && (this.claims = new ClaimsReader(options2.claimsDir)), this.live = new LiveMap({ rules: () => this.rules(), roleOf: (pathname) => {
+    options2.serverFolder && (this.blockModels = new BlockModels(options2.serverFolder)), options2.serverFolder && options2.java && options2.modelsKeep && (this.entityModels = new EntityModels(options2.serverFolder, { java: options2.java, keep: options2.modelsKeep, ...options2.log ? { log: options2.log } : {} })), options2.picturesFile && (this.pictures = new ClanPictures(options2.picturesFile)), options2.claimsDir && (this.claims = new ClaimsReader(options2.claimsDir)), this.live = new LiveMap({ rules: () => this.rules(), roleOf: (pathname) => {
       let who = whoIs(pathname, this.options.secret());
       return who && who.rest === "/live" ? { role: who.role, ...who.id ? { id: who.id } : {} } : void 0;
     }, ...options2.log ? { log: options2.log } : {} });
   }
   blockModels;
+  entityModels;
   server;
   live;
   pictures;
@@ -68365,13 +68783,13 @@ var PASS = ["content-type", "content-encoding", "cache-control", "last-modified"
     return { clans: this.clans, everyone: this.options.everyone() && !pvp, ...pvp ? { pvp } : {} };
   }
   async readClans() {
-    let info = await (0, import_promises68.stat)(this.options.clansFile).catch(() => {
+    let info = await (0, import_promises69.stat)(this.options.clansFile).catch(() => {
     });
     if (!info) {
       this.clans = /* @__PURE__ */ new Map(), this.clansAt = 0;
       return;
     }
-    info.mtimeMs !== this.clansAt && (this.clans = readClans(await (0, import_promises67.readFile)(this.options.clansFile, "utf8").catch(() => "")), this.clansAt = info.mtimeMs);
+    info.mtimeMs !== this.clansAt && (this.clans = readClans(await (0, import_promises68.readFile)(this.options.clansFile, "utf8").catch(() => "")), this.clansAt = info.mtimeMs);
   }
   async start(pluginFolder) {
     if (await this.pictures?.list(), await this.readClans(), this.clansTimer ??= setInterval(() => void this.readClans().catch(() => {
@@ -68405,14 +68823,14 @@ var PASS = ["content-type", "content-encoding", "cache-control", "last-modified"
   async skin(h2) {
     let dir = this.options.skinDir;
     if (!dir) return;
-    let file2 = import_node_path54.default.join(dir, `${h2}.png`), kept2 = await (0, import_promises67.readFile)(file2).catch(() => {
+    let file2 = import_node_path55.default.join(dir, `${h2}.png`), kept2 = await (0, import_promises68.readFile)(file2).catch(() => {
     });
     if (kept2 && skinPng(kept2)) return kept2;
     if (!this.live.knownSkin(h2)) return;
     let fetched = await (this.options.fetchSkin ?? fetchMojangSkin)(h2).catch(() => {
     });
     if (!(!fetched || !skinPng(fetched)))
-      return await (0, import_promises67.mkdir)(dir, { recursive: !0 }), await (0, import_promises67.writeFile)(file2, fetched), fetched;
+      return await (0, import_promises68.mkdir)(dir, { recursive: !0 }), await (0, import_promises68.writeFile)(file2, fetched), fetched;
   }
   async handle(req, res) {
     let raw = req.url ?? "/";
@@ -68496,6 +68914,26 @@ var PASS = ["content-type", "content-encoding", "cache-control", "last-modified"
       res.writeHead(200, { "content-type": "application/json", "content-encoding": "gzip", "cache-control": "public, max-age=3600", "x-content-type-options": "nosniff" }), res.end(req.method === "HEAD" ? void 0 : body);
       return;
     }
+    if (rest === "/tandem/mc/entity/index.json") {
+      let names = await this.blockModels?.entityNames().catch(() => {
+      });
+      if (!names) {
+        res.writeHead(404, { "cache-control": "no-store" }), res.end();
+        return;
+      }
+      res.writeHead(200, { "content-type": "application/json", "cache-control": "public, max-age=3600", "x-content-type-options": "nosniff" }), res.end(req.method === "HEAD" ? void 0 : JSON.stringify({ names }));
+      return;
+    }
+    if (rest === "/tandem/mc/models.json") {
+      let body = await this.entityModels?.gz().catch(() => {
+      });
+      if (!body) {
+        res.writeHead(404, { "cache-control": "no-store" }), res.end();
+        return;
+      }
+      res.writeHead(200, { "content-type": "application/json", "content-encoding": "gzip", "cache-control": "public, max-age=3600", "x-content-type-options": "nosniff" }), res.end(req.method === "HEAD" ? void 0 : body);
+      return;
+    }
     let mob = /^\/tandem\/mc\/entity\/([a-z0-9_/]{1,120})\.png$/.exec(rest);
     if (mob) {
       let data = await this.blockModels?.entity(mob[1]).catch(() => {
@@ -68543,7 +68981,7 @@ var PASS = ["content-type", "content-encoding", "cache-control", "last-modified"
         parsed && typeof parsed == "object" && !Array.isArray(parsed) && (theirs = parsed);
       } catch {
       }
-      let mapToWorld = markersFile[1] === "world_the_nether" ? "world_nether" : markersFile[1], smpFolder = import_node_path54.default.dirname(this.options.clansFile), land = clanLand(await (0, import_promises67.readFile)(import_node_path54.default.join(smpFolder, "land.json"), "utf8").catch(() => "")), ours = { ...markersFor(mapToWorld, [...await this.claims?.list() ?? [], ...land], this.clans, await this.pictures?.list() ?? []), ...eventMarkers(mapToWorld, await (0, import_promises67.readFile)(import_node_path54.default.join(smpFolder, "events.json"), "utf8").catch(() => "")) };
+      let mapToWorld = markersFile[1] === "world_the_nether" ? "world_nether" : markersFile[1], smpFolder = import_node_path55.default.dirname(this.options.clansFile), land = clanLand(await (0, import_promises68.readFile)(import_node_path55.default.join(smpFolder, "land.json"), "utf8").catch(() => "")), ours = { ...markersFor(mapToWorld, [...await this.claims?.list() ?? [], ...land], this.clans, await this.pictures?.list() ?? []), ...eventMarkers(mapToWorld, await (0, import_promises68.readFile)(import_node_path55.default.join(smpFolder, "events.json"), "utf8").catch(() => "")) };
       res.writeHead(200, { "content-type": "application/json", "cache-control": "no-cache" }), res.end(req.method === "HEAD" ? void 0 : JSON.stringify({ ...theirs, ...ours }));
       return;
     }
@@ -68598,12 +69036,12 @@ function hideAddresses(row) {
 var MC_FLOOD = { perMinute: 30, quietMs: 10 * 6e4 };
 async function pardonInFolders(name, folders) {
   for (let dir of folders) {
-    let file2 = import_node_path55.default.join(dir, "banned-players.json");
+    let file2 = import_node_path56.default.join(dir, "banned-players.json");
     try {
-      let list2 = JSON.parse(await (0, import_promises69.readFile)(file2, "utf8"));
+      let list2 = JSON.parse(await (0, import_promises70.readFile)(file2, "utf8"));
       if (!Array.isArray(list2)) continue;
       let kept2 = list2.filter((entry) => String(entry?.name ?? "").toLowerCase() !== name.toLowerCase());
-      kept2.length !== list2.length && await (0, import_promises69.writeFile)(file2, JSON.stringify(kept2, null, 2));
+      kept2.length !== list2.length && await (0, import_promises70.writeFile)(file2, JSON.stringify(kept2, null, 2));
     } catch {
     }
   }
@@ -68639,7 +69077,7 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"];
 function mapThreads(empty, cores = import_node_os12.default.cpus().length) {
   return empty ? Math.max(1, Math.min(8, cores - 1)) : cores > 4 ? 2 : 1;
 }
-var PAPER_DIR = import_node_path55.default.join(DATA, "minecraft-paper"), PAPER_SAVES = [...MC_WORLD_FOLDERS, "plugins"], MinecraftRunner = class _MinecraftRunner {
+var PAPER_DIR = import_node_path56.default.join(DATA, "minecraft-paper"), PAPER_SAVES = [...MC_WORLD_FOLDERS, "plugins"], MinecraftRunner = class _MinecraftRunner {
   constructor(banned, packs, autopilot = () => {
   }, tools = {}) {
     this.banned = banned;
@@ -68686,7 +69124,7 @@ var PAPER_DIR = import_node_path55.default.join(DATA, "minecraft-paper"), PAPER_
   purpur = !1;
   /** (2.4.2) The modpack running now (each pack has a folder, and so a world, of its own; plain Minecraft is in DATA/minecraft). */
   pack;
-  folder = import_node_path55.default.join(DATA, "minecraft");
+  folder = import_node_path56.default.join(DATA, "minecraft");
   paper = !1;
   /** (2.4.2) Minecraft's last lines (to find the mod a crash at start names), the mods taken off since the owner's start, and that start. */
   recent = [];
@@ -68717,13 +69155,13 @@ var PAPER_DIR = import_node_path55.default.join(DATA, "minecraft-paper"), PAPER_
   bridgePending;
   async versionMark() {
     try {
-      return JSON.parse(await (0, import_promises69.readFile)(import_node_path55.default.join(this.dir(), "tandem-version.json"), "utf8"));
+      return JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(this.dir(), "tandem-version.json"), "utf8"));
     } catch {
       return {};
     }
   }
   async saveMark(mark) {
-    await (0, import_promises69.writeFile)(import_node_path55.default.join(this.dir(), "tandem-version.json"), JSON.stringify(mark));
+    await (0, import_promises70.writeFile)(import_node_path56.default.join(this.dir(), "tandem-version.json"), JSON.stringify(mark));
   }
   async latestToRun(newest, label) {
     this.updatedTo = void 0, this.pending = void 0;
@@ -68799,6 +69237,8 @@ var PAPER_DIR = import_node_path55.default.join(DATA, "minecraft-paper"), PAPER_
   /** (3.0.1) What Mojang's version file says this Minecraft needs (plain Minecraft only), and the Java it was started with. */
   mojangJava;
   javaUsed;
+  /** (3.1.5) The Java program Minecraft runs with (the map reads the game's models with it). */
+  javaBin;
   /** (3.0.1) A version that said by itself it needs a newer Java (UnsupportedClassVersionError): the next start takes that one. */
   javaFloor;
   async start(config2, address, retry = !1) {
@@ -68816,7 +69256,7 @@ var PAPER_DIR = import_node_path55.default.join(DATA, "minecraft-paper"), PAPER_
       else if (mc.pack)
         this.pack = await this.packs.install(mc.pack, { speedMods: config2.autopilot?.on !== !1 }), this.paper = !1, this.folder = this.pack.dir, jar = this.pack.jar, this.version = this.pack.mc;
       else if (pluginServer(mc.kind)) {
-        this.pack = void 0, this.paper = !0, this.purpur = mc.kind === "purpur", this.folder = PAPER_DIR, await (0, import_promises69.mkdir)(this.folder, { recursive: !0 }), jar = this.purpur ? await this.purpurJar(mc.version) : await this.paperJar(mc.version);
+        this.pack = void 0, this.paper = !0, this.purpur = mc.kind === "purpur", this.folder = PAPER_DIR, await (0, import_promises70.mkdir)(this.folder, { recursive: !0 }), jar = this.purpur ? await this.purpurJar(mc.version) : await this.paperJar(mc.version);
         try {
           mc.prebuild || mc.webmap && mc.map3d ? await this.plugins.ensure(this.folder, "chunky", this.version) : await this.plugins.remove(this.folder, "chunky");
         } catch (error62) {
@@ -68837,18 +69277,18 @@ var PAPER_DIR = import_node_path55.default.join(DATA, "minecraft-paper"), PAPER_
         let release2 = await this.releaseFor(mc.version);
         this.pack = await this.packs.loaderServer(mc.kind, release2), this.paper = !1, this.folder = this.pack.dir, jar = this.pack.jar, this.version = this.pack.mc;
       } else
-        this.pack = void 0, this.paper = !1, this.folder = import_node_path55.default.join(DATA, "minecraft"), await (0, import_promises69.mkdir)(this.folder, { recursive: !0 }), jar = await this.serverJar(mc.version);
-      if (this.modsMissing = [], this.modsOff = [], this.version && (mc.mods?.length || await (0, import_promises69.stat)(import_node_path55.default.join(this.dir(), this.paper ? "plugins" : "mods", ".tandem-mods.json")).then(() => !0, () => !1))) {
+        this.pack = void 0, this.paper = !1, this.folder = import_node_path56.default.join(DATA, "minecraft"), await (0, import_promises70.mkdir)(this.folder, { recursive: !0 }), jar = await this.serverJar(mc.version);
+      if (this.modsMissing = [], this.modsOff = [], this.version && (mc.mods?.length || await (0, import_promises70.stat)(import_node_path56.default.join(this.dir(), this.paper ? "plugins" : "mods", ".tandem-mods.json")).then(() => !0, () => !1))) {
         let loaders = this.paper ? MOD_LOADERS[this.purpur ? "purpur" : "paper"] : this.pack ? MOD_LOADERS[this.pack.loader] ?? [] : [];
         if (loaders.length)
           try {
-            let out = await this.mods.apply(import_node_path55.default.join(this.dir(), this.paper ? "plugins" : "mods"), mc.mods ?? [], loaders, this.version);
+            let out = await this.mods.apply(import_node_path56.default.join(this.dir(), this.paper ? "plugins" : "mods"), mc.mods ?? [], loaders, this.version);
             this.modsMissing = out.missing.map((mod) => mod.name), this.modsOff = out.off, out.placed.length && log(`${this.paper ? "Plugins" : "Mods"} from Modrinth on this server: ${out.placed.length} (${out.placed.slice(0, 8).map((one) => one.name).join(", ")}${out.placed.length > 8 ? ", \u2026" : ""}).`), out.missing.length && log(`No version for Minecraft ${this.version} on Modrinth yet, so Minecraft starts without: ${this.modsMissing.join(", ")}.`), out.off.length && log(`Left out because it stopped Minecraft from starting (until a newer version comes out): ${out.off.join(", ")}.`);
           } catch (error62) {
             log(`The mods could not all be put on: ${error62.message} Minecraft starts with the ones it had.`);
           }
       }
-      await (0, import_promises69.writeFile)(import_node_path55.default.join(this.dir(), "eula.txt"), `# Accepted by the server's owner in Tandem (https://aka.ms/MinecraftEULA)
+      await (0, import_promises70.writeFile)(import_node_path56.default.join(this.dir(), "eula.txt"), `# Accepted by the server's owner in Tandem (https://aka.ms/MinecraftEULA)
 eula=true
 `), await this.placeIcon().catch(() => {
       });
@@ -68856,11 +69296,11 @@ eula=true
       (dials["view-distance"] !== (mc.viewDistance ?? 8) || dials["simulation-distance"] !== (mc.simulationDistance ?? 8)) && log(`Autopilot: Minecraft starts with view distance ${dials["view-distance"]} and simulation distance ${dials["simulation-distance"]} (your settings: ${mc.viewDistance ?? 8} and ${mc.simulationDistance ?? 8}).`);
       let setup = minecraftSetup(running, this.version, MC_LOCAL_PORT);
       this.rules = setup.commands;
-      let file2 = import_node_path55.default.join(this.dir(), "server.properties"), before = await (0, import_promises69.readFile)(file2, "utf8").catch(() => ""), packLines = await this.ownPackLines(mc, address, before);
-      await (0, import_promises69.writeFile)(file2, mergeProperties(before, { ...setup.properties, ...packLines }));
+      let file2 = import_node_path56.default.join(this.dir(), "server.properties"), before = await (0, import_promises70.readFile)(file2, "utf8").catch(() => ""), packLines = await this.ownPackLines(mc, address, before);
+      await (0, import_promises70.writeFile)(file2, mergeProperties(before, { ...setup.properties, ...packLines }));
       let memory2 = javaMemoryMb(import_node_os12.default.totalmem() / 1048576), need = Math.max(javaFor(this.version, this.mojangJava), this.javaFloor && this.javaFloor.version === this.version ? this.javaFloor.major : 0), picked = await JAVAS.pick(need, `Minecraft ${this.version ?? ""}`.trim());
-      this.javaUsed = picked.major, picked.own && log(`Minecraft ${this.version} needs Java ${need}: it starts with Java ${picked.major} from Tandem Server\u2019s own folder (the server\u2019s own Java is older).`), this.ready = !1;
-      let java = (0, import_node_child_process24.spawn)(picked.bin, [...jvmFlags(memory2), ...this.pack ? this.pack.launch.map((part) => part === "-jar" ? part : part.startsWith("@") ? `@${import_node_path55.default.join(this.dir(), part.slice(1))}` : import_node_path55.default.join(this.dir(), part)) : ["-jar", jar], "nogui"], { cwd: this.dir(), stdio: ["pipe", "pipe", "pipe"] });
+      this.javaUsed = picked.major, this.javaBin = picked.bin, picked.own && log(`Minecraft ${this.version} needs Java ${need}: it starts with Java ${picked.major} from Tandem Server\u2019s own folder (the server\u2019s own Java is older).`), this.ready = !1;
+      let java = (0, import_node_child_process25.spawn)(picked.bin, [...jvmFlags(memory2), ...this.pack ? this.pack.launch.map((part) => part === "-jar" ? part : part.startsWith("@") ? `@${import_node_path56.default.join(this.dir(), part.slice(1))}` : import_node_path56.default.join(this.dir(), part)) : ["-jar", jar], "nogui"], { cwd: this.dir(), stdio: ["pipe", "pipe", "pipe"] });
       this.java = java;
       let read = (chunk) => {
         for (let row of chunk.toString("utf8").split(/\r?\n/)) row.trim() && this.line(row);
@@ -68897,7 +69337,7 @@ eula=true
         }
         if (code && !killed && pack && last && this.retries < 5) {
           let culprit = crashCulprit(this.recent);
-          culprit && this.mods.takeOut(import_node_path55.default.join(pack.dir, "mods"), culprit).then((name) => name ? [name] : this.packs.takeOff(pack.dir, [culprit])).then((names) => {
+          culprit && this.mods.takeOut(import_node_path56.default.join(pack.dir, "mods"), culprit).then((name) => name ? [name] : this.packs.takeOff(pack.dir, [culprit])).then((names) => {
             if (!names.length) {
               this.problem = `Minecraft crashed while starting because of the mod ${culprit}. Pick another version of the pack, or another pack.`;
               return;
@@ -69046,8 +69486,8 @@ eula=true
     let teams = !!(mc.smp && mc.webmap && (mc.mapTeams || mc.pvp !== !1));
     try {
       if (!this.mapSecret) {
-        let file2 = import_node_path55.default.join(DATA, "mc-map-secret");
-        this.mapSecret = (await (0, import_promises69.readFile)(file2, "utf8").catch(() => "")).trim(), /^[0-9a-f]{48}$/.test(this.mapSecret) || (this.mapSecret = (0, import_node_crypto49.randomBytes)(24).toString("hex"), await (0, import_promises69.writeFile)(file2, this.mapSecret, { mode: 384 }));
+        let file2 = import_node_path56.default.join(DATA, "mc-map-secret");
+        this.mapSecret = (await (0, import_promises70.readFile)(file2, "utf8").catch(() => "")).trim(), /^[0-9a-f]{48}$/.test(this.mapSecret) || (this.mapSecret = (0, import_node_crypto49.randomBytes)(24).toString("hex"), await (0, import_promises70.writeFile)(file2, this.mapSecret, { mode: 384 }));
       }
       let host = this.tools.hostName?.() ?? address;
       await placeSmp(this.folder, !!mc.smp, {
@@ -69068,7 +69508,7 @@ eula=true
       });
       try {
         this.mapThreads = mapThreads(!1), await bluemapConfig(this.folder, { agreed: !0, threads: this.mapThreads }), this.mapPace ??= setInterval(() => void this.paceMap().catch(() => {
-        }), 6e4), this.mapPace.unref?.(), this.map3dServer ??= new Map3D({ port: MC_MAP_PORT, inner: BLUEMAP_INNER_PORT, pack: this.packHost, serverFolder: this.folder, secret: () => this.mapSecret ?? "", clansFile: import_node_path55.default.join(this.folder, "plugins", "TandemSMP", "clans.json"), everyone: () => this.mapEveryone, pvp: () => this.mapPvp, log, skinDir: import_node_path55.default.join(DATA, "mc-skins"), claimsDir: import_node_path55.default.join(this.folder, "plugins", "GriefPreventionData", "ClaimData"), picturesFile: import_node_path55.default.join(DATA, "mc-clan-pictures.json"), ...LOOPBACK ? { bind: "127.0.0.1" } : {} }), await this.map3dServer.start(import_node_path55.default.join(this.folder, "plugins", "TandemMap")), log(this.mapPvp ? "PvP is on: the 3D map shows each player their own clan, and a player of another clan only while fighting them or their clan." : this.mapEveryone ? "The 3D map shows everyone on the surface; clans always see each other." : "The 3D map shows each player their own clan. Players get their own link with /map in the game.");
+        }), 6e4), this.mapPace.unref?.(), this.map3dServer ??= new Map3D({ port: MC_MAP_PORT, inner: BLUEMAP_INNER_PORT, pack: this.packHost, serverFolder: this.folder, secret: () => this.mapSecret ?? "", clansFile: import_node_path56.default.join(this.folder, "plugins", "TandemSMP", "clans.json"), everyone: () => this.mapEveryone, pvp: () => this.mapPvp, java: () => this.javaBin, modelsKeep: import_node_path56.default.join(DATA, "mc-models"), log, skinDir: import_node_path56.default.join(DATA, "mc-skins"), claimsDir: import_node_path56.default.join(this.folder, "plugins", "GriefPreventionData", "ClaimData"), picturesFile: import_node_path56.default.join(DATA, "mc-clan-pictures.json"), ...LOOPBACK ? { bind: "127.0.0.1" } : {} }), await this.map3dServer.start(import_node_path56.default.join(this.folder, "plugins", "TandemMap")), log(this.mapPvp ? "PvP is on: the 3D map shows each player their own clan, and a player of another clan only while fighting them or their clan." : this.mapEveryone ? "The 3D map shows everyone on the surface; clans always see each other." : "The 3D map shows each player their own clan. Players get their own link with /map in the game.");
       } catch (error62) {
         log(`The 3D map could not open port ${MC_MAP_PORT} (${error62.message}): the map is off until it can.`);
       }
@@ -69076,7 +69516,7 @@ eula=true
     }
     if (await this.map3dServer?.stop().catch(() => {
     }), this.map3dServer = void 0, this.mapPace && (clearInterval(this.mapPace), this.mapPace = void 0), teams) {
-      this.clanMap ??= new ClanMap({ port: MC_MAP_PORT, inner: MAP_INNER_PORT, secret: () => this.mapSecret ?? "", clansFile: import_node_path55.default.join(this.folder, "plugins", "TandemSMP", "clans.json"), ...LOOPBACK ? { bind: "127.0.0.1" } : {} });
+      this.clanMap ??= new ClanMap({ port: MC_MAP_PORT, inner: MAP_INNER_PORT, secret: () => this.mapSecret ?? "", clansFile: import_node_path56.default.join(this.folder, "plugins", "TandemSMP", "clans.json"), ...LOOPBACK ? { bind: "127.0.0.1" } : {} });
       try {
         await this.clanMap.start(), log("The live web map shows each player only their own clan. Players get their own link with /map in the game.");
       } catch (error62) {
@@ -69091,23 +69531,23 @@ eula=true
    * note `.tandem-paper.json` remembers what Tandem wrote). False when Paper has not written its files yet (a first start).
    */
   async writePaper() {
-    let note = import_node_path55.default.join(this.folder, ".tandem-paper.json"), before = await (0, import_promises69.readFile)(note, "utf8").then((text5) => cleanPaperSettings(JSON.parse(text5)), () => ({})), want = this.paperWanted, ids2 = [.../* @__PURE__ */ new Set([...Object.keys(before), ...Object.keys(want)])];
+    let note = import_node_path56.default.join(this.folder, ".tandem-paper.json"), before = await (0, import_promises70.readFile)(note, "utf8").then((text5) => cleanPaperSettings(JSON.parse(text5)), () => ({})), want = this.paperWanted, ids2 = [.../* @__PURE__ */ new Set([...Object.keys(before), ...Object.keys(want)])];
     if (!ids2.length) return !0;
     let missing = !1;
     for (let [file2, rel] of Object.entries(PAPER_FILES)) {
       let settings = ids2.map((id3) => PAPER_BY_ID.get(id3)).filter((setting) => !!setting && setting.file === file2);
       if (!settings.length) continue;
-      let abs = import_node_path55.default.join(this.folder, rel), text5 = await (0, import_promises69.readFile)(abs, "utf8").catch(() => {
+      let abs = import_node_path56.default.join(this.folder, rel), text5 = await (0, import_promises70.readFile)(abs, "utf8").catch(() => {
       });
       if (text5 === void 0) {
         missing = !0;
         continue;
       }
       let next = setYamlKeys(text5, settings.map((setting) => [[...setting.path], want[setting.id] ?? setting.def]));
-      next !== text5 && await (0, import_promises69.writeFile)(abs, next);
+      next !== text5 && await (0, import_promises70.writeFile)(abs, next);
     }
     if (missing) return !1;
-    await (0, import_promises69.writeFile)(note, JSON.stringify(want));
+    await (0, import_promises70.writeFile)(note, JSON.stringify(want));
     let count2 = Object.keys(want).length;
     return log(count2 ? `Paper\u2019s own settings: ${count2} changed from Paper\u2019s default (${Object.keys(want).slice(0, 6).map((id3) => PAPER_BY_ID.get(id3).label).join(", ")}${count2 > 6 ? ", \u2026" : ""}).` : "Paper\u2019s own settings: all back to Paper\u2019s default."), !0;
   }
@@ -69116,25 +69556,25 @@ eula=true
     let protection = this.protection;
     if (!protection) return !0;
     if (!await this.writePaper().catch((error62) => (log(`Paper\u2019s own settings could not be written: ${error62.message}`), !0))) return !1;
-    let file2 = import_node_path55.default.join(this.folder, "config", "paper-world-defaults.yml"), text5 = await (0, import_promises69.readFile)(file2, "utf8").catch(() => {
+    let file2 = import_node_path56.default.join(this.folder, "config", "paper-world-defaults.yml"), text5 = await (0, import_promises70.readFile)(file2, "utf8").catch(() => {
     });
     if (text5 === void 0) return !1;
     let next = setYamlKeys(text5, protectionKeys(protection));
-    next !== text5 && await (0, import_promises69.writeFile)(file2, next);
+    next !== text5 && await (0, import_promises70.writeFile)(file2, next);
     for (let [dim, old, keys] of [["the_nether", "world_nether", netherKeys(protection)], ["the_end", "world_the_end", endKeys(protection)]])
-      for (let own2 of [import_node_path55.default.join(this.folder, "world", "dimensions", "minecraft", dim, "paper-world.yml"), import_node_path55.default.join(this.folder, old, "paper-world.yml")]) {
-        let was = await (0, import_promises69.readFile)(own2, "utf8").catch(() => {
+      for (let own2 of [import_node_path56.default.join(this.folder, "world", "dimensions", "minecraft", dim, "paper-world.yml"), import_node_path56.default.join(this.folder, old, "paper-world.yml")]) {
+        let was = await (0, import_promises70.readFile)(own2, "utf8").catch(() => {
         });
         if (was !== void 0) {
           let changed = setYamlKeys(was, keys);
-          changed !== was && await (0, import_promises69.writeFile)(own2, changed);
+          changed !== was && await (0, import_promises70.writeFile)(own2, changed);
         }
       }
-    let raytrace = import_node_path55.default.join(this.folder, "plugins", "RayTraceAntiXray", "config.yml"), rayWas = await (0, import_promises69.readFile)(raytrace, "utf8").catch(() => {
+    let raytrace = import_node_path56.default.join(this.folder, "plugins", "RayTraceAntiXray", "config.yml"), rayWas = await (0, import_promises70.readFile)(raytrace, "utf8").catch(() => {
     });
     if (rayWas !== void 0 && protection.antiXray === "bases") {
       let changed = setYamlKeys(rayWas, raytraceKeys(protection));
-      changed !== rayWas && await (0, import_promises69.writeFile)(raytrace, changed);
+      changed !== rayWas && await (0, import_promises70.writeFile)(raytrace, changed);
     }
     let said = { off: "off", light: "on (light: ores inside rock look like stone)", ores: "on (ores: fake ores inside rock)", bases: "on (ores and bases)" }[protection.antiXray];
     return log(`Protection: anti-X-ray ${said}${protection.antiXray === "off" ? "" : `, up to height ${protection.height ?? XRAY_HEIGHT}`}, unpredictable ores ${protection.randomOres ? "on" : "off"}.`), !0;
@@ -69146,7 +69586,7 @@ eula=true
     this.pardons.clear();
     let had = [];
     try {
-      had = JSON.parse(await (0, import_promises69.readFile)(import_node_path55.default.join(this.dir(), "ops.json"), "utf8")).map((op) => String(op.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
+      had = JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(this.dir(), "ops.json"), "utf8")).map((op) => String(op.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
     } catch {
     }
     let want = new Set((mc.ops ?? []).map((name) => name.toLowerCase()));
@@ -69155,7 +69595,7 @@ eula=true
     if (mc.allow) {
       let listed = [];
       try {
-        listed = JSON.parse(await (0, import_promises69.readFile)(import_node_path55.default.join(this.dir(), "whitelist.json"), "utf8")).map((one) => String(one.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
+        listed = JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(this.dir(), "whitelist.json"), "utf8")).map((one) => String(one.name ?? "")).filter((name) => /^[A-Za-z0-9_]{3,16}$/.test(name));
       } catch {
       }
       let allow = new Set(mc.allow.map((name) => name.toLowerCase()));
@@ -69167,7 +69607,7 @@ eula=true
       this.ready && this.command("tick query", !1) && (this.tickAsked = Date.now());
     }, 3e4), this.tickTimer.unref?.()), await this.letHomesGo(), this.online.size || (await this.keepHomesNow(), await this.prebuildGo());
     try {
-      let unknown2 = [...readProperties(await (0, import_promises69.readFile)(import_node_path55.default.join(this.dir(), "server.properties"), "utf8")).keys()].filter((key) => !mcProperty(key) && !MC_GONE_PROPERTIES.includes(key)), mark = `${this.version}|${unknown2.join(",")}`;
+      let unknown2 = [...readProperties(await (0, import_promises70.readFile)(import_node_path56.default.join(this.dir(), "server.properties"), "utf8")).keys()].filter((key) => !mcProperty(key) && !MC_GONE_PROPERTIES.includes(key)), mark = `${this.version}|${unknown2.join(",")}`;
       unknown2.length && _MinecraftRunner.told !== mark && (_MinecraftRunner.told = mark, log(`Minecraft ${this.version ?? ""} has settings Tandem does not list yet: ${unknown2.slice(0, 20).join(", ")}. They are kept as they are (change them under Files).`));
     } catch {
     }
@@ -69180,7 +69620,7 @@ eula=true
    */
   async prebuildMark() {
     try {
-      return JSON.parse(await (0, import_promises69.readFile)(import_node_path55.default.join(this.dir(), "tandem-prebuild.json"), "utf8"));
+      return JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(this.dir(), "tandem-prebuild.json"), "utf8"));
     } catch {
       return {};
     }
@@ -69195,7 +69635,7 @@ eula=true
   async nextArea(mark) {
     if (this.map3d)
       try {
-        let data = JSON.parse(await (0, import_promises69.readFile)(import_node_path55.default.join(this.dir(), "plugins", "TandemMap", "areas.json"), "utf8"));
+        let data = JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(this.dir(), "plugins", "TandemMap", "areas.json"), "utf8"));
         for (let item of (Array.isArray(data.areas) ? data.areas : []).slice(-64).reverse()) {
           if (!Array.isArray(item) || typeof item[0] != "string" || !/^[A-Za-z0-9_.-]{1,64}$/.test(item[0]) || !Number.isInteger(item[1]) || !Number.isInteger(item[2]) || Math.abs(item[1]) > 3e7 || Math.abs(item[2]) > 3e7) continue;
           let key = `${item[0]}:${item[1]}:${item[2]}`;
@@ -69206,14 +69646,14 @@ eula=true
   }
   async prebuildGo() {
     let radius = this.prebuildRadius();
-    if (!this.paper || !radius || !this.ready || this.online.size || this.prebuilding || !(0, import_node_fs19.existsSync)(import_node_path55.default.join(this.dir(), "plugins", "tandem-chunky.jar"))) return;
-    let mark = await this.prebuildMark(), save = (next) => (0, import_promises69.writeFile)(import_node_path55.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify(next));
+    if (!this.paper || !radius || !this.ready || this.online.size || this.prebuilding || !(0, import_node_fs19.existsSync)(import_node_path56.default.join(this.dir(), "plugins", "tandem-chunky.jar"))) return;
+    let mark = await this.prebuildMark(), save = (next) => (0, import_promises70.writeFile)(import_node_path56.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify(next));
     if (this.online.size || !this.ready) return;
     if (!(mark.done && (mark.radius ?? 0) >= radius)) {
       mark.started && mark.radius === radius && !mark.area ? this.command("chunky continue", !1) : (this.command("chunky world world", !1), this.command("chunky spawn", !1), this.command(`chunky radius ${radius}`, !1), this.command("chunky start", !1), await save({ ...mark, radius, started: !0, done: !1, area: void 0 })), this.prebuilding = !0, log(`Nobody is on: the world around spawn is being pre-built (${radius} blocks each way). It pauses when someone joins.`);
       return;
     }
-    let dim = this.map3d && !mark.area ? nextDimension(mark, (folder) => (0, import_node_fs19.existsSync)(import_node_path55.default.join(this.dir(), folder))) : void 0, area = mark.area ? { key: mark.area } : dim ? { key: `dim:${dim.w}`, w: dim.w, x: 0, z: 0, r: dim.r } : await this.nextArea(mark);
+    let dim = this.map3d && !mark.area ? nextDimension(mark, (folder) => (0, import_node_fs19.existsSync)(import_node_path56.default.join(this.dir(), folder))) : void 0, area = mark.area ? { key: mark.area } : dim ? { key: `dim:${dim.w}`, w: dim.w, x: 0, z: 0, r: dim.r } : await this.nextArea(mark);
     if (!area) return;
     mark.area ? this.command("chunky continue", !1) : "w" in area && (this.command(`chunky world ${area.w}`, !1), this.command(`chunky center ${area.x} ${area.z}`, !1), this.command(`chunky radius ${"r" in area ? area.r : MAP3D_AREA}`, !1), this.command("chunky start", !1), await save({ ...mark, area: area.key })), this.prebuilding = !0;
     let building = MAP3D_DIMENSIONS.find((d) => area.key === `dim:${d.w}`);
@@ -69237,12 +69677,12 @@ eula=true
     if (this.prebuilding = !1, !radius) return;
     let mark = await this.prebuildMark();
     if (mark.area) {
-      await (0, import_promises69.writeFile)(import_node_path55.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, area: void 0, areas: [...mark.areas ?? [], mark.area].slice(-200) })).catch(() => {
+      await (0, import_promises70.writeFile)(import_node_path56.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, area: void 0, areas: [...mark.areas ?? [], mark.area].slice(-200) })).catch(() => {
       });
       let built = MAP3D_DIMENSIONS.find((d) => mark.area === `dim:${d.w}`);
       log(built ? `${built.name[0].toUpperCase()}${built.name.slice(1)} is built around its middle: it is on the map.` : "The land around a player\u2019s last place is built: the map has no edge there.");
     } else
-      await (0, import_promises69.writeFile)(import_node_path55.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, radius, started: !0, done: !0 })).catch(() => {
+      await (0, import_promises70.writeFile)(import_node_path56.default.join(this.dir(), "tandem-prebuild.json"), JSON.stringify({ ...mark, radius, started: !0, done: !0 })).catch(() => {
       }), log(`The world is pre-built around spawn (${radius} blocks each way): exploring there does not make the server lag any more.`);
     this.online.size || this.prebuildGo();
   }
@@ -69250,7 +69690,7 @@ eula=true
   async keepHomesNow() {
     if (!(this.last?.config.minecraft?.keepGoing === !1 || !this.ready || this.online.size))
       try {
-        let homes = await mcHomes(import_node_path55.default.join(this.dir(), "world"));
+        let homes = await mcHomes(import_node_path56.default.join(this.dir(), "world"));
         if (!homes.length || this.online.size || !this.ready) return;
         await keepHomes(this.dir(), homes);
         for (let line6 of forceloadLines(homes, !0)) this.command(line6, !1);
@@ -69279,15 +69719,15 @@ eula=true
    * server-icon.png. When the photo is taken off, the picture Tandem put there goes too (never one the folder had of its own).
    */
   async placeIcon() {
-    let icon = await (0, import_promises69.readFile)(import_node_path55.default.join(DATA, "mc-icon.png")).catch(() => {
-    }), target = import_node_path55.default.join(this.dir(), "server-icon.png"), mark = import_node_path55.default.join(this.dir(), ".tandem-icon");
+    let icon = await (0, import_promises70.readFile)(import_node_path56.default.join(DATA, "mc-icon.png")).catch(() => {
+    }), target = import_node_path56.default.join(this.dir(), "server-icon.png"), mark = import_node_path56.default.join(this.dir(), ".tandem-icon");
     if (icon) {
-      await (0, import_promises69.writeFile)(target, icon), await (0, import_promises69.writeFile)(mark, (0, import_node_crypto49.createHash)("sha256").update(icon).digest("hex"));
+      await (0, import_promises70.writeFile)(target, icon), await (0, import_promises70.writeFile)(mark, (0, import_node_crypto49.createHash)("sha256").update(icon).digest("hex"));
       return;
     }
-    let was = await (0, import_promises69.readFile)(mark, "utf8").catch(() => ""), there = await (0, import_promises69.readFile)(target).catch(() => {
+    let was = await (0, import_promises70.readFile)(mark, "utf8").catch(() => ""), there = await (0, import_promises70.readFile)(target).catch(() => {
     });
-    was && there && (0, import_node_crypto49.createHash)("sha256").update(there).digest("hex") === was && await (0, import_promises69.rm)(target, { force: !0 }), await (0, import_promises69.rm)(mark, { force: !0 });
+    was && there && (0, import_node_crypto49.createHash)("sha256").update(there).digest("hex") === was && await (0, import_promises70.rm)(target, { force: !0 }), await (0, import_promises70.rm)(mark, { force: !0 });
   }
   /** (3.0.0, H3) A line for everyone in the game (Minecraft's own "say"). */
   announce(text5) {
@@ -69362,7 +69802,7 @@ eula=true
       } catch (error62) {
         throw await this.start(last.config, last.address), error62;
       }
-    for (let rel of folders) await (0, import_promises69.rm)(import_node_path55.default.join(this.dir(), ...rel), { recursive: !0, force: !0 });
+    for (let rel of folders) await (0, import_promises70.rm)(import_node_path56.default.join(this.dir(), ...rel), { recursive: !0, force: !0 });
     log(said), await this.start(last.config, last.address);
   }
   /** (2.4.2) A new world: Minecraft stops, its world folders (of this pack, or plain Minecraft's) are deleted, it starts again. */
@@ -69375,8 +69815,8 @@ eula=true
       } catch (error62) {
         throw await this.start(last.config, last.address), error62;
       }
-    for (let name of MC_WORLD_FOLDERS) await (0, import_promises69.rm)(import_node_path55.default.join(this.dir(), name), { recursive: !0, force: !0 });
-    await (0, import_promises69.rm)(import_node_path55.default.join(this.dir(), "tandem-prebuild.json"), { force: !0 }), log("The owner started a new world."), await this.start(last.config, last.address);
+    for (let name of MC_WORLD_FOLDERS) await (0, import_promises70.rm)(import_node_path56.default.join(this.dir(), name), { recursive: !0, force: !0 });
+    await (0, import_promises70.rm)(import_node_path56.default.join(this.dir(), "tandem-prebuild.json"), { force: !0 }), log("The owner started a new world."), await this.start(last.config, last.address);
   }
   /**
    * (3.0.0, Part I) Paper's server program from PaperMC's download service (src/shared/mc-paper.ts): the version asked,
@@ -69410,14 +69850,14 @@ eula=true
       }
     }
     this.version = version2;
-    let file2 = import_node_path55.default.join(this.dir(), `paper-${version2}-${build.id}.jar`);
-    if ((0, import_node_fs19.existsSync)(file2) && (0, import_node_crypto49.createHash)("sha256").update(await (0, import_promises69.readFile)(file2)).digest("hex") === build.sha256) return file2;
+    let file2 = import_node_path56.default.join(this.dir(), `paper-${version2}-${build.id}.jar`);
+    if ((0, import_node_fs19.existsSync)(file2) && (0, import_node_crypto49.createHash)("sha256").update(await (0, import_promises70.readFile)(file2)).digest("hex") === build.sha256) return file2;
     log(`Downloading Paper ${version2} (build ${build.id}${build.channel === "BETA" ? ", a beta: Paper has no stable build of this version yet" : ""}) from PaperMC\u2026`);
     let response = await fetch(build.url, { signal: AbortSignal.timeout(3e5), headers: { "user-agent": PAPER_AGENT } });
     if (!response.ok) throw new Error("Could not download Paper\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
     if ((0, import_node_crypto49.createHash)("sha256").update(data).digest("hex") !== build.sha256) throw new Error("Paper\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises69.writeFile)(file2, data), file2;
+    return await (0, import_promises70.writeFile)(file2, data), file2;
   }
   /**
    * (3.0.0, Part I) Purpur's server program (src/shared/mc-purpur.ts): the version asked, or for "latest" the newest of
@@ -69451,14 +69891,14 @@ eula=true
       }
     }
     this.version = version2;
-    let file2 = import_node_path55.default.join(this.dir(), `purpur-${version2}-${build.build}.jar`);
-    if ((0, import_node_fs19.existsSync)(file2) && (0, import_node_crypto49.createHash)("md5").update(await (0, import_promises69.readFile)(file2)).digest("hex") === build.md5) return file2;
+    let file2 = import_node_path56.default.join(this.dir(), `purpur-${version2}-${build.build}.jar`);
+    if ((0, import_node_fs19.existsSync)(file2) && (0, import_node_crypto49.createHash)("md5").update(await (0, import_promises70.readFile)(file2)).digest("hex") === build.md5) return file2;
     log(`Downloading Purpur ${version2} (build ${build.build}) from PurpurMC\u2026`);
     let response = await fetch(`${api}/${encodeURIComponent(version2)}/${build.build}/download`, { signal: AbortSignal.timeout(3e5), headers: { "user-agent": PAPER_AGENT } });
     if (!response.ok) throw new Error("Could not download Purpur\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
     if (data.length > 200 * 1024 * 1024 || (0, import_node_crypto49.createHash)("md5").update(data).digest("hex") !== build.md5) throw new Error("Purpur\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises69.writeFile)(file2, data), file2;
+    return await (0, import_promises70.writeFile)(file2, data), file2;
   }
   /**
    * (3.1, his "I can't even change the version") The versions this kind of server can run, read from Mojang and from
@@ -69533,15 +69973,15 @@ eula=true
     this.version = id3;
     let entry = manifest.versions.find((v) => v.id === id3);
     if (!entry) throw new Error(`Minecraft ${id3} was not found at Mojang.`);
-    let file2 = import_node_path55.default.join(this.dir(), `server-${id3}.jar`), meta3 = await (await fetch(entry.url, { signal: AbortSignal.timeout(3e4) })).json(), server = meta3.downloads?.server;
+    let file2 = import_node_path56.default.join(this.dir(), `server-${id3}.jar`), meta3 = await (await fetch(entry.url, { signal: AbortSignal.timeout(3e4) })).json(), server = meta3.downloads?.server;
     if (!server) throw new Error(`Minecraft ${id3} has no server program.`);
-    if (this.mojangJava = typeof meta3.javaVersion?.majorVersion == "number" ? meta3.javaVersion.majorVersion : void 0, (0, import_node_fs19.existsSync)(file2) && (0, import_node_crypto49.createHash)("sha1").update(await (0, import_promises69.readFile)(file2)).digest("hex") === server.sha1) return file2;
+    if (this.mojangJava = typeof meta3.javaVersion?.majorVersion == "number" ? meta3.javaVersion.majorVersion : void 0, (0, import_node_fs19.existsSync)(file2) && (0, import_node_crypto49.createHash)("sha1").update(await (0, import_promises70.readFile)(file2)).digest("hex") === server.sha1) return file2;
     log(`Downloading Minecraft ${id3}'s server program from Mojang\u2026`);
     let response = await fetch(server.url, { signal: AbortSignal.timeout(3e5) });
     if (!response.ok || !response.body) throw new Error("Could not download Minecraft\u2019s server program.");
     let data = Buffer.from(await response.arrayBuffer());
     if ((0, import_node_crypto49.createHash)("sha1").update(data).digest("hex") !== server.sha1) throw new Error("Minecraft\u2019s server program arrived damaged. Try again.");
-    return await (0, import_promises69.writeFile)(file2, data), file2;
+    return await (0, import_promises70.writeFile)(file2, data), file2;
   }
   /** (3.1, L6) The clans' pictures on the 3D map (only while it runs), and removing one. */
   /** (3.1, task S8) Tandem SMP's numbers (its stats.json, written every minute), read at most every 30 seconds. */
@@ -69549,8 +69989,8 @@ eula=true
   smpStats() {
     if (!this.last?.config.minecraft?.smp) return;
     let now = Date.now();
-    return this.smpStatsCache && now - this.smpStatsCache.at < 3e4 ? this.smpStatsCache.stats : (this.smpStatsCache = { at: now, stats: this.smpStatsCache?.stats }, (0, import_promises69.readFile)(import_node_path55.default.join(this.folder, "plugins", "TandemSMP", "stats.json"), "utf8").then(async (text5) => {
-      let parsed = JSON.parse(text5), at = (await (0, import_promises69.stat)(import_node_path55.default.join(this.folder, "plugins", "TandemSMP", "stats.json"))).mtimeMs, richest = Array.isArray(parsed.richest) ? parsed.richest.slice(0, 5).flatMap((item) => {
+    return this.smpStatsCache && now - this.smpStatsCache.at < 3e4 ? this.smpStatsCache.stats : (this.smpStatsCache = { at: now, stats: this.smpStatsCache?.stats }, (0, import_promises70.readFile)(import_node_path56.default.join(this.folder, "plugins", "TandemSMP", "stats.json"), "utf8").then(async (text5) => {
+      let parsed = JSON.parse(text5), at = (await (0, import_promises70.stat)(import_node_path56.default.join(this.folder, "plugins", "TandemSMP", "stats.json"))).mtimeMs, richest = Array.isArray(parsed.richest) ? parsed.richest.slice(0, 5).flatMap((item) => {
         let one = item;
         return typeof one.name == "string" && typeof one.cents == "number" ? [{ name: one.name.slice(0, 20), cents: Math.max(0, Math.floor(one.cents)) }] : [];
       }) : [], n = (v) => typeof v == "number" && Number.isFinite(v) ? Math.max(0, Math.floor(v)) : 0;
@@ -69632,7 +70072,7 @@ eula=true
     if (!name || !/^\.?[A-Za-z0-9_]{1,16}$/.test(name)) return;
     let live = this.java && this.java.exitCode === null ? this.dir() : void 0;
     live && this.ready && this.java?.stdin ? this.java.stdin.write(`pardon ${name}
-`) : live && this.pardons.add(name), this.packs.serverFolders().then((packs) => pardonInFolders(name, [import_node_path55.default.join(DATA, "minecraft"), PAPER_DIR, ...packs].filter((dir) => dir !== live)));
+`) : live && this.pardons.add(name), this.packs.serverFolders().then((packs) => pardonInFolders(name, [import_node_path56.default.join(DATA, "minecraft"), PAPER_DIR, ...packs].filter((dir) => dir !== live)));
   }
   invite() {
     let s3 = this.session, host = this.host;
@@ -69665,7 +70105,7 @@ eula=true
   },
   world: (config2, tools) => {
     try {
-      return config2.minecraft?.serverPack ? { root: serverPackDir(tools.mcPacks, config2.minecraft.serverPack.id), folders: [...GAME_FACTS.minecraft.saves] } : config2.minecraft?.pack ? { root: tools.mcPacks.dirOf(config2.minecraft.pack.project), folders: [...GAME_FACTS.minecraft.saves] } : modServer(config2.minecraft?.kind) ? { root: tools.mcPacks.loaderDir(config2.minecraft.kind), folders: [...GAME_FACTS.minecraft.saves] } : pluginServer(config2.minecraft?.kind) ? { root: PAPER_DIR, folders: [...PAPER_SAVES] } : { root: import_node_path55.default.join(DATA, "minecraft"), folders: [...GAME_FACTS.minecraft.saves] };
+      return config2.minecraft?.serverPack ? { root: serverPackDir(tools.mcPacks, config2.minecraft.serverPack.id), folders: [...GAME_FACTS.minecraft.saves] } : config2.minecraft?.pack ? { root: tools.mcPacks.dirOf(config2.minecraft.pack.project), folders: [...GAME_FACTS.minecraft.saves] } : modServer(config2.minecraft?.kind) ? { root: tools.mcPacks.loaderDir(config2.minecraft.kind), folders: [...GAME_FACTS.minecraft.saves] } : pluginServer(config2.minecraft?.kind) ? { root: PAPER_DIR, folders: [...PAPER_SAVES] } : { root: import_node_path56.default.join(DATA, "minecraft"), folders: [...GAME_FACTS.minecraft.saves] };
     } catch {
       return;
     }
@@ -69676,7 +70116,7 @@ eula=true
     where: (name, config2, tools) => {
       if (name !== "server.properties") return;
       let world = MINECRAFT_PACK.world(config2, tools);
-      return world ? import_node_path55.default.join(world.root, name) : void 0;
+      return world ? import_node_path56.default.join(world.root, name) : void 0;
     },
     settings: (name, text5, config2, version2) => settingsFromFile(text5, config2, version2),
     fresh: (name, config2, version2) => mergeProperties("", minecraftSetup(config2, version2, MC_LOCAL_PORT).properties)
@@ -69689,16 +70129,16 @@ var PACKS = { beamng: BEAMNG_PACK, minecraft: MINECRAFT_PACK, assetto: ASSETTO_P
 // src/server/main.ts
 async function loadState() {
   try {
-    let saved = JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(DATA, "state.json"), "utf8"));
+    let saved = JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(DATA, "state.json"), "utf8"));
     if (saved.v === 1 && saved.config) return { ...ServerDesk.fresh(), ...saved };
   } catch {
   }
   return ServerDesk.fresh();
 }
 async function controlCert() {
-  let file2 = import_node_path56.default.join(DATA, "control.json");
+  let file2 = import_node_path57.default.join(DATA, "control.json");
   try {
-    let saved = JSON.parse(await (0, import_promises70.readFile)(file2, "utf8"));
+    let saved = JSON.parse(await (0, import_promises71.readFile)(file2, "utf8"));
     return { ...saved, fingerprint: new import_node_crypto50.X509Certificate(saved.cert).fingerprint256.replaceAll(":", "").toLowerCase() };
   } catch {
   }
@@ -69707,7 +70147,7 @@ async function controlCert() {
 }
 async function memAvailableMb() {
   try {
-    let m2 = /^MemAvailable:\s+(\d+)\s+kB$/m.exec(await (0, import_promises70.readFile)("/proc/meminfo", "utf8"));
+    let m2 = /^MemAvailable:\s+(\d+)\s+kB$/m.exec(await (0, import_promises71.readFile)("/proc/meminfo", "utf8"));
     return m2 ? Math.round(Number(m2[1]) / 1024) : void 0;
   } catch {
     return;
@@ -69719,14 +70159,14 @@ function machine() {
 var diskNow = { totalMb: 0, freeMb: 0 };
 async function readDisk() {
   try {
-    let s3 = await (0, import_promises70.statfs)(DATA);
+    let s3 = await (0, import_promises71.statfs)(DATA);
     diskNow = { totalMb: Math.round(s3.blocks * s3.bsize / 1048576), freeMb: Math.round(s3.bavail * s3.bsize / 1048576) };
   } catch {
   }
 }
 async function netBytes() {
   try {
-    let text5 = await (0, import_promises70.readFile)("/proc/net/dev", "utf8"), rx = 0, tx = 0;
+    let text5 = await (0, import_promises71.readFile)("/proc/net/dev", "utf8"), rx = 0, tx = 0;
     for (let row of text5.split(`
 `).slice(2)) {
       let [name, rest] = row.split(":");
@@ -69740,11 +70180,11 @@ async function netBytes() {
   }
 }
 async function main() {
-  await (0, import_promises70.mkdir)(DATA, { recursive: !0, mode: 448 });
-  let cert = await controlCert(), state = await loadState(), runner, cloud, address = "127.0.0.1", store = new ModStore(import_node_path56.default.join(DATA, "mods"), (line6) => log(line6));
+  await (0, import_promises71.mkdir)(DATA, { recursive: !0, mode: 448 });
+  let cert = await controlCert(), state = await loadState(), runner, cloud, address = "127.0.0.1", store = new ModStore(import_node_path57.default.join(DATA, "mods"), (line6) => log(line6));
   await store.load(), store.kinds().catch(() => {
   });
-  let filesDesk = new FilesDesk({ work: import_node_path56.default.join(DATA, "files-desk") }), cdn = LOOPBACK ? process.env.TANDEM_PACK_CDN : void 0, packs = new PackInstaller(import_node_path56.default.join(DATA, "minecraft"), {
+  let filesDesk = new FilesDesk({ work: import_node_path57.default.join(DATA, "files-desk") }), cdn = LOOPBACK ? process.env.TANDEM_PACK_CDN : void 0, packs = new PackInstaller(import_node_path57.default.join(DATA, "minecraft"), {
     fetch: (url2, init) => fetch(cdn ? url2.replace(/^https:\/\/cdn\.modrinth\.com\//, `${cdn}/`) : url2, init),
     log: (line6) => log(line6),
     ...process.env.TANDEM_MODRINTH_API ? { api: process.env.TANDEM_MODRINTH_API } : {},
@@ -69775,7 +70215,7 @@ async function main() {
     },
     // ((3.0.0, H8) Minecraft's own ban goes with Tandem's, also while another game runs on the server.)
     unban: (ban) => {
-      runner?.unban ? runner.unban(ban) : ban.mc && packs.serverFolders().then((folders) => pardonInFolders(ban.mc, [import_node_path56.default.join(DATA, "minecraft"), PAPER_DIR, ...folders]));
+      runner?.unban ? runner.unban(ban) : ban.mc && packs.serverFolders().then((folders) => pardonInFolders(ban.mc, [import_node_path57.default.join(DATA, "minecraft"), PAPER_DIR, ...folders]));
     },
     apply: async (config2, reason) => {
       log(reason), await applyConfig(config2);
@@ -69870,41 +70310,41 @@ async function main() {
     receivePiece: (at, data, sha256) => backups.receivePiece(at, data, sha256),
     modPieceOut: (sha256, at) => store.read(sha256, at),
     exportIdentity: async () => {
-      let control2 = JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(DATA, "control.json"), "utf8")), relay;
+      let control2 = JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(DATA, "control.json"), "utf8")), relay;
       try {
-        relay = JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(DATA, "relay.json"), "utf8"));
+        relay = JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(DATA, "relay.json"), "utf8"));
       } catch {
       }
       let push;
       try {
-        push = JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(DATA, "push.json"), "utf8"));
+        push = JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(DATA, "push.json"), "utf8"));
       } catch {
       }
       return { control: { key: control2.key, cert: control2.cert }, ...relay ? { relay } : {}, ...push ? { push } : {} };
     },
     importIdentity: async (identity) => {
-      if (await saveJson(import_node_path56.default.join(DATA, "control.json"), identity.control), control.setSecureContext({ key: identity.control.key, cert: identity.control.cert, minVersion: "TLSv1.2" }), identity.relay) {
-        let file2 = import_node_path56.default.join(DATA, "relay.json"), tmp = `${file2}.${process.pid}.tmp`;
-        await (0, import_promises70.writeFile)(tmp, JSON.stringify(identity.relay), { mode: 384 }), await (0, import_promises70.rename)(tmp, file2), relayKeysNow = await relayKeys(file2).catch(() => {
+      if (await saveJson(import_node_path57.default.join(DATA, "control.json"), identity.control), control.setSecureContext({ key: identity.control.key, cert: identity.control.cert, minVersion: "TLSv1.2" }), identity.relay) {
+        let file2 = import_node_path57.default.join(DATA, "relay.json"), tmp = `${file2}.${process.pid}.tmp`;
+        await (0, import_promises71.writeFile)(tmp, JSON.stringify(identity.relay), { mode: 384 }), await (0, import_promises71.rename)(tmp, file2), relayKeysNow = await relayKeys(file2).catch(() => {
         }), desk.relayId = relayKeysNow?.rid;
       }
       if (identity.push) {
-        let file2 = import_node_path56.default.join(DATA, "push.json"), tmp = `${file2}.${process.pid}.tmp`;
-        await (0, import_promises70.writeFile)(tmp, JSON.stringify(identity.push), { mode: 384 }), await (0, import_promises70.rename)(tmp, file2), pushNow = await pushKeys(file2).catch(() => {
+        let file2 = import_node_path57.default.join(DATA, "push.json"), tmp = `${file2}.${process.pid}.tmp`;
+        await (0, import_promises71.writeFile)(tmp, JSON.stringify(identity.push), { mode: 384 }), await (0, import_promises71.rename)(tmp, file2), pushNow = await pushKeys(file2).catch(() => {
         });
       }
       log("This machine took over the server\u2019s keys and devices: it waits until the move is finished.");
     },
     forgetIdentity: async () => {
-      await (0, import_promises70.rm)(import_node_path56.default.join(DATA, "control.json"), { force: !0 });
+      await (0, import_promises71.rm)(import_node_path57.default.join(DATA, "control.json"), { force: !0 });
       let made = await controlCert();
-      return control.setSecureContext({ key: made.key, cert: made.cert, minVersion: "TLSv1.2" }), await (0, import_promises70.rm)(import_node_path56.default.join(DATA, "relay.json"), { force: !0 }), relayKeysNow = await relayKeys(import_node_path56.default.join(DATA, "relay.json")).catch(() => {
-      }), desk.relayId = relayKeysNow?.rid, await (0, import_promises70.rm)(import_node_path56.default.join(DATA, "push.json"), { force: !0 }), pushNow = await pushKeys(import_node_path56.default.join(DATA, "push.json")).catch(() => {
+      return control.setSecureContext({ key: made.key, cert: made.cert, minVersion: "TLSv1.2" }), await (0, import_promises71.rm)(import_node_path57.default.join(DATA, "relay.json"), { force: !0 }), relayKeysNow = await relayKeys(import_node_path57.default.join(DATA, "relay.json")).catch(() => {
+      }), desk.relayId = relayKeysNow?.rid, await (0, import_promises71.rm)(import_node_path57.default.join(DATA, "push.json"), { force: !0 }), pushNow = await pushKeys(import_node_path57.default.join(DATA, "push.json")).catch(() => {
       }), await backups.clear(), log("The move was given up: this machine forgot the server\u2019s keys and what it received, and waits for an owner."), made.fingerprint;
     },
     // ((The listing and the phones' line follow the move's state; the game follows it through `apply`.))
     moving: (line6) => {
-      line6 && log(line6), !desk.state.owner && desk.claimCode && (0, import_promises70.writeFile)(import_node_path56.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
+      line6 && log(line6), !desk.state.owner && desk.claimCode && (0, import_promises71.writeFile)(import_node_path57.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
 `).catch(() => {
       }), downAlerts(), publish(), relayWanted();
     },
@@ -69937,7 +70377,7 @@ async function main() {
     fileGet: async (name) => {
       let where = fileOf(name);
       if (!where) throw new Error("This server has no such file.");
-      let pack = packFor(desk.state.config.game), text5 = await (0, import_promises70.readFile)(where, "utf8").catch(() => pack.files.fresh(name, desk.state.config, runner?.status().mc));
+      let pack = packFor(desk.state.config.game), text5 = await (0, import_promises71.readFile)(where, "utf8").catch(() => pack.files.fresh(name, desk.state.config, runner?.status().mc));
       return { name, text: text5, history: (await fileHistory(where)).map(({ at, by }) => ({ at, by })) };
     },
     fileSettings: async (name, text5, config2) => packFor(config2.game)?.files?.settings(name, text5, config2, runner?.status().mc) ?? { error: "This server has no such file." },
@@ -69945,16 +70385,16 @@ async function main() {
       let where = fileOf(name);
       if (!where) throw new Error("This server has no such file.");
       let dir = fileHistoryDir(where);
-      if (await (0, import_promises70.mkdir)(dir, { recursive: !0, mode: 448 }), undo) {
+      if (await (0, import_promises71.mkdir)(dir, { recursive: !0, mode: 448 }), undo) {
         let newest = (await fileHistory(where))[0];
-        newest && await (0, import_promises70.rm)(import_node_path56.default.join(dir, newest.file), { force: !0 });
+        newest && await (0, import_promises71.rm)(import_node_path57.default.join(dir, newest.file), { force: !0 });
       } else {
-        let before = await (0, import_promises70.readFile)(where, "utf8").catch(() => {
+        let before = await (0, import_promises71.readFile)(where, "utf8").catch(() => {
         });
-        before !== void 0 && await saveJson(import_node_path56.default.join(dir, `${Date.now()}-${(0, import_node_crypto50.randomBytes)(4).toString("hex")}.json`), { at: Date.now(), by: by.slice(0, 32), text: before });
-        for (let old of (await fileHistory(where)).slice(10)) await (0, import_promises70.rm)(import_node_path56.default.join(dir, old.file), { force: !0 });
+        before !== void 0 && await saveJson(import_node_path57.default.join(dir, `${Date.now()}-${(0, import_node_crypto50.randomBytes)(4).toString("hex")}.json`), { at: Date.now(), by: by.slice(0, 32), text: before });
+        for (let old of (await fileHistory(where)).slice(10)) await (0, import_promises71.rm)(import_node_path57.default.join(dir, old.file), { force: !0 });
       }
-      await (0, import_promises70.mkdir)(import_node_path56.default.dirname(where), { recursive: !0 }), await (0, import_promises70.writeFile)(where, text5), log(undo ? `${by} took back the last change of ${name}.` : `${by} changed ${name}.`);
+      await (0, import_promises71.mkdir)(import_node_path57.default.dirname(where), { recursive: !0 }), await (0, import_promises71.writeFile)(where, text5), log(undo ? `${by} took back the last change of ${name}.` : `${by} changed ${name}.`);
     },
     fileBefore: async (name) => {
       let where = fileOf(name);
@@ -69966,7 +70406,7 @@ async function main() {
     pushChanged: () => downAlerts(),
     // ((3.0.0, H8) Minecraft's server picture: kept here, put into the game's folder at its next start.)
     setIcon: async (icon) => {
-      icon ? await (0, import_promises70.writeFile)(import_node_path56.default.join(DATA, "mc-icon.png"), icon) : await (0, import_promises70.rm)(import_node_path56.default.join(DATA, "mc-icon.png"), { force: !0 }), iconNow = !!icon;
+      icon ? await (0, import_promises71.writeFile)(import_node_path57.default.join(DATA, "mc-icon.png"), icon) : await (0, import_promises71.rm)(import_node_path57.default.join(DATA, "mc-icon.png"), { force: !0 }), iconNow = !!icon;
     },
     hasIcon: () => iconNow,
     settingsSaved: () => {
@@ -69977,8 +70417,8 @@ async function main() {
       return want ? desk.state.named === want ? { host: nameHost(want) } : { problem: nameProblem ?? (relayLine?.online ? "dns" : "line") } : {};
     },
     setPhoto: async (photo) => {
-      photoNow = photo, photo ? await (0, import_promises70.writeFile)(import_node_path56.default.join(DATA, "photo.bin"), Buffer.concat([Buffer.from(`${photo.type}
-`), photo.data])) : await (0, import_promises70.rm)(import_node_path56.default.join(DATA, "photo.bin"), { force: !0 }), log(photo ? "The owner put a new photo on the server." : "The owner took the photo off."), cloud?.setPhoto(photo);
+      photoNow = photo, photo ? await (0, import_promises71.writeFile)(import_node_path57.default.join(DATA, "photo.bin"), Buffer.concat([Buffer.from(`${photo.type}
+`), photo.data])) : await (0, import_promises71.rm)(import_node_path57.default.join(DATA, "photo.bin"), { force: !0 }), log(photo ? "The owner put a new photo on the server." : "The owner took the photo off."), cloud?.setPhoto(photo);
     },
     update: async () => {
       let base = process.env.TANDEM_SERVER_BASE ?? SERVER_DOWNLOADS, sums = await (await fetch(`${base}/SHA256SUMS`, { signal: AbortSignal.timeout(15e3) })).text(), want = /^([a-f0-9]{64})\s+tandem-server\.cjs$/m.exec(sums)?.[1];
@@ -69988,20 +70428,20 @@ async function main() {
       let data = Buffer.from(await response.arrayBuffer());
       if ((0, import_node_crypto50.createHash)("sha256").update(data).digest("hex") !== want) throw new Error("The update arrived damaged. Try again.");
       let version2 = /Tandem Server (\d+\.\d+\.\d+)/.exec(data.subarray(0, 200).toString("utf8"))?.[1] ?? "new";
-      return await (0, import_promises70.mkdir)(import_node_path56.default.join(DATA, "app"), { recursive: !0 }), await (0, import_promises70.writeFile)(import_node_path56.default.join(DATA, "app", "tandem-server.cjs.new"), data), await (0, import_promises70.rename)(import_node_path56.default.join(DATA, "app", "tandem-server.cjs.new"), import_node_path56.default.join(DATA, "app", "tandem-server.cjs")), log(`Updating Tandem Server to ${version2}: restarting in a moment.`), setTimeout(() => void quitSoon(), 1500).unref(), version2;
+      return await (0, import_promises71.mkdir)(import_node_path57.default.join(DATA, "app"), { recursive: !0 }), await (0, import_promises71.writeFile)(import_node_path57.default.join(DATA, "app", "tandem-server.cjs.new"), data), await (0, import_promises71.rename)(import_node_path57.default.join(DATA, "app", "tandem-server.cjs.new"), import_node_path57.default.join(DATA, "app", "tandem-server.cjs")), log(`Updating Tandem Server to ${version2}: restarting in a moment.`), setTimeout(() => void quitSoon(), 1500).unref(), version2;
     }
-  }, latestVersion, photoNow, iconNow = !1, nameProblem, backups = new Backups(import_node_path56.default.join(DATA, "backups"), { freeMb: async () => (await readDisk(), diskNow.freeMb || Number.MAX_SAFE_INTEGER), log: (line6) => log(line6) });
+  }, latestVersion, photoNow, iconNow = !1, nameProblem, backups = new Backups(import_node_path57.default.join(DATA, "backups"), { freeMb: async () => (await readDisk(), diskNow.freeMb || Number.MAX_SAFE_INTEGER), log: (line6) => log(line6) });
   await backups.load(), store.keepAlso = () => backups.modsNeeded();
-  let modPics = new ModPics(import_node_path56.default.join(DATA, "mod-pics"));
+  let modPics = new ModPics(import_node_path57.default.join(DATA, "mod-pics"));
   await modPics.load();
   let fileOf = (name) => {
     let config2 = desk.state.config, pack = packFor(config2.game);
     return pack?.files?.list(config2).includes(name) ? pack.files.where(name, config2, tools) : void 0;
-  }, fileHistoryDir = (where) => import_node_path56.default.join(DATA, "file-history", (0, import_node_crypto50.createHash)("sha256").update(where).digest("hex").slice(0, 16)), fileHistory = async (where) => {
-    let dir = fileHistoryDir(where), names = (await (0, import_promises70.readdir)(dir).catch(() => [])).filter((item) => /^\d{13}-[0-9a-f]{8}\.json$/.test(item)).sort().reverse(), out = [];
+  }, fileHistoryDir = (where) => import_node_path57.default.join(DATA, "file-history", (0, import_node_crypto50.createHash)("sha256").update(where).digest("hex").slice(0, 16)), fileHistory = async (where) => {
+    let dir = fileHistoryDir(where), names = (await (0, import_promises71.readdir)(dir).catch(() => [])).filter((item) => /^\d{13}-[0-9a-f]{8}\.json$/.test(item)).sort().reverse(), out = [];
     for (let file2 of names)
       try {
-        let kept2 = JSON.parse(await (0, import_promises70.readFile)(import_node_path56.default.join(dir, file2), "utf8"));
+        let kept2 = JSON.parse(await (0, import_promises71.readFile)(import_node_path57.default.join(dir, file2), "utf8"));
         typeof kept2.text == "string" && out.push({ file: file2, at: typeof kept2.at == "number" ? kept2.at : 0, by: typeof kept2.by == "string" ? kept2.by : "", text: kept2.text });
       } catch {
       }
@@ -70017,9 +70457,9 @@ async function main() {
     }, world = worldFor(config2), live = !game2?.stopped && runner?.worldPlace && runner.quiet ? runner : void 0;
     return backups.make(kind, why, content, world ? { ...world, ...live && live.worldPlace().root === world.root ? { quiet: (read) => live.quiet(read) } : {}, ...game2?.move ? { move: game2.move } : {} } : void 0, by, progress);
   }, relayKeysNow, relayLine, relayFor = "";
-  iconNow = await (0, import_promises70.stat)(import_node_path56.default.join(DATA, "mc-icon.png")).then(() => !0, () => !1);
+  iconNow = await (0, import_promises71.stat)(import_node_path57.default.join(DATA, "mc-icon.png")).then(() => !0, () => !1);
   try {
-    let saved = await (0, import_promises70.readFile)(import_node_path56.default.join(DATA, "photo.bin")), cut = saved.indexOf(10);
+    let saved = await (0, import_promises71.readFile)(import_node_path57.default.join(DATA, "photo.bin")), cut = saved.indexOf(10);
     cut > 0 && (photoNow = { type: saved.subarray(0, cut).toString(), data: saved.subarray(cut + 1) });
   } catch {
   }
@@ -70054,7 +70494,7 @@ async function main() {
     let last2 = warned.get(k) ?? 0;
     Date.now() - last2 < again || (warned.set(k, Date.now()), alert({ k, ...more }));
   }, quitSoon = async () => {
-  }, desk = new ServerDesk(state, cert.fingerprint, game, (value2) => saveJson(import_node_path56.default.join(DATA, "state.json"), value2), VERSION);
+  }, desk = new ServerDesk(state, cert.fingerprint, game, (value2) => saveJson(import_node_path57.default.join(DATA, "state.json"), value2), VERSION);
   if (COMMAND === "code") {
     process.stdout.write(desk.claimCode ? `${desk.claimCode}
 ` : `This server already has an owner. To give it to someone else: sudo tandem-server reset-owner
@@ -70067,9 +70507,9 @@ async function main() {
 `);
     return;
   }
-  await saveJson(import_node_path56.default.join(DATA, "state.json"), desk.state), relayKeysNow = await relayKeys(import_node_path56.default.join(DATA, "relay.json")).catch((error62) => {
+  await saveJson(import_node_path57.default.join(DATA, "state.json"), desk.state), relayKeysNow = await relayKeys(import_node_path57.default.join(DATA, "relay.json")).catch((error62) => {
     log(`The phones' line has no keys: ${error62.message}`);
-  }), pushNow = await pushKeys(import_node_path56.default.join(DATA, "push.json")).catch((error62) => {
+  }), pushNow = await pushKeys(import_node_path57.default.join(DATA, "push.json")).catch((error62) => {
     log(`Alerts for phones have no key: ${error62.message}`);
   }), relayKeysNow && (desk.relayId = relayKeysNow.rid);
   let relayWanted = () => {
@@ -70191,17 +70631,17 @@ async function main() {
   });
   control.headersTimeout = 1e4, control.requestTimeout = 6e4, await new Promise((resolve, reject) => {
     control.once("error", reject), control.listen(CONTROL_PORT, LOOPBACK ? "127.0.0.1" : "0.0.0.0", () => resolve());
-  }), log(`Tandem Server ${VERSION} is ready. Control port ${CONTROL_PORT}, game port ${GAME_PORT}.`), desk.claimCode ? (await (0, import_promises70.writeFile)(import_node_path56.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
-`), log(`Not owned yet. In Tandem: My servers > Add a server, then type this code: ${desk.claimCode}`)) : await (0, import_promises70.rm)(import_node_path56.default.join(DATA, "claim-code.txt"), { force: !0 }), await readDisk(), desk.state.owner && await applyConfig(desk.state.config), relayWanted();
+  }), log(`Tandem Server ${VERSION} is ready. Control port ${CONTROL_PORT}, game port ${GAME_PORT}.`), desk.claimCode ? (await (0, import_promises71.writeFile)(import_node_path57.default.join(DATA, "claim-code.txt"), `${desk.claimCode}
+`), log(`Not owned yet. In Tandem: My servers > Add a server, then type this code: ${desk.claimCode}`)) : await (0, import_promises71.rm)(import_node_path57.default.join(DATA, "claim-code.txt"), { force: !0 }), await readDisk(), desk.state.owner && await applyConfig(desk.state.config), relayWanted();
   let autoBackup = !1, logsTrimmedAt = 0, trimGameLogs = async () => {
     let world = worldFor(desk.state.config);
     if (!world) return;
-    let dir = import_node_path56.default.join(world.root, "logs"), gone = 0;
-    for (let name of await (0, import_promises70.readdir)(dir).catch(() => [])) {
+    let dir = import_node_path57.default.join(world.root, "logs"), gone = 0;
+    for (let name of await (0, import_promises71.readdir)(dir).catch(() => [])) {
       if (!/^\d{4}-\d{2}-\d{2}-\d+\.log\.gz$/.test(name)) continue;
-      let file2 = import_node_path56.default.join(dir, name), info = await (0, import_promises70.stat)(file2).catch(() => {
+      let file2 = import_node_path57.default.join(dir, name), info = await (0, import_promises71.stat)(file2).catch(() => {
       });
-      info?.isFile() && Date.now() - info.mtimeMs > 14 * 864e5 && (await (0, import_promises70.rm)(file2, { force: !0 }), gone++);
+      info?.isFile() && Date.now() - info.mtimeMs > 14 * 864e5 && (await (0, import_promises71.rm)(file2, { force: !0 }), gone++);
     }
     if (gone) {
       let memory2 = { ...desk.state.autopilot ?? {} };
