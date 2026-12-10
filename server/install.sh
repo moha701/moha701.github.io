@@ -196,6 +196,7 @@ if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
   ufw allow 16261:16262/udp >/dev/null; echo "Opened 16261-16262 (UDP) for Project Zomboid, used only by a Project Zomboid server."
   ufw allow 10999:11000/udp >/dev/null; echo "Opened 10999-11000 (UDP) for Don't Starve Together, used only by a Don't Starve Together server."
   ufw allow 7778 >/dev/null; echo "Opened 7778 (TCP and UDP) for Core Keeper's direct connect, used only when you turn it on."
+  ufw allow 27015/udp >/dev/null; echo "Opened 27015 (UDP) for Garry's Mod, used only by a Garry's Mod server."
 else echo "No firewall is on: ports 30814 and 30815 are open."; fi
 
 systemctl daemon-reload
