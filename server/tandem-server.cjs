@@ -1,4 +1,4 @@
-// Tandem Server 3.0.25. All rights reserved.
+// Tandem Server 3.0.26. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -52275,7 +52275,7 @@ async function moveInto(from, to) {
 
 // src/server/runtime.ts
 var import_node_path11 = __toESM(require("node:path"), 1), import_node_crypto14 = require("node:crypto"), import_promises13 = require("node:fs/promises");
-var VERSION = "3.0.25", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.26", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path11.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -67263,6 +67263,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
   var WORDS = {
     players: ['Players', '\u0627\u0644\u0644\u0627\u0639\u0628\u064A\u0646'], none: ['Nobody to show right now.', '\u0645\u0627 \u0641\u064A\u0647 \u0623\u062D\u062F \u062A\u0642\u062F\u0631 \u062A\u0634\u0648\u0641\u0647 \u0627\u0644\u062D\u064A\u0646.'],
     follow: ['Follow', '\u062A\u0627\u0628\u0639'], eyes: ['Their eyes', '\u0628\u0639\u064A\u0648\u0646\u0647'], free: ['Free', '\u062D\u0631'],
+    dungeons: ['Dungeons', '\u062F\u0646\u062C\u0646\u0632'], cinema: ['Cinematic', '\u0633\u064A\u0646\u0645\u0627\u0626\u064A'], front: ['Front', '\u0645\u0646 \u0642\u062F\u0651\u0627\u0645'], above: ['Above', '\u0645\u0646 \u0641\u0648\u0642'],
     quality: ['Quality', '\u0627\u0644\u062C\u0648\u062F\u0629'], high: ['High', '\u0639\u0627\u0644\u064A\u0629'], low: ['Low (phones)', '\u0645\u0646\u062E\u0641\u0636\u0629 (\u0644\u0644\u062C\u0648\u0627\u0644)'],
     full: ['The map is full, try again in a minute.', '\u0627\u0644\u062E\u0631\u064A\u0637\u0629 \u0645\u0644\u064A\u0627\u0646\u0629\u060C \u062C\u0631\u0651\u0628 \u0628\u0639\u062F \u062F\u0642\u064A\u0642\u0629.'], off: ['Live view paused: the game is not connected yet.', '\u0627\u0644\u0639\u0631\u0636 \u0627\u0644\u0645\u0628\u0627\u0634\u0631 \u0645\u062A\u0648\u0642\u0641: \u0627\u0644\u0644\u0639\u0628\u0629 \u0645\u0648 \u0645\u062A\u0635\u0644\u0629 \u0644\u0644\u062D\u064A\u0646.'],
     reconnect: ['Reconnecting\u2026', '\u0646\u0639\u064A\u062F \u0627\u0644\u0627\u062A\u0635\u0627\u0644\u2026'], owner: ['Owner view: you see everyone.', '\u0639\u0631\u0636 \u0627\u0644\u0645\u0627\u0644\u0643: \u062A\u0634\u0648\u0641 \u0627\u0644\u0643\u0644.'],
@@ -67290,11 +67291,13 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     // ------------------------------------------------------------------ the panel
     var panel = document.createElement('div'); panel.className = 'tandem-panel'; panel.dir = AR ? 'rtl' : 'ltr';
     panel.innerHTML = '<div class="tl-head"><b></b><button class="tl-fold" type="button"></button></div><p class="tl-note"></p><ul class="tl-list"></ul>' +
-      '<div class="tl-cams"><button type="button" data-m="follow"></button><button type="button" data-m="eyes"></button><button type="button" data-m="free"></button></div>' +
+      '<div class="tl-cams"><button type="button" data-m="follow"></button><button type="button" data-m="eyes"></button><button type="button" data-m="free"></button>' +
+      '<button type="button" data-m="dungeons"></button><button type="button" data-m="cinema"></button><button type="button" data-m="front"></button><button type="button" data-m="above"></button></div>' +
       '<label class="tl-q"><span></span><select><option value="high"></option><option value="low"></option></select></label>';
     document.body.appendChild(panel); if (matchMedia('(max-width: 600px)').matches) panel.classList.add('folded');
     var list = panel.querySelector('.tl-list'), note = panel.querySelector('.tl-note'), baseNote = '';
     panel.querySelector('.tl-head b').textContent = say('players');
+    ['dungeons', 'cinema', 'front', 'above'].forEach(function (m) { panel.querySelector('[data-m=' + m + ']').textContent = say(m); });
     panel.querySelector('[data-m=follow]').textContent = say('follow'); panel.querySelector('[data-m=eyes]').textContent = say('eyes'); panel.querySelector('[data-m=free]').textContent = say('free');
     panel.querySelector('.tl-q span').textContent = say('quality');
     var select = panel.querySelector('.tl-q select'); select.options[0].textContent = say('high'); select.options[1].textContent = say('low'); select.value = quality;
@@ -67352,7 +67355,8 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       var steve = slim && TEXNAMES['player/slim/steve'] ? 'player/slim/steve' : 'player/wide/steve';
       var mat = new THREE.MeshBasicMaterial({ map: TEXNAMES[steve] ? mobTexture(steve) : null, color: 0xffffff, alphaTest: 0.1, side: THREE.DoubleSide });
       var g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-      var model = new THREE.Group(); model.rotation.x = Math.PI; model.position.y = 1.501; body.add(model);
+      // (AvatarRenderer.scale: a player is drawn at 15/16 of the model's size; LivingEntityRenderer: 1.501 up, flipped.)
+      var model = new THREE.Group(); model.rotation.x = Math.PI; model.position.y = 1.501 * 0.9375; model.scale.setScalar(0.9375); body.add(model);
       var named = {}; model.add(gamePart(layer, GAME[layer].r, mat, named));
       var pick = function (n) {
         var part = (named[n] || [])[0] || new THREE.Group(), mesh = null;
@@ -67364,7 +67368,8 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       var hand = new THREE.Group(); hand.position.set(-1 / 16, 0.62, -0.08); parts.armR.add(hand);
       var held = new THREE.Group(); held.rotation.x = Math.PI; hand.add(held);
       var tag = label(p.n, p.id === me ? 'me' : ''); g.add(tag); root.add(g);
-      var made = { g: g, body: body, parts: parts, held: held, heldName: '', tag: tag, states: [], walk: 0, swingAt: 0, hurtAt: 0, deadAt: 0, skinned: false, game: true, slim: slim, mat: mat };
+      var made = { g: g, body: body, parts: parts, held: held, heldName: '', tag: tag, states: [], walk: 0, swingAt: 0, hurtAt: 0, deadAt: 0, skinned: false, game: true, slim: slim, mat: mat, model: model,
+        walkPos: 0, walkSpeed: 0, swim: 0, glideTicks: 0 };
       if (skin) applySkin(made, skin);
       return made;
     }
@@ -67571,7 +67576,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       var g = new THREE.Group(), p = def.p || [0, 0, 0, 0, 0, 0];
       g.position.set(p[0] / 16, p[1] / 16, p[2] / 16); g.rotation.set(p[3], p[4], p[5], 'ZYX'); if (def.s) g.scale.set(def.s[0], def.s[1], def.s[2]); if (def.h) g.visible = false;
       if (def.c && def.c.length) g.add(new THREE.Mesh(partGeometry(key, def.c), mat));
-      g.userData.base = [p[3], p[4], p[5]]; if (name) (named[name] = named[name] || []).push(g);
+      g.userData.base = [p[3], p[4], p[5]]; g.userData.p0 = g.position.clone(); if (name) (named[name] = named[name] || []).push(g);
       if (def.k) for (var child in def.k) g.add(gamePart(key + '/' + child, def.k[child], mat, named, child));
       return g;
     }
@@ -67631,11 +67636,19 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     // The model is the game's: items/<id>.json picks it (a bow being drawn picks its pulling model by how long), its parents
     // give the display, and a flat item is pressed into a slab one pixel thick with a side on every edge of its picture,
     // as ItemModelGenerator makes it (7.5 to 8.5 deep, each side cut from its own pixel).
+    // ((3.1.5) A shield and a trident are drawn by the game with their own models (a "special" item: the base model gives
+    //  where the hand holds it, the item's "transformation" turns it, then the shield or trident model with its picture).)
+    var SPECIAL = { shield: ['shield#main', 'shield/shield_base_nopattern'], trident: ['trident#main', 'trident/trident'] };
     function itemRef(name, ticks) {
-      var def = MC.items && MC.items[name], m = def && def.model, n = 0;
+      var def = MC.items && MC.items[name], m = def && def.model, n = 0, flip = [1, 1, 1];
       while (m && n++ < 10) {
         var type = String(m.type || '').replace(/^minecraft:/, '');
+        if (m.transformation && Array.isArray(m.transformation.scale)) flip = flip.map(function (v, i) { return v * (+m.transformation.scale[i] || 1); });
         if (type === 'model') return String(m.model || '').replace(/^minecraft:/, '');
+        if (type === 'special') {
+          var kind = String(m.model && m.model.type || '').replace(/^minecraft:/, ''); if (!SPECIAL[kind] || !m.base) return null;
+          return { special: SPECIAL[kind], base: String(m.base).replace(/^minecraft:/, ''), flip: flip };
+        }
         if (type === 'condition') m = /using_item/.test(String(m.property)) && ticks >= 0 ? m.on_true : m.on_false;
         else if (type === 'range_dispatch') {
           var value = /use_duration/.test(String(m.property)) && ticks >= 0 ? ticks * (m.scale || 1) : -1, pick = m.fallback;
@@ -67665,10 +67678,11 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
           var n = pos.length / 3, u = [[q.uv[0], q.uv[1]], [q.uv[2], q.uv[1]], [q.uv[2], q.uv[3]], [q.uv[0], q.uv[3]]];
           for (var r = 0; r < (q.rot || 0); r++) u.push(u.shift());
           for (var c = 0; c < 4; c++) { pos.push(q.c[c][0] / 16, q.c[c][1] / 16, q.c[c][2] / 16); uv.push(u[c][0] / 16, 1 - u[c][1] / 16); }
-          idx.push(n, n + 1, n + 2, n, n + 2, n + 3);
+          // (corners as seen from outside: the same turn as the blocks', so only the outside of each face is drawn, as in the game)
+          idx.push(n, n + 3, n + 2, n, n + 2, n + 1);
         });
         var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
-        group.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.1, side: THREE.DoubleSide })));
+        group.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.1 })));
       });
     }
     var pixelsOf = {};
@@ -67724,13 +67738,18 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       if (name && (!MC.ready || !tex.ready)) { if (!MC.ready) loadModels(); if (!tex.ready) loadTextures(); return true; }
       while (hand.children.length) hand.remove(hand.children[0]); owner[slot] = want; if (!name) return true;
       var ref = MC.items ? itemRef(name, ticks) : null; if (!ref) return false;
-      var m = itemModel(ref); if (!m.display || (!m.generated && !m.elements.length)) return false;
+      if (typeof ref === 'object') { askGame(); if (!GAME || !TEXNAMES) { owner[slot] = ''; return true; } if (!GAME[ref.special[0]] || !TEXNAMES[ref.special[1]]) return false; }
+      var m = itemModel(typeof ref === 'object' ? ref.base : ref); if (!m.display || (typeof ref !== 'object' && !m.generated && !m.elements.length)) return false;
       var d = (left && m.display.thirdperson_lefthand) || m.display.thirdperson_righthand, tr = d.translation || [0, 0, 0], ro = d.rotation || [0, 0, 0], sc = d.scale || [1, 1, 1], R = Math.PI / 180;
       var clamp = function (v, most) { return Math.max(-most, Math.min(most, v)); };
       var place = new THREE.Group(); place.position.set(clamp(tr[0] / 16, 5) * (left ? -1 : 1), clamp(tr[1] / 16, 5), clamp(tr[2] / 16, 5));
       place.rotation.set(ro[0] * R, ro[1] * R * (left ? -1 : 1), ro[2] * R * (left ? -1 : 1), 'XYZ'); place.scale.set(clamp(sc[0], 4), clamp(sc[1], 4), clamp(sc[2], 4));
       var centre = new THREE.Group(); centre.position.set(-0.5, -0.5, -0.5); place.add(centre); hand.add(place);
-      buildItem(centre, m); viewer.redraw(); return true;
+      if (typeof ref === 'object') {
+        var turn = new THREE.Group(); turn.scale.set(ref.flip[0], ref.flip[1], ref.flip[2]); centre.add(turn);
+        turn.add(gamePart(ref.special[0], GAME[ref.special[0]].r, gameMat(ref.special[1], null, false), {}));
+      } else buildItem(centre, m);
+      viewer.redraw(); return true;
     }
     // ((3.1.5) The plugin's use state: which hand is in use (m, o or -) and for how many ticks, left-handed (.l), a loaded
     //  crossbow in a hand (.cm, .co).)
@@ -67744,19 +67763,34 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     var SWING_B = ['left_leg', 'left_hind_leg', 'right_front_leg', 'right_arm', 'left_middle_front_leg', 'right_middle_hind_leg'];
     function poseGame(mob, s, dt) {
       var speed = Math.sqrt((s.vx || 0) * (s.vx || 0) + (s.vz || 0) * (s.vz || 0)); mob.walk += dt * Math.min(speed, 6) * 3;
+      // ((3.1.5) A mob built on the game's humanoid body (zombies, skeletons, piglins, the giant): the same walk and arm
+      //  poses as a player (HumanoidModel.setupAnim), a held item in the ITEM pose; zombies hold their arms out as
+      //  AnimationUtils.animateZombieArms does for one that is not attacking (-pi/2.25), and they sway.)
+      var one = function (n) { return (mob.parts[n] || [])[0]; };
+      if (one('head') && one('body') && one('right_arm') && one('left_arm') && one('right_leg') && one('left_leg')) {
+        var ticks = dt * 20, target = Math.min(1, speed / 20 * 4); mob.walkSpeed = (mob.walkSpeed || 0) + (target - (mob.walkSpeed || 0)) * (1 - Math.pow(0.6, ticks)); mob.walkPos = (mob.walkPos || 0) + mob.walkSpeed * ticks;
+        var slots = (s.a || '').split(','), P = { head: one('head'), torso: one('body'), armR: one('right_arm'), armL: one('left_arm'), legR: one('right_leg'), legL: one('left_leg') };
+        setupHumanoid(P, { pitch: 0, walkPos: mob.walkPos, walkSpeed: mob.walkSpeed, crouch: false, passenger: !!(s.f & FLAG.RIDE), glide: false, swim: 0, using: false, useArm: 'R', ticks: 0,
+          mainArm: 'R', right: slots[5] ? 'ITEM' : 'EMPTY', left: slots[4] ? 'ITEM' : 'EMPTY', attack: 0, attackArm: 'R', age: performance.now() / 50 });
+        if (mob.armsOut) { var age = performance.now() / 50; P.armR.rotation.set(-Math.PI / 2.25 + Math.sin(age * 0.067) * 0.05, -0.1, Math.cos(age * 0.09) * 0.05 + 0.05, 'ZYX'); P.armL.rotation.set(-Math.PI / 2.25 - Math.sin(age * 0.067) * 0.05, 0.1, -(Math.cos(age * 0.09) * 0.05 + 0.05), 'ZYX'); }
+        return wearAndHold(mob, s);
+      }
       var swing = Math.sin(mob.walk) * Math.min(1, speed / 2) * 0.8;
       var set = function (names, by) { names.forEach(function (k) { (mob.parts[k] || []).forEach(function (p) { p.rotation.x = p.userData.base[0] + by; }); }); };
       set(SWING_A, swing); set(SWING_B, -swing);
       if (mob.armsOut) set(['right_arm', 'left_arm'], -Math.PI / 2);
+      if (mob.parts.right_wing || mob.parts.left_wing) {
+        mob.flap += dt * 14; var beat = Math.sin(mob.flap) * 0.5;
+        (mob.parts.right_wing || []).forEach(function (p) { p.rotation.z = p.userData.base[2] + beat; }); (mob.parts.left_wing || []).forEach(function (p) { p.rotation.z = p.userData.base[2] - beat; });
+      }
+      wearAndHold(mob, s);
+    }
+    function wearAndHold(mob, s) {
       var pick = function (n) { return (mob.parts[n] || [])[0]; }, slots = (s.a || '').split(',');
       if (s.a !== mob.gearLast) { mob.gearLast = s.a; wear(mob, mob.layer, s.a || '', pick); }
       // (A mob's hands: the game's way where its model has arms, else the simple drawing.)
       if (pick('right_arm') && !holdGame(mob, 'gameMain', gameHand(pick('right_arm'), false, false), slots[5], false, -1)) holdInto(mob, 'mainName', hand(pick('right_arm'), false), slots[5]);
       if (pick('left_arm') && !holdGame(mob, 'gameOff', gameHand(pick('left_arm'), true, false), slots[4], true, -1)) holdInto(mob, 'offName', hand(pick('left_arm'), true), slots[4]);
-      if (mob.parts.right_wing || mob.parts.left_wing) {
-        mob.flap += dt * 14; var beat = Math.sin(mob.flap) * 0.5;
-        (mob.parts.right_wing || []).forEach(function (p) { p.rotation.z = p.userData.base[2] + beat; }); (mob.parts.left_wing || []).forEach(function (p) { p.rotation.z = p.userData.base[2] - beat; });
-      }
     }
     var mobTextures = {};
     function mobTexture(name) {
@@ -67835,11 +67869,131 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     // ------------------------------------------------------------------ poses
     var FLAG = { SNEAK: 1, SPRINT: 2, SWIM: 4, GLIDE: 8, SLEEP: 16, FIRE: 32, RIDE: 64, FLY: 128, UNDER: 512 };
     var RED = new THREE.Color(0xff6a5a);
+    // ((3.1.5) his words of 10 Dec: "when holding gears or using them works exactly like the game, basically all
+    // animations") A player's pose as Minecraft 26.x's own code sets it, transcribed line by line from its classes (javap
+    // of HumanoidModel.setupAnim / poseRightArm / poseLeftArm / poseBlockingArm / setupAttackAnimation / setupSwimAnimation,
+    // AnimationUtils, AvatarRenderer.getArmPose / setupRotations / getRenderOffset): walking, riding, every arm pose
+    // (holding, shield up, bow drawn, trident raised, crossbow loading and loaded, spyglass, goat horn, brush), the swing
+    // of an attack, sneaking, the arms' idle sway, swimming and gliding. Each ArmPose: [two-handed, affects the other arm].
+    var ARM_POSE = { EMPTY: [0, 0], ITEM: [0, 0], BLOCK: [0, 0], BOW_AND_ARROW: [1, 1], THROW_TRIDENT: [0, 1], CROSSBOW_CHARGE: [1, 1], CROSSBOW_HOLD: [1, 1], SPYGLASS: [0, 0], TOOT_HORN: [0, 0], BRUSH: [0, 0], SPEAR: [0, 0] };
+    // (Each item's use animation, as the game's items give it: ItemUseAnimation.)
+    var USE_POSE = { shield: 'BLOCK', bow: 'BOW_AND_ARROW', trident: 'THROW_TRIDENT', crossbow: 'CROSSBOW_CHARGE', spyglass: 'SPYGLASS', goat_horn: 'TOOT_HORN', brush: 'BRUSH' };
+    function armPoseOf(item, using, loaded, swinging) {
+      if (!item) return 'EMPTY';
+      if (!swinging && item === 'crossbow' && loaded) return 'CROSSBOW_HOLD';
+      if (using && USE_POSE[item]) return USE_POSE[item];
+      return 'ITEM';
+    }
+    var mlerp = function (d, a, b) { return a + d * (b - a); };
+    var rotLerp = function (d, a, b) { var x = b - a; while (x < -Math.PI) x += Math.PI * 2; while (x >= Math.PI) x -= Math.PI * 2; return a + d * x; };
+    var mclamp = function (v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; };
+    var DEG = Math.PI / 180, CROSSBOW_TICKS = 25;
+    function blockingArm(arm, head, right) { arm.rotation.x = arm.rotation.x * 0.5 - 0.9424779 + mclamp(head.rotation.x, -1.3962634, 0.43633232); arm.rotation.y = (right ? -30 : 30) * DEG + mclamp(head.rotation.y, -0.5235988, 0.5235988); }
+    function crossbowHold(R, L, head, right) { var m = right ? R : L, o = right ? L : R; m.rotation.y = (right ? -0.3 : 0.3) + head.rotation.y; o.rotation.y = (right ? 0.6 : -0.6) + head.rotation.y; m.rotation.x = -Math.PI / 2 + head.rotation.x + 0.1; o.rotation.x = -1.5 + head.rotation.x; }
+    function crossbowCharge(R, L, max, ticks, right) {
+      var m = right ? R : L, o = right ? L : R; m.rotation.y = right ? -0.8 : 0.8; m.rotation.x = -0.97079635; o.rotation.x = m.rotation.x;
+      var u = mclamp(ticks, 0, max) / max; o.rotation.y = mlerp(u, 0.4, 0.85) * (right ? 1 : -1); o.rotation.x = mlerp(u, o.rotation.x, -Math.PI / 2);
+    }
+    function poseArm(P, st, right) {
+      var A = right ? P.armR : P.armL, head = P.head, pose = right ? st.right : st.left, sgn = right ? 1 : -1;
+      switch (pose) {
+        case 'EMPTY': A.rotation.y = 0; break;
+        case 'BLOCK': blockingArm(A, head, right); break;
+        case 'ITEM': A.rotation.x = A.rotation.x * 0.5 - 0.31415927; A.rotation.y = 0; break;
+        case 'THROW_TRIDENT': A.rotation.x = A.rotation.x * 0.5 - Math.PI; A.rotation.y = 0; break;
+        case 'BOW_AND_ARROW':
+          if (right) { P.armR.rotation.y = -0.1 + head.rotation.y; P.armL.rotation.y = 0.1 + head.rotation.y + 0.4; } else { P.armR.rotation.y = -0.1 + head.rotation.y - 0.4; P.armL.rotation.y = 0.1 + head.rotation.y; }
+          P.armR.rotation.x = -Math.PI / 2 + head.rotation.x; P.armL.rotation.x = -Math.PI / 2 + head.rotation.x; break;
+        case 'CROSSBOW_CHARGE': crossbowCharge(P.armR, P.armL, CROSSBOW_TICKS, st.ticks, right); break;
+        case 'CROSSBOW_HOLD': crossbowHold(P.armR, P.armL, head, right); break;
+        case 'BRUSH': A.rotation.x = A.rotation.x * 0.5 - 0.62831855; A.rotation.y = 0; break;
+        case 'SPYGLASS': A.rotation.x = mclamp(head.rotation.x - 1.9198622 - (st.crouch ? 0.2617994 : 0), -2.4, 3.3); A.rotation.y = head.rotation.y - 0.2617994 * sgn; break;
+        case 'TOOT_HORN': A.rotation.x = mclamp(head.rotation.x, -1.2, 1.2) - 1.4835298; A.rotation.y = head.rotation.y - 0.5235988 * sgn; break;
+        default: A.rotation.x = A.rotation.x * 0.5 - 0.31415927; A.rotation.y = 0;
+      }
+    }
+    function setupHumanoid(P, st) {
+      var head = P.head, body = P.torso, R = P.armR, L = P.armL, RL = P.legR, LL = P.legL;
+      [head, body, R, L, RL, LL].forEach(function (q) { if (q.userData.p0) q.position.copy(q.userData.p0); q.rotation.set(0, 0, 0); });
+      head.rotation.x = st.pitch; head.rotation.y = 0; if (st.glide) head.rotation.x = -Math.PI / 4;
+      var wp = st.walkPos, ws = st.walkSpeed;
+      R.rotation.x = Math.cos(wp * 0.6662 + Math.PI) * 2 * ws * 0.5; L.rotation.x = Math.cos(wp * 0.6662) * 2 * ws * 0.5;
+      RL.rotation.x = Math.cos(wp * 0.6662) * 1.4 * ws; LL.rotation.x = Math.cos(wp * 0.6662 + Math.PI) * 1.4 * ws;
+      RL.rotation.y = 0.005; LL.rotation.y = -0.005; RL.rotation.z = 0.005; LL.rotation.z = -0.005;
+      if (st.passenger) {
+        R.rotation.x += -0.62831855; L.rotation.x += -0.62831855;
+        RL.rotation.set(-1.4137167, 0.31415927, 0.07853982, 'ZYX'); LL.rotation.set(-1.4137167, -0.31415927, -0.07853982, 'ZYX');
+      }
+      var arm; if (st.using) arm = st.useArm; else { var off = st.mainArm === 'R' ? 'L' : 'R'; arm = ARM_POSE[off === 'R' ? st.right : st.left][0] ? st.mainArm : off; }
+      if (arm === 'R') { poseArm(P, st, true); if (!ARM_POSE[st.right][1]) poseArm(P, st, false); } else { poseArm(P, st, false); if (!ARM_POSE[st.left][1]) poseArm(P, st, true); }
+      // The swing of an attack (setupAttackAnimation, the usual "whack").
+      if (st.attack > 0) {
+        var a = st.attack, sw = st.attackArm === 'R' ? R : L;
+        body.rotation.y = Math.sin(Math.sqrt(a) * Math.PI * 2) * 0.2; if (st.attackArm === 'L') body.rotation.y *= -1;
+        R.position.z = Math.sin(body.rotation.y) * 5 / 16; R.position.x = -Math.cos(body.rotation.y) * 5 / 16; L.position.z = -Math.sin(body.rotation.y) * 5 / 16; L.position.x = Math.cos(body.rotation.y) * 5 / 16;
+        R.rotation.y += body.rotation.y; L.rotation.y += body.rotation.y; L.rotation.x += body.rotation.y;
+        var e = 1 - Math.pow(1 - a, 4), f6 = Math.sin(e * Math.PI), f7 = Math.sin(a * Math.PI) * -(head.rotation.x - 0.7) * 0.75;
+        sw.rotation.x -= f6 * 1.2 + f7; sw.rotation.y += body.rotation.y * 2; sw.rotation.z += Math.sin(a * Math.PI) * -0.4;
+      }
+      if (st.crouch) {
+        body.rotation.x = 0.5; R.rotation.x += 0.4; L.rotation.x += 0.4; RL.position.z += 4 / 16; LL.position.z += 4 / 16;
+        head.position.y += 4.2 / 16; body.position.y += 3.2 / 16; L.position.y += 3.2 / 16; R.position.y += 3.2 / 16;
+      }
+      // (The arms' idle sway: AnimationUtils.bobModelPart.)
+      if (st.right !== 'SPYGLASS') { R.rotation.z += Math.cos(st.age * 0.09) * 0.05 + 0.05; R.rotation.x += Math.sin(st.age * 0.067) * 0.05; }
+      if (st.left !== 'SPYGLASS') { L.rotation.z -= Math.cos(st.age * 0.09) * 0.05 + 0.05; L.rotation.x -= Math.sin(st.age * 0.067) * 0.05; }
+      if (st.swim > 0) {
+        var sa = st.swim, t = wp % 26, fr = st.right === 'SPEAR' || (st.attack > 0 && st.attackArm === 'R') ? 0 : sa, fl = st.left === 'SPEAR' || (st.attack > 0 && st.attackArm === 'L') ? 0 : sa;
+        if (!st.glide) head.rotation.x = rotLerp(sa, head.rotation.x, -Math.PI / 4);
+        var q = function (x) { return -65 * x + x * x; };
+        if (!st.using) {
+          if (t < 14) {
+            L.rotation.x = rotLerp(fl, L.rotation.x, 0); R.rotation.x = mlerp(fr, R.rotation.x, 0); L.rotation.y = rotLerp(fl, L.rotation.y, Math.PI); R.rotation.y = mlerp(fr, R.rotation.y, Math.PI);
+            L.rotation.z = rotLerp(fl, L.rotation.z, Math.PI + 1.8707964 * q(t) / q(14)); R.rotation.z = mlerp(fr, R.rotation.z, Math.PI - 1.8707964 * q(t) / q(14));
+          } else if (t < 22) {
+            var u = (t - 14) / 8;
+            L.rotation.x = rotLerp(fl, L.rotation.x, Math.PI / 2 * u); R.rotation.x = mlerp(fr, R.rotation.x, Math.PI / 2 * u); L.rotation.y = rotLerp(fl, L.rotation.y, Math.PI); R.rotation.y = mlerp(fr, R.rotation.y, Math.PI);
+            L.rotation.z = rotLerp(fl, L.rotation.z, 5.012389 - 1.8707964 * u); R.rotation.z = mlerp(fr, R.rotation.z, 1.2707963 + 1.8707964 * u);
+          } else {
+            var w = (t - 22) / 4;
+            L.rotation.x = rotLerp(fl, L.rotation.x, Math.PI / 2 - Math.PI / 2 * w); R.rotation.x = mlerp(fr, R.rotation.x, Math.PI / 2 - Math.PI / 2 * w); L.rotation.y = rotLerp(fl, L.rotation.y, Math.PI); R.rotation.y = mlerp(fr, R.rotation.y, Math.PI);
+            L.rotation.z = rotLerp(fl, L.rotation.z, Math.PI); R.rotation.z = mlerp(fr, R.rotation.z, Math.PI);
+          }
+        }
+        LL.rotation.x = mlerp(sa, LL.rotation.x, 0.3 * Math.cos(wp * 0.33333334 + Math.PI)); RL.rotation.x = mlerp(sa, RL.rotation.x, 0.3 * Math.cos(wp * 0.33333334));
+      }
+    }
+    // The game's state for that pose, from what the plugin sends (moving, flags, hands, use) and the clock.
+    function gamePose(p, s, now, dt) {
+      var P = p.parts, use = useOf(s.u), ticks = dt * 20, gs = (s.a || '').split(',');
+      // (LivingEntity's walk animation: speed eases toward 4x the distance a tick, at most 1; the position runs on with it.)
+      var horiz = Math.sqrt((s.vx || 0) * (s.vx || 0) + (s.vz || 0) * (s.vz || 0)) / 20, target = Math.min(1, horiz * 4);
+      if (s.f & FLAG.RIDE) target = 0;
+      p.walkSpeed += (target - p.walkSpeed) * (1 - Math.pow(0.6, ticks)); p.walkPos += p.walkSpeed * ticks;
+      p.swim += ((s.f & FLAG.SWIM) ? 1 : 0) > p.swim ? Math.min(0.09 * ticks, 1 - p.swim) : -Math.min(0.09 * ticks, p.swim);
+      p.glideTicks = (s.f & FLAG.GLIDE) ? p.glideTicks + ticks : 0;
+      var mainArm = use.left ? 'L' : 'R', offArm = use.left ? 'R' : 'L', main = s.i || '', off = gs[4] || '';
+      var swinging = now - p.swingAt < 300, mainPose = armPoseOf(main, use.hand === 'm', use.cm, swinging), offPose = armPoseOf(off, use.hand === 'o', use.co, swinging);
+      if (ARM_POSE[mainPose][0]) offPose = off ? 'ITEM' : 'EMPTY';
+      var st = { pitch: (s.pi || 0) * DEG, walkPos: p.walkPos, walkSpeed: p.walkSpeed, crouch: !!(s.f & FLAG.SNEAK) && !(s.f & (FLAG.SWIM | FLAG.GLIDE | FLAG.FLY)), passenger: !!(s.f & FLAG.RIDE),
+        glide: !!(s.f & FLAG.GLIDE), swim: p.swim, using: use.hand !== '-', useArm: use.hand === 'm' ? mainArm : offArm, ticks: Math.max(0, use.ticks),
+        mainArm: mainArm, right: mainArm === 'R' ? mainPose : offPose, left: mainArm === 'R' ? offPose : mainPose,
+        attack: swinging ? (now - p.swingAt) / 300 : 0, attackArm: mainArm, age: now / 50 };
+      setupHumanoid(P, st);
+      // (AvatarRenderer: sneaking sits 2/16 lower; gliding and swimming turn the whole body, as setupRotations does.)
+      var body = p.body; body.rotation.set(0, 0, 0); body.position.set(0, st.crouch ? -2 / 16 : 0, 0);
+      p.model.position.set(0, 1.501 * 0.9375, 0);
+      if (st.glide) body.rotation.x = -mclamp(p.glideTicks * p.glideTicks / 100, 0, 1) * (-90 - (s.pi || 0)) * DEG;
+      else if (p.swim > 0) { body.rotation.x = -mlerp(p.swim, 0, -90 - (s.pi || 0)) * DEG; if (s.f & FLAG.SWIM) { p.model.position.y += -1; p.model.position.z += -0.3; } }
+      if (s.f & FLAG.SLEEP) { body.rotation.x = -Math.PI / 2; body.position.y = 0.25; }
+      return use;
+    }
     function pose(p, s, now, dt) {
       var g = p.g, body = p.body, P = p.parts;
       g.position.set(s.x, s.y, s.z); g.rotation.y = -s.yaw * Math.PI / 180; g.visible = s.w === undefined || s.w === world();
       var speed = Math.sqrt((s.vx || 0) * (s.vx || 0) + (s.vz || 0) * (s.vz || 0));
       p.walk += dt * Math.min(speed, 8) * 2.2;
+      if (p.game) { gamePose(p, s, now, dt); return gameHands(p, s, now); }
       var swing = Math.min(1, speed / 4.3) * ((s.f & FLAG.SPRINT) ? 1.1 : 0.75);
       var legs = Math.sin(p.walk) * swing, air = Math.abs(s.vy || 0) > 1.5 && !(s.f & (FLAG.SWIM | FLAG.GLIDE | FLAG.FLY));
       P.legL.rotation.x = air ? 0.35 : legs; P.legR.rotation.x = air ? -0.35 : -legs;
@@ -67852,17 +68006,21 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       if (s.f & FLAG.RIDE) { P.legL.rotation.x = P.legR.rotation.x = -1.4; }
       if (s.i) P.armR.rotation.x += -0.3; // holding something: the arm a little forward, as in the game
       var since = now - p.swingAt; if (since < 300) P.armR.rotation.x = -2.0 * Math.sin(Math.PI * since / 300) - 0.3;
-      // ((3.1.5) The game figure: both hands hold as the game holds (a bow being drawn, by how long: \`u\`), its armour.)
-      var use = useOf(s.u);
-      if (p.game) {
-        var gs = s.a || '', off = gs.split(',')[4] || '';
-        if (holdGame(p, 'gameMain', gameHand(P.armR, false, p.slim), s.i, false, use.hand === 'm' ? use.ticks : -1)) heldShape(p, ''); else heldShape(p, s.i || '');
-        if (!holdGame(p, 'gameOff', gameHand(P.armL, true, p.slim), off, true, use.hand === 'o' ? use.ticks : -1)) holdInto(p, 'offName', hand(P.armL, true), off); else holdInto(p, 'offName', hand(P.armL, true), '');
-        if (gs !== p.gearLast) { p.gearLast = gs; wear(p, p.slim ? 'player_slim' : 'player', gs, function (n) { return { head: P.head, hat: P.head, body: P.torso, right_arm: P.armR, left_arm: P.armL, right_leg: P.legR, left_leg: P.legL }[n]; }); }
-      } else heldShape(p, s.i || '');
-      var hurt = now - p.hurtAt < 300 || (s.f & FLAG.FIRE);
+      heldShape(p, s.i || ''); hurtAndDeath(p, s, now);
+    }
+    function hurtAndDeath(p, s, now) {
+      var P = p.parts, g = p.g, hurt = now - p.hurtAt < 300 || (s.f & FLAG.FIRE);
       for (var k in P) { var c = P[k].userData.mesh.material.color; if (hurt) c.copy(RED); else c.set(P[k].userData.base); }
       if (p.deadAt) { var d = Math.min(1, (now - p.deadAt) / 600); g.rotation.z = d * Math.PI / 2; if (now - p.deadAt > 1500) p.deadAt = 0; } else g.rotation.z = 0;
+    }
+    // ((3.1.5) The game figure's hands: the main hand's item in the main arm (the left one for a left-handed player), the
+    //  other hand's in the other, held as the game holds them (a bow being drawn picks its pulling model by how long); armour.)
+    function gameHands(p, s, now) {
+      var P = p.parts, use = useOf(s.u), gs = s.a || '', off = gs.split(',')[4] || '', mainA = use.left ? P.armL : P.armR, offA = use.left ? P.armR : P.armL;
+      if (holdGame(p, 'gameMain', gameHand(mainA, use.left, p.slim), s.i, use.left, use.hand === 'm' ? use.ticks : -1)) heldShape(p, ''); else heldShape(p, s.i || '');
+      if (!holdGame(p, 'gameOff', gameHand(offA, !use.left, p.slim), off, !use.left, use.hand === 'o' ? use.ticks : -1)) holdInto(p, 'offName', hand(offA, !use.left), off); else holdInto(p, 'offName', hand(offA, !use.left), '');
+      if (gs !== p.gearLast) { p.gearLast = gs; wear(p, p.slim ? 'player_slim' : 'player', gs, function (n) { return { head: P.head, hat: P.head, body: P.torso, right_arm: P.armR, left_arm: P.armL, right_leg: P.legR, left_leg: P.legL }[n]; }); }
+      hurtAndDeath(p, s, now);
     }
 
     // ------------------------------------------------------------------ the blocks around a watched player (3.1.1)
@@ -68195,18 +68353,37 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       data: { followingPlayer: null }, start: function () {}, stop: function () {},
       update: function (dt) {
         var p = target && players[target]; if (!p || !p.shown || mode === 'free') return;
-        var s = p.shown, eyes = mode === 'eyes', k = 1 - Math.exp(-dt / (eyes ? 60 : 140));
-        var wantR = (s.yaw - 180) * Math.PI / 180 + (eyes ? 0 : cam.yawOff), pitch = (s.pi || 0) * Math.PI / 180;
-        var wantA = eyes ? Math.PI / 2 - pitch : Math.max(0.15, Math.min(1.55, Math.PI / 2 - 0.32 - pitch * 0.35 + cam.angleOff));
-        var wantD = eyes ? 0.05 : cam.dist, head = s.y + ((s.f & FLAG.SNEAK) ? 1.27 : 1.62);
+        var s = p.shown, eyes = mode === 'eyes', pitch = (s.pi || 0) * Math.PI / 180, shot = camShot((s.yaw - 180) * Math.PI / 180, pitch), k = 1 - Math.exp(-dt / shot.tau);
+        var wantR = shot.r, wantA = shot.a, wantD = shot.d, head = s.y + ((s.f & FLAG.SNEAK) ? 1.27 : 1.62);
         if (cam.r === null) { cam.r = wantR; cam.a = wantA; cam.d = wantD; cam.p = new THREE.Vector3(s.x, head, s.z); }
         var dr = ((wantR - cam.r + Math.PI * 3) % (Math.PI * 2)) - Math.PI; cam.r += dr * k; cam.a += (wantA - cam.a) * k; cam.d += (wantD - cam.d) * k;
         cam.p.x += (s.x - cam.p.x) * (eyes ? 1 : k * 1.6 > 1 ? 1 : k * 1.6); cam.p.y += (head - cam.p.y) * (eyes ? 1 : Math.min(1, k * 1.6)); cam.p.z += (s.z - cam.p.z) * (eyes ? 1 : Math.min(1, k * 1.6));
-        // (As the game's own third-person view: a wall or a tree between them and the camera brings the camera closer.)
-        var d = Math.max(0.05, cam.d); if (!eyes) d = Math.min(d, clear(cam.p, cam.r, cam.a, d));
+        // (As the game's own third-person view: a wall or a tree between them and the camera brings the camera closer. From
+        //  high above (Dungeons, Above) the camera stays where it is: what is over them is cut away instead, as underground.)
+        var d = Math.max(0.05, cam.d); if (!eyes && !shot.high) d = Math.min(d, clear(cam.p, cam.r, cam.a, d));
         cm.position.copy(cam.p); cm.rotation = cam.r; cm.angle = cam.a; cm.distance = d; cm.ortho = 0; cm.tilt = 0;
       }
     };
+    // ((3.1.5) his words of 10 Dec: "the camera angle and movement should be cinematic, add many angles... one that looks and
+    // feels like Minecraft Dungeons, and make sure it doesn't glitch in tight spaces, caves") Each camera as a shot: its
+    // turn around them (r, BlueMap's rotation), its height (a: 0 straight down, pi/2 level), its distance, how gently it
+    // moves there (tau, ms). Dungeons: a fixed corner view from high up and far (the game's isometric look), the roof and
+    // the cave over them cut away (as underground); Cinematic: shots that change every 9 seconds (a slow circle, a low hero
+    // shot, a high wide one, from the side, from in front), always kept out of walls; Front: facing them; Above: from the sky.
+    var CINEMA = [{ r: 0.6, a: 1.15, d: 7, spin: 0.09 }, { r: 2.5, a: 1.48, d: 4.2, spin: 0.02 }, { r: 0.9, a: 0.62, d: 15, spin: 0.03 }, { r: 1.57, a: 1.3, d: 6, spin: 0 }, { r: 3.14, a: 1.25, d: 5, spin: -0.03 }];
+    function camShot(behind, pitch) {
+      var clampA = function (a) { return Math.max(0.15, Math.min(1.55, a)); };
+      if (mode === 'eyes') return { r: behind, a: Math.PI / 2 - pitch, d: 0.05, tau: 60 };
+      if (mode === 'front') return { r: behind + Math.PI + cam.yawOff, a: clampA(Math.PI / 2 - 0.3 + pitch * 0.35 + cam.angleOff), d: cam.dist, tau: 160 };
+      if (mode === 'dungeons') return { r: Math.PI / 4 + cam.yawOff, a: Math.max(0.35, Math.min(1.1, 0.72 + cam.angleOff)), d: cam.dist * 2.2, tau: 380, high: true };
+      if (mode === 'above') return { r: cam.yawOff, a: 0.02, d: cam.dist * 3.6, tau: 320, high: true };
+      if (mode === 'cinema') {
+        var now = performance.now(), n = Math.floor(now / 9000) % CINEMA.length, sh = CINEMA[n], t = (now % 9000) / 1000;
+        return { r: behind + sh.r + sh.spin * t, a: sh.a, d: sh.d, tau: 1100 };
+      }
+      return { r: behind + cam.yawOff, a: clampA(Math.PI / 2 - 0.32 - pitch * 0.35 + cam.angleOff), d: cam.dist, tau: 140 };
+    }
+    var DRAGGED = { follow: 1, dungeons: 1, front: 1, above: 1 };
     function solidAt(x, y, z) {
       if (!cube.names) return false; var cx = Math.floor(x) - cube.x, cy = Math.floor(y) - cube.y, cz = Math.floor(z) - cube.z;
       if (cy >= cube.cut) return false; var n = nameAt(cx, cy, cz); if (n === null || AIR.test(n)) return false;
@@ -68222,11 +68399,11 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     (function () {
       var el = viewer.renderer && viewer.renderer.domElement, down = null;
       if (!el) return;
-      el.addEventListener('pointerdown', function (e) { if (mode === 'follow' && target) { down = { x: e.clientX, y: e.clientY }; } }, true);
+      el.addEventListener('pointerdown', function (e) { if (DRAGGED[mode] && target) { down = { x: e.clientX, y: e.clientY }; } }, true);
       window.addEventListener('pointermove', function (e) { if (!down) return; cam.yawOff -= (e.clientX - down.x) * 0.008; cam.angleOff += (e.clientY - down.y) * 0.006; cam.angleOff = Math.max(-1.2, Math.min(1.0, cam.angleOff)); down = { x: e.clientX, y: e.clientY }; viewer.redraw(); }, true);
       window.addEventListener('pointerup', function () { down = null; }, true);
-      el.addEventListener('wheel', function (e) { if (mode !== 'follow' || !target) return; e.preventDefault(); e.stopPropagation(); cam.dist = Math.max(2, Math.min(40, cam.dist * (e.deltaY > 0 ? 1.15 : 0.87))); viewer.redraw(); }, { capture: true, passive: false });
-      el.addEventListener('dblclick', function (e) { if (mode === 'follow' && target) { e.stopPropagation(); cam.yawOff = 0; cam.angleOff = 0; cam.dist = 5.5; } }, true);
+      el.addEventListener('wheel', function (e) { if (!DRAGGED[mode] || !target) return; e.preventDefault(); e.stopPropagation(); cam.dist = Math.max(2, Math.min(40, cam.dist * (e.deltaY > 0 ? 1.15 : 0.87))); viewer.redraw(); }, { capture: true, passive: false });
+      el.addEventListener('dblclick', function (e) { if (DRAGGED[mode] && target) { e.stopPropagation(); cam.yawOff = 0; cam.angleOff = 0; cam.dist = 5.5; } }, true);
     })();
     function setMode(next) {
       mode = next; Array.prototype.forEach.call(panel.querySelectorAll('.tl-cams button'), function (b) { b.classList.toggle('on', b.getAttribute('data-m') === mode); });
@@ -68236,7 +68413,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       }
       var p = players[target]; if (!p) return;
       if (cm.controls !== ours) { bmControls = cm.controls; cm.controls = ours; }
-      cam.r = null; if (mode === 'follow') { cam.yawOff = 0; cam.angleOff = 0; }
+      cam.r = null; if (DRAGGED[mode]) { cam.yawOff = 0; cam.angleOff = 0; cam.dist = 5.5; }
       if (cube.playerId !== target) cube.names = null;
       send({ t: 'follow', id: target }); send({ t: 'watch', id: target, r: quality === 'low' ? 20 : 32 }); cube.playerId = target; lastWatch = performance.now(); cube.cut = cutFor(p); rebuildAll(); viewer.redraw();
     }
@@ -68369,8 +68546,8 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
 .tandem-panel .tl-list bdi { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tandem-panel .tl-hp { color: #ff7b7b; font-size: 12.5px; flex: none; }
 .tandem-panel .tl-empty { color: #a8b3c6; font-size: 13px; padding: 4px 2px; }
-.tandem-panel .tl-cams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-.tandem-panel .tl-cams button { min-height: 38px; border: 0; border-radius: 9px; background: rgba(255, 255, 255, .08); font-size: 13px; }
+.tandem-panel .tl-cams { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.tandem-panel .tl-cams button { min-height: 38px; padding: 0 4px; border: 0; border-radius: 9px; background: rgba(255, 255, 255, .08); font-size: 12px; line-height: 1.15; }
 .tandem-panel .tl-cams button.on { background: #ff8a2a; color: #16120c; font-weight: 700; }
 .tandem-panel .tl-q { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: #c9d2e0; }
 .tandem-panel .tl-q select { font: inherit; color: #eef2f8; background: #1c2333; border: 1px solid #333d52; border-radius: 8px; padding: 4px 6px; }
