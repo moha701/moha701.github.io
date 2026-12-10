@@ -1,4 +1,4 @@
-// Tandem Server 3.0.27. All rights reserved.
+// Tandem Server 3.0.28. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -52275,7 +52275,7 @@ async function moveInto(from, to) {
 
 // src/server/runtime.ts
 var import_node_path11 = __toESM(require("node:path"), 1), import_node_crypto14 = require("node:crypto"), import_promises13 = require("node:fs/promises");
-var VERSION = "3.0.27", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.28", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path11.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -69234,7 +69234,10 @@ var PASS = ["content-type", "content-encoding", "cache-control", "last-modified"
 };
 
 // src/server/packs/minecraft.ts
-var MC_LOCAL_PORT = 25565, MAP3D_PREBUILD = 512, MAP3D_AREA = 256, MAP3D_DIMENSIONS = [{ w: "world_nether", name: "the Nether", r: 256 }, { w: "world_the_end", name: "the End", r: 256 }];
+var MC_LOCAL_PORT = 25565, MAP3D_PREBUILD = 512, MAP3D_AREA = 256, MAP3D_DIMENSIONS = [{ w: "world_nether", name: "the Nether", r: 256, dim: "the_nether" }, { w: "world_the_end", name: "the End", r: 256, dim: "the_end" }];
+function hasDimension(folder, d) {
+  return (0, import_node_fs19.existsSync)(import_node_path56.default.join(folder, d.w)) || (0, import_node_fs19.existsSync)(import_node_path56.default.join(folder, "world", "dimensions", "minecraft", d.dim));
+}
 function nextDimension(mark, has) {
   return MAP3D_DIMENSIONS.find((d) => !(mark.areas ?? []).includes(`dim:${d.w}`) && has(d.w));
 }
@@ -69868,7 +69871,10 @@ eula=true
       mark.started && mark.radius === radius && !mark.area ? this.command("chunky continue", !1) : (this.command("chunky world world", !1), this.command("chunky spawn", !1), this.command(`chunky radius ${radius}`, !1), this.command("chunky start", !1), await save({ ...mark, radius, started: !0, done: !1, area: void 0 })), this.prebuilding = !0, log(`Nobody is on: the world around spawn is being pre-built (${radius} blocks each way). It pauses when someone joins.`);
       return;
     }
-    let dim = this.map3d && !mark.area ? nextDimension(mark, (folder) => (0, import_node_fs19.existsSync)(import_node_path56.default.join(this.dir(), folder))) : void 0, area = mark.area ? { key: mark.area } : dim ? { key: `dim:${dim.w}`, w: dim.w, x: 0, z: 0, r: dim.r } : await this.nextArea(mark);
+    let dim = this.map3d && !mark.area ? nextDimension(mark, (folder) => {
+      let d = MAP3D_DIMENSIONS.find((one) => one.w === folder);
+      return !!d && hasDimension(this.dir(), d);
+    }) : void 0, area = mark.area ? { key: mark.area } : dim ? { key: `dim:${dim.w}`, w: dim.w, x: 0, z: 0, r: dim.r } : await this.nextArea(mark);
     if (!area) return;
     mark.area ? this.command("chunky continue", !1) : "w" in area && (this.command(`chunky world ${area.w}`, !1), this.command(`chunky center ${area.x} ${area.z}`, !1), this.command(`chunky radius ${"r" in area ? area.r : MAP3D_AREA}`, !1), this.command("chunky start", !1), await save({ ...mark, area: area.key })), this.prebuilding = !0;
     let building = MAP3D_DIMENSIONS.find((d) => area.key === `dim:${d.w}`);
