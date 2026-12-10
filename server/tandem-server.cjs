@@ -1,4 +1,4 @@
-// Tandem Server 3.0.26. All rights reserved.
+// Tandem Server 3.0.27. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -52275,7 +52275,7 @@ async function moveInto(from, to) {
 
 // src/server/runtime.ts
 var import_node_path11 = __toESM(require("node:path"), 1), import_node_crypto14 = require("node:crypto"), import_promises13 = require("node:fs/promises");
-var VERSION = "3.0.26", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.27", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path11.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -67285,7 +67285,10 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     var viewer = app.mapViewer, root = new THREE.Group(); root.name = 'tandem-live'; viewer.markers.add(root);
     var DELAY = 100;           // drawn 0.1 s behind the newest state, so steps never jump
     var players = {}, mobs = {}, skins = {}, me = null, role = 'visitor', everyone = false, game = true;
-    var quality = 'high'; try { quality = localStorage.getItem('tandem.quality') || (matchMedia('(pointer: coarse)').matches ? 'low' : 'high'); } catch (e) { /* none */ }
+    // ((3.1.5) his words of 10 Dec: "high fps even in phone without ruining details and making it low quality or feels empty")
+    //  Phones start on "high" too: the speed keeper below (keepSpeed) gives back speed by drawing a little less sharp first,
+    //  then less far, never by taking mobs or blocks away. "Low" stays a choice in the panel.)
+    var quality = 'high'; try { quality = localStorage.getItem('tandem.quality') || 'high'; } catch (e) { /* none */ }
     var mode = 'free', target = null, followBox = null, lastWatch = 0;
 
     // ------------------------------------------------------------------ the panel
@@ -68485,10 +68488,41 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
 
     // ------------------------------------------------------------------ the frame loop: 30 a second at most (15 on Low)
     var last = 0;
+    // ((3.1.5) The speed keeper. Every 2 seconds it looks at how many frames were drawn: under 40 a second, the picture is
+    // drawn a little less sharp (BlueMap's own superSampling, never under one screen pixel per point); still under 30 at
+    // that, the detailed land reaches a little less far (BlueMap's hires view distance, never under 64 blocks); over 55 for
+    // 6 seconds, it goes back up, step by step, to where it started. A phone with a 3x screen starts at 2x (the eye cannot
+    // tell, and it is 2.25 times less work). The live figures move at the screen's own rate while it keeps up.)
+    var speed = { frames: 0, since: 0, good: 0, step: 16, ss0: null, hires0: null };
+    function keepSpeed(now) {
+      speed.frames++; if (!speed.since) { speed.since = now; return; }
+      var mv = viewer, dpr = window.devicePixelRatio || 1;
+      if (speed.ss0 === null && mv && mv.superSampling !== undefined) {
+        speed.ss0 = dpr > 2 && mv.superSampling >= 1 ? 2 / dpr : mv.superSampling; if (speed.ss0 !== mv.superSampling) mv.superSampling = speed.ss0;
+        speed.hires0 = mv.data && mv.data.loadedHiresViewDistance;
+      }
+      if (now - speed.since < 2000) return;
+      var fps = speed.frames * 1000 / (now - speed.since); speed.frames = 0; speed.since = now;
+      if (!mv || mv.superSampling === undefined || document.hidden) return;
+      var floor = 1 / dpr, hires = mv.data && mv.data.loadedHiresViewDistance;
+      if (fps < 40) {
+        speed.good = 0; speed.step = 33;
+        if (mv.superSampling > floor + 0.01) mv.superSampling = Math.max(floor, mv.superSampling * 0.85);
+        else if (fps < 30 && hires > 64) { mv.data.loadedHiresViewDistance = Math.max(64, Math.round(hires * 0.8)); mv.updateLoadedMapArea && mv.updateLoadedMapArea(); }
+      } else if (fps > 55) {
+        speed.good += 2; speed.step = 16;
+        if (speed.good >= 6) {
+          speed.good = 0;
+          if (speed.hires0 && hires < speed.hires0) { mv.data.loadedHiresViewDistance = Math.min(speed.hires0, Math.round(hires * 1.2)); mv.updateLoadedMapArea && mv.updateLoadedMapArea(); }
+          else if (speed.ss0 && mv.superSampling < speed.ss0 - 0.01) mv.superSampling = Math.min(speed.ss0, mv.superSampling / 0.85);
+        }
+      } else speed.good = 0;
+    }
     function frame(now) {
       requestAnimationFrame(frame);
       if (document.hidden) return;
-      var every = quality === 'low' ? 66 : 33; if (now - last < every) return; var dt = Math.min(0.2, (now - last) / 1000); last = now;
+      keepSpeed(now);
+      var every = quality === 'low' ? 66 : speed.step; if (now - last < every - 2) return; var dt = Math.min(0.2, (now - last) / 1000); last = now;
       var moved = false;
       for (var id in players) {
         var p = players[id], s = sample(p, now); if (!s) continue; pose(p, s, now, dt); moved = true;
@@ -68497,7 +68531,11 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       }
       var watchY = target && players[target] && players[target].shown ? players[target].shown.y : null;
       for (var e in mobs) {
-        var mob = mobs[e], t = sample(mob, now); if (!t) continue; mob.g.position.set(t.x, t.y, t.z); mob.g.rotation.y = -t.yaw * Math.PI / 180; if (mob.game) poseGame(mob, t, dt); else poseMob(mob, t, dt);
+        var mob = mobs[e], t = sample(mob, now); if (!t) continue; mob.g.position.set(t.x, t.y, t.z); mob.g.rotation.y = -t.yaw * Math.PI / 180;
+        // ((3.1.5) A mob far from the camera has its limbs posed every fourth frame: the same picture, a quarter of the work.)
+        var far = cm && cm.position ? (t.x - cm.position.x) * (t.x - cm.position.x) + (t.z - cm.position.z) * (t.z - cm.position.z) > 40 * 40 + cm.distance * cm.distance : false;
+        mob.skip = far ? ((mob.skip || 0) + 1) % 4 : 0; mob.dt = (mob.dt || 0) + dt;
+        if (!mob.skip) { if (mob.game) poseGame(mob, t, mob.dt); else poseMob(mob, t, mob.dt); mob.dt = 0; }
         // (Underground only the mobs near the player's own height: the ones up on the land would float in the dark.)
         mob.g.visible = t.w === world() && !(caveOn && watchY !== null && (Math.abs(t.y - watchY) > 20 || t.y > cube.y + cube.cut)); moved = true;
       }
