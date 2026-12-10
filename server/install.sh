@@ -174,6 +174,8 @@ icu=$(apt-cache search --names-only '^libicu[0-9]+$' 2>/dev/null | awk '{print $
 for pkg in libcurl3t64-gnutls libcurl3-gnutls; do apt-get install -y -qq "$pkg" >/dev/null 2>&1 || true; done
 # ((3.1) Core Keeper's server needs a virtual screen on Linux (its own _launch.sh would install these as root; Tandem never runs it).)
 for pkg in xvfb libxi6; do apt-get install -y -qq "$pkg" >/dev/null 2>&1 || true; done
+# ((3.1) Factorio's server comes as a .tar.xz from factorio.com: tar needs xz to unpack it.)
+apt-get install -y -qq xz-utils >/dev/null 2>&1 || true
 if [ "$lib32" = 1 ]; then echo "The 32-bit library for games from Steam is there."; else echo "The 32-bit library for Steam games could not be installed: games from Steam (Valheim, 7 Days to Die, Palworld, Project Zomboid) cannot be downloaded on this server."; fi
 
 say "Ports"
@@ -197,6 +199,7 @@ if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
   ufw allow 10999:11000/udp >/dev/null; echo "Opened 10999-11000 (UDP) for Don't Starve Together, used only by a Don't Starve Together server."
   ufw allow 7778 >/dev/null; echo "Opened 7778 (TCP and UDP) for Core Keeper's direct connect, used only when you turn it on."
   ufw allow 27015/udp >/dev/null; echo "Opened 27015 (UDP) for Garry's Mod, used only by a Garry's Mod server."
+  ufw allow 34197/udp >/dev/null; echo "Opened 34197 (UDP) for Factorio, used only by a Factorio server."
 else echo "No firewall is on: ports 30814 and 30815 are open."; fi
 
 systemctl daemon-reload
