@@ -177,6 +177,8 @@ for pkg in libcurl3t64-gnutls libcurl3-gnutls; do apt-get install -y -qq "$pkg" 
 for pkg in xvfb libxi6; do apt-get install -y -qq "$pkg" >/dev/null 2>&1 || true; done
 # ((3.1) Factorio's server comes as a .tar.xz from factorio.com: tar needs xz to unpack it.)
 apt-get install -y -qq xz-utils >/dev/null 2>&1 || true
+# ((3.1, G0) Games whose server is only for Windows (Enshrouded) run under Wine: the system's own 64-bit Wine.)
+apt-get install -y -qq --no-install-recommends wine64 >/dev/null 2>&1 || echo "Wine could not be installed: servers of Windows-only games (Enshrouded) will not start."
 if [ "$lib32" = 1 ]; then echo "The 32-bit library for games from Steam is there."; else echo "The 32-bit library for Steam games could not be installed: games from Steam (Valheim, 7 Days to Die, Palworld, Project Zomboid) cannot be downloaded on this server."; fi
 
 say "Ports"
@@ -202,6 +204,7 @@ if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
   ufw allow 27015/udp >/dev/null; echo "Opened 27015 (UDP) for Garry's Mod, used only by a Garry's Mod server."
   ufw allow 34197/udp >/dev/null; echo "Opened 34197 (UDP) for Factorio, used only by a Factorio server."
   ufw allow 27016/udp >/dev/null; echo "Opened 27016 (UDP) for Unturned (with 27015 above), used only by an Unturned server."
+  ufw allow 15636:15637/udp >/dev/null; echo "Opened 15636-15637 (UDP) for Enshrouded, used only by an Enshrouded server."
 else echo "No firewall is on: ports 30814 and 30815 are open."; fi
 
 systemctl daemon-reload
