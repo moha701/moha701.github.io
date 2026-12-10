@@ -188,6 +188,7 @@ if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
   ufw allow 7777/tcp >/dev/null; echo "Opened 7777 (TCP) for Terraria, used only by a Terraria server."
   ufw allow 26900/tcp >/dev/null; ufw allow 26900:26902/udp >/dev/null; echo "Opened 26900 (TCP) and 26900-26902 (UDP) for 7 Days to Die, used only by a 7 Days to Die server."
   ufw allow 8211/udp >/dev/null; echo "Opened 8211 (UDP) for Palworld, used only by a Palworld server."
+  ufw allow 7777/udp >/dev/null; ufw allow 8888/tcp >/dev/null; echo "Opened 7777 (UDP) and 8888 (TCP) for Satisfactory (with 7777 TCP above), used only by a Satisfactory server."
   ufw allow 16261:16262/udp >/dev/null; echo "Opened 16261-16262 (UDP) for Project Zomboid, used only by a Project Zomboid server."
 else echo "No firewall is on: ports 30814 and 30815 are open."; fi
 
