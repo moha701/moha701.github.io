@@ -1,4 +1,4 @@
-// Tandem Server 3.0.14. All rights reserved.
+// Tandem Server 3.0.15. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -47593,7 +47593,21 @@ function cleanModList(input2) {
 var TERRARIA_SERVER = { version: "1.4.6.2" }, terrariaServerZip = (version2) => {
   let digits = version2.replace(/\D/g, "");
   return { url: `https://terraria.org/api/download/pc-dedicated-server/terraria-server-${digits}.zip`, folder: digits };
-}, cleanTerrariaVersion = (value2) => typeof value2 == "string" && /^1\.4\.\d{1,2}(?:\.\d{1,2})?$/.test(value2.trim()) ? value2.trim() : "", TERRARIA_SIZES = ["small", "medium", "large"], TERRARIA_DIFFICULTIES = ["classic", "expert", "master", "journey"], TERRARIA_LANGUAGES = ["en-US", "de-DE", "it-IT", "fr-FR", "es-ES", "ru-RU", "zh-Hans", "pt-BR", "pl-PL", "ja-JP", "ko-KR", "zh-Hant"], TERRARIA_SPECIAL_SEEDS = ["celebration", "theconstant", "notthebees", "notraps", "fortheworthy", "remix", "drunk", "zenith"], JOURNEY_POWERS = [
+};
+function terrariaAfter(version2) {
+  if (!/^\d{1,2}(?:\.\d{1,2}){1,3}$/.test(version2)) return [];
+  let [a = 1, b = 4, c = 0, d = 0] = version2.split(".").map(Number);
+  return [`${a}.${b}.${c}.${d + 1}`, `${a}.${b}.${c}.${d + 2}`, `${a}.${b}.${c + 1}`, `${a}.${b}.${c + 1}.1`, `${a}.${b + 1}`, `${a}.${b + 1}.0.1`];
+}
+function newerTerraria(a, b) {
+  let x2 = a.split(".").map(Number), y = b.split(".").map(Number);
+  for (let i2 = 0; i2 < Math.max(x2.length, y.length); i2++) {
+    let p = x2[i2] ?? 0, q = y[i2] ?? 0;
+    if (p !== q) return p > q;
+  }
+  return !1;
+}
+var cleanTerrariaVersion = (value2) => typeof value2 == "string" && /^1\.4\.\d{1,2}(?:\.\d{1,2})?$/.test(value2.trim()) ? value2.trim() : "", TERRARIA_SIZES = ["small", "medium", "large"], TERRARIA_DIFFICULTIES = ["classic", "expert", "master", "journey"], TERRARIA_LANGUAGES = ["en-US", "de-DE", "it-IT", "fr-FR", "es-ES", "ru-RU", "zh-Hans", "pt-BR", "pl-PL", "ja-JP", "ko-KR", "zh-Hant"], TERRARIA_SPECIAL_SEEDS = ["celebration", "theconstant", "notthebees", "notraps", "fortheworthy", "remix", "drunk", "zenith"], JOURNEY_POWERS = [
   "time_setfrozen",
   "time_setdawn",
   "time_setnoon",
@@ -51624,7 +51638,7 @@ function runJava(args2, cwd, bin = "java") {
 
 // src/server/runtime.ts
 var import_node_path10 = __toESM(require("node:path"), 1), import_node_crypto13 = require("node:crypto"), import_promises12 = require("node:fs/promises");
-var VERSION = "3.0.14", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.15", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path10.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -61771,7 +61785,16 @@ async function tmlWorkshop(steam, ids2, downloads, save, log2) {
 }
 
 // src/server/packs/terraria.ts
-var TERRARIA_DIR = import_node_path34.default.join(DATA, "terraria"), SERVER_DIR2 = import_node_path34.default.join(TERRARIA_DIR, "server"), WORLDS = import_node_path34.default.join(TERRARIA_DIR, "worlds"), BANLIST = import_node_path34.default.join(TERRARIA_DIR, "banlist.txt"), STAND_IN = LOOPBACK && process.env.TANDEM_TERRARIA_ZIP ? process.env.TANDEM_TERRARIA_ZIP : void 0, PORT2 = LOOPBACK && Number(process.env.TANDEM_TERRARIA_PORT) > 1024 ? Number(process.env.TANDEM_TERRARIA_PORT) : 7777, PROGRAM = import_node_path34.default.join(SERVER_DIR2, "TerrariaServer.bin.x86_64"), TML_DIR = import_node_path34.default.join(TERRARIA_DIR, "tmodloader"), TML_SAVE = import_node_path34.default.join(TERRARIA_DIR, "tmodloader-save"), TML_DOWNLOADS2 = import_node_path34.default.join(TERRARIA_DIR, "tmodloader-workshop"), TML_STAND_IN = LOOPBACK && process.env.TANDEM_TML_ZIP ? process.env.TANDEM_TML_ZIP : void 0, steamcmd2 = new SteamCmd({ dir: import_node_path34.default.join(DATA, "steamcmd"), log, ...LOOPBACK && process.env.TANDEM_STEAMCMD ? { program: process.env.TANDEM_STEAMCMD } : {} }), RETRY_MS2 = [1e4, 3e4, 6e4];
+var TERRARIA_DIR = import_node_path34.default.join(DATA, "terraria"), SERVER_DIR2 = import_node_path34.default.join(TERRARIA_DIR, "server"), WORLDS = import_node_path34.default.join(TERRARIA_DIR, "worlds"), BANLIST = import_node_path34.default.join(TERRARIA_DIR, "banlist.txt"), STAND_IN = LOOPBACK && process.env.TANDEM_TERRARIA_ZIP ? process.env.TANDEM_TERRARIA_ZIP : void 0, PORT2 = LOOPBACK && Number(process.env.TANDEM_TERRARIA_PORT) > 1024 ? Number(process.env.TANDEM_TERRARIA_PORT) : 7777, PROGRAM = import_node_path34.default.join(SERVER_DIR2, "TerrariaServer.bin.x86_64"), TML_DIR = import_node_path34.default.join(TERRARIA_DIR, "tmodloader"), TML_SAVE = import_node_path34.default.join(TERRARIA_DIR, "tmodloader-save"), TML_DOWNLOADS2 = import_node_path34.default.join(TERRARIA_DIR, "tmodloader-workshop"), TML_STAND_IN = LOOPBACK && process.env.TANDEM_TML_ZIP ? process.env.TANDEM_TML_ZIP : void 0, steamcmd2 = new SteamCmd({ dir: import_node_path34.default.join(DATA, "steamcmd"), log, ...LOOPBACK && process.env.TANDEM_STEAMCMD ? { program: process.env.TANDEM_STEAMCMD } : {} }), RETRY_MS2 = [1e4, 3e4, 6e4], terrariaServerThere = async (version2) => {
+  try {
+    let answer = await fetch(terrariaServerZip(version2).url, { headers: { range: "bytes=0-0" }, redirect: "follow", signal: AbortSignal.timeout(2e4) });
+    return await answer.body?.cancel().catch(() => {
+    }), (answer.status === 200 || answer.status === 206) && /text\/html/i.test(answer.headers.get("content-type") ?? "") ? !1 : answer.status === 200 || answer.status === 206 ? !0 : answer.status === 404 ? !1 : void 0;
+  } catch {
+    return;
+  }
+};
+var NEWEST_FILE = import_node_path34.default.join(TERRARIA_DIR, "newest-server.txt");
 async function ensureServer(version2) {
   let marker = import_node_path34.default.join(SERVER_DIR2, "tandem-version.txt"), { url: url2, folder } = terrariaServerZip(version2), DOWNLOAD = STAND_IN ?? url2;
   if ((await (0, import_promises44.readFile)(marker, "utf8").catch(() => "")).trim() === version2 && (await (0, import_promises44.stat)(PROGRAM).catch(() => {
@@ -61829,6 +61852,59 @@ var TerrariaRunner = class {
   retries = [];
   retry;
   onGaveUp;
+  /** (3.1.3) The newest official server taken, a newer one waiting for the owner's update rule, when terraria.org was last asked. */
+  known = TERRARIA_SERVER.version;
+  previous;
+  pending;
+  lastAsk = 0;
+  asking;
+  async knownVersion() {
+    let saved = (await (0, import_promises44.readFile)(NEWEST_FILE, "utf8").catch(() => "")).trim();
+    return /^\d{1,2}(?:\.\d{1,2}){1,3}$/.test(saved) && newerTerraria(saved, this.known) && (this.known = saved), this.known;
+  }
+  updatePending() {
+    return this.pending;
+  }
+  /** Asks terraria.org for the versions that could come next (every 6 hours; `now`: at once); the owner's own version is never touched. */
+  async checkUpdate(now = !1) {
+    let setup = this.config?.terraria;
+    if (!(!setup || setup.tml || setup.serverVersion || STAND_IN) && !(!now && Date.now() - this.lastAsk < 6 * 36e5)) {
+      if (this.asking) {
+        await this.asking;
+        return;
+      }
+      this.lastAsk = Date.now(), this.asking = (async () => {
+        let base = this.pending ?? await this.knownVersion();
+        for (let step = 0; step < 4; step++) {
+          let found;
+          for (let next of terrariaAfter(base)) {
+            let there = await terrariaServerThere(next);
+            if (there === void 0) return;
+            if (there) {
+              found = next;
+              break;
+            }
+          }
+          if (!found) break;
+          base = found;
+        }
+        base !== this.known && base !== this.pending && newerTerraria(base, this.known) && (this.pending = base, log(`Terraria: the official server ${base} is out on terraria.org (this server runs ${this.known}).`));
+      })().finally(() => {
+        this.asking = void 0;
+      }), await this.asking;
+    }
+  }
+  async allowUpdate() {
+    this.pending && (this.previous = await this.knownVersion(), this.known = this.pending, this.pending = void 0, await (0, import_promises44.mkdir)(TERRARIA_DIR, { recursive: !0 }), await (0, import_promises44.writeFile)(NEWEST_FILE, `${this.known}
+`));
+  }
+  /** (A4, the way back) The server version before the last automatic one. */
+  async rollbackUpdate() {
+    if (!this.previous || this.previous === this.known) return;
+    let from = this.known;
+    return this.known = this.previous, this.previous = void 0, await (0, import_promises44.mkdir)(TERRARIA_DIR, { recursive: !0 }), await (0, import_promises44.writeFile)(NEWEST_FILE, `${this.known}
+`), { from, to: this.known };
+  }
   async start(config2, _address) {
     await this.stop(), this.stopping = !1, this.config = config2, this.state = "starting", delete this.problem;
     try {
@@ -61844,8 +61920,16 @@ var TerrariaRunner = class {
     if (setup.tml) {
       let tml = await ensureTml({ dir: TML_DIR, log, unzip: unzipFolder, ...TML_STAND_IN ? { standIn: TML_STAND_IN } : {} });
       await tmlWorkshop(steamcmd2, setup.workshop ?? [], TML_DOWNLOADS2, TML_SAVE, log), worlds = import_node_path34.default.join(TML_SAVE, "Worlds"), file2 = import_node_path34.default.join(TERRARIA_DIR, "tmodloader-serverconfig.txt"), program = "bash", args2 = [tml.script, "-nosteam", "-tmlsavedirectory", TML_SAVE, "-config", file2], cwd = TML_DIR, log(`Terraria (tModLoader ${tml.version}) is ready.`);
-    } else
-      await ensureServer(setup.serverVersion || TERRARIA_SERVER.version), args2 = ["-config", file2];
+    } else {
+      let version2 = setup.serverVersion || await this.knownVersion();
+      try {
+        await ensureServer(version2);
+      } catch (error62) {
+        if (setup.serverVersion || !this.previous || this.previous === version2) throw error62;
+        log(`Terraria: the server ${version2} could not be put in (${error62.message}); back to ${this.previous}.`), await this.rollbackUpdate(), await ensureServer(this.known);
+      }
+      args2 = ["-config", file2];
+    }
     await (0, import_promises44.mkdir)(worlds, { recursive: !0, mode: 448 }), await (0, import_promises44.writeFile)(file2, terrariaConfig(setup, { worldPath: worlds, port: PORT2, players: config2.maxPlayers, password: setup.password, banlist: BANLIST }));
     let child = (0, import_node_child_process15.spawn)(program, args2, { cwd, stdio: ["pipe", "pipe", "pipe"] });
     this.child = child, this.people.clear(), child.stdin.on("error", () => {
