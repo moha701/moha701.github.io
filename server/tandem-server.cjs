@@ -1,4 +1,4 @@
-// Tandem Server 3.0.38. All rights reserved.
+// Tandem Server 3.0.39. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -52473,7 +52473,7 @@ async function moveInto(from, to) {
 
 // src/server/runtime.ts
 var import_node_path11 = __toESM(require("node:path"), 1), import_node_crypto14 = require("node:crypto"), import_promises13 = require("node:fs/promises");
-var VERSION = "3.0.38", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.39", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path11.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -72212,8 +72212,10 @@ eula=true
     if (!(!s3 || !host || !/^\d+\.\d+\.\d+\.\d+$/.test(s3.address)))
       return encodeMcInvite({ id: s3.id, name: s3.name, host: s3.address, port: s3.port, secret: s3.secret, fingerprint: host.fingerprint, expiresAt: s3.expiresAt, pack: `Vanilla ${this.version ?? ""}`.trim(), maxPlayers: Math.min(s3.max, MC_INVITE_PLAYERS) }, Date.now());
   }
-  listing() {
-    return this.host ? { map: this.pack ? this.pack.name : `Minecraft ${this.version ?? ""}`.trim(), players: this.host.peers.size } : void 0;
+  // ((3.1, W6) Open to Minecraft directly: the open servers list shows its own address too (the service keeps it only when it
+  //  is this machine's address or its name under tandembeamng.com).)
+  listing(config2) {
+    return this.host ? { map: this.pack ? this.pack.name : `Minecraft ${this.version ?? ""}`.trim(), players: this.host.peers.size, ...describeDirect(!!config2.minecraft?.direct, this.tools.hostName?.() ?? this.session?.address, this.bedrock) } : void 0;
   }
   sessionId() {
     return this.session?.id;
@@ -72719,7 +72721,7 @@ async function main() {
       cloud.set(sessionId && invite ? { sessionId, invite } : void 0);
       return;
     }
-    cloud.set({ sessionId, invite, listing: { game: sessionGame(config2.game) ?? "beamng", name: tagName(config2.name, config2.game === "beamng" ? config2.beamng?.kind : void 0), host: "24/7 server", map: facts.map, players: facts.players, max: config2.maxPlayers, app: `${VERSION}${SERVER_APP_MARK}`, mods: 0, bytes: 0, web: !0 } });
+    cloud.set({ sessionId, invite, listing: { game: sessionGame(config2.game) ?? "beamng", name: tagName(config2.name, config2.game === "beamng" ? config2.beamng?.kind : void 0), host: "24/7 server", map: facts.map, players: facts.players, max: config2.maxPlayers, app: `${VERSION}${SERVER_APP_MARK}`, mods: 0, bytes: 0, web: !0, ...facts.direct ? { direct: facts.direct } : {} } });
   }
   LOOPBACK ? TEST_ADDRESS && (address = TEST_ADDRESS) : address = await publicAddress({ log: (line6) => log(line6) }).catch(() => {
   }) ?? "127.0.0.1";
