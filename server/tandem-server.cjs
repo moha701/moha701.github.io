@@ -1,4 +1,4 @@
-// Tandem Server 3.0.15. All rights reserved.
+// Tandem Server 3.0.16. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -51638,7 +51638,7 @@ function runJava(args2, cwd, bin = "java") {
 
 // src/server/runtime.ts
 var import_node_path10 = __toESM(require("node:path"), 1), import_node_crypto13 = require("node:crypto"), import_promises12 = require("node:fs/promises");
-var VERSION = "3.0.15", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.16", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path10.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -63975,6 +63975,26 @@ var PluginInstaller = class {
    * sha256 } }, and the file at .../builds/latest/downloads/spigot (the Spigot build is the one for Paper). The file must
    * match that SHA-256 (a build that came out in between: the list is read once more). Kept as tandem-<project>.jar.
    */
+  /**
+   * (3.1.3, his word 10 Dec: "when the game updates on Steam, Xbox ... Tandem will update the server version") GeyserMC's
+   * newest build, and whether it is newer than the one on this server: Bedrock players (Xbox, phones, Windows) update often,
+   * and an old Geyser keeps them out until the server takes the new one. undefined: GeyserMC could not say.
+   */
+  async geyserNewer(dir, project) {
+    let api = this.env.geyserApi ?? "https://download.geysermc.org", have = (await this.kept(dir))[project];
+    if (have)
+      try {
+        let answer = await this.env.fetch(`${api}/v2/projects/${project}/versions/latest/builds/latest`, { signal: AbortSignal.timeout(3e4), headers: UA3 });
+        if (!answer.ok) return;
+        let build = await answer.json().catch(() => {
+        });
+        if (typeof build?.version != "string" || !/^[\w.+-]{1,40}$/.test(build.version) || typeof build.build != "number" || !Number.isSafeInteger(build.build)) return;
+        let tag = `${build.version}-${build.build}`;
+        return tag !== have.version ? tag : void 0;
+      } catch {
+        return;
+      }
+  }
   async ensureGeyser(dir, project) {
     let api = this.env.geyserApi ?? "https://download.geysermc.org", folder = import_node_path43.default.join(dir, "plugins");
     await (0, import_promises55.mkdir)(folder, { recursive: !0 });
@@ -67046,6 +67066,8 @@ var PAPER_DIR = import_node_path50.default.join(DATA, "minecraft-paper"), PAPER_
   pinUpdates = !0;
   pending;
   updatedTo;
+  /** (3.1.3) A newer Geyser for Bedrock players, waiting like a new version (the next start takes the newest). */
+  bridgePending;
   async versionMark() {
     try {
       return JSON.parse(await (0, import_promises63.readFile)(import_node_path50.default.join(this.dir(), "tandem-version.json"), "utf8"));
@@ -67063,7 +67085,7 @@ var PAPER_DIR = import_node_path50.default.join(DATA, "minecraft-paper"), PAPER_
   }
   /** A newer version waiting for a quiet moment. */
   updatePending() {
-    return this.pending;
+    return this.pending ?? this.bridgePending;
   }
   /**
    * (3.1, his "it should know by itself") While the server runs, the newest version this kind can run is looked up every
@@ -67073,8 +67095,13 @@ var PAPER_DIR = import_node_path50.default.join(DATA, "minecraft-paper"), PAPER_
   updateAsked = 0;
   async checkUpdate(now = !1) {
     let config2 = this.last?.config, mc = config2?.minecraft;
-    if (!config2 || !mc || mc.pack || (mc.version ?? "latest") !== "latest" || !this.version || this.state !== "running" || !now && Date.now() - this.updateAsked < 9 * 6e4) return;
-    this.updateAsked = Date.now();
+    if (!config2 || !mc || !this.version || this.state !== "running" || !now && Date.now() - this.updateAsked < 9 * 6e4) return;
+    if (this.updateAsked = Date.now(), this.bedrock && !this.bridgePending) {
+      let tag = await this.plugins.geyserNewer(this.folder, "geyser").catch(() => {
+      });
+      tag && (this.bridgePending = `${this.version} with Geyser ${tag}`, log(`Geyser ${tag} is out (Bedrock players, after their update): the server takes it by the owner's update rule.`));
+    }
+    if (mc.pack || (mc.version ?? "latest") !== "latest") return;
     let list2 = await this.versions(config2, !0).catch(() => {
     });
     if (!list2 || list2.problem) return;
@@ -67085,6 +67112,7 @@ var PAPER_DIR = import_node_path50.default.join(DATA, "minecraft-paper"), PAPER_
   }
   /** The next start takes the waiting version (Autopilot made a backup). */
   async allowUpdate() {
+    this.bridgePending = void 0;
     let mark = await this.versionMark();
     mark.pending && await this.saveMark({ ...mark, allow: !0 });
   }
@@ -67122,7 +67150,7 @@ var PAPER_DIR = import_node_path50.default.join(DATA, "minecraft-paper"), PAPER_
   async start(config2, address, retry = !1) {
     await this.stop(), this.closed = !1, delete this.problem;
     let mc = config2.minecraft;
-    if (this.pinUpdates = config2.autopilot?.on !== !1, this.mojangJava = void 0, retry || (this.retries = 0), this.last = { config: config2, address }, this.recent = [], this.bedrock = !1, this.webmap = !1, this.map3d = !1, this.purpur = !1, !mc.eula) {
+    if (this.pinUpdates = config2.autopilot?.on !== !1, this.mojangJava = void 0, retry || (this.retries = 0), this.last = { config: config2, address }, this.recent = [], this.bedrock = !1, this.bridgePending = void 0, this.webmap = !1, this.map3d = !1, this.purpur = !1, !mc.eula) {
       this.state = "waiting", this.problem = "Minecraft needs Mojang\u2019s EULA accepted in Tandem first.";
       return;
     }
