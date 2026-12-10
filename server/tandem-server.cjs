@@ -1,4 +1,4 @@
-// Tandem Server 3.0.12. All rights reserved.
+// Tandem Server 3.0.13. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -31216,6 +31216,7 @@ var SERVER_ROLES = ["owner", "helper"], SERVER_DEVICE_KINDS = ["pc", "phone", "c
   "/v1/update",
   "/v1/newworld",
   "/v1/newnether",
+  "/v1/newend",
   "/v1/backups/restore",
   "/v1/backups/piece",
   "/v1/backups/receive",
@@ -31795,6 +31796,10 @@ function minecraftSetup(config2, version2, localPort) {
     }
     let line6 = mcRuleCommand(rule, clean3, style);
     line6 && commands.push(line6);
+  }
+  if (!version2 || !/^\d+\.\d+(\.\d+)?$/.test(version2) || mcAtLeast(version2, "1.13")) {
+    let nether = String(properties["allow-nether"] ?? "true") !== "false";
+    return { properties, commands: commands.flatMap((line6) => [line6, ...nether ? [`execute in minecraft:the_nether run ${line6}`] : [], `execute in minecraft:the_end run ${line6}`]) };
   }
   return { properties, commands };
 }
@@ -49187,18 +49192,19 @@ var header = (req, name) => {
       }
       return { status: 404, json: { error: "Not found." } };
     }
-    if (req.method === "POST" && (path50 === "/v1/command" || path50 === "/v1/newworld" || path50 === "/v1/newnether")) {
+    if (req.method === "POST" && (path50 === "/v1/command" || path50 === "/v1/newworld" || path50 === "/v1/newnether" || path50 === "/v1/newend")) {
       if (this.state.config.game !== "minecraft") return { status: 400, json: { error: "That is for Minecraft servers." } };
-      if (path50 === "/v1/newnether") {
-        if (!this.game.resetNether) return { status: 404, json: { error: "Update the server first: this server cannot make a new Nether yet." } };
+      if (path50 === "/v1/newnether" || path50 === "/v1/newend") {
+        let end = path50 === "/v1/newend", place3 = end ? "End" : "Nether", reset = end ? this.game.resetEnd : this.game.resetNether;
+        if (!reset) return { status: 404, json: { error: `Update the server first: this server cannot make a new ${place3} yet.` } };
         if (this.worldWork?.busy) return { status: 409, json: { error: "A new world is being made already." } };
-        this.worldWork = { busy: !0, text: "Making a new Nether: the world is backed up first.", at: this.now() };
+        this.worldWork = { busy: !0, text: `Making a new ${place3}: the world is backed up first.`, at: this.now() };
         let work = this.worldWork;
         return (async () => {
           try {
-            await this.game.resetNether(me.name), this.note(me, "world", { about: "nether" }), this.worldWork === work && (this.worldWork = void 0);
+            await reset.call(this.game, me.name), this.note(me, "world", { about: end ? "end" : "nether" }), this.worldWork === work && (this.worldWork = void 0);
           } catch (error62) {
-            let text5 = `The new Nether was not made: ${error62.message}`;
+            let text5 = `The new ${place3} was not made: ${error62.message}`;
             this.worldWork === work && (this.worldWork = { busy: !1, text: text5, at: this.now() });
           }
         })(), { status: 200, json: admin() };
@@ -51612,7 +51618,7 @@ function runJava(args2, cwd, bin = "java") {
 
 // src/server/runtime.ts
 var import_node_path10 = __toESM(require("node:path"), 1), import_node_crypto13 = require("node:crypto"), import_promises12 = require("node:fs/promises");
-var VERSION = "3.0.12", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.13", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path10.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -67404,6 +67410,16 @@ eula=true
    * again and makes a new Nether when someone goes there. The Overworld and the End stay as they are.
    */
   async resetNether(keep) {
+    await this.resetPlace([["world_nether"], ["world", "DIM-1"], ["world", "dimensions", "minecraft", "the_nether"]], "The owner made a new Nether: the Overworld and the End stay as they were.", keep);
+  }
+  /**
+   * (3.1.3, C5) A new End, the same way: Paper's world_the_end, Minecraft's own DIM1, and 26's dimensions/minecraft/the_end,
+   * where Paper 26.1.2 keeps the dragon fight too (ender_dragon_fight.dat, seen in the lab): the dragon is there again.
+   */
+  async resetEnd(keep) {
+    await this.resetPlace([["world_the_end"], ["world", "DIM1"], ["world", "dimensions", "minecraft", "the_end"]], "The owner made a new End: the Overworld and the Nether stay as they were.", keep);
+  }
+  async resetPlace(folders, said, keep) {
     let last = this.last;
     if (!last) throw new Error("Minecraft is not set up yet.");
     if (await this.stop(), keep)
@@ -67412,8 +67428,8 @@ eula=true
       } catch (error62) {
         throw await this.start(last.config, last.address), error62;
       }
-    for (let rel of [["world_nether"], ["world", "DIM-1"], ["world", "dimensions", "minecraft", "the_nether"]]) await (0, import_promises62.rm)(import_node_path49.default.join(this.dir(), ...rel), { recursive: !0, force: !0 });
-    log("The owner made a new Nether: the Overworld and the End stay as they were."), await this.start(last.config, last.address);
+    for (let rel of folders) await (0, import_promises62.rm)(import_node_path49.default.join(this.dir(), ...rel), { recursive: !0, force: !0 });
+    log(said), await this.start(last.config, last.address);
   }
   /** (2.4.2) A new world: Minecraft stops, its world folders (of this pack, or plain Minecraft's) are deleted, it starts again. */
   async newWorld(keep) {
@@ -67883,6 +67899,17 @@ async function main() {
           await makeBackup("before", "world", by, void 0, { stopped: !0 });
         } catch (error62) {
           throw new Error(`${error62.message} The Nether was not touched.`);
+        }
+      }), publish();
+    },
+    // ((3.1.3, C5) A new End, the same way.)
+    resetEnd: async (by) => {
+      if (!runner?.resetEnd) throw new Error("That is for Minecraft servers.");
+      await runner.resetEnd(async () => {
+        try {
+          await makeBackup("before", "world", by, void 0, { stopped: !0 });
+        } catch (error62) {
+          throw new Error(`${error62.message} The End was not touched.`);
         }
       }), publish();
     },
