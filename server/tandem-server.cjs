@@ -1,4 +1,4 @@
-// Tandem Server 3.0.31. All rights reserved.
+// Tandem Server 3.0.32. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -52275,7 +52275,7 @@ async function moveInto(from, to) {
 
 // src/server/runtime.ts
 var import_node_path11 = __toESM(require("node:path"), 1), import_node_crypto14 = require("node:crypto"), import_promises13 = require("node:fs/promises");
-var VERSION = "3.0.31", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION = "3.0.32", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path11.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -67958,7 +67958,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
     function setupHumanoid(P, st) {
       var head = P.head, body = P.torso, R = P.armR, L = P.armL, RL = P.legR, LL = P.legL;
       [head, body, R, L, RL, LL].forEach(function (q) { if (q.userData.p0) q.position.copy(q.userData.p0); q.rotation.set(0, 0, 0); });
-      head.rotation.x = st.pitch; head.rotation.y = 0; if (st.glide) head.rotation.x = -Math.PI / 4;
+      head.rotation.x = st.pitch; head.rotation.y = st.headYaw || 0; if (st.glide) head.rotation.x = -Math.PI / 4;
       var wp = st.walkPos, ws = st.walkSpeed;
       R.rotation.x = Math.cos(wp * 0.6662 + Math.PI) * 2 * ws * 0.5; L.rotation.x = Math.cos(wp * 0.6662) * 2 * ws * 0.5;
       RL.rotation.x = Math.cos(wp * 0.6662) * 1.4 * ws; LL.rotation.x = Math.cos(wp * 0.6662 + Math.PI) * 1.4 * ws;
@@ -68029,7 +68029,7 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       var st = { pitch: (s.pi || 0) * DEG, walkPos: p.walkPos, walkSpeed: p.walkSpeed, crouch: !!(s.f & FLAG.SNEAK) && !(s.f & (FLAG.SWIM | FLAG.GLIDE | FLAG.FLY)), passenger: !!(s.f & FLAG.RIDE),
         glide: !!(s.f & FLAG.GLIDE), swim: p.swim, using: use.hand !== '-', useArm: use.hand === 'm' ? mainArm : offArm, ticks: Math.max(0, use.ticks),
         mainArm: mainArm, right: mainArm === 'R' ? mainPose : offPose, left: mainArm === 'R' ? offPose : mainPose,
-        attack: swinging ? (now - p.swingAt) / 300 : 0, attackArm: mainArm, stab: /_spear$/.test(main), age: now / 50 };
+        attack: swinging ? (now - p.swingAt) / 300 : 0, attackArm: mainArm, stab: /_spear$/.test(main), age: now / 50, headYaw: wrapDeg(s.yaw - p.bodyYaw) * DEG };
       setupHumanoid(P, st);
       // (AvatarRenderer: sneaking sits 2/16 lower; gliding and swimming turn the whole body, as setupRotations does.)
       var body = p.body; body.rotation.set(0, 0, 0); body.position.set(0, st.crouch ? -2 / 16 : 0, 0);
@@ -68039,9 +68039,26 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       if (s.f & FLAG.SLEEP) { body.rotation.x = -Math.PI / 2; body.position.y = 0.25; }
       return use;
     }
+    // ((3.1.6, "exactly like the game") The body turns after the head, as LivingEntity.tick + tickHeadTurn do it for every
+    //  player the game draws: walking, the body turns to where they go (backwards too); standing, the head turns alone up
+    //  to 50 degrees and then takes the body with it; an attack turns the body to where they look.)
+    function wrapDeg(v) { v = v % 360; if (v >= 180) v -= 360; if (v < -180) v += 360; return v; }
+    function bodyTick(p, s, swinging) {
+      if (s.f & FLAG.SLEEP) { p.bodyYaw = s.yaw; return; }
+      var dx = (s.vx || 0) / 20, dz = (s.vz || 0) / 20, target = p.bodyYaw;
+      if (dx * dx + dz * dz > 0.0025000002) { var mv = Math.atan2(dz, dx) * 57.295776 - 90, diff = Math.abs(wrapDeg(s.yaw) - mv); target = diff > 95 && diff < 265 ? mv - 180 : mv; }
+      if (swinging) target = s.yaw;
+      p.bodyYaw += wrapDeg(target - p.bodyYaw) * 0.3;
+      var d = wrapDeg(s.yaw - p.bodyYaw); if (Math.abs(d) > 50) p.bodyYaw += d - Math.sign(d) * 50;
+    }
     function pose(p, s, now, dt) {
       var g = p.g, body = p.body, P = p.parts;
-      g.position.set(s.x, s.y, s.z); g.rotation.y = -s.yaw * Math.PI / 180; g.visible = s.w === undefined || s.w === world();
+      if (p.game) {
+        if (p.bodyYaw === undefined) p.bodyYaw = s.yaw;
+        p.turnAcc = (p.turnAcc || 0) + dt * 20; if (p.turnAcc > 20) p.turnAcc = 1;
+        while (p.turnAcc >= 1) { bodyTick(p, s, now - p.swingAt < 300); p.turnAcc -= 1; }
+      }
+      g.position.set(s.x, s.y, s.z); g.rotation.y = -(p.game ? p.bodyYaw : s.yaw) * Math.PI / 180; g.visible = s.w === undefined || s.w === world();
       var speed = Math.sqrt((s.vx || 0) * (s.vx || 0) + (s.vz || 0) * (s.vz || 0));
       p.walk += dt * Math.min(speed, 8) * 2.2;
       if (p.game) { gamePose(p, s, now, dt); return gameHands(p, s, now); }
@@ -68620,6 +68637,9 @@ var MAP_WEB = { files: { "/tandem/live.js": { type: "text/javascript; charset=ut
       requestAnimationFrame(frame);
       if (document.hidden) return;
       keepSpeed(now);
+      // ((3.1.6) BlueMap's page may put its own camera back while it is still loading the map (seen in the lab: the mode
+      //  says "Front" and the view is the whole map from far away): following someone, ours is put back at once.)
+      if (mode !== 'free' && target && players[target] && cm.controls !== ours) { bmControls = cm.controls; cm.controls = ours; cam.r = null; }
       var every = quality === 'low' ? 66 : speed.step; if (now - last < every - 2) return; var dt = Math.min(0.2, (now - last) / 1000); last = now;
       var moved = false;
       for (var id in players) {
