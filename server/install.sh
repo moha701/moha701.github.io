@@ -170,6 +170,8 @@ for pkg in libc6-i386 lib32gcc-s1 lib32stdc++6 libatomic1 libpulse0; do apt-get 
 # ICU package installed on the system"). The system's own ICU, whatever its number is on this system.)
 icu=$(apt-cache search --names-only '^libicu[0-9]+$' 2>/dev/null | awk '{print $1}' | sort -V | tail -1 || true)
 [ -n "$icu" ] && apt-get install -y -qq "$icu" >/dev/null 2>&1 || true
+# ((3.1) Don't Starve Together's server reads libcurl-gnutls (the package's name changed in Ubuntu 24.04: one of the two is there).)
+for pkg in libcurl3t64-gnutls libcurl3-gnutls; do apt-get install -y -qq "$pkg" >/dev/null 2>&1 || true; done
 if [ "$lib32" = 1 ]; then echo "The 32-bit library for games from Steam is there."; else echo "The 32-bit library for Steam games could not be installed: games from Steam (Valheim, 7 Days to Die, Palworld, Project Zomboid) cannot be downloaded on this server."; fi
 
 say "Ports"
@@ -190,6 +192,7 @@ if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
   ufw allow 8211/udp >/dev/null; echo "Opened 8211 (UDP) for Palworld, used only by a Palworld server."
   ufw allow 7777/udp >/dev/null; ufw allow 8888/tcp >/dev/null; echo "Opened 7777 (UDP) and 8888 (TCP) for Satisfactory (with 7777 TCP above), used only by a Satisfactory server."
   ufw allow 16261:16262/udp >/dev/null; echo "Opened 16261-16262 (UDP) for Project Zomboid, used only by a Project Zomboid server."
+  ufw allow 10999:11000/udp >/dev/null; echo "Opened 10999-11000 (UDP) for Don't Starve Together, used only by a Don't Starve Together server."
 else echo "No firewall is on: ports 30814 and 30815 are open."; fi
 
 systemctl daemon-reload
