@@ -1,4 +1,4 @@
-// Tandem Server 3.0.51. All rights reserved.
+// Tandem Server 3.0.52. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -53609,7 +53609,7 @@ function newerServer(a, b3) {
 
 // src/server/runtime.ts
 var import_node_path14 = __toESM(require("node:path"), 1), import_node_crypto15 = require("node:crypto"), import_promises16 = require("node:fs/promises");
-var VERSION2 = "3.0.51", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION2 = "3.0.52", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path14.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
@@ -75595,7 +75595,11 @@ var MC_WORLD_FOLDERS = ["world", "world_nether", "world_the_end"];
 function mapThreads(empty, cores = import_node_os15.default.cpus().length) {
   return empty ? Math.max(1, Math.min(8, cores - 1)) : cores > 4 ? 2 : 1;
 }
-var PAPER_DIR = import_node_path66.default.join(DATA, "minecraft-paper"), PAPER_SAVES = [...MC_WORLD_FOLDERS, "plugins"], MinecraftRunner = class _MinecraftRunner {
+var PAPER_DIR = import_node_path66.default.join(DATA, "minecraft-paper"), PAPER_SAVES = [...MC_WORLD_FOLDERS, "plugins"];
+function raytraceProven(version2) {
+  return !mcAtLeast(version2, "26.2");
+}
+var MinecraftRunner = class _MinecraftRunner {
   constructor(banned, packs, autopilot = () => {
   }, tools = {}) {
     this.banned = banned;
@@ -75963,7 +75967,9 @@ eula=true
    * gets them written afterwards, used from the next start.
    */
   async protect(mc) {
-    let antiXray = mc.antiXray ?? "ores", want = { grimac: mc.anticheat === !0, raytrace: antiXray === "bases" };
+    let antiXray = mc.antiXray ?? "ores";
+    antiXray === "bases" && this.version && !raytraceProven(this.version) && (antiXray = "ores", log(`Hiding bases from X-ray is not ready for Minecraft ${this.version} yet (chests and furnaces could stay hidden until hit): ores are hidden, as "Hide ores".`));
+    let want = { grimac: mc.anticheat === !0, raytrace: antiXray === "bases" };
     try {
       want.grimac || want.raytrace ? await this.plugins.ensure(this.folder, "packetevents", this.version) : await this.plugins.remove(this.folder, "packetevents"), want.raytrace ? await this.plugins.ensure(this.folder, "raytrace", this.version) : await this.plugins.remove(this.folder, "raytrace");
     } catch (error62) {
