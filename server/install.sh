@@ -74,6 +74,9 @@ rm -f /var/lib/tandem-server/app/tandem-server.cjs
 cat > /usr/local/bin/tandem-server <<'WRAP'
 #!/bin/sh
 # tandem-server code | reset-owner | status | log | update
+# ((3.1, found by the lab on Debian 12/13: a fresh Debian has no sudo, and "sudo -u tandem" stopped this command.
+#  runuser is in util-linux, on every Debian and Ubuntu.))
+as_tandem() { if command -v runuser >/dev/null 2>&1; then runuser -u tandem -- "$@"; else sudo -u tandem "$@"; fi; }
 case "$1" in
   status) exec systemctl status tandem-server --no-pager ;;
   log) exec journalctl -u tandem-server -n 80 --no-pager ;;
@@ -82,13 +85,14 @@ case "$1" in
     #  signed update still takes the website's installer.)
     prog=/opt/tandem-server/tandem-server.cjs; [ -f /var/lib/tandem-server/app/tandem-server.cjs ] && prog=/var/lib/tandem-server/app/tandem-server.cjs
     tmp=$(mktemp -d); chown tandem "$tmp"
-    sudo -u tandem node "$prog" signed-installer --out "$tmp" --data /var/lib/tandem-server; code=$?
+    as_tandem node "$prog" signed-installer --out "$tmp" --data /var/lib/tandem-server; code=$?
     if [ "$code" = 0 ]; then TANDEM_SIGNED_SUMS="$tmp/server-sums.txt" TANDEM_SIGNED_BASE="https://github.com/moha701/beamng-friends-launcher/releases/latest/download" bash "$tmp/install.sh"; code=$?; rm -rf "$tmp"; exit $code; fi
     rm -rf "$tmp"
     if [ "$code" = 3 ]; then curl -fsSL "${TANDEM_SERVER_BASE:-https://moha701.github.io/server}/install.sh" | bash; exit $?; fi
     echo "This server takes only updates signed by Tandem's developer, and no signed one could be checked just now. Nothing was changed. Try again later."; exit 1 ;;
-  reset-owner) systemctl stop tandem-server; sudo -u tandem node /opt/tandem-server/tandem-server.cjs reset-owner --data /var/lib/tandem-server; systemctl start tandem-server; exit 0 ;;
-  *) exec sudo -u tandem node /opt/tandem-server/tandem-server.cjs "${1:-code}" --data /var/lib/tandem-server ;;
+  reset-owner) systemctl stop tandem-server; as_tandem node /opt/tandem-server/tandem-server.cjs reset-owner --data /var/lib/tandem-server; systemctl start tandem-server; exit 0 ;;
+  *) if command -v runuser >/dev/null 2>&1; then exec runuser -u tandem -- node /opt/tandem-server/tandem-server.cjs "${1:-code}" --data /var/lib/tandem-server; fi
+     exec sudo -u tandem node /opt/tandem-server/tandem-server.cjs "${1:-code}" --data /var/lib/tandem-server ;;
 esac
 WRAP
 chmod 755 /usr/local/bin/tandem-server
@@ -240,7 +244,7 @@ echo
 if [ -n "$code" ]; then
   printf '\033[1;32mTandem Server is running.\033[0m\n\nIn Tandem, open  My servers > Add a server  and type:\n\n'
   printf '   Address:  \033[1m%s\033[0m\n   Code:     \033[1m%s\033[0m\n\n' "$ip" "$code"
-  echo "(See the code again any time with:  sudo tandem-server code)"
+  if command -v sudo >/dev/null 2>&1; then echo "(See the code again any time with:  sudo tandem-server code)"; else echo "(See the code again any time with:  tandem-server code)"; fi
 else
   printf '\033[1;32mTandem Server is updated and running.\033[0m Its owner and settings were kept.\n'
 fi
