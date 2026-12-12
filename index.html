@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BnkfqvMrYSph5xdZ3+Mv4fS/jV0sEO/2G2y61IjFM5U=' 'sha256-4425NUwO5VCXAMtJRBdAnbl5FC8BciQPKyIXXgXGMSs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; connect-src https://api.github.com https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sO/3vyaH21Lk5S2lZmUparR6zqlFvl5iZdLaz1aVVEg=' 'sha256-qI2oRVhXlUU1TK5xIeKk2/bz/V/7joVxrZ5TK5E6zYM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; connect-src https://api.github.com https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Tandem · Play with friends and run your own 24/7 game servers: BeamNG.drive, Minecraft, Valheim, Satisfactory and more, free</title>
 <meta name="description" content="Free app to play with friends in 20 games: host BeamNG.drive, Assetto Corsa, Minecraft (Java and Bedrock), Valheim, Terraria, 7 Days to Die, Palworld and Project Zomboid from your PC, or run a 24/7 server that updates and backs itself up, also for Satisfactory, Don’t Starve Together, Core Keeper, Garry’s Mod, Factorio, Unturned, ARK: Survival Evolved, Enshrouded and DayZ. Share mods for Euro Truck Simulator 2, American Truck Simulator and SnowRunner.">
@@ -129,6 +129,12 @@ p { margin: 0; }
 .hero h1 .two { background: linear-gradient(100deg, var(--you-hot), var(--you) 45%, var(--friend) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-inline-end: .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .hero h1 .one { display: block; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+/* (The live download count: every Windows and Linux installer of every version on GitHub, read again every two minutes.) */
+.dl-count { display: flex; align-items: baseline; gap: 10px; margin: 20px 0 0; color: var(--worn); font-size: 1.02rem; }
+.dl-count .live-dot { margin: 0; align-self: center; }
+.dl-n { font-family: var(--display); font-style: italic; font-weight: 800; font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem); line-height: 1; color: var(--lane); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.dl-n.bump { animation: bump .8s var(--spring); }
+@keyframes bump { 35% { transform: translateY(-3px) scale(1.06); color: var(--go); } }
 .plats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .plat { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 9px; border: 1px solid var(--edge); color: var(--worn); font-size: .87rem; text-decoration: none; transition: color .2s, border-color .2s; }
 .plat:hover { color: var(--lane); border-color: var(--edge-2); }
@@ -450,6 +456,7 @@ p { margin: 0; }
           </a>
           <a class="btn store-btn" id="store-btn" href="https://apps.microsoft.com/" target="_blank" rel="noopener" hidden><svg class="ic" aria-hidden="true"><use href="#i-pc"/></svg><span data-t="h30_store">Get it from the Microsoft Store</span></a>
         </div>
+        <p class="dl-count" id="dl-count" hidden><span class="live-dot" aria-hidden="true"></span><b class="dl-n" id="dl-n"></b><span class="dl-w" id="dl-w"></span></p>
         <div class="plats">
           <a class="plat" data-plat="win" href="https://github.com/moha701/beamng-friends-launcher/releases/latest" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pc"/></svg><span data-t="plat_win">Windows 10 and 11</span></a>
           <a class="plat" data-plat="linux" href="https://github.com/moha701/beamng-friends-launcher/releases/latest" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-term"/></svg><span data-t="also_8">Linux and Steam Deck (beta)</span></a>
@@ -889,7 +896,7 @@ en: {
   n23_h: "New in 2.3", n23_p: "Friends you add once with a code, a live map of your session, the whole planet in BeamNG, and race bots in Assetto Corsa.", q1t: "Friends", q1p: "Add a friend once with a code. You see who is online, join each other without asking, and invite with one press.", q2t: "Game night", q2p: "Plan a session and tell your friends. They get its mods ahead of time, so on the night nobody waits for a download.", q3t: "A live map", q3p: "See where everyone is on the map of your session, in BeamNG and in Assetto Corsa. The game is never asked for anything.", q4t: "The whole planet", q4p: "Drive anywhere on Earth together with the free BeamNG.Earth map. Tandem starts it for you (Windows).", q5t: "Race bots", q5p: "Fill an Assetto Corsa track with computer drivers that follow the racing line and keep out of your way.", q6t: "A photo album", q6p: "Everyone’s screenshots of a session land in one folder. Tandem asks once before it shares yours.", q7t: "Backup route", q7p: "Friends whose routers can’t link directly now join by themselves, through a relay server.", q8t: "Add to Discord", q8p: "Add the Tandem bot to your Discord server: live sessions and news of new versions, by themselves.", q9t: "Discord status", q9p: "Friends see your game, map and players on Discord, and can ask to join from there.", sv_h: "24/7 servers", sv_p: "Servers that are on day and night. Nobody has to host: join whenever you like.", pn_h: "Playing now", pn_p: "Public sessions that are open right now. Join opens Tandem on your PC, and the host still lets each player in.", pn_join: "Join in Tandem", pn_players: "{n} / {max} players",
   hero_h1: "Play with your friends.",
   hero_lead: "Host BeamNG.drive, Assetto Corsa and Minecraft from your own PC. Friends join with one invite, and Tandem gets them ready: the maps and mods they’re missing, or the pack they need.",
-  dl_win: "Download for Windows", dl_linux: "Download for Linux", dl_sub: "Free · Windows 10 and 11", dl_sub_v: "Version {v} · {mb} MB · Free", dl_all: "All downloads on GitHub",
+  dl_win: "Download for Windows", dl_linux: "Download for Linux", dl_sub: "Free · Windows 10 and 11", dl_sub_v: "Version {v} · {mb} MB · Free", dl_all: "All downloads on GitHub", dl_count: "downloads",
   dl_phone: "Tandem runs on a PC. Open this page on your computer to download it.", copy_link: "Copy this page’s link", copied: "Link copied",
   fact_free: "Free", fact_account: "No account needed", fact_players: "Up to 20 players", fact_langs: "14 languages",
   shot_alt: "The Tandem library with its eleven games",
@@ -1074,7 +1081,7 @@ ar: {
   n23_h: "جديد في 2.3", n23_p: "أصدقاء تضيفهم مرة وحدة بكود، خريطة مباشرة لجلستك، الكوكب كله في BeamNG، وسائقين آليين في Assetto Corsa.", q1t: "الأصدقاء", q1p: "أضف صديقك مرة وحدة بكود. تشوف مين متصل، وتدخلون على بعض بدون استئذان، وتدعو بضغطة.", q2t: "سهرة اللعب", q2p: "خطط جلسة وخبّر ربعك. توصلهم موداتها قبل الموعد، وفي ليلة اللعب ما أحد ينتظر تحميل.", q3t: "خريطة مباشرة", q3p: "شوف وين كل واحد على خريطة جلستك، في BeamNG وفي Assetto Corsa. بدون ما ينطلب من اللعبة أي شي.", q4t: "الكوكب كله", q4p: "سوقوا في أي مكان على الأرض مع بعض بخريطة BeamNG.Earth المجانية. Tandem يشغّلها عنك (ويندوز).", q5t: "سائقين آليين", q5p: "املأ حلبة Assetto Corsa بسائقين من الكمبيوتر يمشون على خط السباق وما يضايقونك.", q6t: "ألبوم صور", q6p: "لقطات الكل في الجلسة تنزل في مجلد واحد. Tandem يسألك مرة وحدة قبل ما يشارك لقطاتك.", q7t: "المسار الاحتياطي", q7p: "الربع اللي راوتراتهم ما تتصل مباشرة صاروا يدخلون لحالهم، عن طريق سيرفر وسيط.", q8t: "ضيفه لديسكورد", q8p: "ضيف بوت Tandem لسيرفرك في ديسكورد: الجلسات المباشرة وأخبار الإصدارات الجديدة توصل لحالها.", q9t: "حالتك في ديسكورد", q9p: "ربعك يشوفون لعبتك وخريطتك واللاعبين في ديسكورد، ويقدرون يطلبون الانضمام من هناك.", sv_h: "سيرفرات 24/7", sv_p: "سيرفرات شغالة ليل ونهار. ما يحتاج أحد يستضيف: ادخل متى ما تبي.", pn_h: "يلعبون الحين", pn_p: "جلسات عامة مفتوحة الحين. «انضم» يفتح Tandem على جهازك، والمستضيف هو اللي يسمح لكل لاعب.", pn_join: "انضم في Tandem", pn_players: "{n} من {max} لاعبين",
   hero_h1: "العب مع أصدقائك.",
   hero_lead: "استضف BeamNG.drive و Assetto Corsa و Minecraft من جهازك. أصدقاؤك ينضمون بدعوة وحدة، وتاندم يجهّزهم: الخرائط والمودات اللي ناقصتهم، أو الباقة اللي يحتاجونها.",
-  dl_win: "تحميل لويندوز", dl_linux: "تحميل للينكس", dl_sub: "مجاني · ويندوز 10 و11", dl_sub_v: "الإصدار {v} · {mb} ميغابايت · مجاني", dl_all: "كل التحميلات على GitHub",
+  dl_win: "تحميل لويندوز", dl_linux: "تحميل للينكس", dl_sub: "مجاني · ويندوز 10 و11", dl_sub_v: "الإصدار {v} · {mb} ميغابايت · مجاني", dl_all: "كل التحميلات على GitHub", dl_count: "تحميل",
   dl_phone: "تاندم يعمل على الكمبيوتر. افتح هذه الصفحة على جهازك لتحميله.", copy_link: "انسخ رابط الصفحة", copied: "تم نسخ الرابط",
   fact_free: "مجاني", fact_account: "بدون حساب", fact_players: "حتى 20 لاعبًا", fact_langs: "14 لغة",
   shot_alt: "مكتبة تاندم بألعابها الإحدى عشرة",
@@ -1259,7 +1266,7 @@ zh: {
   n23_h: "2.3 新内容", n23_p: "用代码添加一次的朋友、会话的实时地图、BeamNG 里的整个地球，以及 Assetto Corsa 的比赛机器人。", q1t: "朋友", q1p: "用代码添加一次朋友。你能看到谁在线，不用询问就能互相加入，一键即可邀请。", q2t: "游戏之夜", q2p: "计划一个会话并告诉朋友。他们会提前拿到模组，当晚没有人需要等下载。", q3t: "实时地图", q3p: "在 BeamNG 和 Assetto Corsa 中查看每个人在会话地图上的位置。不会向游戏索取任何东西。", q4t: "整个地球", q4p: "用免费的 BeamNG.Earth 地图一起在地球任何地方开车。Tandem 会替你启动它（Windows）。", q5t: "比赛机器人", q5p: "用电脑车手填满 Assetto Corsa 的赛道，它们沿赛车线行驶，不会挡你的路。", q6t: "相册", q6p: "会话中每个人的截图都会落在同一个文件夹里。分享你的截图之前，Tandem 会先问一次。", q7t: "备用线路", q7p: "路由器无法直连的朋友现在会自动通过中继服务器加入。", q8t: "添加到 Discord", q8p: "把 Tandem 机器人加到你的 Discord 服务器：实时会话和新版本消息，自动发布。", q9t: "Discord 状态", q9p: "朋友能在 Discord 上看到你的游戏、地图和玩家，还能直接从那里请求加入。", sv_h: "24/7 服务器", sv_p: "日夜在线的服务器。不需要有人当主机：随时都能加入。", pn_h: "正在游玩", pn_p: "现在开放的公开会话。“加入”会在你的电脑上打开 Tandem，仍由主机决定是否放行每位玩家。", pn_join: "在 Tandem 中加入", pn_players: "{n} / {max} 名玩家",
   hero_h1: "和朋友一起玩。",
   hero_lead: "用你自己的电脑开 BeamNG.drive、Assetto Corsa 和 Minecraft 的房间。朋友凭一个邀请就能加入，Tandem 帮他们准备好：缺的地图和模组，或者需要的整合包。",
-  dl_win: "下载 Windows 版", dl_linux: "下载 Linux 版", dl_sub: "免费 · Windows 10 和 11", dl_sub_v: "版本 {v} · {mb} MB · 免费", dl_all: "在 GitHub 上查看全部下载",
+  dl_win: "下载 Windows 版", dl_linux: "下载 Linux 版", dl_sub: "免费 · Windows 10 和 11", dl_sub_v: "版本 {v} · {mb} MB · 免费", dl_all: "在 GitHub 上查看全部下载", dl_count: "次下载",
   dl_phone: "Tandem 在电脑上运行。请在电脑上打开此页面下载。", copy_link: "复制本页链接", copied: "链接已复制",
   fact_free: "免费", fact_account: "无需账号", fact_players: "最多 20 名玩家", fact_langs: "14 种语言",
   shot_alt: "有十一款游戏的 Tandem 游戏库",
@@ -1444,7 +1451,7 @@ fr: {
   n23_h: "Nouveau dans la 2.3", n23_p: "Des amis ajoutés une fois avec un code, une carte en direct de votre session, la planète entière dans BeamNG et des pilotes robots dans Assetto Corsa.", q1t: "Amis", q1p: "Ajoutez un ami une fois avec un code. Vous voyez qui est en ligne, vous vous rejoignez sans demander et vous invitez d’un clic.", q2t: "Soirée de jeu", q2p: "Prévoyez une session et prévenez vos amis. Ils reçoivent ses mods à l’avance : le soir venu, personne n’attend un téléchargement.", q3t: "Une carte en direct", q3p: "Voyez où se trouve chacun sur la carte de votre session, dans BeamNG et dans Assetto Corsa. Rien n’est demandé au jeu.", q4t: "La planète entière", q4p: "Roulez ensemble partout sur Terre avec la carte gratuite BeamNG.Earth. Tandem la lance pour vous (Windows).", q5t: "Pilotes robots", q5p: "Remplissez un circuit d’Assetto Corsa de pilotes gérés par l’ordinateur, qui suivent la trajectoire et ne vous gênent pas.", q6t: "Un album photo", q6p: "Les captures d’écran de tous arrivent dans un seul dossier. Tandem demande une fois avant de partager les vôtres.", q7t: "Route de secours", q7p: "Les amis dont les routeurs ne peuvent pas se relier directement rejoignent maintenant tout seuls, via un serveur relais.", q8t: "Ajouter à Discord", q8p: "Ajoutez le bot Tandem à votre serveur Discord : sessions en direct et annonces des nouvelles versions, automatiquement.", q9t: "Statut Discord", q9p: "Vos amis voient votre jeu, la carte et les joueurs sur Discord, et peuvent demander à vous rejoindre depuis là.", sv_h: "Serveurs 24/7", sv_p: "Des serveurs allumés jour et nuit. Personne n’a besoin d’héberger : rejoignez-les quand vous voulez.", pn_h: "En ce moment", pn_p: "Les sessions publiques ouvertes en ce moment. Rejoindre ouvre Tandem sur votre PC, et l’hôte laisse toujours entrer chaque joueur lui-même.", pn_join: "Rejoindre dans Tandem", pn_players: "{n} / {max} joueurs",
   hero_h1: "Jouez avec vos amis.",
   hero_lead: "Hébergez BeamNG.drive, Assetto Corsa et Minecraft depuis votre PC. Vos amis rejoignent avec une seule invitation, et Tandem les prépare : les cartes et mods qui leur manquent, ou le pack qu’il leur faut.",
-  dl_win: "Télécharger pour Windows", dl_linux: "Télécharger pour Linux", dl_sub: "Gratuit · Windows 10 et 11", dl_sub_v: "Version {v} · {mb} Mo · Gratuit", dl_all: "Tous les téléchargements sur GitHub",
+  dl_win: "Télécharger pour Windows", dl_linux: "Télécharger pour Linux", dl_sub: "Gratuit · Windows 10 et 11", dl_sub_v: "Version {v} · {mb} Mo · Gratuit", dl_all: "Tous les téléchargements sur GitHub", dl_count: "téléchargements",
   dl_phone: "Tandem fonctionne sur PC. Ouvrez cette page sur votre ordinateur pour le télécharger.", copy_link: "Copier le lien de la page", copied: "Lien copié",
   fact_free: "Gratuit", fact_account: "Aucun compte requis", fact_players: "Jusqu’à 20 joueurs", fact_langs: "14 langues",
   shot_alt: "La bibliothèque de Tandem et ses onze jeux",
@@ -1629,7 +1636,7 @@ de: {
   n23_h: "Neu in 2.3", n23_p: "Freunde, die du einmal per Code hinzufügst, eine Live-Karte deiner Sitzung, der ganze Planet in BeamNG und Renn-Bots in Assetto Corsa.", q1t: "Freunde", q1p: "Füge einen Freund einmal per Code hinzu. Du siehst, wer online ist, ihr tretet einander ohne Nachfrage bei und ladet mit einem Klick ein.", q2t: "Spieleabend", q2p: "Plane eine Sitzung und sag es deinen Freunden. Sie bekommen die Mods vorab, am Abend wartet niemand auf einen Download.", q3t: "Eine Live-Karte", q3p: "Sieh, wo alle auf der Karte deiner Sitzung sind, in BeamNG und in Assetto Corsa. Vom Spiel wird dafür nichts verlangt.", q4t: "Der ganze Planet", q4p: "Fahrt zusammen überall auf der Erde, mit der kostenlosen BeamNG.Earth-Karte. Tandem startet sie für dich (Windows).", q5t: "Renn-Bots", q5p: "Fülle eine Strecke in Assetto Corsa mit Computerfahrern, die der Ideallinie folgen und dir aus dem Weg bleiben.", q6t: "Ein Fotoalbum", q6p: "Die Screenshots aller aus einer Sitzung landen in einem Ordner. Tandem fragt einmal, bevor es deine teilt.", q7t: "Ausweichroute", q7p: "Freunde, deren Router sich nicht direkt verbinden können, treten jetzt von selbst über einen Relay-Server bei.", q8t: "Zu Discord hinzufügen", q8p: "Füge den Tandem-Bot deinem Discord-Server hinzu: Live-Sitzungen und Neuigkeiten zu neuen Versionen, ganz von selbst.", q9t: "Discord-Status", q9p: "Freunde sehen auf Discord dein Spiel, die Karte und die Spieler und können von dort aus um Beitritt bitten.", sv_h: "24/7-Server", sv_p: "Server, die Tag und Nacht laufen. Niemand muss hosten: tritt bei, wann du willst.", pn_h: "Gerade live", pn_p: "Öffentliche Sitzungen, die jetzt offen sind. Beitreten öffnet Tandem auf deinem PC, und der Host lässt weiterhin jeden Spieler selbst herein.", pn_join: "In Tandem beitreten", pn_players: "{n} / {max} Spieler",
   hero_h1: "Spiel mit deinen Freunden.",
   hero_lead: "Hoste BeamNG.drive, Assetto Corsa und Minecraft auf deinem eigenen PC. Freunde treten mit einer Einladung bei, und Tandem macht sie startklar: die Karten und Mods, die ihnen fehlen, oder das Pack, das sie brauchen.",
-  dl_win: "Für Windows herunterladen", dl_linux: "Für Linux herunterladen", dl_sub: "Kostenlos · Windows 10 und 11", dl_sub_v: "Version {v} · {mb} MB · Kostenlos", dl_all: "Alle Downloads auf GitHub",
+  dl_win: "Für Windows herunterladen", dl_linux: "Für Linux herunterladen", dl_sub: "Kostenlos · Windows 10 und 11", dl_sub_v: "Version {v} · {mb} MB · Kostenlos", dl_all: "Alle Downloads auf GitHub", dl_count: "Downloads",
   dl_phone: "Tandem läuft auf dem PC. Öffne diese Seite auf deinem Computer, um es herunterzuladen.", copy_link: "Link zu dieser Seite kopieren", copied: "Link kopiert",
   fact_free: "Kostenlos", fact_account: "Kein Konto nötig", fact_players: "Bis zu 20 Spieler", fact_langs: "14 Sprachen",
   shot_alt: "Die Tandem-Bibliothek mit ihren elf Spielen",
@@ -1814,7 +1821,7 @@ ja: {
   n23_h: "2.3 の新機能", n23_p: "コードで一度追加するフレンド、セッションのライブマップ、BeamNG の地球全体、Assetto Corsa のレースボット。", q1t: "フレンド", q1p: "コードでフレンドを一度追加。誰がオンラインかが見え、確認なしで参加し合え、ワンクリックで招待できます。", q2t: "ゲームナイト", q2p: "セッションを予定してフレンドに知らせます。MOD は前もって届くので、当日は誰もダウンロードを待ちません。", q3t: "ライブマップ", q3p: "BeamNG と Assetto Corsa で、セッションのマップ上のみんなの位置が見えます。ゲームには何も要求しません。", q4t: "地球全体", q4p: "無料の BeamNG.Earth マップで、地球のどこでも一緒に走れます。Tandem が代わりに起動します（Windows）。", q5t: "レースボット", q5p: "Assetto Corsa のコースをコンピューターのドライバーで埋めます。レーシングラインをたどり、邪魔はしません。", q6t: "フォトアルバム", q6p: "セッションのみんなのスクリーンショットが一つのフォルダーに届きます。自分の分を共有する前に Tandem が一度尋ねます。", q7t: "予備ルート", q7p: "ルーター同士が直接つながらないフレンドも、中継サーバー経由で自動的に参加できるようになりました。", q8t: "Discord に追加", q8p: "Tandem ボットをあなたの Discord サーバーに追加：ライブセッションと新バージョンのお知らせが自動で届きます。", q9t: "Discord ステータス", q9p: "フレンドは Discord であなたのゲーム、マップ、プレイヤーを確認でき、そこから参加をリクエストできます。", sv_h: "24時間サーバー", sv_p: "昼も夜も動いているサーバー。誰かがホストする必要はなく、いつでも参加できます。", pn_h: "プレイ中", pn_p: "今開いている公開セッション。「参加」であなたの PC の Tandem が開き、入れるかどうかはホストが決めます。", pn_join: "Tandem で参加", pn_players: "プレイヤー {n} / {max}",
   hero_h1: "フレンドと一緒に遊ぼう。",
   hero_lead: "BeamNG.drive、Assetto Corsa、Minecraft を自分の PC でホスト。フレンドは招待ひとつで参加でき、Tandem が準備を整えます。足りないマップや MOD、または必要なパックまで。",
-  dl_win: "Windows 版をダウンロード", dl_linux: "Linux 版をダウンロード", dl_sub: "無料 · Windows 10 と 11", dl_sub_v: "バージョン {v} · {mb} MB · 無料", dl_all: "すべてのダウンロードは GitHub で",
+  dl_win: "Windows 版をダウンロード", dl_linux: "Linux 版をダウンロード", dl_sub: "無料 · Windows 10 と 11", dl_sub_v: "バージョン {v} · {mb} MB · 無料", dl_all: "すべてのダウンロードは GitHub で", dl_count: "ダウンロード",
   dl_phone: "Tandem は PC で動きます。ダウンロードするにはパソコンでこのページを開いてください。", copy_link: "このページのリンクをコピー", copied: "リンクをコピーしました",
   fact_free: "無料", fact_account: "アカウント不要", fact_players: "最大 20 人", fact_langs: "14 言語",
   shot_alt: "11 のゲームが並ぶ Tandem のライブラリー",
@@ -1999,7 +2006,7 @@ ko: {
   n23_h: "2.3 새 기능", n23_p: "코드로 한 번만 추가하는 친구, 세션의 실시간 지도, BeamNG의 지구 전체, Assetto Corsa의 레이스 봇.", q1t: "친구", q1p: "코드로 친구를 한 번만 추가하세요. 누가 온라인인지 보고, 묻지 않고 서로 참가하며, 한 번 눌러 초대합니다.", q2t: "게임의 밤", q2p: "세션을 계획하고 친구에게 알리세요. 모드를 미리 받으니 당일에는 아무도 다운로드를 기다리지 않습니다.", q3t: "실시간 지도", q3p: "BeamNG와 Assetto Corsa에서 세션 지도 위에 모두가 어디 있는지 보세요. 게임에는 아무것도 요구하지 않습니다.", q4t: "지구 전체", q4p: "무료 BeamNG.Earth 맵으로 지구 어디든 함께 달리세요. Tandem이 대신 시작합니다(Windows).", q5t: "레이스 봇", q5p: "Assetto Corsa 트랙을 레이싱 라인을 따라가며 방해하지 않는 컴퓨터 드라이버로 채우세요.", q6t: "사진 앨범", q6p: "세션에서 모두가 찍은 스크린샷이 하나의 폴더에 모입니다. 내 것을 공유하기 전에 Tandem이 한 번 묻습니다.", q7t: "예비 경로", q7p: "공유기끼리 직접 연결되지 않는 친구도 이제 중계 서버를 거쳐 스스로 참가합니다.", q8t: "Discord에 추가", q8p: "Tandem 봇을 내 Discord 서버에 추가: 실시간 세션과 새 버전 소식이 자동으로 올라옵니다.", q9t: "Discord 상태", q9p: "친구들이 Discord에서 내 게임, 맵, 플레이어를 보고 거기서 바로 참가를 요청할 수 있습니다.", sv_h: "24/7 서버", sv_p: "밤낮으로 켜져 있는 서버입니다. 누가 호스트할 필요 없이 언제든 참가하세요.", pn_h: "지금 플레이 중", pn_p: "지금 열려 있는 공개 세션입니다. 참가를 누르면 내 PC에서 Tandem이 열리고, 호스트가 각 플레이어를 직접 들여보냅니다.", pn_join: "Tandem에서 참가", pn_players: "플레이어 {n} / {max}",
   hero_h1: "친구와 함께 즐기세요.",
   hero_lead: "BeamNG.drive, Assetto Corsa, Minecraft를 내 PC에서 호스팅하세요. 친구는 초대 하나로 참가하고, Tandem이 준비를 마쳐 줘요. 없는 맵과 모드, 또는 필요한 팩까지.",
-  dl_win: "Windows용 다운로드", dl_linux: "Linux용 다운로드", dl_sub: "무료 · Windows 10 및 11", dl_sub_v: "버전 {v} · {mb}MB · 무료", dl_all: "GitHub에서 모든 다운로드 보기",
+  dl_win: "Windows용 다운로드", dl_linux: "Linux용 다운로드", dl_sub: "무료 · Windows 10 및 11", dl_sub_v: "버전 {v} · {mb}MB · 무료", dl_all: "GitHub에서 모든 다운로드 보기", dl_count: "다운로드",
   dl_phone: "Tandem은 PC에서 실행됩니다. 다운로드하려면 컴퓨터에서 이 페이지를 여세요.", copy_link: "이 페이지 링크 복사", copied: "링크를 복사했습니다",
   fact_free: "무료", fact_account: "계정 필요 없음", fact_players: "최대 20명", fact_langs: "14개 언어",
   shot_alt: "게임 11개가 있는 Tandem 라이브러리",
@@ -2184,7 +2191,7 @@ pl: {
   n23_h: "Nowość w 2.3", n23_p: "Znajomi dodawani raz, kodem, mapa na żywo twojej sesji, cała planeta w BeamNG i boty wyścigowe w Assetto Corsa.", q1t: "Znajomi", q1p: "Dodaj znajomego raz, kodem. Widzisz, kto jest online, dołączacie do siebie bez pytania i zapraszasz jednym kliknięciem.", q2t: "Wieczór z grą", q2p: "Zaplanuj sesję i powiedz znajomym. Dostaną jej mody z wyprzedzeniem, więc w dniu gry nikt nie czeka na pobieranie.", q3t: "Mapa na żywo", q3p: "Zobacz, gdzie wszyscy są na mapie twojej sesji, w BeamNG i w Assetto Corsa. Gra nie jest o nic pytana.", q4t: "Cała planeta", q4p: "Jedźcie razem dokąd chcecie po Ziemi dzięki darmowej mapie BeamNG.Earth. Tandem uruchamia ją za ciebie (Windows).", q5t: "Boty wyścigowe", q5p: "Wypełnij tor w Assetto Corsa kierowcami komputerowymi, którzy jadą linią wyścigową i nie wchodzą ci w drogę.", q6t: "Album zdjęć", q6p: "Zrzuty ekranu wszystkich z sesji trafiają do jednego folderu. Tandem pyta raz, zanim udostępni twoje.", q7t: "Trasa zapasowa", q7p: "Znajomi, których routery nie mogą połączyć się bezpośrednio, dołączają teraz sami, przez serwer pośredniczący.", q8t: "Dodaj do Discorda", q8p: "Dodaj bota Tandem do swojego serwera Discord: sesje na żywo i wieści o nowych wersjach, same z siebie.", q9t: "Status na Discordzie", q9p: "Znajomi widzą na Discordzie twoją grę, mapę i graczy, i mogą stamtąd poprosić o dołączenie.", sv_h: "Serwery 24/7", sv_p: "Serwery działające dzień i noc. Nikt nie musi hostować: dołącz, kiedy chcesz.", pn_h: "Grają teraz", pn_p: "Publiczne sesje otwarte w tej chwili. Dołącz otwiera Tandem na twoim komputerze, a host nadal sam wpuszcza każdego gracza.", pn_join: "Dołącz w Tandem", pn_players: "Gracze: {n} / {max}",
   hero_h1: "Graj ze znajomymi.",
   hero_lead: "Hostuj BeamNG.drive, Assetto Corsa i Minecrafta na własnym PC. Znajomi dołączają z jednego zaproszenia, a Tandem ich przygotowuje: mapy i mody, których im brakuje, albo paczkę, której potrzebują.",
-  dl_win: "Pobierz dla Windows", dl_linux: "Pobierz dla Linuksa", dl_sub: "Za darmo · Windows 10 i 11", dl_sub_v: "Wersja {v} · {mb} MB · Za darmo", dl_all: "Wszystkie pliki na GitHubie",
+  dl_win: "Pobierz dla Windows", dl_linux: "Pobierz dla Linuksa", dl_sub: "Za darmo · Windows 10 i 11", dl_sub_v: "Wersja {v} · {mb} MB · Za darmo", dl_all: "Wszystkie pliki na GitHubie", dl_count: "pobranie|pobrania|pobrań",
   dl_phone: "Tandem działa na komputerze. Otwórz tę stronę na komputerze, aby go pobrać.", copy_link: "Skopiuj link do tej strony", copied: "Skopiowano link",
   fact_free: "Za darmo", fact_account: "Bez konta", fact_players: "Do 20 graczy", fact_langs: "14 języków",
   shot_alt: "Biblioteka Tandema z jedenastoma grami",
@@ -2369,7 +2376,7 @@ pt: {
   n23_h: "Novo na 2.3", n23_p: "Amigos que você adiciona uma vez com um código, um mapa ao vivo da sua sessão, o planeta inteiro no BeamNG e pilotos bot no Assetto Corsa.", q1t: "Amigos", q1p: "Adicione um amigo uma vez com um código. Você vê quem está online, vocês entram sem pedir e convidam com um clique.", q2t: "Noite de jogo", q2p: "Planeje uma sessão e avise seus amigos. Eles recebem os mods com antecedência, e na noite ninguém espera download.", q3t: "Um mapa ao vivo", q3p: "Veja onde cada um está no mapa da sua sessão, no BeamNG e no Assetto Corsa. Nada é pedido ao jogo.", q4t: "O planeta inteiro", q4p: "Dirijam juntos em qualquer lugar da Terra com o mapa gratuito BeamNG.Earth. O Tandem o inicia para você (Windows).", q5t: "Pilotos bot", q5p: "Encha uma pista do Assetto Corsa com pilotos do computador que seguem a linha de corrida e não atrapalham você.", q6t: "Um álbum de fotos", q6p: "As capturas de todos em uma sessão chegam a uma única pasta. O Tandem pergunta uma vez antes de compartilhar as suas.", q7t: "Rota de reserva", q7p: "Amigos cujos roteadores não conseguem se ligar diretamente agora entram sozinhos, por um servidor de retransmissão.", q8t: "Adicionar ao Discord", q8p: "Adicione o bot do Tandem ao seu servidor do Discord: sessões ao vivo e novidades de novas versões, sozinho.", q9t: "Status no Discord", q9p: "Seus amigos veem seu jogo, o mapa e os jogadores no Discord, e podem pedir para entrar por lá.", sv_h: "Servidores 24/7", sv_p: "Servidores ligados dia e noite. Ninguém precisa hospedar: entre quando quiser.", pn_h: "Jogando agora", pn_p: "Sessões públicas abertas neste momento. Entrar abre o Tandem no seu PC, e o anfitrião continua liberando cada jogador.", pn_join: "Entrar no Tandem", pn_players: "{n} / {max} jogadores",
   hero_h1: "Jogue com seus amigos.",
   hero_lead: "Hospede BeamNG.drive, Assetto Corsa e Minecraft no seu próprio PC. Os amigos entram com um convite, e o Tandem deixa tudo pronto: os mapas e mods que faltam, ou o pack de que precisam.",
-  dl_win: "Baixar para Windows", dl_linux: "Baixar para Linux", dl_sub: "Grátis · Windows 10 e 11", dl_sub_v: "Versão {v} · {mb} MB · Grátis", dl_all: "Todos os downloads no GitHub",
+  dl_win: "Baixar para Windows", dl_linux: "Baixar para Linux", dl_sub: "Grátis · Windows 10 e 11", dl_sub_v: "Versão {v} · {mb} MB · Grátis", dl_all: "Todos os downloads no GitHub", dl_count: "downloads",
   dl_phone: "O Tandem roda no PC. Abra esta página no seu computador para baixar.", copy_link: "Copiar o link desta página", copied: "Link copiado",
   fact_free: "Grátis", fact_account: "Sem conta", fact_players: "Até 20 jogadores", fact_langs: "14 idiomas",
   shot_alt: "A biblioteca do Tandem com seus onze jogos",
@@ -2554,7 +2561,7 @@ ru: {
   n23_h: "Новое в 2.3", n23_p: "Друзья, которых добавляешь один раз по коду, живая карта сессии, вся планета в BeamNG и гоночные боты в Assetto Corsa.", q1t: "Друзья", q1p: "Добавь друга один раз по коду. Ты видишь, кто онлайн, вы заходите друг к другу без спроса и приглашаете одним нажатием.", q2t: "Игровой вечер", q2p: "Запланируй сессию и скажи друзьям. Они получат её моды заранее, и вечером никто не ждёт загрузки.", q3t: "Живая карта", q3p: "Смотри, где все находятся на карте твоей сессии, в BeamNG и в Assetto Corsa. У игры для этого ничего не просят.", q4t: "Вся планета", q4p: "Ездите вместе где угодно на Земле с бесплатной картой BeamNG.Earth. Tandem запускает её за тебя (Windows).", q5t: "Гоночные боты", q5p: "Заполни трассу в Assetto Corsa компьютерными водителями, которые едут по гоночной траектории и не мешают.", q6t: "Фотоальбом", q6p: "Снимки экрана всех участников сессии попадают в одну папку. Tandem один раз спрашивает, прежде чем делиться твоими.", q7t: "Запасной маршрут", q7p: "Друзья, чьи роутеры не могут связаться напрямую, теперь входят сами, через сервер-ретранслятор.", q8t: "Добавить в Discord", q8p: "Добавьте бота Tandem на свой сервер Discord: живые сессии и новости о новых версиях, сами собой.", q9t: "Статус в Discord", q9p: "Друзья видят в Discord твою игру, карту и игроков и могут попроситься к тебе прямо оттуда.", sv_h: "Серверы 24/7", sv_p: "Серверы, которые работают днём и ночью. Хостить никому не нужно: заходи когда хочешь.", pn_h: "Играют сейчас", pn_p: "Публичные сессии, открытые прямо сейчас. «Войти» открывает Tandem на твоём ПК, а хост по-прежнему сам впускает каждого игрока.", pn_join: "Войти в Tandem", pn_players: "Игроков: {n} / {max}",
   hero_h1: "Играй с друзьями.",
   hero_lead: "Хости BeamNG.drive, Assetto Corsa и Minecraft на своём ПК. Друзья заходят по одному приглашению, а Tandem их готовит: карты и моды, которых не хватает, или нужную сборку.",
-  dl_win: "Скачать для Windows", dl_linux: "Скачать для Linux", dl_sub: "Бесплатно · Windows 10 и 11", dl_sub_v: "Версия {v} · {mb} МБ · Бесплатно", dl_all: "Все загрузки на GitHub",
+  dl_win: "Скачать для Windows", dl_linux: "Скачать для Linux", dl_sub: "Бесплатно · Windows 10 и 11", dl_sub_v: "Версия {v} · {mb} МБ · Бесплатно", dl_all: "Все загрузки на GitHub", dl_count: "загрузка|загрузки|загрузок",
   dl_phone: "Tandem работает на ПК. Открой эту страницу на компьютере, чтобы скачать его.", copy_link: "Скопировать ссылку на страницу", copied: "Ссылка скопирована",
   fact_free: "Бесплатно", fact_account: "Без аккаунта", fact_players: "До 20 игроков", fact_langs: "14 языков",
   shot_alt: "Библиотека Tandem с одиннадцатью играми",
@@ -2739,7 +2746,7 @@ es: {
   n23_h: "Nuevo en 2.3", n23_p: "Amigos que añades una vez con un código, un mapa en vivo de tu sesión, el planeta entero en BeamNG y pilotos bot en Assetto Corsa.", q1t: "Amigos", q1p: "Añade a un amigo una vez con un código. Ves quién está en línea, os unís sin preguntar e invitas con un clic.", q2t: "Noche de juego", q2p: "Planea una sesión y avisa a tus amigos. Reciben sus mods por adelantado, y esa noche nadie espera una descarga.", q3t: "Un mapa en vivo", q3p: "Mira dónde está cada uno en el mapa de tu sesión, en BeamNG y en Assetto Corsa. Al juego no se le pide nada.", q4t: "El planeta entero", q4p: "Conducid juntos por cualquier lugar de la Tierra con el mapa gratuito BeamNG.Earth. Tandem lo inicia por ti (Windows).", q5t: "Pilotos bot", q5p: "Llena una pista de Assetto Corsa con pilotos del ordenador que siguen la trazada y no te estorban.", q6t: "Un álbum de fotos", q6p: "Las capturas de todos en una sesión llegan a una sola carpeta. Tandem pregunta una vez antes de compartir las tuyas.", q7t: "Ruta de reserva", q7p: "Los amigos cuyos routers no pueden enlazarse directamente ahora se unen solos, a través de un servidor de retransmisión.", q8t: "Añadir a Discord", q8p: "Añade el bot de Tandem a tu servidor de Discord: sesiones en vivo y noticias de nuevas versiones, por sí solo.", q9t: "Estado de Discord", q9p: "Tus amigos ven tu juego, el mapa y los jugadores en Discord, y pueden pedir unirse desde ahí.", sv_h: "Servidores 24/7", sv_p: "Servidores encendidos día y noche. Nadie tiene que hospedar: únete cuando quieras.", pn_h: "Jugando ahora", pn_p: "Sesiones públicas abiertas ahora mismo. Unirse abre Tandem en tu PC, y el anfitrión sigue dejando entrar a cada jugador.", pn_join: "Unirse en Tandem", pn_players: "{n} / {max} jugadores",
   hero_h1: "Juega con tus amigos.",
   hero_lead: "Aloja BeamNG.drive, Assetto Corsa y Minecraft desde tu propio PC. Tus amigos se unen con una invitación y Tandem los deja listos: los mapas y mods que les faltan, o el pack que necesitan.",
-  dl_win: "Descargar para Windows", dl_linux: "Descargar para Linux", dl_sub: "Gratis · Windows 10 y 11", dl_sub_v: "Versión {v} · {mb} MB · Gratis", dl_all: "Todas las descargas en GitHub",
+  dl_win: "Descargar para Windows", dl_linux: "Descargar para Linux", dl_sub: "Gratis · Windows 10 y 11", dl_sub_v: "Versión {v} · {mb} MB · Gratis", dl_all: "Todas las descargas en GitHub", dl_count: "descargas",
   dl_phone: "Tandem funciona en PC. Abre esta página en tu ordenador para descargarlo.", copy_link: "Copiar el enlace de esta página", copied: "Enlace copiado",
   fact_free: "Gratis", fact_account: "Sin cuenta", fact_players: "Hasta 20 jugadores", fact_langs: "14 idiomas",
   shot_alt: "La biblioteca de Tandem con sus once juegos",
@@ -2936,7 +2943,7 @@ tr: {
   dl_linux: "Linux için indir",
   dl_sub: "Ücretsiz · Windows 10 ve 11",
   dl_sub_v: "Sürüm {v} · {mb} MB · Ücretsiz",
-  dl_all: "Tüm indirmeler GitHub’da",
+  dl_all: "Tüm indirmeler GitHub’da", dl_count: "indirme",
   dl_phone: "Tandem bilgisayarda çalışır. İndirmek için bu sayfayı bilgisayarında aç.",
   copy_link: "Bu sayfanın bağlantısını kopyala",
   copied: "Bağlantı kopyalandı",
@@ -3243,7 +3250,7 @@ bg: {
   dl_linux: "Изтегли за Linux",
   dl_sub: "Безплатно · Windows 10 и 11",
   dl_sub_v: "Версия {v} · {mb} MB · Безплатно",
-  dl_all: "Всички изтегляния в GitHub",
+  dl_all: "Всички изтегляния в GitHub", dl_count: "изтегляния",
   dl_phone: "Tandem работи на компютър. Отвори тази страница на компютъра си, за да го изтеглиш.",
   copy_link: "Копирай линка към тази страница",
   copied: "Линкът е копиран",
@@ -3499,7 +3506,7 @@ bg: {
     document.querySelectorAll('[data-t-aria]').forEach(el => { el.setAttribute('aria-label', say(el.dataset.tAria)); });
     // (Pictures of the app in Arabic for the Arabic page: the same screens, as Arabic players see them.)
     document.querySelectorAll('img[data-ar]').forEach(img => { if (!img.dataset.en) img.dataset.en = img.getAttribute('src'); const want = lang === 'ar' ? img.dataset.ar : img.dataset.en; if (img.getAttribute('src') !== want) img.setAttribute('src', want); });
-    windowsNote(); drawPlaying();
+    windowsNote(); drawPlaying(); drawCount();
     const now = LANGS.find(item => item[0] === lang); document.getElementById('lang-now').textContent = now ? now[1] : 'English';
     document.querySelectorAll('#lang-list li').forEach(li => li.setAttribute('aria-selected', String(li.dataset.lang === lang)));
     const meta = document.querySelector('meta[name="description"]'); if (meta) meta.setAttribute('content', say('h31_lead'));
@@ -3619,9 +3626,49 @@ bg: {
     drawPlaying();
   }
 
+  /* ---------- downloads: every Windows and Linux installer of every version ever put on GitHub, counted live ---------- */
+  // (GitHub counts each file's downloads for ever; the page adds them up and reads them again every two minutes while it
+  //  is open. The last number is kept in this browser, so it shows at once on the next visit.)
+  const countBox = document.getElementById('dl-count'), countNum = document.getElementById('dl-n'), countWord = document.getElementById('dl-w');
+  let downloads = 0, shown = 0, countAnim = 0, countRead = 0;
+  { const kept = Number(store.get('tandem-downloads')); if (Number.isFinite(kept) && kept > 0) downloads = shown = Math.floor(kept); }
+  const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
+  function drawCount() {
+    if (!countBox || !(downloads > 0)) return;
+    let word = say('dl_count');
+    if (word.includes('|')) { const forms = word.split('|'); let rule = 'other'; try { rule = new Intl.PluralRules(lang).select(downloads); } catch { /* old browser */ } word = forms[rule === 'one' ? 0 : rule === 'few' ? 1 : 2] || forms[forms.length - 1]; }
+    let text; try { text = new Intl.NumberFormat(lang + '-u-nu-latn').format(Math.round(shown)); } catch { text = String(Math.round(shown)); }
+    countNum.textContent = text; countWord.textContent = word; countBox.hidden = false;
+  }
+  function countTo(target) {
+    const from = shown; downloads = target; cancelAnimationFrame(countAnim);
+    if (calm() || from === target || document.hidden) { shown = target; drawCount(); return; }
+    const start = performance.now(), span = from > 0 ? 900 : 1600;
+    const step = now => { const k = Math.min(1, (now - start) / span); shown = from + (target - from) * (1 - Math.pow(1 - k, 3)); drawCount(); if (k < 1) countAnim = requestAnimationFrame(step); };
+    countAnim = requestAnimationFrame(step);
+    if (from > 0 && target > from) { countNum.classList.remove('bump'); void countNum.offsetWidth; countNum.classList.add('bump'); }
+  }
+  async function readDownloads() {
+    if (document.hidden || Date.now() - countRead < 60000) return; countRead = Date.now();
+    try {
+      let total = 0;
+      for (let pageNo = 1; pageNo <= 10; pageNo++) {
+        const response = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100&page=${pageNo}`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+        if (!response.ok) return;
+        const list = await response.json(); if (!Array.isArray(list)) return;
+        for (const release of list) for (const asset of (release && Array.isArray(release.assets) ? release.assets : [])) {
+          if (asset && typeof asset.name === 'string' && /(-Setup\.exe|\.AppImage)$/i.test(asset.name)) total += Math.max(0, Math.floor(Number(asset.download_count) || 0));
+        }
+        if (list.length < 100) break;
+      }
+      if (total > 0) { store.set('tandem-downloads', String(total)); countTo(total); }
+    } catch { /* the last number stays */ }
+  }
+
   apply(pickLanguage());
   window.addEventListener('hashchange', () => { const code = location.hash.slice(1).toLowerCase(); if (T[code] && code !== lang) apply(code); });
   readPlaying(); setInterval(readPlaying, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) readPlaying(); });
+  readDownloads(); setInterval(readDownloads, 120000); document.addEventListener('visibilitychange', () => { if (!document.hidden) readDownloads(); });
 
   async function latestRelease() {
     try { const cached = JSON.parse(store.get('tandem-release') || 'null'); if (cached && Date.now() - cached.at < 30 * 60 * 1000 && cached.r) return cached.r; } catch { /* ignore */ }

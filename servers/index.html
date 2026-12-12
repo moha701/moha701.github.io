@@ -123,6 +123,12 @@ p { margin: 0; }
 .hero h1 .two { background: linear-gradient(100deg, var(--you-hot), var(--you) 45%, var(--friend) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-inline-end: .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .hero h1 .one { display: block; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+/* (The live download count: every Windows and Linux installer of every version on GitHub, read again every two minutes.) */
+.dl-count { display: flex; align-items: baseline; gap: 10px; margin: 20px 0 0; color: var(--worn); font-size: 1.02rem; }
+.dl-count .live-dot { margin: 0; align-self: center; }
+.dl-n { font-family: var(--display); font-style: italic; font-weight: 800; font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem); line-height: 1; color: var(--lane); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.dl-n.bump { animation: bump .8s var(--spring); }
+@keyframes bump { 35% { transform: translateY(-3px) scale(1.06); color: var(--go); } }
 .plats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .plat { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 9px; border: 1px solid var(--edge); color: var(--worn); font-size: .87rem; text-decoration: none; transition: color .2s, border-color .2s; }
 .plat:hover { color: var(--lane); border-color: var(--edge-2); }
