@@ -1,4 +1,4 @@
-// Tandem Server 3.0.64. All rights reserved.
+// Tandem Server 3.0.65. All rights reserved.
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -50763,16 +50763,17 @@ var import_node_fs2 = require("node:fs"), import_promises7 = require("node:fs/pr
 
 // src/shared/server-backups.ts
 var BACKUP_KINDS = ["auto", "before", "manual", "restore"], BACKUP_WHYS = ["every-6-hours", "update", "mods", "game", "world", "pack", "version", "restore", "asked", "upload", "move"], BACKUPS = {
-  /** Automatic backups: every 6 hours. Kept: one a day for 7 days, one a week for 4 weeks, the last 5 made before a change, and always the newest 2. */
+  /** Automatic backups: every 6 hours. Kept: one a day for 3 days, one a week for 2 weeks, the last 3 made before a change, and always the newest 2.
+   *  ((3.0.65) his word of 13 Dec, "there are many backups", his disk at 3.9 GB free with a 14.6 GB world: was 7 days, 4 weeks, 5 before.) */
   every: 216e5,
-  days: 7,
-  weeks: 4,
-  before: 5,
+  days: 3,
+  weeks: 2,
+  before: 3,
   newest: 2,
   /** ((3.1) A six-hourly backup that falls while people play waits up to this long for a moment with nobody on. */
   waitForEmpty: 72e5,
-  /** The disk always keeps this much free (backups are thrown away oldest first to keep it). */
-  keepFreeMb: 2048,
+  /** The disk always keeps this much free (backups are thrown away oldest first to keep it). ((3.0.65) 2 GB -> 5 GB: room for the game's own updates and the map.) */
+  keepFreeMb: 5120,
   /** A piece of a download (the owner's PC fetches a backup in pieces, like a mod is sent). */
   piece: 2097152
 };
@@ -53609,7 +53610,7 @@ function newerServer(a, b3) {
 
 // src/server/runtime.ts
 var import_node_path14 = __toESM(require("node:path"), 1), import_node_crypto15 = require("node:crypto"), import_promises16 = require("node:fs/promises");
-var VERSION2 = "3.0.64", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
+var VERSION2 = "3.0.65", SESSION_MS = 22 * 36e5, args = process.argv.slice(2), flag = (name, fallback) => {
   let i2 = args.indexOf(name);
   return i2 >= 0 && args[i2 + 1] ? args[i2 + 1] : fallback;
 }, DATA = import_node_path14.default.resolve(flag("--data", process.env.TANDEM_SERVER_DATA ?? "/var/lib/tandem-server")), GAME_PORT = Number(flag("--game-port", String(SERVER_GAME_PORT))), CONTROL_PORT = Number(flag("--control-port", String(SERVER_CONTROL_PORT))), LOOPBACK = args.includes("--loopback"), TEST_ADDRESS = LOOPBACK && /^(?:\d{1,3}\.){3}\d{1,3}$/.test(process.env.TANDEM_TEST_ADDRESS ?? "") && !process.env.TANDEM_TEST_ADDRESS.startsWith("127.") ? process.env.TANDEM_TEST_ADDRESS : void 0, VOTE_SCALE = LOOPBACK ? Math.min(600, Math.max(1, Number(process.env.TANDEM_VOTE_SCALE) || 1)) : 1, BOOT = Date.now(), voteClock = () => VOTE_SCALE === 1 ? Date.now() : BOOT + (Date.now() - BOOT) * VOTE_SCALE, VOTE_TICK_MS = VOTE_SCALE > 1 ? 200 : 5e3, MOVE_DELAY_MS = 3e3, BACKUP_EVERY = LOOPBACK && Number(process.env.TANDEM_BACKUP_EVERY_MS) > 0 ? Number(process.env.TANDEM_BACKUP_EVERY_MS) : BACKUPS.every, COMMAND = args.find((arg) => !arg.startsWith("--") && args[args.indexOf(arg) - 1]?.startsWith("--") !== !0) ?? "run", lines = [];
