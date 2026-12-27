@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8cZ5bN87Z5+XuBljHwKTInwaX8prUrndAUiIN+GDhOc=' 'sha256-sNZ5/yZT2qjh2LdmsuvD4NwSS62JN5E16EtqraBw1NM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8cZ5bN87Z5+XuBljHwKTInwaX8prUrndAUiIN+GDhOc=' 'sha256-Nt6ruuDtl0tScqie53xqFXREJcaeEa2vqdz4/Ij+ljA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com https://play.tandembeamng.com https://tandem-sessions.mhmd8p.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>BeamNG.drive multiplayer with friends, or create your own 24/7 BeamNG.drive server · Tandem</title>
 <meta name="description" content="Drive together on any map, with your mods. One of you hosts from their own PC, and friends get the map and the mods by themselves. Or make your own 24/7 BeamNG.drive server with Tandem: it sets up the dedicated server on a rented Linux VPS for you, with backups and phone control.">
@@ -108,7 +108,11 @@ p { margin: 0; }
 .lang-list .code { color: var(--faded); font-size: .8rem; text-transform: uppercase; }
 .progress { position: absolute; inset-inline-start: 0; bottom: -1px; height: 2px; width: 100%; transform-origin: left; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--friend), var(--you)); }
 :root[dir="rtl"] .progress { transform-origin: right; }
-@media (max-width: 900px) { .nav { display: none; } }
+/* (27 Dec 2026) one more word in the menu: it stands on one line in every language, tighter on a small window, and goes into the footer sooner than it breaks */
+.nav a { white-space: nowrap; }
+@media (max-width: 1240px) { .nav { gap: 0; } .nav a { padding: 8px 9px; font-size: .88rem; } }
+@media (max-width: 1090px) { .nav a { padding: 8px 6px; font-size: .82rem; } }
+@media (max-width: 980px) { .nav { display: none; } }
 @media (max-width: 520px) { .dl-small span { display: none; } .wordmark { display: none; } }
 
 /* ---------- hero ---------- */
@@ -187,6 +191,14 @@ p { margin: 0; }
 .now-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 18px; }
 .now-head h2 { font: 800 italic 1.9rem/1 var(--display); text-transform: uppercase; }
 .now-head p { color: var(--faded); font-size: .95rem; }
+.lv-go { margin-top: 26px; min-height: 50px; padding: 0 20px; border: 0; font-weight: 700; color: #1c1200; background: linear-gradient(180deg, #ffd76a, #ffb020); box-shadow: 0 10px 30px -10px rgba(255, 176, 32, .7); }
+.lv-side { display: grid; gap: 18px; min-width: 0; }
+.lv-live { padding: 18px 20px; border-radius: var(--r); border: 1px solid rgba(255, 193, 58, .32); background: linear-gradient(180deg, rgba(52, 38, 12, .55), rgba(12, 19, 33, .8)); }
+.lv-live-h { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; } .lv-live-h span { color: var(--faded); }
+.lv-top { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.lv-top li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--edge); font-variant-numeric: tabular-nums; }
+.lv-top li > b { color: var(--faded); } .lv-top li:nth-child(1) > b { color: #ffc13a; } .lv-top li:nth-child(2) > b { color: #cdd8ea; } .lv-top li:nth-child(3) > b { color: #e59a5f; }
+.lv-top .nm { justify-self: start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .lv-top .lv { color: var(--worn); font-size: .92rem; }
 .srv-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); margin: 0; padding: 0; list-style: none; }
 .srv-card { display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; border-radius: var(--r); border: 1px solid var(--edge); background: var(--panel); }
 .srv-pic { position: relative; aspect-ratio: 16 / 8; background: #0b1120; }
@@ -367,6 +379,7 @@ p { margin: 0; }
   .bar i { width: 100%; }
 }
 
+:root { --tarmac: var(--panel); --tarmac-2: var(--panel-2); --asphalt: var(--night); --signal: var(--you); --signal-hot: var(--you-hot); --signal-ink: var(--you-ink); --beam: var(--friend-hot); --r-panel: var(--r); }   /* (27 Dec 2026) the names this file uses, in the home page's new colours: without them cards and buttons here had none */
 /* ---------- (3.0.0) The other pages: games, 24/7 servers, safety, status, help. Each page has its own colour (--g):
    the game's colour from the app's library, blue for servers, green for safety and status, orange for help. ---------- */
 .sp-hero { --g: var(--signal); position: relative; padding-block: clamp(36px, 6vw, 88px) clamp(28px, 4vw, 56px); overflow: hidden; isolation: isolate; }
@@ -484,6 +497,30 @@ button.sp-ghost { cursor: pointer; font: 600 .9375rem/1.1 var(--body); }
 .sp-hero h1, .hero h1 { overflow-wrap: anywhere; }
 @media (max-width: 480px) { .sp-hero h1 { font-size: clamp(1.8rem, 1rem + 5vw, 2.6rem); } }
 
+/* ---------- (27 Dec 2026) The leaderboard: three on the steps, the others in rows under them ---------- */
+.lb-bar { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; margin-bottom: clamp(22px, 3vw, 34px); }
+.lb-tabs, .lb-span { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid var(--edge); }
+.lb-tabs button, .lb-span button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: none; color: var(--worn); font: 600 .9375rem/1.1 var(--body); cursor: pointer; }
+.lb-tabs button:hover, .lb-span button:hover { color: var(--lane); background: rgba(255, 255, 255, .05); }
+.lb-tabs button[aria-selected="true"] { color: #1c1200; background: linear-gradient(180deg, #ffd76a, #ffb020); } .lb-span button[aria-pressed="true"] { color: var(--lane); background: rgba(255, 255, 255, .12); }
+.lb-tabs button:focus-visible, .lb-span button:focus-visible { outline: 2px solid #ffd76a; outline-offset: 2px; }
+.lb-last { margin: 0 0 18px; color: var(--worn); text-align: center; } #lb-panel { min-height: 320px; }
+.lb-podium { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 18px); align-items: end; max-width: 900px; }
+.lb-top { display: grid; justify-items: center; gap: 8px; min-width: 0; text-align: center; } .lb-1 { grid-area: 1 / 2; } .lb-2 { grid-area: 1 / 1; } .lb-3 { grid-area: 1 / 3; }
+.lb-top .lb-name { max-width: 100%; font: italic 800 clamp(1.15rem, .8rem + 1.6vw, 2rem)/1.15 var(--display); } .lb-top .lb-v { color: var(--worn); font-weight: 600; font-variant-numeric: tabular-nums; font-size: clamp(.86rem, .8rem + .3vw, 1.05rem); }
+.lb-step { --s: #cdd8ea; justify-self: stretch; display: grid; place-items: start center; padding-top: 14px; height: 104px; border-radius: 16px 16px 0 0; font: italic 800 3rem/1 var(--display); color: var(--s); background: linear-gradient(180deg, color-mix(in srgb, var(--s) 24%, var(--tarmac)), transparent); border: 1px solid color-mix(in srgb, var(--s) 45%, transparent); border-bottom: 0; }
+.lb-1 .lb-step { --s: #ffc13a; height: 168px; font-size: 4.4rem; box-shadow: 0 -24px 60px -30px #ffc13a; } .lb-3 .lb-step { --s: #e59a5f; height: 74px; font-size: 2.5rem; }
+.lb-badge { --b: #8f9db8; flex: none; display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding: 0 9px; border-radius: 11px; font: 800 1.1rem/1 var(--display); color: var(--b); background: color-mix(in srgb, var(--b) 14%, var(--tarmac)); border: 1.5px solid color-mix(in srgb, var(--b) 60%, transparent); font-variant-numeric: tabular-nums; }
+.lb-badge[data-rank="bronze"] { --b: #e59a5f; } .lb-badge[data-rank="silver"] { --b: #d5dfef; } .lb-badge[data-rank="gold"] { --b: #ffc13a; } .lb-badge[data-rank="platinum"] { --b: #7fe3d0; } .lb-badge[data-rank="diamond"] { --b: #69c5ff; } .lb-badge[data-rank="ruby"] { --b: #ff6b8b; } .lb-badge[data-rank="legend"] { --b: #c79bff; }
+.lb-top .lb-badge { min-width: 52px; height: 52px; font-size: 1.5rem; border-radius: 15px; } .lb-1 .lb-badge { min-width: 66px; height: 66px; font-size: 1.95rem; }
+.lb-list { list-style: none; margin: 0 auto; padding: 0; max-width: 900px; border: 1px solid var(--edge); border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, var(--tarmac-2), var(--tarmac)); } .lb-list:empty { border: 0; }
+.lb-list li { position: relative; display: grid; grid-template-columns: 44px auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 11px 18px; border-top: 1px solid var(--edge); } .lb-list li:first-child { border-top: 0; }
+.lb-no { color: var(--faded); font-variant-numeric: tabular-nums; } .lb-list .lb-name { justify-self: start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .lb-list .lb-v { color: var(--worn); font-variant-numeric: tabular-nums; }
+.lb-podium .lb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-line { position: absolute; inset-inline-start: 0; bottom: 0; height: 2px; width: var(--w); background: linear-gradient(90deg, #ffb020, transparent); opacity: .55; } :root[dir="rtl"] .lb-line { background: linear-gradient(270deg, #ffb020, transparent); }
+.lb-none { display: grid; justify-items: center; gap: 16px; padding: clamp(40px, 8vw, 90px) 16px; text-align: center; color: var(--worn); font-size: 1.15rem; } .lb-how { margin-top: clamp(48px, 7vw, 90px); }
+@media (max-width: 620px) { .lb-tabs, .lb-span { width: 100%; } .lb-tabs button { flex: 1 1 100%; } .lb-span button { flex: 1; justify-content: center; } .lb-list li { grid-template-columns: 26px auto minmax(0, 1fr) auto; gap: 10px; padding: 10px 12px; } .lb-list .lb-v { font-size: .9rem; } }
+
 </style>
 </head>
 <body>
@@ -524,6 +561,7 @@ button.sp-ghost { cursor: pointer; font: 600 .9375rem/1.1 var(--body); }
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.7 14.8l2.2 2.2 4.4-4.6"/></symbol>
   <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4.5l-5.5 2v13l5.5-2 6 2 5.5-2v-13l-5.5 2-6-2zM9 4.5v13M15 6.5v13"/></symbol>
   <symbol id="i-bot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5M9.5 13h.01M14.5 13h.01M9.5 16h5M2.5 12.5v3M21.5 12.5v3"/><circle cx="12" cy="3.8" r="1.2"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M7 5.5H3.8c0 3 1.2 4.9 3.6 5.3M17 5.5h3.2c0 3-1.2 4.9-3.6 5.3M12 14v3.2M8.5 20.5h7M9.8 20.5c0-2 .9-3.3 2.2-3.3s2.2 1.3 2.2 3.3"/></symbol>
   <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M3.5 17.5l5-5 3.5 3.5 3-3 5.5 5.5"/></symbol>
   
 </svg>
@@ -593,8 +631,8 @@ button.sp-ghost { cursor: pointer; font: 600 .9375rem/1.1 var(--body); }
     </nav>
     <nav class="foot-links" aria-label="About" data-t-aria="about_label">
       <a href="/help/" data-t="c_help">Help</a>
-      <a href="servers/" data-t="c_servers">24/7 servers</a>
-      <a href="smp/">SMP</a>
+      <a href="/servers/" data-t="c_servers">24/7 servers</a>
+      <a href="/smp/">SMP</a>
       <a href="/safety/" data-t="nav_safe">Safety</a>
       <a href="/status/" data-t="c_status">Status</a>
       <a href="/privacy.html" data-t="foot_privacy">Privacy</a>
@@ -705,6 +743,36 @@ button.sp-ghost { cursor: pointer; font: 600 .9375rem/1.1 var(--body); }
     };
     document.getElementById('status-again').addEventListener('click', run);
     run();
+  }
+
+  /* ---------- (27 Dec 2026) The leaderboard: names and numbers from Tandem's service, read when the page opens and every minute while it is looked at ---------- */
+  const podium = document.getElementById('lb-podium');
+  if (podium) {
+    const el = (tag, cls, text) => { const one = document.createElement(tag); if (cls) one.className = cls; if (text != null) one.textContent = text; return one; }, byId = id => document.getElementById(id);
+    const list = byId('lb-list'), last = byId('lb-last'), crowns = byId('lb-crowns'), none = byId('lb-none'), words = byId('lb-none-p'), again = byId('lb-again'), panel = byId('lb-panel'); const tabs = [...document.querySelectorAll('.lb-tabs button')], spans = [...document.querySelectorAll('.lb-span button')];
+    let board = 'level', span = 'week', turn = 0; const kept = {};
+    const number = value => { try { return new Intl.NumberFormat(`${lang}-u-nu-latn`).format(value); } catch { return String(value); } };
+    const unit = (value, name) => { try { return new Intl.NumberFormat(`${lang}-u-nu-latn`, { style: 'unit', unit: name, unitDisplay: 'short' }).format(value); } catch { return `${value} ${name[0]}`; } };
+    const amount = value => board === 'level' ? `${number(value)} XP` : board === 'time' ? (value >= 3600 ? `${unit(Math.floor(value / 3600), 'hour')}${value < 360000 && Math.floor(value % 3600 / 60) ? ` ${unit(Math.floor(value % 3600 / 60), 'minute')}` : ''}` : unit(Math.max(1, Math.floor(value / 60)), 'minute')) : `↓ ${number(value)}`;
+    const rank = lv => [[200, 'legend'], [150, 'ruby'], [100, 'diamond'], [75, 'platinum'], [50, 'gold'], [25, 'silver'], [10, 'bronze']].find(([from]) => lv >= from)?.[1] ?? 'new';
+    // (Checked again here: only plain text of a sane length and whole numbers.)
+    const clean = rows => (Array.isArray(rows) ? rows : []).filter(one => one && typeof one.name === 'string' && one.name.trim() && one.name.length <= 40 && Number.isFinite(one.v) && one.v > 0).slice(0, 100).map(one => ({ name: one.name, v: Math.floor(one.v), lv: Number.isSafeInteger(one.lv) && one.lv > 0 ? one.lv : 0 }));
+    const badge = lv => { const one = el('span', 'lb-badge', number(lv)); one.dataset.rank = rank(lv); one.title = say('lb_lv', { n: number(lv) }); one.setAttribute('aria-label', one.title); return one; }, name = text => { const one = el('bdi', 'lb-name', text); one.title = text; return one; };
+    const draw = () => {
+      const data = kept[`${board}|${span}`]; panel.setAttribute('aria-busy', String(!data)); for (const one of tabs) one.setAttribute('aria-selected', String(one.dataset.board === board)); for (const one of spans) one.setAttribute('aria-pressed', String(one.dataset.span === span));
+      podium.textContent = ''; list.textContent = ''; crowns.textContent = ''; const rows = data?.rows ?? []; none.hidden = !data || rows.length > 0; again.hidden = !data?.away; words.textContent = data?.away ? say('lb_away') : say(span === 'week' ? 'lb_none_w' : 'lb_none'); last.hidden = !(span === 'week' && data?.last?.length);
+      (data?.last ?? []).slice(0, 3).forEach((one, i) => { if (i) crowns.append('  ·  '); crowns.append(el('span', '', ['🥇 ', '🥈 ', '🥉 '][i]), name(one.name)); });
+      rows.slice(0, 3).forEach((one, i) => { const li = el('li', `lb-top lb-${i + 1}`); if (one.lv) li.append(badge(one.lv)); li.append(name(one.name), el('span', 'lb-v', amount(one.v)), el('span', 'lb-step', String(i + 1))); podium.append(li); });
+      rows.slice(3).forEach((one, i) => { const li = el('li'), bar = el('i', 'lb-line'); bar.style.setProperty('--w', `${Math.max(2, Math.round(one.v / rows[0].v * 100))}%`); li.append(el('b', 'lb-no', String(i + 4)), one.lv ? badge(one.lv) : el('span'), name(one.name), el('span', 'lb-v', amount(one.v)), bar); list.append(li); });
+    };
+    redraw.push(draw);
+    const read = async () => {
+      const mine = ++turn, key = `${board}|${span}`; let data; for (const base of SERVICE) { const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 8000); try { const answer = await fetch(`${base}/v1/public/levels?board=${board}&span=${span}`, { signal: stop.signal }); if (answer.ok) { data = await answer.json(); break; } } catch { /* the next address */ } finally { clearTimeout(timer); } }
+      if (data) kept[key] = { rows: clean(data.rows), last: clean(data.last) }; else if (!kept[key] || kept[key].away) kept[key] = { rows: [], away: true }; if (mine === turn) draw();
+    };
+    const go = () => { draw(); read(); }; for (const one of tabs) one.addEventListener('click', () => { board = one.dataset.board; go(); }); for (const one of spans) one.addEventListener('click', () => { span = one.dataset.span; go(); });
+    document.querySelector('.lb-tabs').addEventListener('keydown', event => { const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0; if (!step) return; event.preventDefault(); const next = tabs[(tabs.findIndex(one => one.dataset.board === board) + (root.dir === 'rtl' ? -step : step) + tabs.length) % tabs.length]; next.focus(); next.click(); });
+    again.addEventListener('click', () => { delete kept[`${board}|${span}`]; go(); }); setInterval(() => { if (!document.hidden) read(); }, 60_000); read();
   }
 
   apply(pickLanguage());
